@@ -125,7 +125,22 @@ aside {
 .app-container {
   padding: 20px;
 }
-
+.search_form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .search_title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #333333;
+  }
+}
+.table_list {
+  height: calc(100vh - 11em);
+  margin-top: 20px;
+  background: #fff;
+  padding: 18px
+}
 .components-container {
   margin: 30px 50px;
   position: relative;
