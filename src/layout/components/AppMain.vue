@@ -40,6 +40,7 @@ function addIframe() {
   width: 100%;
   position: relative;
   overflow: hidden;
+  background: #F5F7FB;
 }
 
 .fixed-header + .app-main {

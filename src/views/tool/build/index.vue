@@ -307,7 +307,7 @@ onMounted(() => {
 </script>
 
 <style lang='scss'>
-$lighterBlue: #409EFF;
+$lighterBlue: #3472D7;
 
 .container {
   position: relative;
