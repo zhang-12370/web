@@ -282,16 +282,19 @@ const handleDelete = () => {
   }
   ElMessageBox.confirm(
       '选中的内容将被删除，是否确认删除？',
-      '导出', {
+      '删除提示', {
         confirmButtonText: '确认',
         cancelButtonText: '取消',
         type: 'warning',
       }
   ).then(() => {
+    tableLoading.value = true
     delCustomer(ids).then(res => {
       proxy.$modal.msgSuccess("删除成功")
+      getList()
+    }).finally(() => {
+      tableLoading.value = false
     })
-    getList()
   }).catch(() => {
     proxy.$modal.msg("已取消")
   })
