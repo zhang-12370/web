@@ -42,10 +42,11 @@ export function exportCustomer(query) {
     })
 }
 // 删除客户档案
-export function delCustomer(id) {
+export function delCustomer(ids) {
     return request({
-        url: '/basic/customer/' + id,
-        method: 'delete'
+        url: '/basic/customer/delCustomer',
+        method: 'delete',
+        data: ids
     })
 }
 
