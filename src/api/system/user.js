@@ -134,3 +134,10 @@ export function deptTreeSelect() {
     method: 'get'
   })
 }
+// 查询用户列表
+export function userListNoPage() {
+  return request({
+    url: '/system/user/userListNoPage',
+    method: 'get'
+  })
+}

@@ -91,8 +91,8 @@ const handleCurrentChange = (val) => {
 <style scoped>
 .pagination-container {
   background: #fff;
-  padding: 28px 16px;
-  margin-top: 10px;
+  padding: 16px 0;
+  margin-top: 0;
 }
 .pagination-container.hidden {
   display: none;

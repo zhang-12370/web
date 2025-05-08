@@ -90,5 +90,6 @@ app.use(ElementPlus, {
   // 支持 large、default、small
   size: Cookies.get('size') || 'default'
 })
+app._context.components.ElDialog.props.closeOnClickModal.default = false
 
 app.mount('#app')

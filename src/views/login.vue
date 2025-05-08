@@ -175,7 +175,7 @@ getCookie()
 .title {
   margin: 20px auto 14px auto;
   text-align: center;
-  color: #3472D7;
+  color: #2C51D9;
   font-size: 28px;
   font-weight: 700;
 }
