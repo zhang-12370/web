@@ -103,6 +103,12 @@
     margin-right: 12px;
   }
 }
+.el-table__expanded-cell {
+  padding: 0 !important;
+  .el-table__header-wrapper {
+    background-color: #F5F8FF !important;
+  }
+}
 
 // refine element ui upload
 .upload-container {

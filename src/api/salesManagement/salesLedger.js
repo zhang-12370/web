@@ -2,9 +2,9 @@
 import request from '@/utils/request'
 
 // 分页查询
-export function customerList(query) {
+export function ledgerList(query) {
     return request({
-        url: '/basic/customer/customerList',
+        url: '/sales/ledger/list',
         method: 'get',
         params: query
     })
