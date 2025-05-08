@@ -105,7 +105,7 @@ const { proxy } = getCurrentInstance()
 const tableColumn = ref([
   {
     label: '客户名称',
-    prop: 'customerName'
+    prop: 'customerName',
   },
   {
     label: '纳税人识别码',
@@ -134,6 +134,7 @@ const tableColumn = ref([
   {
     dataType: "action",
     label: "操作",
+    align: 'center',
     operation: [
       {
         name: "编辑",
