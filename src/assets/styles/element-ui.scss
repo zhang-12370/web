@@ -67,6 +67,8 @@
 }
 .el-dialog__body {
   padding: 16px 40px 0 40px;
+  max-height: 680px;
+  overflow-y: auto;
 }
 .el-dialog__footer {
   text-align: center;

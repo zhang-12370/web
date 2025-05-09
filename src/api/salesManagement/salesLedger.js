@@ -9,3 +9,59 @@ export function ledgerList(query) {
         params: query
     })
 }
+// 子表格查询
+export function productList(query) {
+    return request({
+        url: '/sales/product/list',
+        method: 'get',
+        params: query
+    })
+}
+// 查询客户名称列表
+export function customerList(query) {
+    return request({
+        url: '/basic/customer/customerList',
+        method: 'get',
+        params: query
+    })
+}
+// 新增、修改消息台账
+export function addOrUpdateSalesLedger(query) {
+    return request({
+        url: '/sales/ledger/addOrUpdateSalesLedger',
+        method: 'post',
+        data: query
+    })
+}
+// 删除消息台账
+export function delLedger(query) {
+    return request({
+        url: '/sales/ledger/delLedger',
+        method: 'delete',
+        data: query
+    })
+}
+// 查询消息台账详情
+export function getSalesLedgerWithProducts(query) {
+    return request({
+        url: '/sales/ledger/getSalesLedgerWithProducts',
+        method: 'get',
+        params: query
+    })
+}
+// 实时修改产品信息
+export function addOrUpdateSalesLedgerProduct(query) {
+    return request({
+        url: '/sales/product/addOrUpdateSalesLedgerProduct',
+        method: 'post',
+        data: query
+    })
+}
+// 删除产品
+export function delProduct(query) {
+    return request({
+        url: '/sales/product/delProduct',
+        method: 'delete',
+        data: query
+    })
+}
