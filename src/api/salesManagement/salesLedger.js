@@ -65,3 +65,12 @@ export function delProduct(query) {
         data: query
     })
 }
+
+// 销售不分页查询
+export function ledgerListNoPage(query) {
+    return request({
+        url: '/sales/ledger/listNoPage',
+        method: 'get',
+        params: query
+    })
+}
