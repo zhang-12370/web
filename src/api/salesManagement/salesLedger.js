@@ -74,6 +74,14 @@ export function upload(query) {
         responseType: 'blob'
     })
 }
+// 编辑时删除附件
+export function delLedgerFile(query) {
+    return request({
+        url: '/sales/ledger/delLedgerFile',
+        method: 'delete',
+        data: query,
+    })
+}
 
 // 销售不分页查询
 export function ledgerListNoPage(query) {
