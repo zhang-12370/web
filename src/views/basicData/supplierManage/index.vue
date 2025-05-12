@@ -1,0 +1,333 @@
+<template>
+  <div class="app-container">
+    <div class="search_form">
+      <div>
+        <span class="search_title">供应商档案：</span>
+        <el-input
+            v-model="searchForm.supplierName"
+            style="width: 240px"
+            placeholder="输入供应商名称搜索"
+            @change="handleQuery"
+            clearable
+            :prefix-icon="Search"
+        />
+        <el-button type="primary" @click="handleQuery" style="margin-left: 10px">搜索</el-button>
+      </div>
+      <div>
+        <el-button type="primary" @click="openForm('add')">新增供应商</el-button>
+        <el-button @click="handleOut">导出</el-button>
+        <el-button type="danger" plain @click="handleDelete">删除</el-button>
+      </div>
+    </div>
+    <div class="table_list">
+      <PIMTable :column="tableColumn" :tableData="tableData" :page="page" :handleSelectionChange="handleSelectionChange"
+                :tableLoading="tableLoading" @pagination="pagination" :total="total"></PIMTable>
+    </div>
+    <el-dialog v-model="dialogFormVisible" :title="operationType === 'add' ? '新增供应商信息' : '编辑供应商信息'" width="70%" @close="closeDia">
+      <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="供应商名称：" prop="supplierName">
+              <el-input v-model="form.supplierName" placeholder="请输入" clearable/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="纳税人识别号：" prop="taxpayerIdentificationNum">
+              <el-input v-model="form.taxpayerIdentificationNum" placeholder="请输入" clearable/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="公司地址：" prop="companyAddress">
+              <el-input v-model="form.companyAddress" placeholder="请输入" clearable/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="公司电话：" prop="companyPhone">
+              <el-input v-model="form.companyPhone" placeholder="请输入" clearable/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="开户行：" prop="bankAccountName">
+              <el-input v-model="form.bankAccountName" placeholder="请输入" clearable/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="账号：" prop="bankAccountNum">
+              <el-input v-model="form.bankAccountNum" placeholder="请输入" clearable/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="联系人：" prop="contactUserName">
+              <el-input v-model="form.contactUserName" placeholder="请输入" clearable/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="联系电话：" prop="contactUserPhone">
+              <el-input v-model="form.contactUserPhone" placeholder="请输入" clearable/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="维护人：" prop="maintainUserId">
+              <el-select v-model="form.maintainUserId" placeholder="请选择" clearable>
+                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.userId"/>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="维护时间：" prop="maintainTime">
+              <el-date-picker
+                  style="width: 100%"
+                  v-model="form.maintainTime"
+                  value-format="YYYY-MM-DD"
+                  format="YYYY-MM-DD"
+                  type="date"
+                  placeholder="请选择"
+                  clearable
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submitForm">确认</el-button>
+          <el-button @click="closeDia">取消</el-button>
+        </div>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import {Search} from "@element-plus/icons-vue";
+import { delSupplier} from "@/api/basicData/supplierManageFile.js";
+import {ElMessageBox } from "element-plus";
+import {userListNoPage} from "@/api/system/user.js";
+import {addSupplier,getSupplier,listSupplier,updateSupplier} from "../../../api/basicData/supplierManageFile.js";
+const { proxy } = getCurrentInstance()
+
+const tableColumn = ref([
+  {
+    label: '供应商名称',
+    prop: 'supplierName',
+  },
+  {
+    label: '公司地址',
+    prop: 'companyAddress'
+  },
+  {
+    label: '联系方式',
+    prop: 'companyPhone'
+  },
+  {
+    label: '开户行',
+    prop: 'bankAccountName'
+  },
+  {
+    label: '账号',
+    prop: 'bankAccountNum'
+  },
+  {
+    label: '联系人',
+    prop: 'contactUserName',
+  },
+  {
+    label: '联系电话',
+    prop: 'contactUserPhone',
+  },
+  {
+    label: '维护人',
+    prop: 'maintainUserName',
+  },
+
+  {
+    label: '维护时间',
+    prop: 'maintainTime',
+  },
+  {
+    dataType: "action",
+    label: "操作",
+    align: 'center',
+    operation: [
+      {
+        name: "编辑",
+        type: "text",
+        clickFun: (row) => {
+          openForm('edit', row);
+        },
+      },
+    ],
+  },
+])
+const tableData = ref([])
+const selectedRows = ref([])
+const userList = ref([])
+const tableLoading = ref(false)
+const page = reactive({
+  current: 1,
+  size: 10,
+})
+const total = ref(0)
+
+// 用户信息表单弹框数据
+const operationType = ref('')
+const dialogFormVisible = ref(false)
+const data = reactive({
+  searchForm: {
+    supplierName: '',
+  },
+  form: {
+    supplierName: '',
+    taxpayerIdentificationNum: '',
+    companyAddress: '',
+    companyPhone: '',
+    bankAccountName:'',
+    bankAccountNum:'',
+    contactUserName: '',
+    contactUserPhone: '',
+    maintainUserId: '',
+    maintainTime: '',
+  },
+  rules: {
+    supplierName: [{ required: true, message: "请输入", trigger: "blur" }],
+    taxpayerIdentificationNum: [{ required: true, message: "请输入", trigger: "blur" }],
+    companyAddress: [{ required: true, message: "请输入", trigger: "blur" }],
+    companyPhone: [{ required: true, message: "请输入", trigger: "blur" }],
+    bankAccountName: [{ required: true, message: "请输入", trigger: "blur" }],
+    bankAccountNum: [{ required: true, message: "请输入", trigger: "blur" }],
+    contactUserName: [{ required: false, message: "请输入", trigger: "blur" }],
+    contactUserPhone: [{ required: false, message: "请输入", trigger: "blur" }],
+    maintainUserId: [{ required: false, message: "请选择", trigger: "change" }],
+    maintainTime: [{ required: false, message: "请选择", trigger: "change" }],
+  }
+})
+const { searchForm, form, rules } = toRefs(data)
+
+// 查询列表
+/** 搜索按钮操作 */
+const handleQuery = () => {
+  page.current = 1
+  getList()
+}
+const pagination = ({ current, limit }) => {
+  page.current = current;
+  page.size = limit;
+  getList()
+}
+const getList = () => {
+  tableLoading.value = true
+  listSupplier({...searchForm.value, ...page}).then(res => {
+    tableLoading.value = false
+    tableData.value = res.data.records
+    total.value = res.total
+  })
+}
+// 表格选择数据
+const handleSelectionChange = (selection) => {
+  selectedRows.value = selection
+}
+// 打开弹框
+const openForm = (type, row) => {
+  operationType.value = type
+  form.value = {}
+  userListNoPage().then(res => {
+    userList.value = res.data
+  })
+  if (type === 'edit') {
+    getSupplier(row.id).then(res => {
+      form.value = {...res.data}
+    })
+  }
+  dialogFormVisible.value = true
+}
+// 提交表单
+const submitForm = () => {
+  proxy.$refs["formRef"].validate(valid => {
+    if (valid) {
+      if (operationType.value === "edit") {
+        submitEdit()
+      } else {
+        submitAdd()
+      }
+    }
+  })
+}
+// 提交新增
+const submitAdd = () => {
+  addSupplier(form.value).then(res => {
+    proxy.$modal.msgSuccess("提交成功")
+    closeDia()
+    getList()
+  })
+}
+// 提交修改
+const submitEdit = () => {
+  updateSupplier(form.value).then(res => {
+    proxy.$modal.msgSuccess("提交成功")
+    closeDia()
+    getList()
+  })
+}
+// 关闭弹框
+const closeDia = () => {
+  proxy.resetForm("formRef")
+  dialogFormVisible.value = false
+}
+// 导出
+const handleOut = () => {
+  ElMessageBox.confirm(
+      '选中的内容将被导出，是否确认导出？',
+      '导出', {
+        confirmButtonText: '确认',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }
+  ).then(() => {
+    proxy.download("/system/supplier/export", {}, '供应商档案.xlsx')
+  }).catch(() => {
+    proxy.$modal.msg("已取消")
+  })
+}
+// 删除
+const handleDelete = () => {
+  let ids = []
+  if (selectedRows.value.length > 0) {
+    ids = selectedRows.value.map(item => item.id);
+  } else {
+    proxy.$modal.msgWarning('请选择数据')
+    return
+  }
+  ElMessageBox.confirm(
+      '选中的内容将被删除，是否确认删除？',
+      '删除提示', {
+        confirmButtonText: '确认',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }
+  ).then(() => {
+    tableLoading.value = true
+    delSupplier(ids).then(res => {
+      proxy.$modal.msgSuccess("删除成功")
+      getList()
+    }).finally(() => {
+      tableLoading.value = false
+    })
+  }).catch(() => {
+    proxy.$modal.msg("已取消")
+  })
+}
+getList()
+</script>
+
+<style scoped lang="scss">
+
+</style>
