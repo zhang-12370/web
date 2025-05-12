@@ -65,6 +65,15 @@ export function delProduct(query) {
         data: query
     })
 }
+// 上传附件
+export function upload(query) {
+    return request({
+        url: '/file/upload',
+        method: 'post',
+        data: query,
+        responseType: 'blob'
+    })
+}
 
 // 销售不分页查询
 export function ledgerListNoPage(query) {
