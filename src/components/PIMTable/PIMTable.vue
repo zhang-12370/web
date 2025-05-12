@@ -275,10 +275,6 @@ const paginationSearch = ({ page, limit }) => {
 </script>
 
 <style scoped lang="scss">
-:deep(.cell) {
-  padding: 0 !important;
-}
-
 .cell {
   white-space: nowrap;
   overflow: hidden;

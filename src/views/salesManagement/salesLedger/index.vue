@@ -39,7 +39,7 @@
               <el-table-column label="规格型号" prop="specificationModel" />
               <el-table-column label="单位" prop="unit" />
               <el-table-column label="数量" prop="quantity" />
-              <el-table-column label="税率" prop="taxRate" />
+              <el-table-column label="税率(%)" prop="taxRate" />
               <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" />
               <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" />
               <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" />
@@ -138,7 +138,7 @@
           <el-table-column label="规格型号" prop="specificationModel" />
           <el-table-column label="单位" prop="unit" />
           <el-table-column label="数量" prop="quantity" />
-          <el-table-column label="税率" prop="taxRate" />
+          <el-table-column label="税率(%)" prop="taxRate" />
           <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" />
           <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" />
           <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" />
@@ -225,11 +225,11 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="税率：" prop="taxRate">
+            <el-form-item label="税率(%)：" prop="taxRate">
               <el-select v-model="productForm.taxRate" placeholder="请选择" clearable>
-                <el-option label="6%" value="6%"/>
-                <el-option label="13%" value="13%"/>
-                <el-option label="1%" value="1%"/>
+                <el-option label="1" value="1"/>
+                <el-option label="6" value="6"/>
+                <el-option label="13" value="13"/>
               </el-select>
             </el-form-item>
           </el-col>
