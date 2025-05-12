@@ -632,8 +632,8 @@ const handleDelete = () => {
   ).then(() => {
     delLedger(ids).then(res => {
       proxy.$modal.msgSuccess("删除成功")
+      getList()
     })
-    getList()
   }).catch(() => {
     proxy.$modal.msg("已取消")
   })
