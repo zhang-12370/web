@@ -9,7 +9,7 @@
             placeholder="请输入"
             @change="handleQuery"
             clearable
-            :prefix-icon="Search"
+            prefix-icon="Search"
         />
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px">搜索</el-button>
       </div>
@@ -105,7 +105,7 @@
           <el-col :span="12">
             <el-form-item label="录入人：" prop="entryPerson">
               <el-select v-model="form.entryPerson" placeholder="请选择" clearable>
-                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.nickName"/>
+                <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId"/>
               </el-select>
             </el-form-item>
           </el-col>
@@ -157,7 +157,7 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="24">
-            <el-form-item label="附件材料·：" prop="remark">
+            <el-form-item label="附件材料：" prop="remark">
               <el-upload
                   v-model:file-list="fileList"
                   :action="upload.url"
@@ -397,7 +397,7 @@ const expandChange = (row, expandedRows) => {
   if (expandedRows.length > 0) {
     expandedRowKeys.value = []
     try {
-      productList({salesLedgerId: row.id}).then(res => {
+      productList({salesLedgerId: row.id, type: 1}).then(res => {
       const index = tableData.value.findIndex(item => item.id === row.id);
       if (index > -1) {
         tableData.value[index].children = res.rows;
@@ -470,7 +470,7 @@ const openForm = (type, row) => {
   })
   if (type === 'edit') {
     currentId.value = row.id;
-    getSalesLedgerWithProducts({id: row.id}).then(res => {
+    getSalesLedgerWithProducts({id: row.id, type: 1}).then(res => {
       form.value = {...res}
       productData.value = form.value.productData
       fileList.value = form.value.salesLedgerFiles
@@ -531,6 +531,7 @@ const submitForm = () => {
         tempFileIds = fileList.value.map(item => item.tempId)
       }
       form.value.tempFileIds = tempFileIds
+      form.value.type = 1
       addOrUpdateSalesLedger(form.value).then(res => {
         proxy.$modal.msgSuccess("提交成功")
         closeDia()

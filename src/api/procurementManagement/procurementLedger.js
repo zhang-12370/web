@@ -1,0 +1,51 @@
+// 采购台账页面接口
+import request from '@/utils/request'
+
+// 分页查询
+export function purchaseList(query) {
+    return request({
+        url: '/purchase/ledger/list',
+        method: 'get',
+        params: query
+    })
+}
+// 查询合同号
+export function getSalesNo(query) {
+    return request({
+        url: '/purchase/ledger/getSalesNo',
+        method: 'get',
+        params: query
+    })
+}
+// 子表格查询
+export function productList(query) {
+    return request({
+        url: '/sales/product/list',
+        method: 'get',
+        params: query
+    })
+}
+// 新增、编辑
+export function addOrEditPurchase(query) {
+    return request({
+        url: '/purchase/ledger/addOrEditPurchase',
+        method: 'post',
+        data: query
+    })
+}
+// 删除
+export function delPurchase(query) {
+    return request({
+        url: '/purchase/ledger/delPurchase',
+        method: 'delete',
+        data: query
+    })
+}
+// 删除
+export function getPurchaseById(query) {
+    return request({
+        url: '/purchase/ledger/getPurchaseById',
+        method: 'get',
+        params: query
+    })
+}

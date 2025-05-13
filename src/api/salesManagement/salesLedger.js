@@ -25,7 +25,7 @@ export function customerList(query) {
         params: query
     })
 }
-// 新增、修改消息台账
+// 新增、修改销售台账
 export function addOrUpdateSalesLedger(query) {
     return request({
         url: '/sales/ledger/addOrUpdateSalesLedger',
@@ -33,7 +33,7 @@ export function addOrUpdateSalesLedger(query) {
         data: query
     })
 }
-// 删除消息台账
+// 删除销售台账
 export function delLedger(query) {
     return request({
         url: '/sales/ledger/delLedger',
@@ -41,7 +41,7 @@ export function delLedger(query) {
         data: query
     })
 }
-// 查询消息台账详情
+// 查询销售台账详情
 export function getSalesLedgerWithProducts(query) {
     return request({
         url: '/sales/ledger/getSalesLedgerWithProducts',
