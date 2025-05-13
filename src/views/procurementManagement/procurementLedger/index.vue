@@ -502,11 +502,10 @@ function handleUploadSuccess(res, file, uploadFiles) {
 }
 // 移除文件
 function handleRemove (file) {
-  console.log('handleRemove', file)
-  console.log('operationType.value', operationType.value)
+  console.log('handleRemove', file.id)
   if (operationType.value === 'edit') {
     let ids = []
-    ids.push(file.value.id)
+    ids.push(file.id)
     delLedgerFile(ids).then(res => {
       proxy.$modal.msgSuccess("删除成功")
     })

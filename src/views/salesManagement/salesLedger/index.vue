@@ -508,8 +508,6 @@ function handleUploadSuccess(res, file, uploadFiles) {
 }
 // 移除文件
 function handleRemove (file) {
-  console.log('handleRemove', file)
-  console.log('operationType.value', operationType.value)
   if (operationType.value === 'edit') {
     let ids = []
     ids.push(file.id)
