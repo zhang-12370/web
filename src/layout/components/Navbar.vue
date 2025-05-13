@@ -6,7 +6,7 @@
     </div>
 <!--    <top-nav v-if="settingsStore.topNav" id="topmenu-container" class="topmenu-container" />-->
     <div class="center-menu">
-      <span class="label">系统名称系统名称</span>
+      <span class="label">MIS系统（管理信息系统）</span>
     </div>
     <div class="right-menu">
       <div class="avatar-container">
