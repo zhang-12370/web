@@ -161,7 +161,6 @@ import {
   invoiceRegistrationDel,
   productList,
   invoiceRegistrationDetail,
-  invoiceRegistrationExport
 } from "@/api/salesManagement/invoiceRegistration.js";
 const { proxy } = getCurrentInstance()
 const tableData = ref([])

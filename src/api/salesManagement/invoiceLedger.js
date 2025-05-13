@@ -1,0 +1,48 @@
+// 开票台账页面接口
+import request from '@/utils/request'
+
+// 分页查询
+export function invoiceLedgerList(query) {
+    return request({
+        url: '/invoiceLedger/page',
+        method: 'get',
+        params: query
+    })
+}
+
+// 新增
+export function invoiceLedgerSaveOrUpdate(query) {
+    return request({
+        url: '/invoiceLedger/saveOrUpdate',
+        method: 'post',
+        data: query
+    })
+}
+
+// 开票台账删除
+export function invoiceLedgerDel(query) {
+    return request({
+        url: '/invoiceLedger/del',
+        method: 'delete',
+        data: query
+    })
+}
+
+// 详情查询
+export function invoiceLedgerDetail(query) {
+    return request({
+        url: '/invoiceLedger/info',
+        method: 'get',
+        params: query
+    })
+}
+
+// 附件提交
+export function commitFile(query) {
+    return request({
+        url: '/invoiceLedger/commitFile',
+        method: 'post',
+        data: query
+    })
+}
+
