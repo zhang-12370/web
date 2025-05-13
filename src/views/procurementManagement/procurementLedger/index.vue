@@ -48,12 +48,12 @@
         </el-table-column>
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column label="采购合同号" prop="purchaseContractNumber" show-overflow-tooltip/>
-        <el-table-column label="销售合同号" prop="salesLedgerId" show-overflow-tooltip/>
+        <el-table-column label="销售合同号" prop="salesContractNo" show-overflow-tooltip/>
         <el-table-column label="供应商名称" prop="supplierName" show-overflow-tooltip/>
         <el-table-column label="业务员" prop="salesman" show-overflow-tooltip/>
         <el-table-column label="项目名称" prop="projectName" show-overflow-tooltip/>
         <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip/>
-        <el-table-column label="录入人" prop="recorderId" show-overflow-tooltip/>
+        <el-table-column label="录入人" prop="recorderName" show-overflow-tooltip/>
         <el-table-column label="录入日期" prop="entryDate" show-overflow-tooltip/>
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
@@ -371,6 +371,8 @@ const getList = () => {
     })
     total.value = res.total
     expandedRowKeys.value = []
+  }).catch(() => {
+    tableLoading.value = false
   })
 }
 // 表格选择数据
@@ -451,6 +453,7 @@ const openForm = (type, row) => {
   operationType.value = type
   form.value = {}
   productData.value = []
+  fileList.value = []
   userListNoPage().then(res => {
     userList.value = res.data
   })
@@ -499,11 +502,10 @@ function handleUploadSuccess(res, file, uploadFiles) {
 }
 // 移除文件
 function handleRemove (file) {
-  console.log('handleRemove', file)
-  console.log('operationType.value', operationType.value)
+  console.log('handleRemove', file.id)
   if (operationType.value === 'edit') {
     let ids = []
-    ids.push(file.value.id)
+    ids.push(file.id)
     delLedgerFile(ids).then(res => {
       proxy.$modal.msgSuccess("删除成功")
     })
@@ -566,7 +568,7 @@ const submitProductEdit = () => {
   addOrUpdateSalesLedgerProduct(productForm.value).then(res => {
     proxy.$modal.msgSuccess("提交成功")
     closeProductDia()
-    getSalesLedgerWithProducts({id: currentId.value}).then(res => {
+    getPurchaseById({id: currentId.value, type: 2}).then(res => {
       productData.value = res.productData
     })
   })
@@ -600,7 +602,7 @@ const deleteProduct = () => {
       delProduct(ids).then(res => {
         proxy.$modal.msgSuccess("删除成功")
         closeProductDia()
-        getSalesLedgerWithProducts({id: currentId.value}).then(res => {
+        getSalesLedgerWithProducts({id: currentId.value, type: 2}).then(res => {
           productData.value = res.productData
         })
       })
