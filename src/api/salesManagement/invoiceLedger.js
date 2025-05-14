@@ -46,3 +46,12 @@ export function commitFile(query) {
     })
 }
 
+// 开票台账部分也查询
+export function invoiceLedgerListNoPage(query) {
+    return request({
+        url: '/invoiceLedger/list',
+        method: 'get',
+        data: query
+    })
+}
+
