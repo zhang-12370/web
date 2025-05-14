@@ -51,7 +51,6 @@
         <el-table-column label="销售合同号" prop="salesContractNo" show-overflow-tooltip/>
         <el-table-column label="供应商名称" prop="supplierName" show-overflow-tooltip/>
         <el-table-column label="业务员" prop="businessPerson" show-overflow-tooltip/>
-        <el-table-column label="电话" prop="businessPerson" show-overflow-tooltip/>
         <el-table-column label="项目名称" prop="projectName" show-overflow-tooltip/>
         <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip/>
         <el-table-column label="录入人" prop="recorderName" show-overflow-tooltip/>
@@ -595,6 +594,7 @@ const submitProduct = () => {
 }
 const submitProductEdit = () => {
   productForm.value.salesLedgerId = currentId.value
+  productForm.value.type = 2
   addOrUpdateSalesLedgerProduct(productForm.value).then(res => {
     proxy.$modal.msgSuccess("提交成功")
     closeProductDia()

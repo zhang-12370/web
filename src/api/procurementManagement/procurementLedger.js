@@ -41,7 +41,7 @@ export function delPurchase(query) {
         data: query
     })
 }
-// 删除
+// 查询详情
 export function getPurchaseById(query) {
     return request({
         url: '/purchase/ledger/getPurchaseById',
