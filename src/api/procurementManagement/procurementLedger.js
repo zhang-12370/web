@@ -49,3 +49,11 @@ export function getPurchaseById(query) {
         params: query
     })
 }
+// 查询详情
+export function getOptions(query) {
+    return request({
+        url: '/system/supplier/getOptions',
+        method: 'get',
+        params: query
+    })
+}

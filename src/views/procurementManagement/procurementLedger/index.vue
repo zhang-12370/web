@@ -82,8 +82,10 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="供应商名称：" prop="supplierName">
-              <el-input v-model="form.supplierName" placeholder="请输入" clearable/>
+            <el-form-item label="供应商名称：" prop="supplierId">
+              <el-select v-model="form.supplierId" placeholder="请选择" clearable>
+                <el-option v-for="item in supplierList" :key="item.id" :label="item.supplierName" :value="item.id"/>
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -288,7 +290,7 @@ import {
   delPurchase,
   getSalesNo,
   purchaseList,
-  productList, getPurchaseById
+  productList, getPurchaseById, getOptions
 } from "@/api/procurementManagement/procurementLedger.js";
 const { proxy } = getCurrentInstance()
 const tableData = ref([])
@@ -297,6 +299,7 @@ const selectedRows = ref([])
 const productSelectedRows = ref([])
 const userList = ref([])
 const salesContractList = ref([])
+const supplierList = ref([])
 const tableLoading = ref(false)
 const page = reactive({
   current: 1,
@@ -325,6 +328,7 @@ const data = reactive({
     businessPersonId: '',
     phoneNumber: '',
     supplierName: '',
+    supplierId: '',
   },
   rules: {
     purchaseContractNumber: [{ required: true, message: "请输入", trigger: "blur" }],
@@ -332,7 +336,7 @@ const data = reactive({
     projectName: [{ required: true, message: "请输入", trigger: "blur" }],
     businessPersonId: [{ required: true, message: "请选择", trigger: "change" }],
     phoneNumber: [{ required: true, message: "请输入", trigger: "blur" }],
-    supplierName: [{ required: true, message: "请输入", trigger: "blur" }],
+    supplierId: [{ required: true, message: "请输入", trigger: "blur" }],
   }
 })
 const { searchForm, form, rules } = toRefs(data)
@@ -482,6 +486,9 @@ const openForm = (type, row) => {
   })
   getSalesNo().then(res => {
     salesContractList.value = res
+  })
+  getOptions().then(res => {
+    supplierList.value = res.data
   })
   form.value.recorderId = userStore.id
   form.value.entryDate = getCurrentDate();
