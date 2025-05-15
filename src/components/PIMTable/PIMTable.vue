@@ -231,7 +231,7 @@ const handleChange = (file, fileList, index) => {
 // 文件上传前校验
 const beforeUpload = (rawFile, index) => {
   currentFiles.value[index] = {}
-  if (rawFile.size > 1024 * 1024 * 10) {
+  if (rawfile.size > 1024 * 1024 * 10 * 10) {
     ElMessage.error('上传文件不超过10M')
     return false
   }

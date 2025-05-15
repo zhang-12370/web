@@ -506,7 +506,7 @@ const setPhone = (id) => {
 // 上传前校检
 function handleBeforeUpload(file) {
   // 校检文件大小
-  if (file.size > 1024 * 1024) {
+  if (file.size > 1024 * 1024 * 10) {
     proxy.$modal.msgError('上传文件大小不能超过10MB!')
     return false
   }

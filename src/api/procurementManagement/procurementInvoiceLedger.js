@@ -1,0 +1,43 @@
+// 采购-来票台账接口
+import request from '@/utils/request'
+
+// 查询列表
+export function invoiceList(query) {
+    return request({
+        url: '/purchase/invoice/list',
+        method: 'get',
+        params: query
+    })
+}
+// 查询详情
+export function getInvoiceById(query) {
+    return request({
+        url: '/purchase/invoice/getInvoiceById',
+        method: 'get',
+        params: query
+    })
+}
+// 新增、编辑
+export function addOrUpdateInvoice(query) {
+    return request({
+        url: '/purchase/invoice/addOrUpdateInvoice',
+        method: 'post',
+        data: query
+    })
+}
+// 删除
+export function delInvoice(query) {
+    return request({
+        url: '/purchase/invoice/delInvoice',
+        method: 'delete',
+        data: query
+    })
+}
+// 删除附件
+export function delCommonFile(query) {
+    return request({
+        url: '/commonFile/delCommonFile',
+        method: 'delete',
+        data: query
+    })
+}
