@@ -223,7 +223,7 @@ const getList = () => {
   tableLoading.value = true
   registrationList({...searchForm.value, ...page}).then(res => {
     tableLoading.value = false
-    tableData.value = res.data.records
+    tableData.value = res.rows
     total.value = res.total
   })
 }
