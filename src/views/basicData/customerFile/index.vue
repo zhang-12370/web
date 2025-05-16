@@ -20,7 +20,7 @@
     </div>
   </div>
   <div class="table_list">
-    <PIMTable :column="tableColumn" :tableData="tableData" :page="page" :handleSelectionChange="handleSelectionChange"
+    <PIMTable :column="tableColumn" :tableData="tableData" :page="page" :isSelection="true" :handleSelectionChange="handleSelectionChange"
               :tableLoading="tableLoading" @pagination="pagination" :total="total"></PIMTable>
   </div>
   <el-dialog v-model="dialogFormVisible" :title="operationType === 'add' ? '新增客户信息' : '编辑客户信息'" width="70%" @close="closeDia">
