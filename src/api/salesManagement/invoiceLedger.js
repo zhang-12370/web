@@ -55,3 +55,12 @@ export function invoiceLedgerListNoPage(query) {
     })
 }
 
+// 分页查询
+export function invoiceLedgerSalesAccount(query) {
+    return request({
+        url: '/invoiceLedger/salesAccount',
+        method: 'get',
+        params: query
+    })
+}
+
