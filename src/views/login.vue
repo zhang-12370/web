@@ -168,7 +168,7 @@ getCookie()
 <style lang='scss' scoped>
 .login {
   height: 100%;
-  background-image: url("../assets/images/login-background.jpg");
+  background-image: url("../assets/images/login-background.png");
   background-size: cover;
   position: relative;
 }
@@ -183,7 +183,7 @@ getCookie()
 .login-form {
   position: absolute;
   top: 50%;
-  right: 19%;
+  right: 15%;
   transform: translate(0, -50%);
   border-radius: 6px;
   background: #ffffff;
