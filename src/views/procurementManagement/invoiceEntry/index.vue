@@ -40,13 +40,13 @@
               <el-table-column label="单位" prop="unit" />
               <el-table-column label="数量" prop="quantity" />
               <el-table-column label="税率(%)" prop="taxRate" />
-              <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" />
-              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" />
-              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" />
+              <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber"/>
+              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber"/>
+              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber"/>
               <el-table-column label="本次来票数" prop="ticketsNum" />
-              <el-table-column label="本次来票金额(元)" prop="ticketsAmount" />
+              <el-table-column label="本次来票金额(元)" prop="ticketsAmount" :formatter="formattedNumber"/>
               <el-table-column label="未来票数" prop="futureTickets" />
-              <el-table-column label="未来票金额(元)" prop="futureTicketsAmount" />
+              <el-table-column label="未来票金额(元)" prop="futureTicketsAmount" :formatter="formattedNumber"/>
             </el-table>
           </template>
         </el-table-column>
@@ -55,7 +55,7 @@
         <el-table-column label="销售合同号" prop="salesContractNo" show-overflow-tooltip/>
         <el-table-column label="供应商名称" prop="supplierName" show-overflow-tooltip/>
         <el-table-column label="项目名称" prop="projectName" show-overflow-tooltip/>
-        <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip/>
+        <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip :formatter="formattedNumber"/>
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm('edit', scope.row);">编辑</el-button>
@@ -97,42 +97,25 @@
           <el-form-item label="产品信息：" prop="entryDate">
           </el-form-item>
         </el-row>
-        <el-table :data="productData" border @selection-change="productSelected">
+        <el-table :data="productData" border @selection-change="productSelected" show-summary
+                  :summary-method="summarizeChildrenTable">
           <el-table-column align="center" label="序号" type="index" width="60" />
           <el-table-column label="产品大类" prop="productCategory" />
           <el-table-column label="规格型号" prop="specificationModel" />
           <el-table-column label="单位" prop="unit" />
           <el-table-column label="数量" prop="quantity" />
           <el-table-column label="税率(%)" prop="taxRate" />
-          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" />
-          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" />
-          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" />
-          <el-table-column label="本次来票数" prop="ticketsNum">
+          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber"/>
+          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber"/>
+          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber"/>
+          <el-table-column label="本次来票数" prop="ticketsNum" width="170">
             <template #default="scope">
-              <el-input :disabled="!scope.row.editFlag" v-model="scope.row.ticketsNum"></el-input>
+              <el-input-number v-model="scope.row.ticketsNum" :precision="0" :step="1" clearable style="width: 100%"/>
             </template>
           </el-table-column>
-          <el-table-column label="本次来票金额(元)" prop="ticketsAmount">
-            <template #default="scope">
-              <el-input :disabled="!scope.row.editFlag" v-model="scope.row.ticketsAmount"></el-input>
-            </template>
-          </el-table-column>
-          <el-table-column label="未来票数" prop="futureTickets">
-            <template #default="scope">
-              <el-input :disabled="!scope.row.editFlag" v-model="scope.row.futureTickets"></el-input>
-            </template>
-          </el-table-column>
-          <el-table-column label="未来票金额(元)" prop="futureTicketsAmount">
-            <template #default="scope">
-              <el-input :disabled="!scope.row.editFlag" v-model="scope.row.futureTicketsAmount"></el-input>
-            </template>
-          </el-table-column>
-          <el-table-column fixed="right" label="操作" min-width="60" align="center">
-            <template #default="scope">
-              <el-button v-if="!scope.row.editFlag" link type="primary" size="small" @click="openProductEdit(scope.row);">编辑</el-button>
-              <el-button v-else link type="primary" size="small" @click="openProductEdit(scope.row);">保存</el-button>
-            </template>
-          </el-table-column>
+          <el-table-column label="本次来票金额(元)" prop="ticketsAmount" :formatter="formattedNumber"></el-table-column>
+          <el-table-column label="未来票数" prop="futureTickets"></el-table-column>
+          <el-table-column label="未来票金额(元)" prop="futureTicketsAmount" :formatter="formattedNumber"> </el-table-column>
         </el-table>
       </el-form>
       <template #footer>
@@ -219,6 +202,9 @@ const getList = () => {
     tableLoading.value = false
   })
 }
+const formattedNumber = (row, column, cellValue) => {
+  return parseFloat(cellValue).toFixed(2);
+};
 // 表格选择数据
 const handleSelectionChange = (selection) => {
   selectedRows.value = selection
@@ -248,49 +234,17 @@ const expandChange = (row, expandedRows) => {
 }
 // 主表合计方法
 const summarizeMainTable = (param) => {
-  const { columns, data } = param;
-  const sums = [];
-  columns.forEach((column, index) => {
-    if (index === 0) {
-      sums[index] = '合计';
-      return;
-    }
-    const prop = column.property;
-    if (['contractAmount'].includes(prop)) {
-      const values = data.map(item => Number(item[prop]));
-      if (!values.every(value => isNaN(value))) {
-        sums[index] = values.reduce((acc, val) => (!isNaN(val) ? acc + val : acc), 0);
-      } else {
-        sums[index] = '';
-      }
-    } else {
-      sums[index] = '';
-    }
-  })
-  return sums;
+  return proxy.summarizeTable(param, ['contractAmount'], {
+    ticketsNum: { noDecimal: true }, // 不保留小数
+    futureTickets: { noDecimal: true }, // 不保留小数
+  });
 };
 // 子表合计方法
 const summarizeChildrenTable = (param) => {
-  const { columns, data } = param;
-  const sums = [];
-  columns.forEach((column, index) => {
-    if (index === 0) {
-      sums[index] = '合计';
-      return;
-    }
-    const prop = column.property;
-    if (['taxInclusiveUnitPrice', 'taxInclusiveTotalPrice', 'taxExclusiveTotalPrice', 'ticketsNum', 'ticketsAmount', 'futureTickets', 'futureTicketsAmount'].includes(prop)) {
-      const values = data.map(item => Number(item[prop]));
-      if (!values.every(value => isNaN(value))) {
-        sums[index] = values.reduce((acc, val) => (!isNaN(val) ? acc + val : acc), 0);
-      } else {
-        sums[index] = '';
-      }
-    } else {
-      sums[index] = '';
-    }
-  });
-  return sums;
+  return proxy.summarizeTable(param, ['taxInclusiveUnitPrice', 'taxInclusiveTotalPrice', 'taxExclusiveTotalPrice', 'ticketsNum', 'ticketsAmount', 'futureTickets', 'futureTicketsAmount'],{
+    ticketsNum: { noDecimal: true }, // 不保留小数
+    futureTickets: { noDecimal: true }, // 不保留小数
+});
 }
 // 打开弹框
 const openForm = (type, row) => {
