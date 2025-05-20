@@ -10,9 +10,9 @@ export function invoiceRegistrationList(query) {
     })
 }
 // 开票登记新增
-export function invoiceRegistrationSaveOrUpdate(query) {
+export function invoiceRegistrationSave(query) {
     return request({
-        url: '/invoiceRegistration/saveOrUpdate',
+        url: '/invoiceRegistration/save',
         method: 'post',
         data: query
     })
