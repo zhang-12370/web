@@ -34,6 +34,10 @@ const summarizeTable = (param, summaryProps, specialFormat = {}) => {
         }
     });
     return sums;
-};
+}
+const calculateTaxExclusiveTotalPrice = (taxInclusiveTotalPrice, taxRate) => {
+    const taxRateDecimal = taxRate / 100;
+    return (taxInclusiveTotalPrice / (1 + taxRateDecimal)).toFixed(2);
+}
 // 导出函数供其他文件使用
-export { summarizeTable };
+export { summarizeTable, calculateTaxExclusiveTotalPrice };

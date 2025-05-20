@@ -93,6 +93,39 @@
             </el-form-item>
           </el-col>
         </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="发票号：" prop="invoiceNumber">
+              <el-input v-model="form.invoiceNumber" placeholder="请输入" clearable/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="发票金额(元)：" prop="invoiceAmount">
+              <el-input type="number" :step="0.01" v-model="form.invoiceAmount" placeholder="请输入" clearable/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="开票人：" prop="issUer">
+              <el-input v-model="form.issUer" placeholder="请输入" clearable disabled/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="开票日期：" prop="issueDate">
+              <el-date-picker
+                  disabled
+                  style="width: 100%"
+                  v-model="form.issueDate"
+                  value-format="YYYY-MM-DD"
+                  format="YYYY-MM-DD"
+                  type="date"
+                  placeholder="请选择"
+                  clearable
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
         <el-row>
           <el-form-item label="产品信息：" prop="entryDate">
           </el-form-item>
@@ -110,7 +143,7 @@
           <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber"/>
           <el-table-column label="本次来票数" prop="ticketsNum" width="170">
             <template #default="scope">
-              <el-input-number v-model="scope.row.ticketsNum" :precision="0" :step="1" clearable style="width: 100%"/>
+              <el-input-number v-model="scope.row.ticketsNum" :precision="0" :step="1" clearable style="width: 100%"  @blur="invoiceNumBlur(scope.row)"/>
             </template>
           </el-table-column>
           <el-table-column label="本次来票金额(元)" prop="ticketsAmount" :formatter="formattedNumber"></el-table-column>
@@ -347,6 +380,23 @@ const handleDelete = () => {
   }).catch(() => {
     proxy.$modal.msg("已取消")
   })
+}
+//本次开票失焦操作
+const invoiceNumBlur = (row) => {
+  if(!row.ticketsNum){
+    row.ticketsNum = 0
+  }
+  if(row.ticketsNum > row.futureTickets){
+    proxy.$modal.msgWarning('本次开票数不得大于未开票数')
+    row.ticketsNum = 0
+  }
+  row.futureTickets = row.futureTickets - row.ticketsNum
+  // 计算本次开票金额
+  row.ticketsAmount = row.ticketsNum * row.taxInclusiveUnitPrice
+  // 计算未开票数
+  row.futureTickets = row.futureTickets - row.ticketsNum
+  // 计算未开票金额
+  row.futureTicketsAmount = row.futureTickets * row.taxInclusiveUnitPrice
 }
 getList()
 </script>

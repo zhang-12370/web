@@ -183,9 +183,9 @@
       <el-form :model="productForm" label-width="140px" label-position="top" :rules="productRules" ref="productFormRef">
         <el-row :gutter="30">
           <el-col :span="24">
-            <el-form-item label="产品大类：" prop="productCategory">
+            <el-form-item label="产品大类：" prop="productId">
               <el-tree-select
-                  v-model="productForm.productCategory"
+                  v-model="productForm.productId"
                   placeholder="请选择" clearable
                   check-strictly
                   @change="getModels"
@@ -198,8 +198,8 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="24">
-            <el-form-item label="规格型号：" prop="specificationModel">
-              <el-select v-model="productForm.specificationModel" placeholder="请选择" clearable>
+            <el-form-item label="规格型号：" prop="productModelId">
+              <el-select v-model="productForm.productModelId" placeholder="请选择" clearable @change="getProductModel">
                 <el-option v-for="item in modelOptions" :key="item.id" :label="item.model" :value="item.id"/>
               </el-select>
             </el-form-item>
@@ -236,12 +236,12 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="含税总价(元)：" prop="taxInclusiveTotalPrice">
-              <el-input-number v-model="productForm.taxInclusiveTotalPrice" :precision="2" :step="0.1" clearable style="width: 100%"/>
+              <el-input-number v-model="productForm.taxInclusiveTotalPrice" :precision="2" :step="0.1" clearable style="width: 100%" @change="mathNum"/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="不含税总价(元)：" prop="taxExclusiveTotalPrice">
-              <el-input-number v-model="productForm.taxExclusiveTotalPrice" :precision="2" :step="0.1" clearable style="width: 100%"/>
+              <el-input v-model="productForm.taxExclusiveTotalPrice" disabled/>
             </el-form-item>
           </el-col>
         </el-row>
@@ -337,7 +337,9 @@ const productOperationIndex = ref('')
 const currentId = ref('')
 const productFormData = reactive({
   productForm: {
+    productId: '',
     productCategory: '',
+    productModelId: '',
     specificationModel: '',
     unit: '',
     quantity: '',
@@ -348,8 +350,8 @@ const productFormData = reactive({
     invoiceType: '',
   },
   productRules: {
-    productCategory: [{ required: true, message: "请选择", trigger: "change" }],
-    specificationModel: [{ required: true, message: "请选择", trigger: "change" }],
+    productId: [{ required: true, message: "请选择", trigger: "change" }],
+    productModelId: [{ required: true, message: "请选择", trigger: "change" }],
     unit: [{ required: true, message: "请输入", trigger: "blur" }],
     quantity: [{ required: true, message: "请输入", trigger: "blur" }],
     taxInclusiveUnitPrice: [{ required: true, message: "请输入", trigger: "blur" }],
@@ -545,10 +547,33 @@ const getProductOptions = () => {
   })
 }
 const getModels =(value) => {
+  productForm.value.productCategory = findNodeById(productOptions.value, value)
   modelList({id: value}).then(res => {
     modelOptions.value = res
   })
 }
+const getProductModel =(value) => {
+  const index = modelOptions.value.findIndex(item => item.id === value);
+  if (index !== -1) {
+    productForm.value.specificationModel = modelOptions.value[index].model;
+  } else {
+    productForm.value.specificationModel = null;
+  }
+}
+const findNodeById = (nodes, productId) => {
+  for (let i = 0; i < nodes.length; i++) {
+    if (nodes[i].value === productId) {
+      return nodes[i].label; // 找到节点，返回该节点
+    }
+    if (nodes[i].children && nodes[i].children.length > 0) {
+      const foundNode = findNodeById(nodes[i].children, productId);
+      if (foundNode) {
+        return foundNode.label; // 在子节点中找到，返回该节点
+      }
+    }
+  }
+  return null; // 没有找到节点，返回null
+};
 function convertIdToValue(data) {
   return data.map(item => {
     const { id, children, ...rest } = item;
@@ -572,6 +597,7 @@ const submitProduct = () => {
       } else {
         if (productOperationType.value === 'add') {
           productData.value.push({...productForm.value})
+          console.log('productData.value---', productData.value)
         } else {
           productData.value[productOperationIndex.value] = {...productForm.value}
         }
@@ -682,6 +708,9 @@ function getCurrentDate() {
   const month = String(today.getMonth() + 1).padStart(2, '0'); // 月份从0开始
   const day = String(today.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
+}
+const mathNum = (val) => {
+  productForm.value.taxExclusiveTotalPrice = proxy.calculateTaxExclusiveTotalPrice(val, productForm.value.taxRate)
 }
 getList()
 </script>
