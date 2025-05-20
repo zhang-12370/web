@@ -46,6 +46,7 @@ import DictTag from '@/components/DictTag'
 import PIMTable from "@/components/PIMTable/PIMTable.vue";
 
 import { getToken } from "@/utils/auth";
+import { summarizeTable } from "@/utils/summarizeTable.js";
 
 const app = createApp(App)
 
@@ -54,6 +55,7 @@ app.config.globalProperties.useDict = useDict
 app.config.globalProperties.download = download
 app.config.globalProperties.parseTime = parseTime
 app.config.globalProperties.resetForm = resetForm
+app.config.globalProperties.summarizeTable = summarizeTable
 app.config.globalProperties.handleTree = handleTree
 app.config.globalProperties.addDateRange = addDateRange
 app.config.globalProperties.selectDictLabel = selectDictLabel

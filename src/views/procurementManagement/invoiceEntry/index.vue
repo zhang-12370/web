@@ -54,7 +54,6 @@
         <el-table-column label="采购合同号" prop="purchaseContractNumber" show-overflow-tooltip/>
         <el-table-column label="销售合同号" prop="salesContractNo" show-overflow-tooltip/>
         <el-table-column label="供应商名称" prop="supplierName" show-overflow-tooltip/>
-        <el-table-column label="业务员" prop="businessPerson" show-overflow-tooltip/>
         <el-table-column label="项目名称" prop="projectName" show-overflow-tooltip/>
         <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip/>
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
@@ -91,15 +90,6 @@
           <el-col :span="12">
             <el-form-item label="项目名称：" prop="projectName">
               <el-input v-model="form.projectName" placeholder="自动填充" clearable disabled/>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="业务员：" prop="businessPersonId">
-              <el-select v-model="form.businessPersonId" placeholder="自动填充" clearable disabled>
-                <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId"/>
-              </el-select>
             </el-form-item>
           </el-col>
         </el-row>
@@ -337,7 +327,6 @@ const setInfo = (value) => {
     form.value.projectName = res.projectName
     productData.value = res.productData
     form.value.supplierName = res.supplierName
-    form.value.businessPersonId = res.businessPersonId
   })
 }
 // 提交表单

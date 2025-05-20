@@ -40,9 +40,9 @@
               <el-table-column label="单位" prop="unit" />
               <el-table-column label="数量" prop="quantity" />
               <el-table-column label="税率(%)" prop="taxRate" />
-              <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" />
-              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" />
-              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" />
+              <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
+              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" />
+              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
             </el-table>
           </template>
         </el-table-column>
@@ -50,9 +50,8 @@
         <el-table-column label="采购合同号" prop="purchaseContractNumber" show-overflow-tooltip/>
         <el-table-column label="销售合同号" prop="salesContractNo" show-overflow-tooltip/>
         <el-table-column label="供应商名称" prop="supplierName" show-overflow-tooltip/>
-        <el-table-column label="业务员" prop="businessPerson" show-overflow-tooltip/>
         <el-table-column label="项目名称" prop="projectName" show-overflow-tooltip/>
-        <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip/>
+        <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip :formatter="formattedNumber"/>
         <el-table-column label="录入人" prop="recorderName" show-overflow-tooltip/>
         <el-table-column label="录入日期" prop="entryDate" show-overflow-tooltip/>
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
@@ -96,20 +95,6 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="业务员：" prop="businessPersonId">
-              <el-select v-model="form.businessPersonId" placeholder="请选择" clearable @change="setPhone">
-                <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId"/>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="电话：" prop="phoneNumber">
-              <el-input v-model="form.phoneNumber" placeholder="请输入" clearable/>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
             <el-form-item label="录入人：" prop="recorderId">
               <el-select v-model="form.recorderId" placeholder="请选择" clearable disabled>
                 <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId"/>
@@ -137,7 +122,7 @@
             <el-button plain type="danger" @click="deleteProduct">删除</el-button>
           </el-form-item>
         </el-row>
-        <el-table :data="productData" border @selection-change="productSelected">
+        <el-table :data="productData" border @selection-change="productSelected" show-summary :summary-method="summarizeProTable">
           <el-table-column align="center" type="selection" width="55" />
           <el-table-column align="center" label="序号" type="index" width="60" />
           <el-table-column label="产品大类" prop="productCategory" />
@@ -145,12 +130,12 @@
           <el-table-column label="单位" prop="unit" />
           <el-table-column label="数量" prop="quantity" />
           <el-table-column label="税率(%)" prop="taxRate" />
-          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" />
-          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" />
-          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" />
+          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber"/>
+          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber"/>
+          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber"/>
           <el-table-column fixed="right" label="操作" min-width="60" align="center">
             <template #default="scope">
-              <el-button link type="primary" size="small" @click="openProductForm('edit', scope.row);">编辑</el-button>
+              <el-button link type="primary" size="small" @click="openProductForm('edit', scope.row, scope.$index);">编辑</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -229,7 +214,7 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="含税单价(元)：" prop="taxInclusiveUnitPrice">
-              <el-input v-model="productForm.taxInclusiveUnitPrice" placeholder="请输入" clearable/>
+              <el-input-number v-model="productForm.taxInclusiveUnitPrice" :precision="2" :step="0.1" clearable style="width: 100%"/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -245,12 +230,12 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="含税总价(元)：" prop="taxInclusiveTotalPrice">
-              <el-input v-model="productForm.taxInclusiveTotalPrice" placeholder="请输入" clearable/>
+              <el-input-number v-model="productForm.taxInclusiveTotalPrice" :precision="2" :step="0.1" clearable style="width: 100%"/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="不含税总价(元)：" prop="taxExclusiveTotalPrice">
-              <el-input v-model="productForm.taxExclusiveTotalPrice" placeholder="请输入" clearable/>
+              <el-input-number v-model="productForm.taxExclusiveTotalPrice" :precision="2" :step="0.1" clearable style="width: 100%"/>
             </el-form-item>
           </el-col>
         </el-row>
@@ -325,8 +310,6 @@ const data = reactive({
     recorderId: '',
     entryDate: '',
     productData: [],
-    businessPersonId: '',
-    phoneNumber: '',
     supplierName: '',
     supplierId: '',
   },
@@ -334,8 +317,6 @@ const data = reactive({
     purchaseContractNumber: [{ required: true, message: "请输入", trigger: "blur" }],
     salesLedgerId: [{ required: true, message: "请选择", trigger: "change" }],
     projectName: [{ required: true, message: "请输入", trigger: "blur" }],
-    businessPersonId: [{ required: true, message: "请选择", trigger: "change" }],
-    phoneNumber: [{ required: true, message: "请输入", trigger: "blur" }],
     supplierId: [{ required: true, message: "请输入", trigger: "blur" }],
   }
 })
@@ -343,6 +324,7 @@ const { searchForm, form, rules } = toRefs(data)
 // 产品表单弹框数据
 const productFormVisible = ref(false)
 const productOperationType = ref('')
+const productOperationIndex = ref('')
 const currentId = ref('')
 const productFormData = reactive({
   productForm: {
@@ -376,7 +358,9 @@ const upload = reactive({
   headers: { Authorization: "Bearer " + getToken() },
 })
 
-
+const formattedNumber = (row, column, cellValue) => {
+  return parseFloat(cellValue).toFixed(2);
+};
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {
@@ -431,50 +415,12 @@ const expandChange = (row, expandedRows) => {
 }
 // 主表合计方法
 const summarizeMainTable = (param) => {
-  const { columns, data } = param;
-  const sums = [];
-  columns.forEach((column, index) => {
-    if (index === 0) {
-      sums[index] = '合计';
-      return;
-    }
-    const prop = column.property;
-    if (['contractAmount'].includes(prop)) {
-      const values = data.map(item => Number(item[prop]));
-      if (!values.every(value => isNaN(value))) {
-        sums[index] = values.reduce((acc, val) => (!isNaN(val) ? acc + val : acc), 0);
-      } else {
-        sums[index] = '';
-      }
-    } else {
-      sums[index] = '';
-    }
-  })
-  return sums;
+  return proxy.summarizeTable(param, ['contractAmount']);
 };
 // 子表合计方法
-const summarizeChildrenTable = (param) => {
-  const { columns, data } = param;
-  const sums = [];
-  columns.forEach((column, index) => {
-    if (index === 0) {
-      sums[index] = '合计';
-      return;
-    }
-    const prop = column.property;
-    if (['taxInclusiveUnitPrice', 'taxInclusiveTotalPrice', 'taxExclusiveTotalPrice'].includes(prop)) {
-      const values = data.map(item => Number(item[prop]));
-      if (!values.every(value => isNaN(value))) {
-        sums[index] = values.reduce((acc, val) => (!isNaN(val) ? acc + val : acc), 0);
-      } else {
-        sums[index] = '';
-      }
-    } else {
-      sums[index] = '';
-    }
-  });
-  return sums;
-}
+const summarizeProTable = (param) => {
+  return proxy.summarizeTable(param, ['taxInclusiveUnitPrice', 'taxInclusiveTotalPrice', 'taxExclusiveTotalPrice']);
+};
 // 打开弹框
 const openForm = (type, row) => {
   operationType.value = type
@@ -505,10 +451,6 @@ const openForm = (type, row) => {
     })
   }
   dialogFormVisible.value = true
-}
-// 赋值电话
-const setPhone = (id) => {
-  form.value.phoneNumber = userList.value.find(u => u.userId === id)?.phonenumber || '';
 }
 // 上传前校检
 function handleBeforeUpload(file) {
@@ -577,8 +519,9 @@ const closeDia = () => {
   dialogFormVisible.value = false
 }
 // 打开产品弹框
-const openProductForm = (type, row) => {
+const openProductForm = (type, row, index) => {
   productOperationType.value = type
+  productOperationIndex.value = index
   productForm.value = {}
   proxy.resetForm("productFormRef")
   if (type === 'edit') {
@@ -593,7 +536,11 @@ const submitProduct = () => {
       if (operationType.value === "edit") {
         submitProductEdit()
       } else {
-        productData.value.push({...productForm.value})
+        if (productOperationType.value === 'add') {
+          productData.value.push({...productForm.value})
+        } else {
+          productData.value[productOperationIndex.value] = {...productForm.value}
+        }
         closeProductDia()
       }
     }
