@@ -9,3 +9,43 @@ export function productTreeList(query) {
         params: query
     })
 }
+// 产品树新增修改
+export function addOrEditProduct(query) {
+    return request({
+        url: '/basic/product/addOrEditProduct',
+        method: 'post',
+        data: query
+    })
+}
+// 规格型号新增修改
+export function addOrEditProductModel(query) {
+    return request({
+        url: '/basic/product/addOrEditProductModel',
+        method: 'post',
+        data: query
+    })
+}
+// 产品树删除
+export function delProduct(query) {
+    return request({
+        url: '/basic/product/delProduct',
+        method: 'delete',
+        data: query
+    })
+}
+// 规格型号删除
+export function delProductModel(query) {
+    return request({
+        url: '/basic/product/delProductModel',
+        method: 'delete',
+        data: query
+    })
+}
+// 规格型号查询
+export function modelList(query) {
+    return request({
+        url: '/basic/product/modelList',
+        method: 'get',
+        params: query
+    })
+}

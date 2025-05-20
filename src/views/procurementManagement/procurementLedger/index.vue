@@ -184,9 +184,15 @@
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="产品大类：" prop="productCategory">
-              <el-select v-model="productForm.productCategory" placeholder="请选择" clearable>
-                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.nickName"/>
-              </el-select>
+              <el-tree-select
+                  v-model="productForm.productCategory"
+                  placeholder="请选择" clearable
+                  check-strictly
+                  @change="getModels"
+                  :data="productOptions"
+                  :render-after-expand="false"
+                  style="width: 100%"
+              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -194,7 +200,7 @@
           <el-col :span="24">
             <el-form-item label="规格型号：" prop="specificationModel">
               <el-select v-model="productForm.specificationModel" placeholder="请选择" clearable>
-                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.nickName"/>
+                <el-option v-for="item in modelOptions" :key="item.id" :label="item.model" :value="item.id"/>
               </el-select>
             </el-form-item>
           </el-col>
@@ -282,7 +288,9 @@ const tableData = ref([])
 const productData = ref([])
 const selectedRows = ref([])
 const productSelectedRows = ref([])
+const modelOptions = ref([])
 const userList = ref([])
+const productOptions = ref([])
 const salesContractList = ref([])
 const supplierList = ref([])
 const tableLoading = ref(false)
@@ -293,6 +301,7 @@ const page = reactive({
 const total = ref(0)
 const fileList = ref([])
 import useUserStore from "@/store/modules/user"
+import {modelList, productTreeList} from "@/api/basicData/product.js";
 
 const userStore = useUserStore()
 
@@ -528,6 +537,31 @@ const openProductForm = (type, row, index) => {
     productForm.value = {...row}
   }
   productFormVisible.value = true
+  getProductOptions()
+}
+const getProductOptions = () => {
+  productTreeList().then(res => {
+    productOptions.value = convertIdToValue(res)
+  })
+}
+const getModels =(value) => {
+  modelList({id: value}).then(res => {
+    modelOptions.value = res
+  })
+}
+function convertIdToValue(data) {
+  return data.map(item => {
+    const { id, children, ...rest } = item;
+    const newItem = {
+      ...rest,
+      value: id // 将 id 改为 value
+    };
+    if (children && children.length > 0) {
+      newItem.children = convertIdToValue(children);
+    }
+    
+    return newItem;
+  });
 }
 // 提交产品表单
 const submitProduct = () => {
