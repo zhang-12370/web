@@ -64,3 +64,22 @@ export function invoiceLedgerSalesAccount(query) {
     })
 }
 
+// 产品开票记录分页查询
+export function registrationProductPage(query) {
+    return request({
+        url: '/invoiceLedger/registrationProductPage',
+        method: 'get',
+        params: query
+    })
+}
+
+// 产品开票详情查询
+export function invoiceLedgerProductInfo(query) {
+    return request({
+        url: '/invoiceLedger/invoiceLedgerProductInfo',
+        method: 'get',
+        params: query
+    })
+}
+
+
