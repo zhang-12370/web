@@ -4,7 +4,7 @@ import request from '@/utils/request'
 // 查询列表
 export function invoiceList(query) {
     return request({
-        url: '/purchase/invoice/list',
+        url: '/purchase/registration/list',
         method: 'get',
         params: query
     })
@@ -12,7 +12,7 @@ export function invoiceList(query) {
 // 查询详情
 export function getInvoiceById(query) {
     return request({
-        url: '/purchase/invoice/getInvoiceById',
+        url: '/purchase/registration/getRegistrationById',
         method: 'get',
         params: query
     })

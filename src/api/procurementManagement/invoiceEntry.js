@@ -9,6 +9,15 @@ export function getProduct(query) {
         params: query
     })
 }
+
+// 查询id采购合同号
+export function getPurchaseNoById(query) {
+    return request({
+        url: '/purchase/ledger/getPurchaseNoById',
+        method: 'get',
+        params: query
+    })
+}
 // 根据采购合同号查询详细信息
 export function getInfo(query) {
     return request({
@@ -20,7 +29,7 @@ export function getInfo(query) {
 // 主列表查询
 export function gePurchaseList(query) {
     return request({
-        url: '/purchase/registration/list',
+        url: '/purchase/ledger/list',
         method: 'get',
         params: query
     })
