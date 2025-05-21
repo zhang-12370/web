@@ -413,7 +413,7 @@ const expandChange = (row, expandedRows) => {
       productList({salesLedgerId: row.id, type: 2}).then(res => {
         const index = tableData.value.findIndex(item => item.id === row.id);
         if (index > -1) {
-          tableData.value[index].children = res.rows;
+          tableData.value[index].children = res;
         }
         expandedRowKeys.value.push(row.id)
       })
