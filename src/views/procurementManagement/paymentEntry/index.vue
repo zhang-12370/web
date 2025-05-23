@@ -276,6 +276,7 @@ const setInvoiceAmount = (value) => {
     invoiceNumberList.value.forEach(item => {
       if (item.invoiceNumber === value) {
         form.value.invoiceAmount = item.invoiceAmount
+        form.value.ticketRegistrationId = item.id
       }
     })
   } else {
