@@ -41,3 +41,11 @@ export function delCommonFile(query) {
         data: query
     })
 }
+// 子表格查询
+export function productRecordList(query){
+    return request({
+        url: '/purchase/registration/productRecordList',
+        method: 'get',
+        params: query
+    })
+}

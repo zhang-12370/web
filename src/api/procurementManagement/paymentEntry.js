@@ -54,3 +54,11 @@ export function paymentRegistrationDel(query) {
         data: query
     })
 }
+// 获取发票号和发票金额
+export function getTicketNo(query){
+    return request({
+        url: "/purchase/registration/getTicketNo",
+        method: "get",
+        params: query
+    })
+}
