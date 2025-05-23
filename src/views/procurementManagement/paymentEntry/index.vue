@@ -103,6 +103,13 @@
             </el-form-item>
           </el-col>
         </el-row>
+        <el-row :gutter="30">
+            <el-col :span="12">
+              <el-form-item label="登记日期：" prop="registrationtDate">
+              <el-input v-model="form.registrationtDate" placeholder="请输入" clearable disabled/>
+            </el-form-item>
+            </el-col>
+        </el-row>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
@@ -209,11 +216,13 @@ const data = reactive({
     registrant: '',
     registrantId: '',
     paymentDate: '',
+    registrationtDate:"",
   },
   rules: {
     purchaseLedgerId: [{ required: true, message: "请选择", trigger: "change" }],
     currentPaymentAmount: [{ required: true, message: "请输入", trigger: "blur" }],
     paymentMethod: [{ required: true, message: "请选择", trigger: "change" }],
+    invoiceNumber: [{ required: true, message: "请选择采购合同号", trigger: "change" }],
   }
 })
 const { searchForm, form, rules } = toRefs(data)
@@ -252,6 +261,7 @@ const openForm = (type, row) => {
   })
   form.value.registrantId = userStore.id
   form.value.registrant = userStore.name
+  form.value.registrationtDate = getCurrentDate();
   form.value.paymentDate = getCurrentDate();
   if (type === 'edit') {
     registrationInfo(row.id).then(res => {
