@@ -334,7 +334,7 @@ const invoiceNumBlur = (row) => {
   // 计算本次开票金额
   row.currentInvoiceAmount = row.currentInvoiceNum * row.taxInclusiveUnitPrice
   // 计算未开票数
-  row.noInvoiceNum = row.noInvoiceNum - row.currentInvoiceNum
+  row.noInvoiceNum = row.originalNoInvoiceNum - row.currentInvoiceNum
   // 计算未开票金额
   row.noInvoiceAmount = row.noInvoiceNum * row.taxInclusiveUnitPrice
 }
