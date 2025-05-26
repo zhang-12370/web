@@ -22,7 +22,7 @@
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="采购合同号11111：" prop="purchaseLedgerId">
+            <el-form-item label="采购合同号：" prop="purchaseLedgerId">
               <el-select v-model="form.purchaseLedgerId" placeholder="请选择" clearable @change="setInfo"
                 :disabled="operationType === 'edit'">
                 <el-option v-for="item in purchaseLedgerList" :key="item.id" :label="item.purchaseContractNumber"

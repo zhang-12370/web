@@ -378,6 +378,13 @@ const handleQuery = () => {
   page.current = 1
   getList()
 }
+// 子表合计方法
+const summarizeChildrenTable = (param) => {
+  return proxy.summarizeTable(param, ['taxInclusiveUnitPrice', 'taxInclusiveTotalPrice', 'taxExclusiveTotalPrice', 'ticketsNum', 'ticketsAmount', 'futureTickets', 'futureTicketsAmount'], {
+    ticketsNum: { noDecimal: true }, // 不保留小数
+    futureTickets: { noDecimal: true }, // 不保留小数
+  });
+};
 const paginationChange = ({ current, limit }) => {
   page.current = current;
   page.size = limit;

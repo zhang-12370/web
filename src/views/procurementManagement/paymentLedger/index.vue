@@ -65,7 +65,6 @@
           <PIMTable
             :column="tableColumnSon"
             :tableData="tableDataSon"
-            :page="pageSon"
             :isSelection="false"
             :tableLoading="tableLoadingSon"
             :isShowSummary="isShowSummarySon"
