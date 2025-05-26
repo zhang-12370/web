@@ -402,7 +402,7 @@ const expandChange = (row, expandedRows) => {
       productList({salesLedgerId: row.id, type: 1}).then(res => {
       const index = tableData.value.findIndex(item => item.id === row.id);
       if (index > -1) {
-        tableData.value[index].children = res.rows;
+        tableData.value[index].children = res;
       }
       expandedRowKeys.value.push(row.id)
     })
@@ -614,7 +614,7 @@ const deleteProduct = () => {
     }).catch(() => {
       proxy.$modal.msg("已取消")
     })
-    
+
   }
 }
 // 关闭产品弹框
