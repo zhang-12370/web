@@ -36,3 +36,21 @@ export function receiptPaymentDel(query) {
         data: query
     })
 }
+
+// 查询已经绑定发票的开票台账
+export function bindInvoiceNoRegPage(query) {
+    return request({
+        url: '/receiptPayment/bindInvoiceNoRegPage',
+        method: 'get',
+        params: query
+    })
+}
+
+// 开票台账详情
+export function invoiceInfo(query) {
+    return request({
+        url: '/receiptPayment/invoiceInfo',
+        method: 'get',
+        params: query
+    })
+}
