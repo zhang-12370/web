@@ -112,7 +112,7 @@
                      :grid="grid"
                      :legend="barLegend"
                      :series="lineSeries"
-                     :tooltip="tooltip"
+                     :tooltip="tooltipLine"
                      :xAxis="xAxis2"
                      :yAxis="yAxis2"
                      style="height: 27vh;"></Echarts>
@@ -128,6 +128,7 @@ const { proxy } = getCurrentInstance()
 import * as echarts from 'echarts';
 import Echarts from "@/components/Echarts/echarts.vue";
 import {
+  getAmountHalfYear,
   getAmountMouth,
   getContractAmount,
   getInvoiceAmount,
@@ -232,6 +233,9 @@ const tooltip = {
     type: 'shadow'
   }
 }
+const tooltipLine = {
+  trigger: 'axis',
+}
 const yAxis1 = ref([
   {
     type: 'value',
@@ -313,26 +317,22 @@ const paymentMonthListNum = () => {
     materialPieSeries1.value[0].data[1].value = payableAmount.value
   })
 }
-// 客户
+// 客户top5
 const getTopFiveListNum = async () => {
   const res = await getTopFiveList()
-  
   const customerName = []
   const totalAmount = []
-  
   res.data.forEach(item => {
     customerName.push(item.customerName)
     totalAmount.push(item.totalAmount)
   })
-
-// ✅ 正确响应式赋值：创建新的 xAxis 和 series 对象
+// 正确响应式赋值：创建新的 xAxis 和 series 对象
   xAxis1.value = [
     {
       type: 'category',
       data: customerName
     }
   ]
-  
   barSeries.value = [
     {
       type: 'bar',
@@ -353,12 +353,97 @@ const getTopFiveListNum = async () => {
     }
   ]
 }
+// 线形图
+const getAmountHalfYearNum = async () => {
+  const res = await getAmountHalfYear()
+  console.log(res)
+  const monthName = []
+  const receiptAmount = []
+  const invoiceAmount = []
+  res.data.forEach(item => {
+    monthName.push(item.month)
+    receiptAmount.push(item.receiptAmount)
+    invoiceAmount.push(item.invoiceAmount)
+  })
+// 正确响应式赋值：创建新的 xAxis 和 series 对象
+  xAxis2.value = [
+    {
+      type: 'category',
+      data: monthName
+    }
+  ]
+  lineSeries.value = [
+    {
+      name: '开票',
+      type: 'line',
+      data: receiptAmount,
+      smooth: true,
+      stack: 'Total',
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          {
+            offset: 0,
+            color: 'rgba(131, 207, 255, 1)'
+          },
+          {
+            offset: 1,
+            color: 'rgba(186, 228, 255, 1)'
+          }
+        ])
+      },
+      // 设置小圆点的颜色
+      itemStyle: {
+        color: '#2D99FF', // 小圆点颜色设置为#2D99FF
+        borderColor: '#2D99FF' // 如果需要的话，可以设置边框颜色
+      },
+      emphasis: {
+        focus: 'series'
+      },
+      lineStyle: {
+        width: 0
+      },
+      showSymbol: false,
+    },
+    {
+      name: '回款',
+      type: 'line',
+      data: invoiceAmount,
+      smooth: true,
+      stack: 'Total',
+      lineStyle: {
+        width: 0
+      },
+      // 设置小圆点的颜色
+      itemStyle: {
+        color: '#83CFFF', // 小圆点颜色设置为#83CFFF
+        borderColor: '#83CFFF' // 如果需要的话，可以设置边框颜色
+      },
+      showSymbol: false,
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          {
+            offset: 0,
+            color: 'rgba(54, 153, 255, 1)'
+          },
+          {
+            offset: 1,
+            color: 'rgba(89, 169, 254, 1)'
+          }
+        ])
+      },
+      emphasis: {
+        focus: 'series'
+      },
+    }
+  ]
+}
 getContractAmountNum()
 getInvoiceAmountNum()
 getReceiptAmountNum()
 getTopFiveListNum()
 getAmountMouthNum()
 paymentMonthListNum()
+getAmountHalfYearNum()
 </script>
 
 <style scoped>
