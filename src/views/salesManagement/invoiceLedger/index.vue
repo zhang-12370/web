@@ -14,7 +14,7 @@
         <span class="search_title" style="margin-left: 10px">开票日期：</span>
         <el-date-picker
             style="width: 240px"
-            v-model="form.invoiceDate"
+            v-model="searchForm.invoiceDate"
             value-format="YYYY-MM-DD"
             format="YYYY-MM-DD"
             type="date"

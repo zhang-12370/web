@@ -15,7 +15,6 @@
       </div>
       <div>
         <el-button type="primary" @click="openForm">新增登记</el-button>
-        <el-button @click="handleOut">导出</el-button>
       </div>
     </div>
     <div class="table_list">

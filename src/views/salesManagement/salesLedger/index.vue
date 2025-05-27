@@ -53,7 +53,7 @@
         <el-table-column label="业务员" prop="salesman" show-overflow-tooltip/>
         <el-table-column label="项目名称" prop="projectName" show-overflow-tooltip/>
         <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip/>
-        <el-table-column label="录入人" prop="entryPerson" show-overflow-tooltip/>
+        <el-table-column label="录入人" prop="entryPersonName" show-overflow-tooltip/>
         <el-table-column label="录入日期" prop="entryDate" show-overflow-tooltip/>
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
@@ -447,7 +447,7 @@ function convertIdToValue(data) {
     if (children && children.length > 0) {
       newItem.children = convertIdToValue(children);
     }
-    
+
     return newItem;
   });
 }
