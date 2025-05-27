@@ -453,7 +453,10 @@ function convertIdToValue(data) {
 }
 // 表格选择数据
 const handleSelectionChange = (selection) => {
-  selectedRows.value = selection
+
+  // 过滤掉子数据
+  selectedRows.value = selection.filter(item => item.children !== undefined);
+  console.log('selection',selectedRows.value)
 }
 const productSelected = (selectedRows) => {
   productSelectedRows.value = selectedRows
