@@ -73,7 +73,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="本次回款金额：" prop="receiptPaymentAmount">
-              <el-input type="number" v-model="form.receiptPaymentAmount" placeholder="请输入" :step="0.01" clearable/>
+              <el-input type="number" min="0" v-model="form.receiptPaymentAmount" placeholder="请输入" :step="0.01" clearable/>
             </el-form-item>
           </el-col>
         </el-row>
@@ -87,7 +87,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="登记人：" prop="registrant">
-              <el-input v-model="form.registrant" placeholder="请输入" clearable/>
+              <el-input v-model="form.registrant" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
         </el-row>
@@ -125,6 +125,8 @@ import {
   bindInvoiceNoRegPage,
   invoiceInfo
 } from "../../../api/salesManagement/receiptPayment.js";
+import useUserStore from '@/store/modules/user'
+const userStore = useUserStore()
 const { proxy } = getCurrentInstance()
 const tableData = ref([])
 const selectedRows = ref([])
@@ -222,10 +224,17 @@ const openForm = () => {
     proxy.$modal.msgError("请选择一条数据")
     return
   }
+  //
+  console.log('(selectedRows.value',selectedRows.value)
+  if(selectedRows.value[0].noReceiptAmount === 0){
+    proxy.$modal.msgError("待回款金额为0元")
+    return
+  }
   invoiceInfo({id: selectedRows.value[0].id}).then(res => {
     form.value = {...res.data}
     form.value.invoiceLedgerId = form.value.id
     form.value.id = ''
+    form.value.registrant = userStore.nickName
   })
   dialogFormVisible.value = true
 }

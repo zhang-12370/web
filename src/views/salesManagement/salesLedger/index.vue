@@ -104,7 +104,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="录入人：" prop="entryPerson">
-              <el-select v-model="form.entryPerson" placeholder="请选择" clearable @change="changs">
+              <el-select v-model="form.entryPerson" placeholder="请选择" clearable @change="changs" disabled>
                 <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId"/>
               </el-select>
             </el-form-item>
@@ -284,7 +284,6 @@
 import { getToken } from "@/utils/auth"
 import pagination from '@/components/PIMTable/Pagination.vue'
 import { ref } from 'vue'
-import {Search} from "@element-plus/icons-vue";
 import {ElMessageBox } from "element-plus";
 import useUserStore from '@/store/modules/user'
 import {userListNoPage} from "@/api/system/user.js";
@@ -537,6 +536,7 @@ const openForm = async (type, row) => {
   customerList().then(res => {
     customerOption.value = res
   })
+  form.value.entryPerson = userStore.id
   if (type === 'edit') {
     currentId.value = row.id;
     getSalesLedgerWithProducts({id: row.id, type: 1}).then(res => {

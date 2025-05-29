@@ -35,6 +35,7 @@ const useUserStore = defineStore(
       getInfo() {
         return new Promise((resolve, reject) => {
           getInfo().then(res => {
+            console.log('user',res)
             const user = res.user
             let avatar = user.avatar || ""
             if (!isHttp(avatar)) {
@@ -49,6 +50,7 @@ const useUserStore = defineStore(
             this.id = user.userId
             this.name = user.userName
             this.avatar = avatar
+            this.nickName = user.nickName
             resolve(res)
           }).catch(error => {
             reject(error)

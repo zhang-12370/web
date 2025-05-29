@@ -199,7 +199,7 @@ const getList = () => {
 // 表格选择数据
 const handleSelectionChange = (selection) => {
   console.log('selection', selection)
-  selectedRows.value = selection.filter(item => item.children !== undefined);
+  selectedRows.value = selection.filter(item => item.salesContractNo !== undefined);
 }
 const expandedRowKeys = ref([])
 // 展开行
