@@ -109,14 +109,17 @@ const tableColumn = ref([
   {
     label: '客户名称',
     prop: 'customerName',
+    width: 220,
   },
   {
     label: '纳税人识别码',
-    prop: 'taxpayerIdentificationNumber'
+    prop: 'taxpayerIdentificationNumber',
+    width: 220,
   },
   {
     label: '地址及联系方式',
-    prop: 'addressPhone'
+    prop: 'addressPhone',
+    width: 220,
   },
   {
     label: '联系人',

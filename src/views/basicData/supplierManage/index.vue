@@ -122,10 +122,12 @@ const tableColumn = ref([
   {
     label: '供应商名称',
     prop: 'supplierName',
+    width: 250,
   },
   {
     label: '公司地址',
-    prop: 'companyAddress'
+    prop: 'companyAddress',
+    width: 220,
   },
   {
     label: '联系方式',
