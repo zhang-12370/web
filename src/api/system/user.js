@@ -141,3 +141,10 @@ export function userListNoPage() {
     method: 'get'
   })
 }
+// 部门列表
+export function userDeptList(userId) {
+  return request({
+    url: '/userDeptList/' + userId,
+    method: 'get',
+  })
+}

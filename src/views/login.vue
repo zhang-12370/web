@@ -59,6 +59,27 @@
       </el-form-item>
       <el-checkbox v-model="loginForm.rememberMe" style="margin:0px 0px 25px 0px;">记住密码</el-checkbox>
     </el-form>
+    <el-dialog
+        v-model="modalView"
+        title="登录部门"
+        width="500"
+        :show-close="false">
+      <el-form :model="factoryCommitForm">
+        <el-form-item>
+          <el-select v-model="currentFatoryId">
+            <el-option  v-for="item in factoryList" :key="item.deptId" :label="item.deptName" :value="item.deptId" />
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="cancelLogin">取消</el-button>
+          <el-button type="primary" @click="factoryCommit()">
+            确认
+          </el-button>
+        </div>
+      </template>
+    </el-dialog>
     <!--  底部  -->
 <!--    <div class="el-login-footer">-->
 <!--      <span>Copyright © 2018-2025 ruoyi.vip All Rights Reserved.</span>-->
@@ -67,10 +88,11 @@
 </template>
 
 <script setup>
-import { getCodeImg } from "@/api/login"
+import {getCodeImg, loginCheckFactory} from "@/api/login"
 import Cookies from "js-cookie"
 import { encrypt, decrypt } from "@/utils/jsencrypt"
 import useUserStore from '@/store/modules/user'
+import {userDeptList} from "@/api/system/user.js"
 
 const title = import.meta.env.VITE_APP_TITLE
 const userStore = useUserStore()
@@ -86,6 +108,10 @@ const loginForm = ref({
   uuid: ""
 })
 
+const factoryCommitForm = ref({
+  deptId:''
+})
+
 const loginRules = {
   username: [{ required: true, trigger: "blur", message: "请输入您的账号" }],
   password: [{ required: true, trigger: "blur", message: "请输入您的密码" }],
@@ -99,6 +125,11 @@ const captchaEnabled = ref(true)
 // 注册开关
 const register = ref(false)
 const redirect = ref(undefined)
+
+const modalView = ref(false)
+
+const factoryList = ref([])
+const currentFatoryId = ref('')
 
 watch(route, (newRoute) => {
     redirect.value = newRoute.query && newRoute.query.redirect
@@ -120,15 +151,13 @@ function handleLogin() {
         Cookies.remove("rememberMe")
       }
       // 调用action的登录方法
-      userStore.login(loginForm.value).then(() => {
-        const query = route.query
-        const otherQueryParams = Object.keys(query).reduce((acc, cur) => {
-          if (cur !== "redirect") {
-            acc[cur] = query[cur]
-          }
-          return acc
-        }, {})
-        router.push({ path: redirect.value || "/", query: otherQueryParams })
+      userStore.loginCheck(loginForm.value).then(res => {
+        // 查询用户部门
+        userDeptList(res.data).then(res => {
+          factoryList.value = res.data
+          modalView.value = true
+        })
+
       }).catch(() => {
         loading.value = false
         // 重新获取验证码
@@ -137,6 +166,21 @@ function handleLogin() {
         }
       })
     }
+  })
+}
+
+// 当前登录公司/部门确认
+function factoryCommit(){
+  loginForm.value.factoryId = currentFatoryId.value
+  userStore.loginCheckFactory(loginForm.value).then(res => {
+    const query = route.query
+    const otherQueryParams = Object.keys(query).reduce((acc, cur) => {
+      if (cur !== "redirect") {
+        acc[cur] = query[cur]
+      }
+      return acc
+    }, {})
+    router.push({ path: redirect.value || "/", query: otherQueryParams })
   })
 }
 
@@ -159,6 +203,11 @@ function getCookie() {
     password: password === undefined ? loginForm.value.password : decrypt(password),
     rememberMe: rememberMe === undefined ? false : Boolean(rememberMe)
   }
+}
+
+function cancelLogin() {
+  modalView.value = false
+  loading.value = false
 }
 
 getCode()

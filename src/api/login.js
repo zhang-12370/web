@@ -58,3 +58,38 @@ export function getCodeImg() {
     timeout: 20000
   })
 }
+
+// 登录校验
+export function loginCheck(username, password) {
+  const data = {
+    username,
+    password
+  }
+  return request({
+    url: '/loginCheck',
+    headers: {
+      isToken: false,
+      repeatSubmit: false
+    },
+    method: 'post',
+    data: data
+  })
+}
+
+// 登录方法
+export function loginCheckFactory(username, password, factoryId) {
+  const data = {
+    username,
+    password,
+    factoryId
+  }
+  return request({
+    url: '/loginCheckFactory',
+    headers: {
+      isToken: false,
+      repeatSubmit: false
+    },
+    method: 'post',
+    data: data
+  })
+}
