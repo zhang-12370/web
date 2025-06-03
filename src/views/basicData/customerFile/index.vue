@@ -63,6 +63,25 @@
       </el-row>
       <el-row :gutter="30">
         <el-col :span="12">
+          <el-form-item label="银行基本户：" prop="basicBankAccount">
+            <el-input v-model="form.basicBankAccount" placeholder="请输入" clearable/>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="银行账号：" prop="bankAccount">
+            <el-input v-model="form.bankAccount" placeholder="请输入" clearable/>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="30">
+        <el-col :span="12">
+          <el-form-item label="开户行号：" prop="bankCode">
+            <el-input v-model="form.bankCode" placeholder="请输入" clearable/>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="30">
+        <el-col :span="12">
           <el-form-item label="维护人：" prop="maintainer">
             <el-select v-model="form.maintainer" placeholder="请选择" clearable disabled>
               <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.nickName"/>
@@ -130,6 +149,18 @@ const tableColumn = ref([
     prop: 'contactPhone',
   },
   {
+    label: '银行基本户',
+    prop: 'basicBankAccount',
+  },
+  {
+    label: '银行账号',
+    prop: 'bankAccount',
+  },
+  {
+    label: '开户行号',
+    prop: 'bankCode',
+  },
+  {
     label: '维护人',
     prop: 'maintainer',
   },
@@ -178,6 +209,9 @@ const data = reactive({
     contactPhone: '',
     maintainer: '',
     maintenanceTime: '',
+    basicBankAccount:'',
+    bankAccount:'',
+    bankCode:''
   },
   rules: {
     customerName: [{ required: true, message: "请输入", trigger: "blur" }],
@@ -188,6 +222,10 @@ const data = reactive({
     contactPhone: [{ required: true, message: "请输入", trigger: "blur" }],
     maintainer: [{ required: false, message: "请选择", trigger: "change" }],
     maintenanceTime: [{ required: false, message: "请选择", trigger: "change" }],
+    basicBankAccount: [{ required: true, message: "请输入", trigger: "blur" }],
+    bankAccount: [{ required: true, message: "请输入", trigger: "blur" }],
+    bankCode: [{ required: true, message: "请输入", trigger: "blur" }],
+
   }
 })
 const { searchForm, form, rules } = toRefs(data)
