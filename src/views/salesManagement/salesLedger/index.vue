@@ -132,7 +132,7 @@
             <el-button plain type="danger" @click="deleteProduct">删除</el-button>
           </el-form-item>
         </el-row>
-        <el-table :data="productData" border @selection-change="productSelected">
+        <el-table :data="productData" border @selection-change="productSelected"   show-summary :summary-method="summarizeMainTable">
           <el-table-column align="center" type="selection" width="55" />
           <el-table-column align="center" label="序号" type="index" width="60" />
           <el-table-column label="产品大类" prop="productCategory" />
@@ -190,7 +190,11 @@
       </template>
     </el-dialog>
     <el-dialog v-model="productFormVisible" :title="productOperationType === 'add' ? '新增产品' : '编辑产品'" width="40%" @close="closeProductDia">
-      <el-form :model="productForm" label-width="140px" label-position="top" :rules="productRules" ref="productFormRef">
+      <el-form :model="productForm"
+               label-width="140px"
+               label-position="top"
+               :rules="productRules"
+               ref="productFormRef">
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="产品大类：" prop="productCategory">
@@ -239,7 +243,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="税率(%)：" prop="taxRate">
-              <el-select v-model="productForm.taxRate" placeholder="请选择" clearable>
+              <el-select v-model="productForm.taxRate" placeholder="请选择" clearable  @change="mathNum">
                 <el-option label="1" value="1"/>
                 <el-option label="6" value="6"/>
                 <el-option label="13" value="13"/>
@@ -250,12 +254,12 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="含税总价(元)：" prop="taxInclusiveTotalPrice">
-              <el-input v-model="productForm.taxInclusiveTotalPrice" placeholder="请输入" clearable/>
+              <el-input v-model="productForm.taxInclusiveTotalPrice" placeholder="请输入" clearable  @change="mathNum" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="不含税总价(元)：" prop="taxExclusiveTotalPrice">
-              <el-input v-model="productForm.taxExclusiveTotalPrice" placeholder="请输入" clearable/>
+              <el-input v-model="productForm.taxExclusiveTotalPrice" placeholder="请输入" clearable disabled />
             </el-form-item>
           </el-col>
         </el-row>
@@ -482,26 +486,7 @@ const expandChange = (row, expandedRows) => {
 }
 // 主表合计方法
 const summarizeMainTable = (param) => {
-  const { columns, data } = param;
-  const sums = [];
-  columns.forEach((column, index) => {
-    if (index === 0) {
-      sums[index] = '合计';
-      return;
-    }
-    const prop = column.property;
-    if (['contractAmount'].includes(prop)) {
-      const values = data.map(item => Number(item[prop]));
-      if (!values.every(value => isNaN(value))) {
-        sums[index] = values.reduce((acc, val) => (!isNaN(val) ? acc + val : acc), 0);
-      } else {
-        sums[index] = '';
-      }
-    } else {
-      sums[index] = '';
-    }
-  })
-  return sums;
+  return proxy.summarizeTable(param, ['contractAmount','taxInclusiveTotalPrice','taxExclusiveTotalPrice']);
 };
 // 子表合计方法
 const summarizeChildrenTable = (param) => {
@@ -748,8 +733,8 @@ function getCurrentDate() {
   const day = String(today.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
 }
-const mathNum = (val) => {
-  productForm.value.taxExclusiveTotalPrice = proxy.calculateTaxExclusiveTotalPrice(val, productForm.value.taxRate)
+const mathNum = () => {
+  productForm.value.taxExclusiveTotalPrice = proxy.calculateTaxExclusiveTotalPrice(productForm.value.taxInclusiveTotalPrice, productForm.value.taxRate)
 }
 getList()
 </script>

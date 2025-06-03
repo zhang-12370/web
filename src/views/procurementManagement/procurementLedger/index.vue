@@ -225,7 +225,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="税率(%)：" prop="taxRate">
-              <el-select v-model="productForm.taxRate" placeholder="请选择" clearable>
+              <el-select v-model="productForm.taxRate" placeholder="请选择" clearable @change="mathNum">
                 <el-option label="1" value="1"/>
                 <el-option label="6" value="6"/>
                 <el-option label="13" value="13"/>
@@ -591,7 +591,7 @@ function convertIdToValue(data) {
     if (children && children.length > 0) {
       newItem.children = convertIdToValue(children);
     }
-    
+
     return newItem;
   });
 }
@@ -660,7 +660,7 @@ const deleteProduct = () => {
     }).catch(() => {
       proxy.$modal.msg("已取消")
     })
-    
+
   }
 }
 // 关闭产品弹框
@@ -716,8 +716,8 @@ function getCurrentDate() {
   const day = String(today.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
 }
-const mathNum = (val) => {
-  productForm.value.taxExclusiveTotalPrice = proxy.calculateTaxExclusiveTotalPrice(val, productForm.value.taxRate)
+const mathNum = () => {
+  productForm.value.taxExclusiveTotalPrice = proxy.calculateTaxExclusiveTotalPrice(productForm.value.taxInclusiveTotalPrice, productForm.value.taxRate)
 }
 getList()
 </script>
