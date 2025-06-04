@@ -224,7 +224,7 @@ const expandChange = (row, expandedRows) => {
 }
 // 主表合计方法
 const summarizeMainTable = (param) => {
-  return proxy.summarizeTable(param, ['contractAmount']);
+  return proxy.summarizeTable(param, ['contractAmount','noInvoiceAmountTotal']);
 };
 // 子表合计方法
 const summarizeChildrenTable = (param) => {

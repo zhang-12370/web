@@ -73,7 +73,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="销售合同号：" prop="salesLedgerId">
-              <el-select v-model="form.salesLedgerId" placeholder="请选择" clearable>
+              <el-select v-model="form.salesLedgerId" placeholder="请选择" clearable @change="salesLedgerChange">
                 <el-option v-for="item in salesContractList" :key="item.id" :label="item.salesContractNo" :value="item.id"/>
               </el-select>
             </el-form-item>
@@ -127,12 +127,12 @@
           <el-table-column align="center" label="序号" type="index" width="60" />
           <el-table-column label="产品大类" prop="productCategory" />
           <el-table-column label="规格型号" prop="specificationModel" />
-          <el-table-column label="单位" prop="unit" />
-          <el-table-column label="数量" prop="quantity" />
-          <el-table-column label="税率(%)" prop="taxRate" />
-          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber"/>
-          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber"/>
-          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber"/>
+          <el-table-column label="单位" prop="unit" width="70" />
+          <el-table-column label="数量" prop="quantity" width="70" />
+          <el-table-column label="税率(%)" prop="taxRate" width="70" />
+          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" width="150"/>
+          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" width="150"/>
+          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" width="150"/>
           <el-table-column fixed="right" label="操作" min-width="60" align="center">
             <template #default="scope">
               <el-button link type="primary" size="small" @click="openProductForm('edit', scope.row, scope.$index);">编辑</el-button>
@@ -324,7 +324,6 @@ const data = reactive({
   },
   rules: {
     purchaseContractNumber: [{ required: true, message: "请输入", trigger: "blur" }],
-    salesLedgerId: [{ required: true, message: "请选择", trigger: "change" }],
     projectName: [{ required: true, message: "请输入", trigger: "blur" }],
     supplierId: [{ required: true, message: "请输入", trigger: "blur" }],
   }
@@ -729,6 +728,15 @@ const mathNum = () => {
   if(productForm.value.taxRate){
     // 不含税总价计算
     productForm.value.taxExclusiveTotalPrice = proxy.calculateTaxExclusiveTotalPrice(productForm.value.taxInclusiveTotalPrice, productForm.value.taxRate)
+  }
+}
+// 销售合同选择改变方法
+const salesLedgerChange = (row) => {
+  console.log('row',row)
+  var index = salesContractList.value.findIndex(item => item.id == row);
+  console.log('index',index)
+  if(index > -1){
+    form.value.projectName = salesContractList.value[index].projectName
   }
 }
 getList()

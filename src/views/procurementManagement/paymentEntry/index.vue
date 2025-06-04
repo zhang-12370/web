@@ -74,7 +74,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="付款形式：" prop="paymentMethod">
+            <el-form-item label="付款方式：" prop="paymentMethod">
               <el-select v-model="form.paymentMethod" placeholder="请选择" clearable>
                 <el-option label="电汇" value="电汇" />
                 <el-option label="承兑" value="承兑" />
