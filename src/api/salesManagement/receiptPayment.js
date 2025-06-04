@@ -54,3 +54,12 @@ export function invoiceInfo(query) {
         params: query
     })
 }
+
+// 分页查询
+export function receiptPaymentHistoryList(query) {
+    return request({
+        url: '/receiptPayment/receiptPaymentHistoryList',
+        method: 'get',
+        params: query
+    })
+}

@@ -142,9 +142,9 @@ export function userListNoPage() {
   })
 }
 // 部门列表
-export function userDeptList(params) {
+export function userLoginFacotryList(params) {
   return request({
-    url: '/userDeptList',
+    url: '/userLoginFacotryList',
     method: 'get',
     params: params
   })
