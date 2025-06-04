@@ -55,6 +55,7 @@
         <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip/>
         <el-table-column label="录入人" prop="entryPersonName" show-overflow-tooltip/>
         <el-table-column label="录入日期" prop="entryDate" show-overflow-tooltip/>
+        <el-table-column label="录入日期" prop="executionDate" show-overflow-tooltip/>
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm('edit', scope.row);">编辑</el-button>
@@ -122,6 +123,19 @@
                   placeholder="请选择"
                   clearable
                   disabled
+              />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="签订日期：" prop="executionDate">
+              <el-date-picker
+                  style="width: 100%"
+                  v-model="form.executionDate"
+                  value-format="YYYY-MM-DD"
+                  format="YYYY-MM-DD"
+                  type="date"
+                  placeholder="请选择"
+                  clearable
               />
             </el-form-item>
           </el-col>
@@ -333,7 +347,8 @@ const data = reactive({
     entryPerson: '',
     entryDate: '',
     maintenanceTime: '',
-    productData: []
+    productData: [],
+    executionDate:''
   },
   rules: {
     salesman: [{ required: true, message: "请选择", trigger: "change" }],
@@ -342,6 +357,7 @@ const data = reactive({
     projectName: [{ required: true, message: "请输入", trigger: "blur" }],
     entryPerson: [{ required: true, message: "请选择", trigger: "change" }],
     entryDate: [{ required: true, message: "请选择", trigger: "change" }],
+    executionDate: [{ required: true, message: "请选择", trigger: "change" }],
   }
 })
 const { searchForm, form, rules } = toRefs(data)
@@ -521,21 +537,23 @@ const openForm = async (type, row) => {
   customerList().then(res => {
     customerOption.value = res
   })
+  console.log('userStore.id',userStore.id)
   form.value.entryPerson = userStore.id
   if (type === 'edit') {
     currentId.value = row.id;
     getSalesLedgerWithProducts({id: row.id, type: 1}).then(res => {
       form.value = {...res}
+      form.value.entryPerson = Number(res.entryPerson)
       productData.value = form.value.productData
       fileList.value = form.value.salesLedgerFiles
     })
   }
-  let userAll = await userStore.getInfo()
-  userList.value.forEach(element => {
-    if(userAll.user.nickName === element.nickName && userAll.user.userName === element.userName) {
-      form.value.entryPerson = userAll.user.userId // 设置默认业务员为当前用户
-    }
-  });
+  // let userAll = await userStore.getInfo()
+  // userList.value.forEach(element => {
+  //   if(userAll.user.nickName === element.nickName && userAll.user.userName === element.userName) {
+  //     form.value.entryPerson = userAll.user.userId // 设置默认业务员为当前用户
+  //   }
+  // });
   form.value.entryDate = getCurrentDate() // 设置默认录入日期为当前日期
   dialogFormVisible.value = true
 }
