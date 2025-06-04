@@ -183,6 +183,7 @@ function deptListSearch() {
 
 getCode()
 getCookie()
+deptListSearch()
 </script>
 
 <style lang='scss' scoped>
