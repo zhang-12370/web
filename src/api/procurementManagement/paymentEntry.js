@@ -62,3 +62,11 @@ export function getTicketNo(query){
         params: query
     })
 }
+// 分页查询
+export function paymentHistoryList(query) {
+    return request({
+        url: '/purchase/paymentRegistration/paymentHistoryList',
+        method: 'get',
+        params: query
+    })
+}
