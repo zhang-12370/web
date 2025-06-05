@@ -135,6 +135,7 @@ function handleLogin(currentFatoryId){
     password: Cookies.get("password") === undefined ? null : decrypt(Cookies.get("password")),
     currentFatoryId: currentFatoryId
   }
+  console.log('loginForm', loginForm)
   userStore.loginCheckFactory(loginForm).then(res => {
     forceReload();
   }).catch((err) => {
