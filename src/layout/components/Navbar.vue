@@ -136,10 +136,15 @@ function handleLogin(currentFatoryId){
     currentFatoryId: currentFatoryId
   }
   userStore.loginCheckFactory(loginForm).then(res => {
-    window.location.reload();
+    forceReload();
   }).catch((err) => {
     console.log(err)
   })
+}
+function forceReload() {
+  const currentUrl = window.location.origin + window.location.pathname;
+  const timestamp = new Date().getTime();
+  window.location.href = `${currentUrl}?reload=${timestamp}`;
 }
 
 getUserLoginFacotryList();
