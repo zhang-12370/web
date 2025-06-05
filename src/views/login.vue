@@ -10,7 +10,7 @@
           size="large"
           auto-complete="off"
           placeholder="账号"
-          @input="deptListSearch"
+          @input="getUserLoginFacotryList"
         >
           <template #prefix><el-icon><User /></el-icon></template>
         </el-input>
