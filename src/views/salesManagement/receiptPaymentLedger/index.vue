@@ -59,6 +59,7 @@ import {
 import {
   receiptPaymentListPage
 } from "../../../api/salesManagement/receiptPayment.js";
+import Pagination from "../../../components/PIMTable/Pagination.vue";
 
 const tableData = ref([])
 const receiptRecord = ref([])

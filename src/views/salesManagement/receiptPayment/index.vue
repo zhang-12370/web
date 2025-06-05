@@ -31,10 +31,10 @@
         <el-table-column label="客户名称" prop="customerName" show-overflow-tooltip/>
         <el-table-column label="产品大类" prop="productCategory" show-overflow-tooltip/>
         <el-table-column label="发票号" prop="invoiceNo" show-overflow-tooltip/>
-        <el-table-column label="发票金额(元)" prop="invoiceTotal" show-overflow-tooltip/>
+        <el-table-column label="发票金额(元)" prop="invoiceTotal" show-overflow-tooltip :formatter="formattedNumber"/>
         <el-table-column label="税率" prop="taxRate" show-overflow-tooltip/>
-        <el-table-column label="回款金额(元)" prop="receiptPaymentAmountTotal" show-overflow-tooltip/>
-        <el-table-column label="待回款金额(元)" prop="noReceiptAmount" show-overflow-tooltip/>
+        <el-table-column label="回款金额(元)" prop="receiptPaymentAmountTotal" show-overflow-tooltip :formatter="formattedNumber"/>
+        <el-table-column label="待回款金额(元)" prop="noReceiptAmount" show-overflow-tooltip :formatter="formattedNumber"/>
       </el-table>
       <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper" :page="page.current"
                   :limit="page.size" @pagination="paginationChange" />
@@ -169,6 +169,9 @@ const data = reactive({
 const { searchForm, form, rules } = toRefs(data)
 const { receipt_payment_type } = proxy.useDict("receipt_payment_type")
 
+const formattedNumber = (row, column, cellValue) => {
+  return parseFloat(cellValue).toFixed(2);
+};
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {

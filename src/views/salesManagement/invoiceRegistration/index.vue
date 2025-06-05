@@ -38,13 +38,13 @@
               <el-table-column label="单位" prop="unit" width="70"/>
               <el-table-column label="数量" prop="quantity" width="70"/>
               <el-table-column label="税率" prop="taxRate" width="70" />
-              <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" />
-              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" />
-              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" />
+              <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
+              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" />
+              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
               <el-table-column label="开票数" prop="invoiceNum" />
-              <el-table-column label="开票金额(元)" prop="invoiceAmount" />
+              <el-table-column label="开票金额(元)" prop="invoiceAmount" :formatter="formattedNumber" />
               <el-table-column label="未开票数" prop="noInvoiceNum" />
-              <el-table-column label="未开票金额(元)" prop="noInvoiceAmount"/>
+              <el-table-column label="未开票金额(元)" prop="noInvoiceAmount" :formatter="formattedNumber"/>
             </el-table>
           </template>
         </el-table-column>
@@ -54,8 +54,8 @@
         <el-table-column label="客户名称" prop="customerName" show-overflow-tooltip/>
         <el-table-column label="业务员" prop="salesman" show-overflow-tooltip/>
         <el-table-column label="项目名称" prop="projectName" show-overflow-tooltip/>
-        <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip/>
-        <el-table-column label="未开票金额(元)" prop="noInvoiceAmountTotal" show-overflow-tooltip/>
+        <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip :formatter="formattedNumber"/>
+        <el-table-column label="未开票金额(元)" prop="noInvoiceAmountTotal" show-overflow-tooltip :formatter="formattedNumber"/>
       </el-table>
       <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper" :page="page.current"
                   :limit="page.size" @pagination="paginationChange" />
@@ -97,9 +97,9 @@
           <el-table-column label="单位" prop="unit" />
           <el-table-column label="数量" prop="quantity" width="70" />
           <el-table-column label="税率" prop="taxRate" width="70" />
-          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" />
-          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" />
-          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" width="150" />
+          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
+          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" />
+          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" width="150" />
           <el-table-column label="本次开票数" prop="currentInvoiceNum">
             <template #default="scope">
               <el-input type="number" :step="0.1" min="0" v-model="scope.row.currentInvoiceNum" @blur="invoiceNumBlur(scope.row)"></el-input>
@@ -117,7 +117,7 @@
           </el-table-column>
           <el-table-column label="未开票金额(元)" prop="noInvoiceAmount"  width="150" >
             <template #default="scope">
-              <el-input  type="number" min="0"  disabled v-model="scope.row.noInvoiceAmount"></el-input>
+              <el-input type="number" min="0" disabled v-model="scope.row.noInvoiceAmount" :precision="2" :step="0.01"></el-input>
             </template>
           </el-table-column>
         </el-table>
@@ -176,6 +176,13 @@ const data = reactive({
 })
 const { searchForm, form, rules } = toRefs(data)
 
+const formattedNumber = (row, column, cellValue) => {
+  if (cellValue) {
+    return parseFloat(cellValue).toFixed(2);
+  } else {
+    return cellValue;
+  }
+};
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {

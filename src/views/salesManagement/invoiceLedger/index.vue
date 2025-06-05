@@ -42,7 +42,7 @@
         <el-table-column label="产品大类" prop="productCategory" />
         <el-table-column label="规格型号" prop="specificationModel" />
         <el-table-column label="发票号" prop="invoiceNo" show-overflow-tooltip/>
-        <el-table-column label="发票金额(元)" prop="invoiceTotal" show-overflow-tooltip/>
+        <el-table-column label="发票金额(元)" prop="invoiceTotal" show-overflow-tooltip :formatter="formattedNumber"/>
         <el-table-column label="税率" prop="taxRate" show-overflow-tooltip/>
         <el-table-column label="开票人" prop="invoicePerson" show-overflow-tooltip/>
         <el-table-column label="开票日期" prop="invoiceDate" show-overflow-tooltip/>
@@ -243,6 +243,9 @@ const upload = reactive({
 })
 const matchFileType = ref(['pdf'])
 const uploadModal = ref(false)
+const formattedNumber = (row, column, cellValue) => {
+  return parseFloat(cellValue).toFixed(2);
+};
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {

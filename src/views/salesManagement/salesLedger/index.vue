@@ -40,9 +40,9 @@
               <el-table-column label="单位" prop="unit" />
               <el-table-column label="数量" prop="quantity" />
               <el-table-column label="税率(%)" prop="taxRate" />
-              <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" />
-              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" />
-              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" />
+              <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber"/>
+              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber"/>
+              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber"/>
             </el-table>
           </template>
         </el-table-column>
@@ -52,7 +52,7 @@
         <el-table-column label="客户名称" prop="customerName" show-overflow-tooltip/>
         <el-table-column label="业务员" prop="salesman" show-overflow-tooltip/>
         <el-table-column label="项目名称" prop="projectName" show-overflow-tooltip/>
-        <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip/>
+        <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip :formatter="formattedNumber"/>
         <el-table-column label="录入人" prop="entryPersonName" show-overflow-tooltip/>
         <el-table-column label="录入日期" prop="entryDate" show-overflow-tooltip/>
         <el-table-column label="录入日期" prop="executionDate" show-overflow-tooltip/>
@@ -154,9 +154,9 @@
           <el-table-column label="单位" prop="unit" />
           <el-table-column label="数量" prop="quantity" />
           <el-table-column label="税率(%)" prop="taxRate" />
-          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" />
-          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" />
-          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" />
+          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber"/>
+          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber"/>
+          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber"/>
           <el-table-column fixed="right" label="操作" min-width="60" align="center">
             <template #default="scope">
               <el-button link type="primary" size="small" @click="openProductForm('edit', scope.row);">编辑</el-button>
@@ -427,6 +427,9 @@ const getProductOptions = () => {
     productOptions.value = convertIdToValue(res)
   })
 }
+const formattedNumber = (row, column, cellValue) => {
+  return parseFloat(cellValue).toFixed(2);
+};
 // 获取tree子数据
 const getModels =(value) => {
   productForm.value.productCategory = findNodeById(productOptions.value, value)
