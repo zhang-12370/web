@@ -35,6 +35,9 @@ const tableColumn = ref([
   {
     label: '付款金额',
     prop: 'currentPaymentAmount',
+    formatData: (params) => {
+      return parseFloat(params).toFixed(2);
+    }
   },
   {
     label: '付款方式',
