@@ -9,3 +9,11 @@ export function paymentLedgerList(query) {
         params: query
     })
 }
+
+// 分页查询
+export function paymentRecordList(supplierId) {
+    return request({
+        url: '/purchase/paymentRegistration/getPaymentRecordList/'+ supplierId,
+        method: 'get'
+    })
+}
