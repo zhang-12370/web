@@ -150,7 +150,7 @@ const tableColumnSon = ref([
     prop: "happenTime",
   },
   {
-    label: "发票金额",
+    label: "发票金额(元)",
     prop: "invoiceAmount",
     formatData: (params) => {
       return parseFloat(params).toFixed(2);
@@ -237,10 +237,10 @@ const getPaymenRecordtList = (supplierId) => {
 const handlePagination = ({ page, limit }) => {
   sonPage.current = page;
   sonPage.size = limit;
-  
+
   const start = (page - 1) * limit;
   const end = start + limit;
-  
+
   originalTableDataSon.value = tableDataSon.value.slice(start, end);
 }
 

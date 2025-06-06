@@ -119,13 +119,13 @@
           <el-table-column label="不含税总价(元)" width="150" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
           <el-table-column label="本次来票数" prop="ticketsNum" width="170">
             <template #default="scope">
-              <el-input-number v-model="scope.row.ticketsNum" placeholder="请选择" min="0" :step="0.1" clearable style="width: 100%"
+              <el-input-number v-model="scope.row.ticketsNum" placeholder="请选择" :min="0" :step="0.1" clearable style="width: 100%"
                 @change="invoiceNumBlur(scope.row)" />
             </template>
           </el-table-column>
-          <el-table-column label="本次来票金额(元)" prop="ticketsAmount" min="0" :step="0.1" :formatter="formattedNumber" @change="invoiceAmountBlur"  width="170">
+          <el-table-column label="本次来票金额(元)" prop="ticketsAmount" :min="0" :step="0.1" :formatter="formattedNumber" @change="invoiceAmountBlur"  width="170">
             <template #default="scope">
-              <el-input-number v-model="scope.row.ticketsAmount" placeholder="请选择" min="0" :step="0.1" clearable style="width: 100%"
+              <el-input-number v-model="scope.row.ticketsAmount" placeholder="请选择" :min="0" :step="0.1" clearable style="width: 100%"
                                @change="invoiceAmountBlur(scope.row)" />
             </template>
           </el-table-column>
@@ -412,6 +412,7 @@ const invoiceNumBlur = (row) => {
   row.futureTickets = row.tempFutureTickets - row.ticketsNum
   // 计算未来票金额
   row.futureTicketsAmount = row.tempFutureTicketsAmount - row.ticketsAmount
+  calculateinvoiceAmount()
 }
 // 本次来票金额失焦操作
 const invoiceAmountBlur = (row) => {
@@ -429,6 +430,7 @@ const invoiceAmountBlur = (row) => {
   row.futureTickets = row.tempFutureTickets - row.ticketsNum
   // 计算未来票金额
   row.futureTicketsAmount = row.tempFutureTicketsAmount - row.ticketsAmount
+  calculateinvoiceAmount()
 }
 
 // 获取当前日期函数
@@ -441,6 +443,20 @@ function getNowFormatDate() {
   if (strDate < 10) strDate = `0${strDate}` // 如果日是个位数，在前面补0
   return `${year}-${month}-${strDate}`
 }
+
+
+function calculateinvoiceAmount() {
+  console.log('productData',productData.value)
+  var invoiceAmountTotal = 0
+  productData.value.forEach(item => {
+    if(item.ticketsAmount){
+      invoiceAmountTotal += item.ticketsAmount
+    }
+  })
+  form.value.invoiceAmount = invoiceAmountTotal.toFixed(2)
+
+}
+
 getList()
 </script>
 
