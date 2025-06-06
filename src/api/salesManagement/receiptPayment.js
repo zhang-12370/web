@@ -55,10 +55,21 @@ export function invoiceInfo(query) {
     })
 }
 
-// 分页查询
+// 询回款记录
 export function receiptPaymentHistoryList(query) {
     return request({
         url: '/receiptPayment/receiptPaymentHistoryList',
+        method: 'get',
+        params: query
+    })
+}
+
+/**
+ * 查询回款记录分页查询
+ */
+export function receiptPaymentHistoryListPage(query) {
+    return request({
+        url: '/receiptPayment/receiptPaymentHistoryListPage',
         method: 'get',
         params: query
     })

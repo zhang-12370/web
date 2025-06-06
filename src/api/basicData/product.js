@@ -49,3 +49,10 @@ export function modelList(query) {
         params: query
     })
 }
+export function modelListPage(query) {
+    return request({
+        url: '/basic/product/modelListPage',
+        method: 'get',
+        params: query
+    })
+}

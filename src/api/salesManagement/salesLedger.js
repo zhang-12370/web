@@ -91,3 +91,12 @@ export function ledgerListNoPage(query) {
         params: query
     })
 }
+
+// 分页查询
+export function ledgerListPage(query) {
+    return request({
+        url: '/sales/ledger/listPage',
+        method: 'get',
+        params: query
+    })
+}

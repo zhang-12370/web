@@ -22,7 +22,7 @@
 import { ref } from 'vue'
 import { Search } from "@element-plus/icons-vue";
 import {
-  receiptPaymentHistoryList
+  receiptPaymentHistoryListPage
 } from "@/api/salesManagement/receiptPayment.js";
 const { proxy } = getCurrentInstance()
 const tableColumn = ref([
@@ -89,16 +89,16 @@ const handleQuery = () => {
   page.current = 1
   getList()
 }
-const pagination = ({ current, limit }) => {
-  page.current = current;
-  page.size = limit;
+const pagination = (obj) => {
+  page.current = obj.page;
+  page.size = obj.limit;
   getList()
 }
 const getList = () => {
   tableLoading.value = true
-  receiptPaymentHistoryList({ ...searchForm.value, ...page }).then(res => {
+  receiptPaymentHistoryListPage({ ...searchForm.value, ...page }).then(res => {
     tableLoading.value = false
-    tableData.value = res.rows
+    tableData.value = res.records
     total.value = res.total
   })
 }

@@ -140,7 +140,7 @@ import {ElMessageBox } from "element-plus";
 // import {userListNoPage} from "@/api/system/user.js";
 import {
   getSalesLedgerWithProducts,
-  ledgerList,
+  ledgerListPage,
   productList,
 } from "@/api/salesManagement/salesLedger.js";
 import {
@@ -189,16 +189,16 @@ const handleQuery = () => {
   page.current = 1
   getList()
 }
-const paginationChange = ({ current, limit }) => {
-  page.current = current;
-  page.size = limit;
+const paginationChange = (obj) => {
+  page.current = obj.page;
+  page.size = obj.limit;
   getList()
 }
 const getList = () => {
   tableLoading.value = true
-  ledgerList({...searchForm.value, ...page}).then(res => {
+  ledgerListPage({...searchForm.value, ...page}).then(res => {
     tableLoading.value = false
-    tableData.value = res.rows;
+    tableData.value = res.records;
     total.value = res.total
     expandedRowKeys.value = []
   })
