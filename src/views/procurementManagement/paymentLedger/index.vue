@@ -198,9 +198,9 @@ const handleQuery = () => {
   page.current = 1;
   getList();
 };
-const paginationSearch = ({ current, limit }) => {
-  page.current = current;
-  page.size = limit;
+const paginationSearch = ( obj) => {
+  page.current = obj.page;
+  page.size = obj.limit;
   getList();
 };
 const getList = () => {

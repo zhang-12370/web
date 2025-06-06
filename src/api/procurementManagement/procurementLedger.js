@@ -57,3 +57,11 @@ export function getOptions(query) {
         params: query
     })
 }
+
+export function purchaseListPage(query) {
+    return request({
+        url: '/purchase/ledger/listPage',
+        method: 'get',
+        params: query
+    })
+}

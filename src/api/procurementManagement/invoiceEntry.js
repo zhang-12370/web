@@ -58,3 +58,12 @@ export function delRegistration(query) {
         data: query
     })
 }
+
+// 主列表查询
+export function gePurchaseListPage(query) {
+    return request({
+        url: '/purchase/ledger/listPage',
+        method: 'get',
+        params: query
+    })
+}

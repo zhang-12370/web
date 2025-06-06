@@ -70,3 +70,12 @@ export function paymentHistoryList(query) {
         params: query
     })
 }
+
+// 分页查询
+export function paymentHistoryListPage(query) {
+    return request({
+        url: '/purchase/paymentRegistration/paymentHistoryListPage',
+        method: 'get',
+        params: query
+    })
+}

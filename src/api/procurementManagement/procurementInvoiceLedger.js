@@ -49,3 +49,12 @@ export function productRecordList(query){
         params: query
     })
 }
+
+// 查询列表
+export function invoiceListPage(query) {
+    return request({
+        url: '/purchase/registration/listPage',
+        method: 'get',
+        params: query
+    })
+}

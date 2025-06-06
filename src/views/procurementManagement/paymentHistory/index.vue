@@ -22,7 +22,7 @@
 import { ref } from 'vue'
 import { Search } from "@element-plus/icons-vue";
 import {
-  paymentHistoryList
+  paymentHistoryListPage
 } from "@/api/procurementManagement/paymentEntry.js";
 const { proxy } = getCurrentInstance()
 const isShowSummarySon = ref(true);
@@ -76,16 +76,16 @@ const handleQuery = () => {
   page.current = 1
   getList()
 }
-const pagination = ({ current, limit }) => {
-  page.current = current;
-  page.size = limit;
+const pagination = (obj) => {
+  page.current = obj.page;
+  page.size = obj.limit;
   getList()
 }
 const getList = () => {
   tableLoading.value = true
-  paymentHistoryList({ ...searchForm.value, ...page }).then(res => {
+  paymentHistoryListPage({ ...searchForm.value, ...page }).then(res => {
     tableLoading.value = false
-    tableData.value = res.rows
+    tableData.value = res.records
     total.value = res.total
   })
 }
