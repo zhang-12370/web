@@ -32,6 +32,7 @@
             tooltip-effect="dark"
             @row-click="rowClick"
             :show-summary="isShowSummary"
+            :summary-method="summarizeMainTable"
             class="lims-table"
           >
             <el-table-column
@@ -78,6 +79,7 @@
             :isSelection="false"
             :tableLoading="tableLoadingSon"
             :isShowSummary="isShowSummarySon"
+            :summaryMethod="summarizeMainTable1"
           ></PIMTable>
           <pagination
               v-show="sonTotal > 0"
@@ -175,7 +177,22 @@ const tableLoadingSon = ref(false);
 const isShowSummarySon = ref(true);
 const detailPageNum = ref(1);
 const detailPageSize = ref(10);
+const { proxy } = getCurrentInstance()
 
+// 主表合计方法
+const summarizeMainTable = (param) => {
+  return proxy.summarizeTable(param, ['invoiceAmount', 'paymentAmount', 'payableAmount'], {
+    ticketsNum: { noDecimal: true }, // 不保留小数
+    futureTickets: { noDecimal: true }, // 不保留小数
+  });
+};
+// 子表合计方法
+const summarizeMainTable1 = (param) => {
+  return proxy.summarizeTable(param, ['invoiceAmount', 'currentPaymentAmount', 'payableAmount'], {
+    ticketsNum: { noDecimal: true }, // 不保留小数
+    futureTickets: { noDecimal: true }, // 不保留小数
+  });
+};
 /** 搜索按钮操作 */
 const handleQuery = () => {
   page.current = 1;

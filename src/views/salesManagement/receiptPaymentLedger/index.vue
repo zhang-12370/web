@@ -35,7 +35,7 @@
         <el-table :data="receiptRecord" border
                   :row-key="row => row.id"
                   show-summary
-                  :summary-method="summarizeMainTable"
+                  :summary-method="summarizeMainTable1"
                   height="calc(100vh - 18.5em)">
           <el-table-column align="center" label="序号" type="index" width="60" />
           <el-table-column label="发生日期" prop="receiptPaymentDate" show-overflow-tooltip/>
@@ -60,7 +60,7 @@ import {
   receiptPaymentListPage
 } from "../../../api/salesManagement/receiptPayment.js";
 import Pagination from "../../../components/PIMTable/Pagination.vue";
-
+const { proxy } = getCurrentInstance()
 const tableData = ref([])
 const receiptRecord = ref([])
 const tableLoading = ref(false)
@@ -112,26 +112,17 @@ const formattedNumber = (row, column, cellValue) => {
 };
 // 主表合计方法
 const summarizeMainTable = (param) => {
-  const { columns, data } = param;
-  const sums = [];
-  columns.forEach((column, index) => {
-    if (index === 0) {
-      sums[index] = '合计';
-      return;
-    }
-    const prop = column.property;
-    if (['invoiceAmount','receiptPaymentAmount','unReceiptPaymentAmount'].includes(prop)) {
-      const values = data.map(item => Number(item[prop]));
-      if (!values.every(value => isNaN(value))) {
-        sums[index] = values.reduce((acc, val) => (!isNaN(val) ? acc + val : acc), 0);
-      } else {
-        sums[index] = '';
-      }
-    } else {
-      sums[index] = '';
-    }
-  })
-  return sums;
+  return proxy.summarizeTable(param, ['invoiceTotal', 'receiptPaymentAmount', 'unReceiptPaymentAmount'], {
+    ticketsNum: { noDecimal: true }, // 不保留小数
+    futureTickets: { noDecimal: true }, // 不保留小数
+  });
+};
+// 子表合计方法
+const summarizeMainTable1 = (param) => {
+  return proxy.summarizeTable(param, ['receiptPaymentAmount', 'noReceiptAmount', 'invoiceTotal'], {
+    ticketsNum: { noDecimal: true }, // 不保留小数
+    futureTickets: { noDecimal: true }, // 不保留小数
+  });
 };
 
 const receiptPaymentList = (id) => {

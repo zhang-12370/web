@@ -10,6 +10,8 @@
     </div>
     <div class="table_list">
       <PIMTable :column="tableColumn" :tableData="tableData" :page="page" :isSelection="true"
+                :isShowSummary="isShowSummarySon"
+                :summaryMethod="summarizeMainTable1"
                 :handleSelectionChange="handleSelectionChange" :tableLoading="tableLoading" @pagination="pagination"
                 :total="total"></PIMTable>
     </div>
@@ -35,6 +37,9 @@ const tableColumn = ref([
   {
     label: '回款金额',
     prop: 'receiptPaymentAmount',
+    formatData: (params) => {
+      return parseFloat(params).toFixed(2);
+    }
   },
   {
     label: '回款方式',
@@ -77,7 +82,7 @@ const data = reactive({
 })
 const { searchForm } = toRefs(data)
 const { receipt_payment_type } = proxy.useDict("receipt_payment_type")
-
+const isShowSummarySon = ref(true);
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {
@@ -97,6 +102,13 @@ const getList = () => {
     total.value = res.total
   })
 }
+// 子表合计方法
+const summarizeMainTable1 = (param) => {
+  return proxy.summarizeTable(param, ['receiptPaymentAmount'], {
+    ticketsNum: { noDecimal: true }, // 不保留小数
+    futureTickets: { noDecimal: true }, // 不保留小数
+  });
+};
 // 表格选择数据
 const handleSelectionChange = (selection) => {
   selectedRows.value = selection
