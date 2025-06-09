@@ -10,10 +10,10 @@ export function receiptPaymentSaveOrUpdate(query) {
     })
 }
 
-// 分页查询
-export function receiptPaymentListPage(query) {
+// 客户往来记录查询
+export function customerInteractions(query) {
     return request({
-        url: '/receiptPayment/listPage',
+        url: '/receiptPayment/customerInteractions',
         method: 'get',
         params: query
     })

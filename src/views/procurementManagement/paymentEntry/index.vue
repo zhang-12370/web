@@ -156,7 +156,7 @@ const invoiceNumberList = ref([])
 const userStore = useUserStore()
 const page = reactive({
   current: 1,
-  size: 10,
+  size: 100,
 })
 const total = ref(0)
 

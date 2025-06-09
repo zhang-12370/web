@@ -165,7 +165,7 @@ const purchaseLedgerList = ref([])
 const tableLoading = ref(false)
 const page = reactive({
   current: 1,
-  size: 10,
+  size: 100,
 })
 const total = ref(0)
 const fileList = ref([])

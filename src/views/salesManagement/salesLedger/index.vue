@@ -246,7 +246,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="数量：" prop="quantity">
-              <el-input v-model="productForm.quantity" placeholder="请输入" clearable @change="mathNum" />
+              <el-input type="number" :step="0.1" :min="0" v-model="productForm.quantity" placeholder="请输入" clearable @change="mathNum" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -327,7 +327,7 @@ const modelOptions = ref([])
 const tableLoading = ref(false)
 const page = reactive({
   current: 1,
-  size: 10,
+  size: 100,
 })
 const total = ref(0)
 const fileList = ref([])
