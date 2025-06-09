@@ -2,7 +2,7 @@
   <div class="app-container">
     <div class="search_form">
       <div>
-        <span class="search_title">回款台账</span>
+        <span class="search_title">客户名称：</span>
         <el-input
             v-model="searchForm.searchText"
             style="width: 240px"

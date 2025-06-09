@@ -144,7 +144,7 @@
         </div>
       </template>
     </el-dialog>
-    <el-dialog title="上传弹窗" width="20%" v-model="uploadModal">
+    <el-dialog title="上传弹窗" width="50%" v-model="uploadModal">
       <el-row :gutter="30">
         <el-col :span="24">
           <el-form-item label="附件材料：" prop="remark">
@@ -157,6 +157,7 @@
                 :headers="upload.headers"
                 accept=".pdf"
                 :limit="1"
+                style="width: 100%"
                 :on-exceed="handleExceed"
                 :before-upload="handleBeforeUpload"
                 :on-error="handleUploadError"
