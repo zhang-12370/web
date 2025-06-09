@@ -74,3 +74,11 @@ export function receiptPaymentHistoryListPage(query) {
         params: query
     })
 }
+
+export function receiptPaymentHistoryListNoPage(query) {
+    return request({
+        url: '/receiptPayment/receiptPaymentHistoryListNoPage',
+        method: 'get',
+        params: query
+    })
+}
