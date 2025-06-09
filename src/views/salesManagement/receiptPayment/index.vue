@@ -259,7 +259,7 @@ const expandChange = (row, expandedRows) => {
 // 表格选择数据
 const handleSelectionChange = (selection) => {
   console.log('selection', selection)
-  selectedRows.value = selection.filter(item => item.children !== undefined);
+  selectedRows.value = selection.filter(item => item.customerContractNo !== null);
 }
 // 主表合计方法
 const summarizeMainTable = (param) => {

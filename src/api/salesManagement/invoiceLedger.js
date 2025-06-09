@@ -82,4 +82,11 @@ export function invoiceLedgerProductInfo(query) {
     })
 }
 
+export function delInvoiceLedgerByRegProductId(invoiceRegistrationProductId) {
+    return request({
+        url: '/invoiceLedger/delInvoiceLedger/'+ invoiceRegistrationProductId,
+        method: 'delete'
+    })
+}
+
 
