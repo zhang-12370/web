@@ -55,6 +55,7 @@
         <el-table-column label="业务员" prop="salesman" show-overflow-tooltip/>
         <el-table-column label="项目名称" prop="projectName" show-overflow-tooltip/>
         <el-table-column label="合同金额(元)" prop="contractAmount" show-overflow-tooltip :formatter="formattedNumber"/>
+        <el-table-column label="已开票金额(元)" prop="invoiceTotal" show-overflow-tooltip :formatter="formattedNumber"/>
         <el-table-column label="未开票金额(元)" prop="noInvoiceAmountTotal" show-overflow-tooltip :formatter="formattedNumber"/>
       </el-table>
       <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper" :page="page.current"
@@ -231,7 +232,7 @@ const expandChange = (row, expandedRows) => {
 }
 // 主表合计方法
 const summarizeMainTable = (param) => {
-  return proxy.summarizeTable(param, ['contractAmount','noInvoiceAmountTotal']);
+  return proxy.summarizeTable(param, ['contractAmount','noInvoiceAmountTotal','invoiceTotal']);
 };
 // 子表合计方法
 const summarizeChildrenTable = (param) => {
