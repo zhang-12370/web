@@ -416,7 +416,7 @@ const delInvoiceLedger = (row) => {
       }
   ).then(() => {
     delInvoiceLedgerByRegProductId(row.id).then(res => {
-
+      getList()
     })
   }).catch(() => {
     proxy.$modal.msg("已取消")

@@ -303,9 +303,9 @@ const invoiceNumBlur = (row) => {
   // 计算本次开票金额
   row.currentInvoiceAmount = (row.currentInvoiceNum * row.taxInclusiveUnitPrice).toFixed(2)
   // 计算未开票数
-  row.noInvoiceNum = row.originalNoInvoiceNum - row.currentInvoiceNum
+  row.noInvoiceNum = (row.originalNoInvoiceNum - row.currentInvoiceNum).toFixed(2)
   // 计算未开票金额
-  row.noInvoiceAmount = row.tempnoInvoiceAmount -  row.currentInvoiceAmount
+  row.noInvoiceAmount = (row.tempnoInvoiceAmount -  row.currentInvoiceAmount).toFixed(2)
 }
 // 本次开票金额失焦操作
 const invoiceAmountBlur = (row) => {
@@ -319,10 +319,12 @@ const invoiceAmountBlur = (row) => {
   }
   // 计算本次开票数
   row.currentInvoiceNum = (row.currentInvoiceAmount / row.taxInclusiveUnitPrice).toFixed(2)
+  console.log('row.currentInvoiceNum ',row.currentInvoiceNum )
+  console.log(' row.originalNoInvoiceNum  ', row.originalNoInvoiceNum  )
   // 计算未开票数
-  row.noInvoiceNum = row.originalNoInvoiceNum - row.currentInvoiceNum
+  row.noInvoiceNum = (row.originalNoInvoiceNum - row.currentInvoiceNum).toFixed(2)
   // 计算未开票金额
-  row.noInvoiceAmount = row.tempnoInvoiceAmount -  row.currentInvoiceAmount
+  row.noInvoiceAmount = (row.tempnoInvoiceAmount -  row.currentInvoiceAmount).toFixed(2)
 }
 
 getList()
