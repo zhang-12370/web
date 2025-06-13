@@ -41,9 +41,9 @@
               <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
               <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" />
               <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
-              <el-table-column label="开票数" prop="invoiceNum" />
+              <el-table-column label="开票数" prop="invoiceNum" :formatter="formattedNumber" />
               <el-table-column label="开票金额(元)" prop="invoiceAmount" :formatter="formattedNumber" />
-              <el-table-column label="未开票数" prop="noInvoiceNum" />
+              <el-table-column label="未开票数" prop="noInvoiceNum" :formatter="formattedNumber" />
               <el-table-column label="未开票金额(元)" prop="noInvoiceAmount" :formatter="formattedNumber"/>
             </el-table>
           </template>
@@ -178,6 +178,9 @@ const data = reactive({
 const { searchForm, form, rules } = toRefs(data)
 
 const formattedNumber = (row, column, cellValue) => {
+  if (cellValue == 0) {
+    return parseFloat(cellValue).toFixed(2);
+  }
   if (cellValue) {
     return parseFloat(cellValue).toFixed(2);
   } else {
