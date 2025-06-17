@@ -8,7 +8,7 @@
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px">搜索</el-button>
       </div>
       <div>
-        <el-button type="primary" @click="openForm('add')">新增</el-button>
+        <!-- <el-button type="primary" @click="openForm('add')">新增出库</el-button> -->
         <el-button @click="handleOut">导出</el-button>
         <el-button type="danger" plain @click="handleDelete">删除</el-button>
       </div>
@@ -19,108 +19,41 @@
         :summary-method="summarizeMainTable" height="calc(100vh - 18.5em)">
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column align="center" label="序号" type="index" width="60" />
-        <el-table-column label="出库时间" prop="salesContractNo" width="180" show-overflow-tooltip />
-        <el-table-column label="出库批次" prop="customerContractNo" width="180" show-overflow-tooltip />
-        <el-table-column label="供应商名称" prop="customerName" width="300" show-overflow-tooltip />
+        <el-table-column label="入库时间" prop="salesContractNo" width="100" show-overflow-tooltip />
+        <el-table-column label="入库批次" prop="customerContractNo" width="160" show-overflow-tooltip />
+        <el-table-column label="供应商名称" prop="customerName" width="160" show-overflow-tooltip />
         <el-table-column label="产品大类" prop="salesman" width="100" show-overflow-tooltip />
-        <el-table-column label="规格型号" prop="projectName" width="180" show-overflow-tooltip />
-        <el-table-column label="单位" prop="contractAmount" width="180" show-overflow-tooltip />
-        <el-table-column label="出库数量" prop="entryPersonName" width="100" show-overflow-tooltip />
-        <el-table-column label="含税单价" prop="entryDate" width="120" show-overflow-tooltip />
-        <el-table-column label="含税总价" prop="executionDate" width="120" show-overflow-tooltip />
-        <el-table-column label="税率" prop="executionDate" width="120" show-overflow-tooltip />
-        <el-table-column label="不含税总价" prop="executionDate" width="120" show-overflow-tooltip />
-        <el-table-column label="出库人" prop="executionDate" width="120" show-overflow-tooltip />
+        <el-table-column label="规格型号" prop="projectName" width="160" show-overflow-tooltip />
+        <el-table-column label="单位" prop="contractAmount" width="70" show-overflow-tooltip />
+        <el-table-column label="入库数量" prop="entryPersonName" width="90" show-overflow-tooltip />
+        <el-table-column label="含税单价" prop="entryDate" width="100" show-overflow-tooltip />
+        <el-table-column label="含税总价" prop="executionDate" width="100" show-overflow-tooltip />
+        <el-table-column label="税率" prop="executionDate" width="80" show-overflow-tooltip />
+        <el-table-column label="不含税总价" prop="executionDate" width="100" show-overflow-tooltip />
+        <el-table-column label="入库人" prop="executionDate" width="80" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
-            <el-button link type="primary" size="small" @click="openForm('edit', scope.row);">编辑</el-button>
+            <el-button link type="primary" size="small" @click="openForm(scope.row);">出库</el-button>
           </template>
         </el-table-column>
       </el-table>
       <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
         :page="page.current" :limit="page.size" @pagination="paginationChange" />
     </div>
-    <el-dialog v-model="dialogFormVisible" :title="operationType === 'add' ? '新增入库' : '编辑入库'" width="70%"
-      @close="closeDia">
+    <el-dialog v-model="dialogFormVisible" :title="'新增出库'" width="70%" @close="closeDia">
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="供应商名称：" prop="salesContractNo">
-              <el-input v-model="form.salesContractNo" placeholder="请输入" clearable />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="产品大类：" prop="salesman">
-              <el-select v-model="form.salesman" placeholder="请选择" clearable>
-                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
-                  :value="item.nickName" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="规格型号：" prop="customerContractNo">
-              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="单位：" prop="customerId">
-              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="入库时间：" prop="projectName">
-              <el-date-picker style="width: 100%" v-model="form.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD"
-                type="date" placeholder="请选择" clearable />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="入库批次：" prop="entryPerson">
-              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="入库数量：" prop="customerContractNo">
-              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="含税单价：" prop="customerId">
-              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="含税总价：" prop="customerContractNo">
-              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="税率：" prop="customerId">
-              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="不含税总价：" prop="entryDate">
-              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="入库人：" prop="entryPerson">
-              <el-select v-model="form.entryPerson" placeholder="请选择" clearable>
-                <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
+        <el-form-item label="出库数量：" prop="salesContractNo">
+          <el-input v-model="form.salesContractNo" placeholder="请输入" clearable />
+        </el-form-item>
+        <el-form-item label="出库日期：" prop="projectName">
+          <el-date-picker style="width: 100%" v-model="form.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD"
+            type="date" placeholder="请选择" clearable />
+        </el-form-item>
+        <el-form-item label="出库人：" prop="entryPerson">
+          <el-select v-model="form.entryPerson" placeholder="请选择" clearable>
+            <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId" />
+          </el-select>
+        </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
@@ -243,7 +176,7 @@ const summarizeMainTable = (param) => {
 };
 
 // 打开弹框
-const openForm = async (type, row) => {
+const openForm = async (row) => {
   operationType.value = type
   form.value = {}
   productData.value = []

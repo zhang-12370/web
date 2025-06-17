@@ -8,7 +8,7 @@
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px">搜索</el-button>
       </div>
       <div>
-        <el-button type="primary" @click="openForm('add')">新增</el-button>
+        <el-button type="primary" @click="openForm('add')">新增入库</el-button>
         <el-button @click="handleOut">导出</el-button>
         <el-button type="danger" plain @click="handleDelete">删除</el-button>
       </div>
@@ -19,18 +19,18 @@
         :summary-method="summarizeMainTable" height="calc(100vh - 18.5em)">
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column align="center" label="序号" type="index" width="60" />
-        <el-table-column label="入库时间" prop="salesContractNo" width="180" show-overflow-tooltip />
-        <el-table-column label="入库批次" prop="customerContractNo" width="180" show-overflow-tooltip />
-        <el-table-column label="供应商名称" prop="customerName" width="300" show-overflow-tooltip />
+        <el-table-column label="入库时间" prop="salesContractNo" width="100" show-overflow-tooltip />
+        <el-table-column label="入库批次" prop="customerContractNo" width="160" show-overflow-tooltip />
+        <el-table-column label="供应商名称" prop="customerName" width="160" show-overflow-tooltip />
         <el-table-column label="产品大类" prop="salesman" width="100" show-overflow-tooltip />
-        <el-table-column label="规格型号" prop="projectName" width="180" show-overflow-tooltip />
-        <el-table-column label="单位" prop="contractAmount" width="180" show-overflow-tooltip />
-        <el-table-column label="入库数量" prop="entryPersonName" width="100" show-overflow-tooltip />
-        <el-table-column label="含税单价" prop="entryDate" width="120" show-overflow-tooltip />
-        <el-table-column label="含税总价" prop="executionDate" width="120" show-overflow-tooltip />
-        <el-table-column label="税率" prop="executionDate" width="120" show-overflow-tooltip />
-        <el-table-column label="不含税总价" prop="executionDate" width="120" show-overflow-tooltip />
-        <el-table-column label="入库人" prop="executionDate" width="120" show-overflow-tooltip />
+        <el-table-column label="规格型号" prop="projectName" width="160" show-overflow-tooltip />
+        <el-table-column label="单位" prop="contractAmount" width="70" show-overflow-tooltip />
+        <el-table-column label="入库数量" prop="entryPersonName" width="90" show-overflow-tooltip />
+        <el-table-column label="含税单价" prop="entryDate" width="100" show-overflow-tooltip />
+        <el-table-column label="含税总价" prop="executionDate" width="100" show-overflow-tooltip />
+        <el-table-column label="税率" prop="executionDate" width="80" show-overflow-tooltip />
+        <el-table-column label="不含税总价" prop="executionDate" width="100" show-overflow-tooltip />
+        <el-table-column label="入库人" prop="executionDate" width="80" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm('edit', scope.row);">编辑</el-button>
