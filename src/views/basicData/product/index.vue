@@ -3,38 +3,61 @@
     <div class="left">
       <div>
         <el-input
-            v-model="search"
-            style="width: 210px"
-            placeholder="输入关键字进行搜索"
-            @change="searchFilter"
-            @clear="searchFilter"
-            clearable
-            prefix-icon="Search"
+          v-model="search"
+          style="width: 210px"
+          placeholder="输入关键字进行搜索"
+          @change="searchFilter"
+          @clear="searchFilter"
+          clearable
+          prefix-icon="Search"
         />
-        <el-button type="primary" @click="openProDia('addOne')" style="margin-left: 10px">新增产品大类</el-button>
+        <el-button
+          type="primary"
+          @click="openProDia('addOne')"
+          style="margin-left: 10px"
+          >新增产品大类</el-button
+        >
       </div>
       <div ref="containerRef">
-        <el-tree ref="tree" v-loading="treeLoad" :data="list" @node-click="handleNodeClick"
-                 :expand-on-click-node="false" default-expand-all
-                 :default-expanded-keys="expandedKeys" :draggable="true" :filter-node-method="filterNode"
-                 :props="{ children: 'children', label: 'label' }" highlight-current node-key="id"
-                 style="height: calc(100vh - 190px);overflow-y: scroll;scrollbar-width: none;">
+        <el-tree
+          ref="tree"
+          v-loading="treeLoad"
+          :data="list"
+          @node-click="handleNodeClick"
+          :expand-on-click-node="false"
+          default-expand-all
+          :default-expanded-keys="expandedKeys"
+          :draggable="true"
+          :filter-node-method="filterNode"
+          :props="{ children: 'children', label: 'label' }"
+          highlight-current
+          node-key="id"
+          style="
+            height: calc(100vh - 190px);
+            overflow-y: scroll;
+            scrollbar-width: none;
+          "
+        >
           <template #default="{ node, data }">
             <div class="custom-tree-node">
               <span>{{ node.label }}</span>
               <div>
-                <el-button type="primary" link @click="openProDia('edit', data)">
+                <el-button
+                  type="primary"
+                  link
+                  @click="openProDia('edit', data)"
+                >
                   编辑
                 </el-button>
                 <el-button type="primary" link @click="openProDia('add', data)">
                   添加产品
                 </el-button>
                 <el-button
-                    v-if="!node.childNodes.length"
-                    style="margin-left: 4px"
-                    type="danger"
-                    link
-                    @click="remove(node, data)"
+                  v-if="!node.childNodes.length"
+                  style="margin-left: 4px"
+                  type="danger"
+                  link
+                  @click="remove(node, data)"
                 >
                   删除
                 </el-button>
@@ -46,18 +69,46 @@
     </div>
     <div class="right">
       <div style="margin-bottom: 10px" v-if="isShowButton">
-        <el-button type="primary" @click="openModelDia('add')">新增规格型号</el-button>
-        <el-button type="danger" @click="handleDelete" style="margin-left: 10px" plain>删除</el-button>
+        <el-button type="primary" @click="openModelDia('add')">
+          新增规格型号
+        </el-button>
+        <ImportExcel @uploadSuccess="getModelList" />
+        <el-button
+          type="danger"
+          @click="handleDelete"
+          style="margin-left: 10px"
+          plain
+        >
+          删除
+        </el-button>
       </div>
-      <PIMTable :column="tableColumn" :tableData="tableData" :page="page" :isSelection="true" :handleSelectionChange="handleSelectionChange"
-                :tableLoading="tableLoading" @pagination="pagination" :total="total"></PIMTable>
+      <PIMTable
+        :column="tableColumn"
+        :tableData="tableData"
+        :page="page"
+        :isSelection="true"
+        :handleSelectionChange="handleSelectionChange"
+        :tableLoading="tableLoading"
+        @pagination="pagination"
+        :total="total"
+      ></PIMTable>
     </div>
     <el-dialog v-model="productDia" title="产品" width="400px">
-      <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
+      <el-form
+        :model="form"
+        label-width="140px"
+        label-position="top"
+        :rules="rules"
+        ref="formRef"
+      >
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="产品名称：" prop="productName">
-              <el-input v-model="form.productName" placeholder="请输入产品名称" clearable/>
+              <el-input
+                v-model="form.productName"
+                placeholder="请输入产品名称"
+                clearable
+              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -69,19 +120,38 @@
         </div>
       </template>
     </el-dialog>
-    <el-dialog v-model="modelDia" title="规格型号" width="400px" @close="closeModelDia">
-      <el-form :model="modelForm" label-width="140px" label-position="top" :rules="modelRules" ref="modelFormRef">
+    <el-dialog
+      v-model="modelDia"
+      title="规格型号"
+      width="400px"
+      @close="closeModelDia"
+    >
+      <el-form
+        :model="modelForm"
+        label-width="140px"
+        label-position="top"
+        :rules="modelRules"
+        ref="modelFormRef"
+      >
         <el-row>
           <el-col :span="24">
             <el-form-item label="规格型号：" prop="model">
-              <el-input v-model="modelForm.model" placeholder="请输入规格型号" clearable/>
+              <el-input
+                v-model="modelForm.model"
+                placeholder="请输入规格型号"
+                clearable
+              />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="24">
             <el-form-item label="单位：" prop="unit">
-              <el-input v-model="modelForm.unit" placeholder="请输入单位" clearable/>
+              <el-input
+                v-model="modelForm.unit"
+                placeholder="请输入单位"
+                clearable
+              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -97,283 +167,290 @@
 </template>
 
 <script setup>
-import {ref} from "vue";
-import {ElMessageBox} from "element-plus";
+import { ref } from "vue";
+import { ElMessageBox } from "element-plus";
 import {
   addOrEditProduct,
   addOrEditProductModel,
-  delProduct, delProductModel,
+  delProduct,
+  delProductModel,
   modelListPage,
-  productTreeList
+  productTreeList,
 } from "@/api/basicData/product.js";
-const { proxy } = getCurrentInstance()
-const tree = ref(null)
-const containerRef = ref(null)
+import ImportExcel from "./ImportExcel/index.vue";
 
-const productDia = ref(false)
-const modelDia = ref(false)
-const modelOperationType = ref('')
-const search = ref('')
-const currentId = ref('')
-const currentParentId = ref('')
-const operationType = ref('')
-const treeLoad = ref(false)
-const list = ref([])
-const expandedKeys = ref([])
+const { proxy } = getCurrentInstance();
+const tree = ref(null);
+const containerRef = ref(null);
+
+const productDia = ref(false);
+const modelDia = ref(false);
+const modelOperationType = ref("");
+const search = ref("");
+const currentId = ref("");
+const currentParentId = ref("");
+const operationType = ref("");
+const treeLoad = ref(false);
+const list = ref([]);
+const expandedKeys = ref([]);
 const tableColumn = ref([
   {
-    label: '规格型号',
-    prop: 'model',
+    label: "规格型号",
+    prop: "model",
   },
   {
-    label: '单位',
-    prop: 'unit',
+    label: "单位",
+    prop: "unit",
   },
   {
     dataType: "action",
     label: "操作",
-    align: 'center',
+    align: "center",
     operation: [
       {
         name: "编辑",
         type: "text",
         clickFun: (row) => {
-          openModelDia('edit', row);
+          openModelDia("edit", row);
         },
       },
     ],
   },
-])
-const tableData = ref([])
-const tableLoading = ref(false)
-const isShowButton = ref(false)
-const total = ref(0)
-const selectedRows = ref([])
+]);
+const tableData = ref([]);
+const tableLoading = ref(false);
+const isShowButton = ref(false);
+const total = ref(0);
+const selectedRows = ref([]);
 const page = reactive({
   current: 1,
   size: 10,
-})
+});
 const data = reactive({
   form: {
-    productName: '',
+    productName: "",
   },
   rules: {
     productName: [{ required: true, message: "请输入", trigger: "blur" }],
   },
   modelForm: {
-    model: '',
-    unit: '',
+    model: "",
+    unit: "",
   },
   modelRules: {
     model: [{ required: true, message: "请输入", trigger: "blur" }],
     unit: [{ required: true, message: "请输入", trigger: "blur" }],
-  }
-})
-const { form, rules, modelForm, modelRules } = toRefs(data)
+  },
+});
+const { form, rules, modelForm, modelRules } = toRefs(data);
 // 查询产品树
 const getProductTreeList = () => {
   treeLoad.value = true;
-  productTreeList().then(res => {
-    list.value = res
-    list.value.forEach((a) => {
-      expandedKeys.value.push(a.label);
+  productTreeList()
+    .then((res) => {
+      list.value = res;
+      list.value.forEach((a) => {
+        expandedKeys.value.push(a.label);
+      });
+      treeLoad.value = false;
+    })
+    .catch((err) => {
+      treeLoad.value = false;
     });
-    treeLoad.value = false;
-  }).catch(err => {
-    treeLoad.value = false;
-  })
-}
+};
 // 过滤产品树
 const searchFilter = () => {
   proxy.$refs.tree.filter(search.value);
-}
+};
 // 打开产品弹框
 const openProDia = (type, data) => {
   operationType.value = type;
-  productDia.value = true
-  form.value.productName = ''
-  if (type === 'edit') {
-    form.value.productName = data.productName
+  productDia.value = true;
+  form.value.productName = "";
+  if (type === "edit") {
+    form.value.productName = data.productName;
   }
-}
+};
 // 打开规格型号弹框
 const openModelDia = (type, data) => {
   modelOperationType.value = type;
-  modelDia.value = true
-  modelForm.value.model = ''
-  modelForm.value.model = ''
-  modelForm.value.id = ''
-  if (type === 'edit') {
-    modelForm.value = {...data}
+  modelDia.value = true;
+  modelForm.value.model = "";
+  modelForm.value.model = "";
+  modelForm.value.id = "";
+  if (type === "edit") {
+    modelForm.value = { ...data };
   }
-}
+};
 // 提交产品名称修改
 const submitForm = () => {
-  proxy.$refs.formRef.validate(valid => {
+  proxy.$refs.formRef.validate((valid) => {
     if (valid) {
-      if (operationType.value === 'add') {
-        form.value.parentId = currentId.value
-        form.value.id = ''
-      } else if (operationType.value === 'addOne') {
-        form.value.id = ''
-        form.value.parentId = ''
+      if (operationType.value === "add") {
+        form.value.parentId = currentId.value;
+        form.value.id = "";
+      } else if (operationType.value === "addOne") {
+        form.value.id = "";
+        form.value.parentId = "";
       } else {
-        form.value.id = currentId.value
-        form.value.parentId = ''
+        form.value.id = currentId.value;
+        form.value.parentId = "";
       }
-      addOrEditProduct(form.value).then(res => {
-        proxy.$modal.msgSuccess("提交成功")
-        closeProDia()
-        getProductTreeList()
-      })
+      addOrEditProduct(form.value).then((res) => {
+        proxy.$modal.msgSuccess("提交成功");
+        closeProDia();
+        getProductTreeList();
+      });
     }
-  })
-}
+  });
+};
 // 关闭产品弹框
 const closeProDia = () => {
   proxy.$refs.formRef.resetFields();
   productDia.value = false;
-}
+};
 // 删除产品
 const remove = (node, data) => {
-  let ids = []
-  ids.push(data.id)
-  ElMessageBox.confirm(
-      '选中的内容将被删除，是否确认删除？',
-      '删除提示', {
-        confirmButtonText: '确认',
-        cancelButtonText: '取消',
-        type: 'warning',
-      }
-  ).then(() => {
-    tableLoading.value = true
-    delProduct(ids).then(res => {
-      proxy.$modal.msgSuccess("删除成功")
-      getProductTreeList()
-    }).finally(() => {
-      tableLoading.value = false
-    })
-  }).catch(() => {
-    proxy.$modal.msg("已取消")
+  let ids = [];
+  ids.push(data.id);
+  ElMessageBox.confirm("选中的内容将被删除，是否确认删除？", "删除提示", {
+    confirmButtonText: "确认",
+    cancelButtonText: "取消",
+    type: "warning",
   })
-}
+    .then(() => {
+      tableLoading.value = true;
+      delProduct(ids)
+        .then((res) => {
+          proxy.$modal.msgSuccess("删除成功");
+          getProductTreeList();
+        })
+        .finally(() => {
+          tableLoading.value = false;
+        });
+    })
+    .catch(() => {
+      proxy.$modal.msg("已取消");
+    });
+};
 // 选择产品
 const handleNodeClick = (val, node, el) => {
   // 判断是否为叶子节点
   isShowButton.value = !(val.children && val.children.length > 0);
   // 只有叶子节点才执行以下逻辑
-  currentId.value = val.id
-  currentParentId.value = val.parentId
-  getModelList()
-}
-
+  currentId.value = val.id;
+  currentParentId.value = val.parentId;
+  getModelList();
+};
 
 // 提交规格型号修改
 const submitModelForm = () => {
-  proxy.$refs.modelFormRef.validate(valid => {
+  proxy.$refs.modelFormRef.validate((valid) => {
     if (valid) {
-      modelForm.value.productId = currentId.value
-      addOrEditProductModel(modelForm.value).then(res => {
-        proxy.$modal.msgSuccess("提交成功")
-        closeModelDia()
-        getModelList()
-      })
+      modelForm.value.productId = currentId.value;
+      addOrEditProductModel(modelForm.value).then((res) => {
+        proxy.$modal.msgSuccess("提交成功");
+        closeModelDia();
+        getModelList();
+      });
     }
-  })
-}
+  });
+};
 // 关闭型号弹框
 const closeModelDia = () => {
   proxy.$refs.modelFormRef.resetFields();
   modelDia.value = false;
-}
+};
 // 表格选择数据
 const handleSelectionChange = (selection) => {
-  selectedRows.value = selection
-}
+  selectedRows.value = selection;
+};
 
 // 查询规格型号
 const pagination = (obj) => {
   page.current = obj.page;
   page.size = obj.limit;
-  getModelList()
-}
+  getModelList();
+};
 const getModelList = () => {
-  tableLoading.value = true
-  modelListPage({id: currentId.value,
-                       current: page.current,
-                       size: page.size,
-                      }
-            ).then(res => {
-    console.log('res',res)
-    tableData.value = res.records
-    total.value = res.total
-    tableLoading.value = false
-  })
-}
+  tableLoading.value = true;
+  modelListPage({
+    id: currentId.value,
+    current: page.current,
+    size: page.size,
+  }).then((res) => {
+    console.log("res", res);
+    tableData.value = res.records;
+    total.value = res.total;
+    tableLoading.value = false;
+  });
+};
 // 删除规格型号
 const handleDelete = () => {
-  let ids = []
+  let ids = [];
   if (selectedRows.value.length > 0) {
-    ids = selectedRows.value.map(item => item.id);
+    ids = selectedRows.value.map((item) => item.id);
   } else {
-    proxy.$modal.msgWarning('请选择数据')
-    return
+    proxy.$modal.msgWarning("请选择数据");
+    return;
   }
-  ElMessageBox.confirm(
-      '选中的内容将被删除，是否确认删除？',
-      '删除提示', {
-        confirmButtonText: '确认',
-        cancelButtonText: '取消',
-        type: 'warning',
-      }
-  ).then(() => {
-    tableLoading.value = true
-    delProductModel(ids).then(res => {
-      proxy.$modal.msgSuccess("删除成功")
-      getModelList()
-    }).finally(() => {
-      tableLoading.value = false
-    })
-  }).catch(() => {
-    proxy.$modal.msg("已取消")
+  ElMessageBox.confirm("选中的内容将被删除，是否确认删除？", "删除提示", {
+    confirmButtonText: "确认",
+    cancelButtonText: "取消",
+    type: "warning",
   })
-}
+    .then(() => {
+      tableLoading.value = true;
+      delProductModel(ids)
+        .then((res) => {
+          proxy.$modal.msgSuccess("删除成功");
+          getModelList();
+        })
+        .finally(() => {
+          tableLoading.value = false;
+        });
+    })
+    .catch(() => {
+      proxy.$modal.msg("已取消");
+    });
+};
 // 调用tree过滤方法 中文英过滤
 const filterNode = (value, data, node) => {
-  if (!value) {　　　　//如果数据为空，则返回true,显示所有的数据项
-    return true
+  if (!value) {
+    //如果数据为空，则返回true,显示所有的数据项
+    return true;
   }
   // 查询列表是否有匹配数据，将值小写，匹配英文数据
-  let val = value.toLowerCase()
-  return chooseNode(val, data, node) // 调用过滤二层方法
-}
+  let val = value.toLowerCase();
+  return chooseNode(val, data, node); // 调用过滤二层方法
+};
 // 过滤父节点 / 子节点 (如果输入的参数是父节点且能匹配，则返回该节点以及其下的所有子节点；如果参数是子节点，则返回该节点的父节点。name是中文字符，enName是英文字符.
 const chooseNode = (value, data, node) => {
   if (data.label.indexOf(value) !== -1) {
-    return true
+    return true;
   }
-  const level = node.level
+  const level = node.level;
   // 如果传入的节点本身就是一级节点就不用校验了
   if (level === 1) {
-    return false
+    return false;
   }
   // 先取当前节点的父节点
-  let parentData = node.parent
+  let parentData = node.parent;
   // 遍历当前节点的父节点
-  let index = 0
+  let index = 0;
   while (index < level - 1) {
     // 如果匹配到直接返回，此处name值是中文字符，enName是英文字符。判断匹配中英文过滤
     if (parentData.data.label.indexOf(value) !== -1) {
-      return true
+      return true;
     }
     // 否则的话再往上一层做匹配
-    parentData = parentData.parent
-    index++
+    parentData = parentData.parent;
+    index++;
   }
   // 没匹配到返回false
-  return false
-}
-getProductTreeList()
+  return false;
+};
+getProductTreeList();
 </script>
 
 <style scoped>

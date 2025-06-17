@@ -1,119 +1,174 @@
 <template>
   <div class="app-container">
-    <div class="search_form">
-      <div>
-        <span class="search_title">客户名称：</span>
-        <el-input v-model="searchForm.searchText" style="width: 240px" placeholder="输入客户名称搜索"
-                  @change="handleQuery" clearable :prefix-icon="Search" />
-        <el-button type="primary" @click="handleQuery" style="margin-left: 10px">搜索</el-button>
-      </div>
-    </div>
+    <el-form :model="searchForm" :inline="true">
+      <el-form-item label="客户名称">
+        <el-input
+          v-model="searchForm.searchText"
+          style="width: 240px"
+          placeholder="输入客户名称搜索"
+          @change="handleQuery"
+          clearable
+          :prefix-icon="Search"
+        />
+      </el-form-item>
+      <el-form-item label="回款日期">
+        <el-date-picker
+          v-model="searchForm.receiptPaymentDate"
+          value-format="YYYY-MM-DD"
+          format="YYYY-MM-DD"
+          type="daterange"
+          start-placeholder="开始时间"
+          end-placeholder="结束时间"
+          clearable
+          @change="changeDateRange"
+          @clear="clearRange"
+        />
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="handleQuery"> 搜索 </el-button>
+      </el-form-item>
+    </el-form>
     <div class="table_list">
-      <PIMTable :column="tableColumn" :tableData="tableData" :page="page" :isSelection="true"
-                :isShowSummary="isShowSummarySon"
-                :summaryMethod="summarizeMainTable1"
-                :handleSelectionChange="handleSelectionChange" :tableLoading="tableLoading" @pagination="pagination"
-                :total="total"></PIMTable>
+      <PIMTable
+        :column="tableColumn"
+        :tableData="tableData"
+        :page="page"
+        :isSelection="true"
+        :isShowSummary="isShowSummarySon"
+        :summaryMethod="summarizeMainTable1"
+        :handleSelectionChange="handleSelectionChange"
+        :tableLoading="tableLoading"
+        @pagination="pagination"
+        :total="total"
+      ></PIMTable>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref } from "vue";
 import { Search } from "@element-plus/icons-vue";
-import {
-  receiptPaymentHistoryListPage
-} from "@/api/salesManagement/receiptPayment.js";
-const { proxy } = getCurrentInstance()
+import { receiptPaymentHistoryListPage } from "@/api/salesManagement/receiptPayment.js";
+import useFormData from "@/hooks/useFormData";
+import dayjs from "dayjs";
+
+const { proxy } = getCurrentInstance();
 const tableColumn = ref([
   {
-    label: '回款日期',
-    prop: 'receiptPaymentDate',
+    label: "回款日期",
+    prop: "receiptPaymentDate",
   },
   {
-    label: '客户名称',
-    prop: 'customerName',
+    label: "客户名称",
+    prop: "customerName",
   },
   {
-    label: '回款金额',
-    prop: 'receiptPaymentAmount',
+    label: "回款金额（元）",
+    prop: "receiptPaymentAmount",
     formatData: (params) => {
       return parseFloat(params).toFixed(2);
-    }
+    },
   },
   {
-    label: '回款方式',
-    prop: 'receiptPaymentType',
-    dataType: 'tag',
+    label: "回款方式",
+    prop: "receiptPaymentType",
+    dataType: "tag",
     formatData: (params) => {
       if (params == 0) {
-        return '电汇';
+        return "电汇";
       } else if (params == 1) {
-        return '承兑';
+        return "承兑";
       } else {
-        return null
+        return null;
       }
     },
     formatType: (params) => {
-      return "info"
-    }
+      return "info";
+    },
   },
   {
-    label: '登记人',
-    prop: 'registrant'
+    label: "登记人",
+    prop: "registrant",
   },
   {
-    label: '登记日期',
-    prop: 'createTime'
-  }
-])
-const tableData = ref([])
-const selectedRows = ref([])
-const tableLoading = ref(false)
+    label: "登记日期",
+    prop: "createTime",
+  },
+]);
+const tableData = ref([]);
+const selectedRows = ref([]);
+const tableLoading = ref(false);
 const page = reactive({
   current: 1,
   size: 100,
-})
-const total = ref(0)
-const data = reactive({
-  searchForm: {
-    searchText: '',
-  },
-})
-const { searchForm } = toRefs(data)
-const { receipt_payment_type } = proxy.useDict("receipt_payment_type")
+});
+const total = ref(0);
+
+const { form: searchForm } = useFormData({
+  searchText: undefined,
+  receiptPaymentDate: [
+    dayjs().startOf("month").format("YYYY-MM-DD"),
+    dayjs().endOf("month").format("YYYY-MM-DD"),
+  ],
+  receiptPaymentDateStart: dayjs().startOf("month").format("YYYY-MM-DD"),
+  receiptPaymentDateEnd: dayjs().endOf("month").format("YYYY-MM-DD"),
+});
+const { receipt_payment_type } = proxy.useDict("receipt_payment_type");
 const isShowSummarySon = ref(true);
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {
-  page.current = 1
-  getList()
-}
+  page.current = 1;
+  getList();
+};
 const pagination = (obj) => {
   page.current = obj.page;
   page.size = obj.limit;
-  getList()
-}
+  getList();
+};
 const getList = () => {
-  tableLoading.value = true
-  receiptPaymentHistoryListPage({ ...searchForm.value, ...page }).then(res => {
-    tableLoading.value = false
-    tableData.value = res.records
-    total.value = res.total
-  })
-}
+  tableLoading.value = true;
+  const { receiptPaymentDate, ...rest } = searchForm;
+  receiptPaymentHistoryListPage({ ...rest, ...page }).then((res) => {
+    tableLoading.value = false;
+    tableData.value = res.records;
+    total.value = res.total;
+  });
+};
 // 子表合计方法
 const summarizeMainTable1 = (param) => {
-  return proxy.summarizeTable(param, ['receiptPaymentAmount'], {
+  return proxy.summarizeTable(param, ["receiptPaymentAmount"], {
     ticketsNum: { noDecimal: true }, // 不保留小数
     futureTickets: { noDecimal: true }, // 不保留小数
   });
 };
 // 表格选择数据
 const handleSelectionChange = (selection) => {
-  selectedRows.value = selection
-}
-getList()
+  selectedRows.value = selection;
+};
+
+const changeDateRange = (date) => {
+  if (date) {
+    searchForm.receiptPaymentDateStart = date[0];
+    searchForm.receiptPaymentDateEnd = date[1];
+    getList();
+  }
+};
+
+const clearRange = () => {
+  searchForm.receiptPaymentDate = [];
+  searchForm.receiptPaymentDateStart = undefined;
+  searchForm.receiptPaymentDateEnd = undefined;
+  getList();
+};
+
+onMounted(() => {
+  getList();
+});
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.table_list {
+  margin-top: unset;
+}
+</style>
