@@ -3,14 +3,8 @@
     <div class="search_form">
       <div>
         <span class="search_title">客户名称：</span>
-        <el-input
-            v-model="searchForm.customerName"
-            style="width: 240px"
-            placeholder="请输入"
-            @change="handleQuery"
-            clearable
-            prefix-icon="Search"
-        />
+        <el-input v-model="searchForm.customerName" style="width: 240px" placeholder="请输入" @change="handleQuery"
+          clearable prefix-icon="Search" />
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px">搜索</el-button>
       </div>
       <div>
@@ -20,64 +14,59 @@
       </div>
     </div>
     <div class="table_list">
-      <el-table :data="tableData" border v-loading="tableLoading"
-                @selection-change="handleSelectionChange"
-                :expand-row-keys="expandedRowKeys"
-                :row-key="row => row.id"
-                show-summary
-                style="width: 100%"
-                :summary-method="summarizeMainTable"
-                @expand-change="expandChange"
-                height="calc(100vh - 18.5em)">
+      <el-table :data="tableData" border v-loading="tableLoading" @selection-change="handleSelectionChange"
+        :expand-row-keys="expandedRowKeys" :row-key="row => row.id" show-summary style="width: 100%"
+        :summary-method="summarizeMainTable" @expand-change="expandChange" height="calc(100vh - 18.5em)">
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column type="expand">
           <template #default="props">
-            <el-table :data="props.row.children" border
-                      show-summary
-                      :summary-method="summarizeChildrenTable">
+            <el-table :data="props.row.children" border show-summary :summary-method="summarizeChildrenTable">
               <el-table-column align="center" label="序号" type="index" width="60" />
-              <el-table-column label="产品大类"   prop="productCategory" />
-              <el-table-column label="规格型号"  prop="specificationModel" />
+              <el-table-column label="产品大类" prop="productCategory" />
+              <el-table-column label="规格型号" prop="specificationModel" />
               <el-table-column label="单位" prop="unit" />
-              <el-table-column label="数量"  prop="quantity" />
-              <el-table-column label="税率(%)"  prop="taxRate" />
-              <el-table-column label="含税单价(元)"  prop="taxInclusiveUnitPrice" :formatter="formattedNumber"/>
-              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber"/>
-              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber"/>
+              <el-table-column label="数量" prop="quantity" />
+              <el-table-column label="税率(%)" prop="taxRate" />
+              <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
+              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" />
+              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
             </el-table>
           </template>
         </el-table-column>
         <el-table-column align="center" label="序号" type="index" width="60" />
-        <el-table-column label="销售合同号" prop="salesContractNo" width="180" show-overflow-tooltip/>
-        <el-table-column label="客户合同号" prop="customerContractNo" width="180" show-overflow-tooltip/>
-        <el-table-column label="客户名称" prop="customerName" width="300" show-overflow-tooltip/>
-        <el-table-column label="业务员" prop="salesman" width="100" show-overflow-tooltip/>
-        <el-table-column label="项目名称" prop="projectName" width="180" show-overflow-tooltip/>
-        <el-table-column label="合同金额(元)" prop="contractAmount" width="180" show-overflow-tooltip :formatter="formattedNumber"/>
-        <el-table-column label="录入人" prop="entryPersonName" width="100" show-overflow-tooltip/>
-        <el-table-column label="录入日期" prop="entryDate" width="120" show-overflow-tooltip/>
-        <el-table-column label="签订日期" prop="executionDate" width="120" show-overflow-tooltip/>
+        <el-table-column label="销售合同号" prop="salesContractNo" width="180" show-overflow-tooltip />
+        <el-table-column label="客户合同号" prop="customerContractNo" width="180" show-overflow-tooltip />
+        <el-table-column label="客户名称" prop="customerName" width="300" show-overflow-tooltip />
+        <el-table-column label="业务员" prop="salesman" width="100" show-overflow-tooltip />
+        <el-table-column label="项目名称" prop="projectName" width="180" show-overflow-tooltip />
+        <el-table-column label="合同金额(元)" prop="contractAmount" width="180" show-overflow-tooltip
+          :formatter="formattedNumber" />
+        <el-table-column label="录入人" prop="entryPersonName" width="100" show-overflow-tooltip />
+        <el-table-column label="录入日期" prop="entryDate" width="120" show-overflow-tooltip />
+        <el-table-column label="签订日期" prop="executionDate" width="120" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm('edit', scope.row);">编辑</el-button>
           </template>
         </el-table-column>
       </el-table>
-      <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper" :page="page.current"
-                  :limit="page.size" @pagination="paginationChange" />
+      <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
+        :page="page.current" :limit="page.size" @pagination="paginationChange" />
     </div>
-    <el-dialog v-model="dialogFormVisible" :title="operationType === 'add' ? '新增销售台账页面' : '编辑销售台账页面'" width="70%" @close="closeDia">
+    <el-dialog v-model="dialogFormVisible" :title="operationType === 'add' ? '新增销售台账页面' : '编辑销售台账页面'" width="70%"
+      @close="closeDia">
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="销售合同号：" prop="salesContractNo">
-              <el-input v-model="form.salesContractNo" placeholder="自动生成" clearable disabled/>
+              <el-input v-model="form.salesContractNo" placeholder="自动生成" clearable disabled />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="业务员：" prop="salesman">
               <el-select v-model="form.salesman" placeholder="请选择" clearable>
-                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.nickName"/>
+                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
+                  :value="item.nickName" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -85,14 +74,14 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="客户合同号：" prop="customerContractNo">
-              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable/>
+              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="客户名称：" prop="customerId">
               <el-select v-model="form.customerId" placeholder="请选择" clearable>
                 <el-option v-for="item in customerOption" :key="item.id" :label="item.customerName" :value="item.id">
-                  {{item.customerName + '——' + item.taxpayerIdentificationNumber}}
+                  {{ item.customerName + '——' + item.taxpayerIdentificationNumber }}
                 </el-option>
               </el-select>
             </el-form-item>
@@ -101,13 +90,13 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="项目名称：" prop="projectName">
-              <el-input v-model="form.projectName" placeholder="请输入" clearable/>
+              <el-input v-model="form.projectName" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="录入人：" prop="entryPerson">
               <el-select v-model="form.entryPerson" placeholder="请选择" clearable @change="changs" disabled>
-                <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId"/>
+                <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -115,29 +104,14 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="录入日期：" prop="entryDate">
-              <el-date-picker
-                  style="width: 100%"
-                  v-model="form.entryDate"
-                  value-format="YYYY-MM-DD"
-                  format="YYYY-MM-DD"
-                  type="date"
-                  placeholder="请选择"
-                  clearable
-                  disabled
-              />
+              <el-date-picker style="width: 100%" v-model="form.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD"
+                type="date" placeholder="请选择" clearable disabled />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="签订日期：" prop="executionDate">
-              <el-date-picker
-                  style="width: 100%"
-                  v-model="form.executionDate"
-                  value-format="YYYY-MM-DD"
-                  format="YYYY-MM-DD"
-                  type="date"
-                  placeholder="请选择"
-                  clearable
-              />
+              <el-date-picker style="width: 100%" v-model="form.executionDate" value-format="YYYY-MM-DD"
+                format="YYYY-MM-DD" type="date" placeholder="请选择" clearable />
             </el-form-item>
           </el-col>
         </el-row>
@@ -147,7 +121,8 @@
             <el-button plain type="danger" @click="deleteProduct">删除</el-button>
           </el-form-item>
         </el-row>
-        <el-table :data="productData" border @selection-change="productSelected"   show-summary :summary-method="summarizeMainTable">
+        <el-table :data="productData" border @selection-change="productSelected" show-summary
+          :summary-method="summarizeMainTable">
           <el-table-column align="center" type="selection" width="55" />
           <el-table-column align="center" label="序号" type="index" width="60" />
           <el-table-column label="产品大类" prop="productCategory" />
@@ -155,9 +130,9 @@
           <el-table-column label="单位" prop="unit" />
           <el-table-column label="数量" prop="quantity" />
           <el-table-column label="税率(%)" prop="taxRate" />
-          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber"/>
-          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber"/>
-          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber"/>
+          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
+          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" />
+          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
           <el-table-column fixed="right" label="操作" min-width="60" align="center">
             <template #default="scope">
               <el-button link type="primary" size="small" @click="openProductForm('edit', scope.row);">编辑</el-button>
@@ -167,25 +142,16 @@
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="备注·：" prop="remark">
-              <el-input v-model="form.remark" placeholder="请输入" clearable type="textarea" :rows="2"/>
+              <el-input v-model="form.remark" placeholder="请输入" clearable type="textarea" :rows="2" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="附件材料：" prop="remark">
-              <el-upload
-                  v-model:file-list="fileList"
-                  :action="upload.url"
-                  multiple
-                  ref="fileUpload"
-                  auto-upload
-                  :headers="upload.headers"
-                  :before-upload="handleBeforeUpload"
-                  :on-error="handleUploadError"
-                  :on-success="handleUploadSuccess"
-                  :on-remove="handleRemove"
-              >
+              <el-upload v-model:file-list="fileList" :action="upload.url" multiple ref="fileUpload" auto-upload
+                :headers="upload.headers" :before-upload="handleBeforeUpload" :on-error="handleUploadError"
+                :on-success="handleUploadSuccess" :on-remove="handleRemove">
                 <el-button type="primary">上传</el-button>
                 <template #tip>
                   <div class="el-upload__tip">
@@ -204,27 +170,17 @@
         </div>
       </template>
     </el-dialog>
-    <el-dialog v-model="productFormVisible" :title="productOperationType === 'add' ? '新增产品' : '编辑产品'" width="40%" @close="closeProductDia">
-      <el-form :model="productForm"
-               label-width="140px"
-               label-position="top"
-               :rules="productRules"
-               ref="productFormRef">
+    <el-dialog v-model="productFormVisible" :title="productOperationType === 'add' ? '新增产品' : '编辑产品'" width="40%"
+      @close="closeProductDia">
+      <el-form :model="productForm" label-width="140px" label-position="top" :rules="productRules" ref="productFormRef">
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="产品大类：" prop="productCategory">
               <!-- <el-select v-model="productForm.productCategory" placeholder="请选择" clearable>
                 <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.nickName"/>
               </el-select> -->
-              <el-tree-select
-                  v-model="productForm.productCategory"
-                  placeholder="请选择" clearable
-                  check-strictly
-                  @change="getModels"
-                  :data="productOptions"
-                  :render-after-expand="false"
-                  style="width: 100%"
-              />
+              <el-tree-select v-model="productForm.productCategory" placeholder="请选择" clearable check-strictly
+                @change="getModels" :data="productOptions" :render-after-expand="false" style="width: 100%" />
 
             </el-form-item>
           </el-col>
@@ -233,7 +189,7 @@
           <el-col :span="24">
             <el-form-item label="规格型号：" prop="productModelId">
               <el-select v-model="productForm.productModelId" placeholder="请选择" clearable @change="getProductModel">
-                <el-option v-for="item in modelOptions" :key="item.id" :label="item.model" :value="item.id"/>
+                <el-option v-for="item in modelOptions" :key="item.id" :label="item.model" :value="item.id" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -241,12 +197,13 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="单位：" prop="unit">
-              <el-input v-model="productForm.unit" placeholder="请输入" clearable/>
+              <el-input v-model="productForm.unit" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="数量：" prop="quantity">
-              <el-input type="number" :step="0.1" :min="0" v-model="productForm.quantity" placeholder="请输入" clearable @change="mathNum" />
+              <el-input type="number" :step="0.1" :min="0" v-model="productForm.quantity" placeholder="请输入" clearable
+                @change="mathNum" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -258,10 +215,10 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="税率(%)：" prop="taxRate">
-              <el-select v-model="productForm.taxRate" placeholder="请选择" clearable  @change="mathNum">
-                <el-option label="1" value="1"/>
-                <el-option label="6" value="6"/>
-                <el-option label="13" value="13"/>
+              <el-select v-model="productForm.taxRate" placeholder="请选择" clearable @change="mathNum">
+                <el-option label="1" value="1" />
+                <el-option label="6" value="6" />
+                <el-option label="13" value="13" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -282,8 +239,8 @@
           <el-col :span="12">
             <el-form-item label="发票类型：" prop="invoiceType">
               <el-select v-model="productForm.invoiceType" placeholder="请选择" clearable>
-                <el-option label="增普票" value="增普票"/>
-                <el-option label="增专票" value="增专票"/>
+                <el-option label="增普票" value="增普票" />
+                <el-option label="增专票" value="增专票" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -303,9 +260,9 @@
 import { getToken } from "@/utils/auth"
 import pagination from '@/components/PIMTable/Pagination.vue'
 import { ref } from 'vue'
-import {ElMessageBox } from "element-plus";
+import { ElMessageBox } from "element-plus";
 import useUserStore from '@/store/modules/user'
-import {userListNoPage} from "@/api/system/user.js";
+import { userListNoPage } from "@/api/system/user.js";
 import {
   ledgerListPage,
   productList,
@@ -313,7 +270,7 @@ import {
   addOrUpdateSalesLedger,
   getSalesLedgerWithProducts, delLedger, addOrUpdateSalesLedgerProduct, delProduct, delLedgerFile
 } from "@/api/salesManagement/salesLedger.js";
-import {modelList, productTreeList} from "@/api/basicData/product.js";
+import { modelList, productTreeList } from "@/api/basicData/product.js";
 const userStore = useUserStore()
 const { proxy } = getCurrentInstance()
 const tableData = ref([])
@@ -349,7 +306,7 @@ const data = reactive({
     entryDate: '',
     maintenanceTime: '',
     productData: [],
-    executionDate:''
+    executionDate: ''
   },
   rules: {
     salesman: [{ required: true, message: "请选择", trigger: "change" }],
@@ -411,7 +368,7 @@ const paginationChange = (obj) => {
 }
 const getList = () => {
   tableLoading.value = true
-  ledgerListPage({...searchForm.value, ...page}).then(res => {
+  ledgerListPage({ ...searchForm.value, ...page }).then(res => {
     tableLoading.value = false
     tableData.value = res.records
     tableData.value.map(item => {
@@ -432,13 +389,13 @@ const formattedNumber = (row, column, cellValue) => {
   return parseFloat(cellValue).toFixed(2);
 };
 // 获取tree子数据
-const getModels =(value) => {
+const getModels = (value) => {
   productForm.value.productCategory = findNodeById(productOptions.value, value)
-  modelList({id: value}).then(res => {
+  modelList({ id: value }).then(res => {
     modelOptions.value = res
   })
 }
-const getProductModel =(value) => {
+const getProductModel = (value) => {
   console.log('value', value)
   const index = modelOptions.value.findIndex(item => item.id === value);
   if (index !== -1) {
@@ -482,7 +439,7 @@ const handleSelectionChange = (selection) => {
 
   // 过滤掉子数据
   selectedRows.value = selection.filter(item => item.children !== undefined);
-  console.log('selection',selectedRows.value)
+  console.log('selection', selectedRows.value)
 }
 const productSelected = (selectedRows) => {
   productSelectedRows.value = selectedRows
@@ -493,13 +450,13 @@ const expandChange = (row, expandedRows) => {
   if (expandedRows.length > 0) {
     expandedRowKeys.value = []
     try {
-      productList({salesLedgerId: row.id, type: 1}).then(res => {
-      const index = tableData.value.findIndex(item => item.id === row.id);
-      if (index > -1) {
-        tableData.value[index].children = res;
-      }
-      expandedRowKeys.value.push(row.id)
-    })
+      productList({ salesLedgerId: row.id, type: 1 }).then(res => {
+        const index = tableData.value.findIndex(item => item.id === row.id);
+        if (index > -1) {
+          tableData.value[index].children = res;
+        }
+        expandedRowKeys.value.push(row.id)
+      })
     } catch (error) {
       console.log(error)
     }
@@ -509,7 +466,7 @@ const expandChange = (row, expandedRows) => {
 }
 // 主表合计方法
 const summarizeMainTable = (param) => {
-  return proxy.summarizeTable(param, ['contractAmount','taxInclusiveTotalPrice','taxExclusiveTotalPrice']);
+  return proxy.summarizeTable(param, ['contractAmount', 'taxInclusiveTotalPrice', 'taxExclusiveTotalPrice']);
 };
 // 子表合计方法
 const summarizeChildrenTable = (param) => {
@@ -525,12 +482,12 @@ const openForm = async (type, row) => {
   customerList().then(res => {
     customerOption.value = res
   })
-  console.log('userStore.id',userStore.id)
+  console.log('userStore.id', userStore.id)
   form.value.entryPerson = userStore.id
   if (type === 'edit') {
     currentId.value = row.id;
-    getSalesLedgerWithProducts({id: row.id, type: 1}).then(res => {
-      form.value = {...res}
+    getSalesLedgerWithProducts({ id: row.id, type: 1 }).then(res => {
+      form.value = { ...res }
       form.value.entryPerson = Number(res.entryPerson)
       productData.value = form.value.productData
       fileList.value = form.value.salesLedgerFiles
@@ -545,7 +502,7 @@ const openForm = async (type, row) => {
   form.value.entryDate = getCurrentDate() // 设置默认录入日期为当前日期
   dialogFormVisible.value = true
 }
-function changs(val){
+function changs(val) {
   console.log(val);
 }
 // 上传前校检
@@ -575,7 +532,7 @@ function handleUploadSuccess(res, file, uploadFiles) {
   }
 }
 // 移除文件
-function handleRemove (file) {
+function handleRemove(file) {
   if (operationType.value === 'edit') {
     let ids = []
     ids.push(file.id)
@@ -619,7 +576,7 @@ const openProductForm = (type, row) => {
   productForm.value = {}
   proxy.resetForm("productFormRef")
   if (type === 'edit') {
-    productForm.value = {...row}
+    productForm.value = { ...row }
   }
   productFormVisible.value = true
   getProductOptions()
@@ -631,7 +588,7 @@ const submitProduct = () => {
       if (operationType.value === "edit") {
         submitProductEdit()
       } else {
-        productData.value.push({...productForm.value})
+        productData.value.push({ ...productForm.value })
         closeProductDia()
       }
     }
@@ -642,7 +599,7 @@ const submitProductEdit = () => {
   addOrUpdateSalesLedgerProduct(productForm.value).then(res => {
     proxy.$modal.msgSuccess("提交成功")
     closeProductDia()
-    getSalesLedgerWithProducts({id: currentId.value, type: 1}).then(res => {
+    getSalesLedgerWithProducts({ id: currentId.value, type: 1 }).then(res => {
       productData.value = res.productData
     })
   })
@@ -666,17 +623,17 @@ const deleteProduct = () => {
       ids = productSelectedRows.value.map(item => item.id);
     }
     ElMessageBox.confirm(
-        '选中的内容将被删除，是否确认删除？',
-        '导出', {
-          confirmButtonText: '确认',
-          cancelButtonText: '取消',
-          type: 'warning',
-        }
+      '选中的内容将被删除，是否确认删除？',
+      '导出', {
+      confirmButtonText: '确认',
+      cancelButtonText: '取消',
+      type: 'warning',
+    }
     ).then(() => {
       delProduct(ids).then(res => {
         proxy.$modal.msgSuccess("删除成功")
         closeProductDia()
-        getSalesLedgerWithProducts({id: currentId.value, type: 1}).then(res => {
+        getSalesLedgerWithProducts({ id: currentId.value, type: 1 }).then(res => {
           productData.value = res.productData
         })
       })
@@ -694,12 +651,12 @@ const closeProductDia = () => {
 // 导出
 const handleOut = () => {
   ElMessageBox.confirm(
-      '选中的内容将被导出，是否确认导出？',
-      '导出', {
-        confirmButtonText: '确认',
-        cancelButtonText: '取消',
-        type: 'warning',
-      }
+    '选中的内容将被导出，是否确认导出？',
+    '导出', {
+    confirmButtonText: '确认',
+    cancelButtonText: '取消',
+    type: 'warning',
+  }
   ).then(() => {
     proxy.download("/sales/ledger/export", {}, '销售台账.xlsx')
   }).catch(() => {
@@ -716,12 +673,12 @@ const handleDelete = () => {
     return
   }
   ElMessageBox.confirm(
-      '选中的内容将被删除，是否确认删除？',
-      '导出', {
-        confirmButtonText: '确认',
-        cancelButtonText: '取消',
-        type: 'warning',
-      }
+    '选中的内容将被删除，是否确认删除？',
+    '导出', {
+    confirmButtonText: '确认',
+    cancelButtonText: '取消',
+    type: 'warning',
+  }
   ).then(() => {
     delLedger(ids).then(res => {
       proxy.$modal.msgSuccess("删除成功")
@@ -741,16 +698,16 @@ function getCurrentDate() {
 }
 
 const mathNum = () => {
-  console.log('productForm.value',productForm.value)
-  if(!productForm.value.taxInclusiveUnitPrice){
+  console.log('productForm.value', productForm.value)
+  if (!productForm.value.taxInclusiveUnitPrice) {
     return
   }
-  if(!productForm.value.quantity){
+  if (!productForm.value.quantity) {
     return
   }
   // 含税总价计算
   productForm.value.taxInclusiveTotalPrice = proxy.calculateTaxIncludeTotalPrice(productForm.value.taxInclusiveUnitPrice, productForm.value.quantity)
-  if(productForm.value.taxRate){
+  if (productForm.value.taxRate) {
     // 不含税总价计算
     productForm.value.taxExclusiveTotalPrice = proxy.calculateTaxExclusiveTotalPrice(productForm.value.taxInclusiveTotalPrice, productForm.value.taxRate)
   }
@@ -758,6 +715,4 @@ const mathNum = () => {
 getList()
 </script>
 
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>
