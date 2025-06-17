@@ -89,8 +89,8 @@ const handleImageError = (event) => {
 
 .sidebar-logo-container {
   position: relative;
-  width: 100%;
-  height: 50px;
+  width: 100% !important;
+  height: 50px !important;
   line-height: 50px;
   background: #fff;
   text-align: center;
