@@ -14,10 +14,10 @@
                 @change="handleQuery"
               />
             </el-form-item>
-            <el-form-item label="不显示待回款">
+            <el-form-item>
               <el-checkbox
                 v-model="searchForm.status"
-                :label="0"
+                label="不显示待回款为0"
                 @change="handleQuery"
               />
             </el-form-item>
@@ -139,7 +139,7 @@
         />
         <el-table-column
           label="项目名称"
-          prop="customerName"
+          prop="projectName"
           show-overflow-tooltip
         />
         <el-table-column
@@ -549,5 +549,8 @@ getList();
 <style scoped lang="scss">
 .table_list {
   margin-top: unset;
+}
+::v-deep(.el-checkbox__label) {
+  font-weight: bold;
 }
 </style>

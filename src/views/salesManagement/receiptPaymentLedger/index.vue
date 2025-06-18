@@ -200,22 +200,22 @@ const summarizeMainTable = (param) => {
 const summarizeMainTable1 = (param) => {
   var summarizeTable = proxy.summarizeTable(
     param,
-    ["invoiceAmount", "receiptAmount"],
+    ["invoiceAmount", "receiptAmount", "unReceiptAmount"],
     {
       ticketsNum: { noDecimal: true }, // 不保留小数
       futureTickets: { noDecimal: true }, // 不保留小数
     }
   );
   // 取最后一行数据;
-  if (receiptRecord.value?.length > 0) {
-    const index = tableData.value.findIndex(
-      (item) => item.id == customerId.value
-    );
-    summarizeTable[summarizeTable.length - 1] =
-      tableData.value[index].unReceiptPaymentAmount.toFixed(2);
-  } else {
-    summarizeTable[summarizeTable.length - 1] = 0.0;
-  }
+  // if (receiptRecord.value?.length > 0) {
+  //   const index = tableData.value.findIndex(
+  //     (item) => item.id == customerId.value
+  //   );
+  //   summarizeTable[summarizeTable.length - 1] =
+  //     tableData.value[index].unReceiptPaymentAmount.toFixed(2);
+  // } else {
+  //   summarizeTable[summarizeTable.length - 1] = 0.0;
+  // }
   // const sb = tableData.findIndex((item) => item.id == customerId.value);
   // console.log(sb);
   return summarizeTable;

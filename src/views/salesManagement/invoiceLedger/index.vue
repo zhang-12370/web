@@ -26,6 +26,9 @@
             @clear="clearRange"
           />
         </el-form-item>
+        <el-form-item label="不显示有发票行">
+          <el-checkbox v-model="searchForm.status" @change="handleQuery" />
+        </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleQuery"> 搜索 </el-button>
           <el-button @click="resetForm"> 重置 </el-button>
@@ -76,9 +79,15 @@
         />
         <el-table-column label="税率" prop="taxRate" show-overflow-tooltip />
         <el-table-column
-          label="开票人"
+          label="录入人"
           prop="invoicePerson"
           show-overflow-tooltip
+        />
+        <el-table-column
+          label="录入日期"
+          prop="createTime"
+          show-overflow-tooltip
+          :formatter="formatDate"
         />
         <el-table-column
           label="开票日期"
@@ -312,6 +321,7 @@ const dialogFormVisible = ref(false);
 const data = reactive({
   searchForm: {
     searchText: "",
+    status: false,
     invoiceDate: [
       dayjs().startOf("month").format("YYYY-MM-DD"),
       dayjs().endOf("month").format("YYYY-MM-DD"),
@@ -355,6 +365,9 @@ const matchFileType = ref(["pdf"]);
 const uploadModal = ref(false);
 const formattedNumber = (row, column, cellValue) => {
   return parseFloat(cellValue).toFixed(2);
+};
+const formatDate = (row, column, cellValue) => {
+  return dayjs(cellValue).format("YYYY-MM-DD HH:mm:ss");
 };
 // 查询列表
 /** 搜索按钮操作 */

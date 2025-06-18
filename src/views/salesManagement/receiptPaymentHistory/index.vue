@@ -63,6 +63,10 @@ const tableColumn = ref([
     prop: "customerName",
   },
   {
+    label: "项目名称",
+    prop: "projectName",
+  },
+  {
     label: "回款金额（元）",
     prop: "receiptPaymentAmount",
     formatData: (params) => {

@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form class="search_form" :inline="true" label-width="80px">
+    <el-form :model="filters" :inline="true" label-width="80px">
       <el-form-item label="客户名称">
         <el-input v-model="filters.customerName" placeholder="请输入客户名称" />
       </el-form-item>
@@ -17,6 +17,7 @@
         :page="{
           current: pagination.currentPage,
           size: pagination.pageSize,
+          total: pagination.total,
         }"
         @pagination="onCurrentChange"
       ></PIMTable>

@@ -222,18 +222,19 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row :gutter="30">
+        <!-- <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="录入日期：" prop="createTime">
               <el-date-picker
                 style="width: 100%"
                 v-model="form.createTime"
                 type="date"
+                placeholder="请选择"
                 clearable
               />
             </el-form-item>
           </el-col>
-        </el-row>
+        </el-row> -->
         <el-row>
           <el-form-item label="产品信息：" prop="entryDate"> </el-form-item>
         </el-row>
@@ -256,6 +257,7 @@
           <el-table-column label="单位" prop="unit" width="70" />
           <el-table-column label="数量" prop="quantity" width="70" />
           <el-table-column label="税率(%)" prop="taxRate" width="80" />
+          <el-table-column label="录入日期" prop="createTime" width="120" />
           <el-table-column
             label="含税单价(元)"
             width="150"

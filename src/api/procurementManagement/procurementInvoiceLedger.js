@@ -1,60 +1,68 @@
 // 采购-来票台账接口
-import request from '@/utils/request'
+import request from "@/utils/request";
 
 // 查询列表
 export function invoiceList(query) {
-    return request({
-        url: '/purchase/registration/list',
-        method: 'get',
-        params: query
-    })
+  return request({
+    url: "/purchase/registration/list",
+    method: "get",
+    params: query,
+  });
 }
 // 查询详情
 export function getInvoiceById(query) {
-    return request({
-        url: '/purchase/registration/getRegistrationById',
-        method: 'get',
-        params: query
-    })
+  return request({
+    url: "/purchase/registration/getRegistrationById",
+    method: "get",
+    params: query,
+  });
 }
 // 新增、编辑
 export function addOrUpdateInvoice(query) {
-    return request({
-        url: '/purchase/invoice/addOrUpdateInvoice',
-        method: 'post',
-        data: query
-    })
+  return request({
+    url: "/purchase/invoice/addOrUpdateInvoice",
+    method: "post",
+    data: query,
+  });
 }
 // 删除
 export function delInvoice(query) {
-    return request({
-        url: '/purchase/invoice/delInvoice',
-        method: 'delete',
-        data: query
-    })
+  return request({
+    url: "/purchase/invoice/delInvoice",
+    method: "delete",
+    data: query,
+  });
 }
 // 删除附件
 export function delCommonFile(query) {
-    return request({
-        url: '/commonFile/delCommonFile',
-        method: 'delete',
-        data: query
-    })
+  return request({
+    url: "/commonFile/delCommonFile",
+    method: "delete",
+    data: query,
+  });
 }
 // 子表格查询
-export function productRecordList(query){
-    return request({
-        url: '/purchase/registration/productRecordList',
-        method: 'get',
-        params: query
-    })
+export function productRecordList(query) {
+  return request({
+    url: "/purchase/registration/productRecordList",
+    method: "get",
+    params: query,
+  });
 }
 
 // 查询列表
 export function invoiceListPage(query) {
-    return request({
-        url: '/purchase/registration/listPage',
-        method: 'get',
-        params: query
-    })
+  return request({
+    url: "/purchase/registration/listPage",
+    method: "get",
+    params: query,
+  });
+}
+
+export function productRecordPage(query) {
+  return request({
+    url: "/purchase/registration/productRecordPage",
+    method: "get",
+    params: query,
+  });
 }

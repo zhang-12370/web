@@ -9,7 +9,7 @@
           placeholder="请输入"
           @change="handleQuery"
           clearable
-          prefix-icon="Search"
+          :prefix-icon="Search"
         />
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px"
           >搜索</el-button
@@ -513,6 +513,7 @@ import {
   productList,
   getPurchaseById,
   getOptions,
+  createPurchaseNo,
 } from "@/api/procurementManagement/procurementLedger.js";
 const { proxy } = getCurrentInstance();
 const tableData = ref([]);
@@ -701,6 +702,11 @@ const openForm = (type, row) => {
   form.value = {};
   productData.value = [];
   fileList.value = [];
+  if (operationType.value == "add") {
+    createPurchaseNo().then((res) => {
+      form.value.purchaseContractNumber = res.data;
+    });
+  }
   userListNoPage().then((res) => {
     userList.value = res.data;
   });
