@@ -171,8 +171,8 @@ const {
   {},
   {
     createdAt: (aim) => ({
-      createdAtStart: aim[0],
-      createdAtEnd: aim[1],
+      createdAtStart: aim ? aim[0] : undefined,
+      createdAtEnd: aim ? aim[1] : undefined,
     }),
   }
 );
