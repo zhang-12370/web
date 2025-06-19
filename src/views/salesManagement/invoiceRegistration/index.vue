@@ -246,8 +246,6 @@
               />
             </el-form-item>
           </el-col>
-        </el-row>
-        <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="发票号码：" prop="invoiceNo">
               <el-input
@@ -347,6 +345,24 @@
               ></el-input>
             </template>
           </el-table-column>
+          <el-table-column label="登记人" prop="register">
+            <template #default="{ row }">
+              <el-input v-model="row.register" placeholder="请输入登记人" />
+            </template>
+          </el-table-column>
+          <el-table-column label="登记日期" prop="registerDate">
+            <template #default="{ row }">
+              <el-date-picker
+                style="width: 100%"
+                v-model="row.registerDate"
+                value-format="YYYY-MM-DD"
+                format="YYYY-MM-DD"
+                type="date"
+                placeholder="请选择"
+                clearable
+              />
+            </template>
+          </el-table-column>
         </el-table>
       </el-form>
       <template #footer>
@@ -372,8 +388,10 @@ import {
 } from "@/api/salesManagement/salesLedger.js";
 import { invoiceRegistrationSave } from "@/api/salesManagement/invoiceRegistration.js";
 import useFormData from "@/hooks/useFormData";
+import useUserStore from "@/store/modules/user";
 
 const { proxy } = getCurrentInstance();
+const userStore = useUserStore();
 const tableData = ref([]);
 const productData = ref([]);
 const selectedRows = ref([]);
@@ -392,7 +410,7 @@ const data = reactive({
     status: false,
     customerContractNo: undefined, // 客户合同号
     projectName: undefined, // 项目名称
-    createUer: undefined, // 录入人
+    createUer: undefined, // 登记人
     issueDate: undefined, // 开票日期
     createTime: undefined, // 录入日期：
   },
