@@ -3,11 +3,10 @@
     <div class="search_form">
       <el-form :inline="true" :model="searchForm" style="width: 100%">
         <el-row justify="space-between">
-          <el-col :span="20">
+          <el-col :span="24">
             <el-form-item label="回款登记">
               <el-input
                 v-model="searchForm.searchText"
-                style="width: 240px"
                 placeholder="输入客户名称/合同号搜索"
                 clearable
                 prefix-icon="Search"
@@ -21,21 +20,50 @@
                 @change="handleQuery"
               />
             </el-form-item>
+            <el-form-item label="客户名称">
+              <el-input
+                v-model="searchForm.customerName"
+                placeholder="请输入"
+                @change="handleQuery"
+                clearable
+                prefix-icon="Search"
+              />
+            </el-form-item>
+            <el-form-item label="客户合同号">
+              <el-input
+                v-model="searchForm.customerContractNo"
+                placeholder="请输入"
+                @change="handleQuery"
+                clearable
+                prefix-icon="Search"
+              />
+            </el-form-item>
+            <el-form-item label="项目名称">
+              <el-input
+                v-model="searchForm.projectName"
+                placeholder="请输入"
+                @change="handleQuery"
+                clearable
+                prefix-icon="Search"
+              />
+            </el-form-item>
             <el-form-item>
               <el-button type="primary" @click="handleQuery"> 搜索 </el-button>
-            </el-form-item>
-          </el-col>
-          <el-col :span="4">
-            <el-form-item style="float: right; margin-right: unset">
-              <el-button type="primary" @click="openForm('add')">
-                新增回款
-              </el-button>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
     </div>
     <div class="table_list">
+      <div class="actions">
+        <div></div>
+        <div>
+          <el-button type="primary" icon="Plus" @click="openForm('add')">
+            新增回款
+          </el-button>
+          <el-button icon="Download" @click="handleOut"> 导出 </el-button>
+        </div>
+      </div>
       <el-table
         :data="tableData"
         border
@@ -322,7 +350,7 @@
 
 <script setup>
 import pagination from "@/components/PIMTable/Pagination.vue";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import {
   receiptPaymentSaveOrUpdate,
   bindInvoiceNoRegPage,
@@ -351,7 +379,10 @@ const dialogFormVisible = ref(false);
 const data = reactive({
   searchForm: {
     searchText: "",
-    status: false,
+    status: true,
+    customerName: "",
+    customerContractNo: "",
+    projectName: "",
   },
   form: {
     salesContractNo: "",
@@ -543,7 +574,24 @@ const saveReceiptPayment = (row) => {
   });
 };
 
-getList();
+// 导出
+const handleOut = () => {
+  ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+    confirmButtonText: "确认",
+    cancelButtonText: "取消",
+    type: "warning",
+  })
+    .then(() => {
+      proxy.download("/receiptPayment/export", {}, "回款登记档案.xlsx");
+    })
+    .catch(() => {
+      proxy.$modal.msg("已取消");
+    });
+};
+
+onMounted(() => {
+  getList();
+});
 </script>
 
 <style scoped lang="scss">
@@ -552,5 +600,10 @@ getList();
 }
 ::v-deep(.el-checkbox__label) {
   font-weight: bold;
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
 }
 </style>

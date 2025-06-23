@@ -4,8 +4,25 @@
       <el-form-item label="客户名称">
         <el-input
           v-model="searchForm.searchText"
-          style="width: 240px"
           placeholder="输入客户名称搜索"
+          @change="handleQuery"
+          clearable
+          :prefix-icon="Search"
+        />
+      </el-form-item>
+      <el-form-item label="合同号">
+        <el-input
+          v-model="searchForm.customerContractNo"
+          placeholder="输入合同号"
+          @change="handleQuery"
+          clearable
+          :prefix-icon="Search"
+        />
+      </el-form-item>
+      <el-form-item label="项目名称">
+        <el-input
+          v-model="searchForm.projectName"
+          placeholder="输入项目名称"
           @change="handleQuery"
           clearable
           :prefix-icon="Search"
@@ -20,6 +37,7 @@
           start-placeholder="开始时间"
           end-placeholder="结束时间"
           clearable
+          style="width: 300px"
           @change="changeDateRange"
           @clear="clearRange"
         />
@@ -61,6 +79,14 @@ const tableColumn = ref([
   {
     label: "客户名称",
     prop: "customerName",
+  },
+  {
+    label: "项目名称",
+    prop: "projectName",
+  },
+  {
+    label: "合同号",
+    prop: "customerContractNo",
   },
   {
     label: "项目名称",
@@ -118,6 +144,8 @@ const { form: searchForm } = useFormData({
     .startOf("month")
     .format("YYYY-MM-DD 00:00:00"),
   receiptPaymentDateEnd: dayjs().endOf("month").format("YYYY-MM-DD 23:59:59"),
+  customerContractNo: undefined,
+  projectName: undefined,
 });
 const { receipt_payment_type } = proxy.useDict("receipt_payment_type");
 const isShowSummarySon = ref(true);

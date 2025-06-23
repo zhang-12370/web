@@ -613,10 +613,10 @@ const operationType = ref("");
 const dialogFormVisible = ref(false);
 const data = reactive({
   searchForm: {
-    customerName: "",
-    customerContractNo: "",
-    salesContractNo: "",
-    projectName: "",
+    customerName: "", // 客户名称
+    customerContractNo: "", // 客户合同编号
+    salesContractNo: "",  // 销售合同编号
+    projectName: "",  // 项目名称
   },
   form: {
     salesContractNo: "",
