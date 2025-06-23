@@ -35,7 +35,7 @@ const {
 
 const sendForm = async () => {
   loading.value = true;
-  const { code } = id
+  const { code } = id.value
     ? await editLedger({ id: id.value, ...formRef.value.form })
     : await addLedger(formRef.value.form);
   if (code == 200) {

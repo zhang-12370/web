@@ -56,14 +56,15 @@
 import { usePaginationApi } from "@/hooks/usePaginationApi";
 import { Search } from "@element-plus/icons-vue";
 import { getLedgerPage, delLedger } from "@/api/equipmentManagement/ledger";
-import { onMounted } from "vue";
+import { onMounted, getCurrentInstance } from "vue";
 import Modal from "./Modal.vue";
-import { ElMessageBox } from "element-plus";
+import { ElMessageBox, ElMessage } from "element-plus";
 
 defineOptions({
   name: "设备台账",
 });
 
+const { proxy } = getCurrentInstance();
 const modalRef = ref();
 const { filters, columns, dataList, pagination, getTableData, resetFilters } =
   usePaginationApi(
@@ -169,11 +170,7 @@ const handleOut = () => {
     type: "warning",
   })
     .then(() => {
-      proxy.download(
-        `/device/ledger/export?ids=${ids}`,
-        {},
-        "设备台账档案.xlsx"
-      );
+      proxy.download(`/device/ledger/export`, {}, "设备台账档案.xlsx");
     })
     .catch(() => {
       proxy.$modal.msg("已取消");
