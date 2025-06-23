@@ -77,7 +77,7 @@
               <el-table-column label="规格型号" prop="specificationModel" />
               <el-table-column label="单位" prop="unit" width="70" />
               <el-table-column label="数量" prop="quantity" width="70" />
-              <el-table-column label="税率" prop="taxRate" width="70" />
+              <el-table-column label="税率(%)" prop="taxRate" width="70" />
               <el-table-column
                 label="含税单价(元)"
                 prop="taxInclusiveUnitPrice"
@@ -275,7 +275,7 @@
           <el-table-column label="规格型号" prop="specificationModel" />
           <el-table-column label="单位" prop="unit" />
           <el-table-column label="数量" prop="quantity" width="70" />
-          <el-table-column label="税率" prop="taxRate" width="70" />
+          <el-table-column label="税率(%)" prop="taxRate" width="70" />
           <el-table-column
             label="含税单价(元)"
             prop="taxInclusiveUnitPrice"

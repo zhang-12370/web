@@ -4,22 +4,6 @@
       <el-form :inline="true" :model="searchForm" style="width: 100%">
         <el-row justify="space-between">
           <el-col :span="24">
-            <el-form-item label="回款登记">
-              <el-input
-                v-model="searchForm.searchText"
-                placeholder="输入客户名称/合同号搜索"
-                clearable
-                prefix-icon="Search"
-                @change="handleQuery"
-              />
-            </el-form-item>
-            <el-form-item>
-              <el-checkbox
-                v-model="searchForm.status"
-                label="不显示待回款为0"
-                @change="handleQuery"
-              />
-            </el-form-item>
             <el-form-item label="客户名称">
               <el-input
                 v-model="searchForm.customerName"
@@ -45,6 +29,13 @@
                 @change="handleQuery"
                 clearable
                 prefix-icon="Search"
+              />
+            </el-form-item>
+            <el-form-item>
+              <el-checkbox
+                v-model="searchForm.status"
+                label="不显示待回款为0"
+                @change="handleQuery"
               />
             </el-form-item>
             <el-form-item>
@@ -186,7 +177,7 @@
           show-overflow-tooltip
           :formatter="formattedNumber"
         />
-        <el-table-column label="税率" prop="taxRate" show-overflow-tooltip />
+        <el-table-column label="税率(%)" prop="taxRate" show-overflow-tooltip />
         <el-table-column
           label="回款金额(元)"
           prop="receiptPaymentAmountTotal"
@@ -582,7 +573,12 @@ const handleOut = () => {
     type: "warning",
   })
     .then(() => {
-      proxy.download("/receiptPayment/export", {}, "回款登记档案.xlsx");
+      const ids = selectedRows.value.map((item) => item.id);
+      proxy.download(
+        `/receiptPayment/export`,
+        { ids: `${ids}` },
+        "回款登记档案.xlsx"
+      );
     })
     .catch(() => {
       proxy.$modal.msg("已取消");

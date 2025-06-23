@@ -11,9 +11,13 @@
           clearable
           prefix-icon="Search"
         />
-        <el-button type="primary" @click="handleQuery" style="margin-left: 10px"
-          >搜索</el-button
+        <el-button
+          type="primary"
+          @click="handleQuery"
+          style="margin-left: 10px"
         >
+          搜索
+        </el-button>
       </div>
       <div>
         <el-button type="primary" @click="handleAdd">新增登记</el-button>
@@ -108,6 +112,18 @@
         <el-table-column
           label="合同金额(元)"
           prop="contractAmount"
+          show-overflow-tooltip
+          :formatter="formattedNumber"
+        />
+        <el-table-column
+          label="已开票金额(元)"
+          prop="receiptPaymentAmount"
+          show-overflow-tooltip
+          :formatter="formattedNumber"
+        />
+        <el-table-column
+          label="待开票金额(元)"
+          prop="unReceiptPaymentAmount"
           show-overflow-tooltip
           :formatter="formattedNumber"
         />
@@ -472,10 +488,14 @@ const expandChange = (row, expandedRows) => {
 };
 // 主表合计方法
 const summarizeMainTable = (param) => {
-  return proxy.summarizeTable(param, ["contractAmount"], {
-    ticketsNum: { noDecimal: true }, // 不保留小数
-    futureTickets: { noDecimal: true }, // 不保留小数
-  });
+  return proxy.summarizeTable(
+    param,
+    ["contractAmount", "receiptPaymentAmount", "unReceiptPaymentAmount"],
+    {
+      ticketsNum: { noDecimal: true }, // 不保留小数
+      futureTickets: { noDecimal: true }, // 不保留小数
+    }
+  );
 };
 // 子表合计方法
 const summarizeChildrenTable = (param) => {

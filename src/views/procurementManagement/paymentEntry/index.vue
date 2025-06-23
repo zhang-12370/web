@@ -184,7 +184,6 @@
           <el-col :span="12">
             <el-form-item label="付款日期：" prop="paymentDate">
               <el-date-picker
-                disabled
                 style="width: 100%"
                 v-model="form.paymentDate"
                 value-format="YYYY-MM-DD"

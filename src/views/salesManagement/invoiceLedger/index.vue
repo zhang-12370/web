@@ -77,7 +77,7 @@
           show-overflow-tooltip
           :formatter="formattedNumber"
         />
-        <el-table-column label="税率%" prop="taxRate" show-overflow-tooltip />
+        <el-table-column label="税率(%)" prop="taxRate" show-overflow-tooltip />
         <el-table-column
           label="录入人"
           prop="invoicePerson"
