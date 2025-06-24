@@ -390,6 +390,7 @@ const submitForm = () => {
         salesContractNoId: form.salesContractNoId,
         supplierName: form.supplierName,
         tempFileIds: form.tempFileIds,
+        type: 4,
       });
       modalLoading.value = false;
       if (code == 200) {
