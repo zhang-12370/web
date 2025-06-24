@@ -10,13 +10,13 @@ export function invoiceList(query) {
   });
 }
 // 查询详情
-export function getInvoiceById(query) {
-  return request({
-    url: "/purchase/registration/getRegistrationById",
-    method: "get",
-    params: query,
-  });
-}
+// export function getInvoiceById(query) {
+//   return request({
+//     url: "/purchase/registration/getRegistrationById",
+//     method: "get",
+//     params: query,
+//   });
+// }
 // 新增、编辑
 export function addOrUpdateInvoice(query) {
   return request({

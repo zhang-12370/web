@@ -25,6 +25,7 @@
         </div>
       </div>
       <PIMTable
+        rowKey="id"
         :column="columns"
         :tableData="dataList"
         :page="{

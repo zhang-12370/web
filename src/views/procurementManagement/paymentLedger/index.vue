@@ -79,6 +79,7 @@
       <el-col :span="10">
         <div class="table_list">
           <PIMTable
+            rowKey="id"
             :column="tableColumnSon"
             :tableData="originalTableDataSon"
             :isSelection="false"

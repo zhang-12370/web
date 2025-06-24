@@ -20,6 +20,7 @@
     </el-form>
     <div class="table_list">
       <PIMTable
+        rowKey="id"
         :column="columns"
         :tableData="dataList"
         :page="{

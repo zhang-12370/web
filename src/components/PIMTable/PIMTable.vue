@@ -5,18 +5,20 @@
     :border="border"
     :data="tableData"
     :header-cell-style="{ background: '#F0F1F5', color: '#333333' }"
-    height="calc(100vh - 18.5em)"
+    :height="height"
     :highlight-current-row="highlightCurrentRow"
     :row-class-name="rowClassName"
     :row-style="rowStyle"
     :row-key="rowKey"
     style="width: 100%"
     tooltip-effect="dark"
-    @row-click="rowClick"
-    @current-change="currentChange"
+    :expand-row-keys="expandRowKeys"
     :show-summary="isShowSummary"
     :summary-method="summaryMethod"
+    @row-click="rowClick"
+    @current-change="currentChange"
     @selection-change="handleSelectionChange"
+    @expand-change="expandChange"
     class="lims-table"
   >
     <el-table-column
@@ -224,7 +226,7 @@ const { proxy } = getCurrentInstance();
 const uploadHeader = proxy.uploadHeader;
 const javaApi = proxy.javaApi;
 
-const emit = defineEmits(["pagination"]);
+const emit = defineEmits(["pagination", "expand-change", "selection-change"]);
 
 // Filters
 const typeFn = (val, row) => {
@@ -241,9 +243,13 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
-  handleSelectionChange: {
-    type: Function,
-    default: () => {},
+  height: {
+    type: [Number, String],
+    default: "calc(100vh - 18.5em)",
+  },
+  expandRowKeys: {
+    type: Array,
+    default: () => [],
   },
   summaryMethod: {
     type: Function,
@@ -404,6 +410,14 @@ const onExceed = () => {
 
 const paginationSearch = ({ page, limit }) => {
   emit("pagination", { page: page, limit: limit });
+};
+
+const expandChange = (row, expandedRows) => {
+  emit("expand-change", row, expandedRows);
+};
+
+const handleSelectionChange = (newSelection) => {
+  emit("selection-change", newSelection);
 };
 </script>
 

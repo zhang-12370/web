@@ -8,11 +8,10 @@ export function useModal(options) {
   const openModal = (e) => {
     id.value = e;
     modalOptions.value = {
-      title: e ? "编辑设备台账" : "新增设备台账",
+      title: e ? `修改${options.title}` : `新增${options.title}`,
       content: "确定执行此操作吗？",
       confirmText: "确定",
       cancelText: "取消",
-      ...options,
     };
     visible.value = true;
   };
