@@ -230,6 +230,8 @@
                 type="date"
                 placeholder="请选择"
                 clearable
+                format="YYYY-MM-DD"
+                value-format="YYYY-MM-DD"
               />
             </el-form-item>
           </el-col>
@@ -420,6 +422,8 @@ const data = reactive({
     salesman: "",
     projectName: "",
     productData: [],
+    invoiceNo: "",
+    createUer: "",
   },
   rules: {
     salesLedgerId: [{ required: true, message: "请选择", trigger: "change" }],

@@ -94,6 +94,11 @@
           show-overflow-tooltip
         />
         <el-table-column
+          label="付款方式"
+          prop="paymentMethod"
+          show-overflow-tooltip
+        />
+        <el-table-column
           label="合同金额(元)"
           prop="contractAmount"
           show-overflow-tooltip
@@ -231,6 +236,17 @@
                 format="YYYY-MM-DD"
                 type="date"
                 placeholder="请选择"
+                clearable
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="付款方式">
+              <el-input
+                v-model="form.paymentMethod"
+                placeholder="请输入"
                 clearable
               />
             </el-form-item>
@@ -553,6 +569,7 @@ const data = reactive({
     productData: [],
     supplierName: "",
     supplierId: "",
+    paymentMethod: "",
   },
   rules: {
     purchaseContractNumber: [
@@ -673,7 +690,7 @@ const expandChange = (row, expandedRows) => {
       productList({ salesLedgerId: row.id, type: 2 }).then((res) => {
         const index = tableData.value.findIndex((item) => item.id === row.id);
         if (index > -1) {
-          tableData.value[index].children = res;
+          tableData.value[index].children = res.data;
         }
         expandedRowKeys.value.push(row.id);
       });
