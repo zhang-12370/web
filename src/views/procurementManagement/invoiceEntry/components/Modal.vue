@@ -235,7 +235,7 @@ const columns = [
     prop: "taxInclusiveUnitPrice",
     width: 150,
     formatData: (val) => {
-      return parseFloat(val).toFixed(2) ?? 0;
+      return val ? parseFloat(val).toFixed(2) : 0;
     },
   },
   {
@@ -385,7 +385,8 @@ const submitForm = () => {
         salesContractNo: form.salesContractNo,
         projectName: form.projectName,
         productData: form.productData,
-        issUerId: form.issUerId, // 录入人
+        issueDate: form.entryDate,
+        issUerId: form.issUerId, // 录入人id
         issUer: form.issUer, // 录入人
         salesContractNoId: form.salesContractNoId,
         supplierName: form.supplierName,

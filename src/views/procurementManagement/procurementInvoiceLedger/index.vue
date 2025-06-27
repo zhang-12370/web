@@ -136,7 +136,7 @@ const {
       prop: "taxInclusiveTotalPrice",
       align: "center",
       formatData: (cell) => {
-        return parseFloat(cell).toFixed(2);
+        return cell ? parseFloat(cell).toFixed(2) : 0;
       },
     },
     {
@@ -149,7 +149,7 @@ const {
       prop: "ticketsAmount",
       align: "center",
       formatData: (cell) => {
-        return parseFloat(cell).toFixed(2);
+        return cell ? parseFloat(cell).toFixed(2) : 0;
       },
     },
     {
@@ -157,7 +157,7 @@ const {
       prop: "unTicketsPrice",
       align: "center",
       formatData: (cell) => {
-        return parseFloat(cell).toFixed(2);
+        return cell ? parseFloat(cell).toFixed(2) : 0;
       },
     },
     {

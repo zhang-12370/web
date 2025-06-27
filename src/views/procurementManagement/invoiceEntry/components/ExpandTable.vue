@@ -55,28 +55,28 @@ const {
       label: "含税单价(元)",
       prop: "taxInclusiveUnitPrice",
       formatData: (val) => {
-        return parseFloat(val).toFixed(2) ?? 0;
+        return val ? parseFloat(val).toFixed(2) : "-";
       },
     },
     {
       label: "含税总价(元)",
       prop: "taxInclusiveTotalPrice",
       formatData: (val) => {
-        return parseFloat(val).toFixed(2) ?? 0;
+        return val ? parseFloat(val).toFixed(2) : "-";
       },
     },
     {
       label: "不含税总价(元)",
       prop: "taxExclusiveTotalPrice",
       formatData: (val) => {
-        return parseFloat(val).toFixed(2) ?? 0;
+        return val ? parseFloat(val).toFixed(2) : "-";
       },
     },
     {
       label: "本次来票金额(元)",
       prop: "ticketsAmount",
       formatData: (val) => {
-        return parseFloat(val).toFixed(2) ?? 0;
+        return val ? parseFloat(val).toFixed(2) : "-";
       },
     },
     {
@@ -87,7 +87,7 @@ const {
       label: "未来票金额(元)",
       prop: "futureTicketsAmount",
       formatData: (val) => {
-        return parseFloat(val).toFixed(2) ?? 0;
+        return val ? parseFloat(val).toFixed(2) : "-";
       },
     },
   ],

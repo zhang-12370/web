@@ -35,3 +35,10 @@ export const delLedger = (id) => {
     method: "delete",
   });
 };
+
+export const getDeviceLedger = () => {
+  return request({
+    url: "/device/ledger/getDeviceLedger",
+    method: "get",
+  });
+};

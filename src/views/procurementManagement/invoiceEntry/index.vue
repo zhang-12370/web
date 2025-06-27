@@ -114,21 +114,21 @@ const {
       label: "合同金额(元)",
       prop: "contractAmount",
       formatData: (val) => {
-        return parseFloat(val).toFixed(2) ?? 0;
+        return val ? parseFloat(val).toFixed(2) : 0;
       },
     },
     {
       label: "已开票金额(元)",
       prop: "receiptPaymentAmount",
       formatData: (val) => {
-        return parseFloat(val).toFixed(2) ?? 0;
+        return val ? parseFloat(val).toFixed(2) : 0;
       },
     },
     {
       label: "待开票金额(元)",
       prop: "unReceiptPaymentAmount",
       formatData: (val) => {
-        return parseFloat(val).toFixed(2) ?? 0;
+        return val ? parseFloat(val).toFixed(2) : 0;
       },
     },
     // {

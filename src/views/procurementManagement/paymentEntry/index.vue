@@ -254,21 +254,21 @@ const tableColumn = ref([
     label: "发票金额(元)",
     prop: "invoiceAmount",
     formatData: (params) => {
-      return parseFloat(params).toFixed(2);
+      return params ? parseFloat(params).toFixed(2) : 0;
     },
   },
   {
     label: "已付款金额(元)",
     prop: "paymentAmountTotal",
     formatData: (params) => {
-      return parseFloat(params).toFixed(2);
+      return params ? parseFloat(params).toFixed(2) : 0;
     },
   },
   {
     label: "待付款金额(元)",
     prop: "unPaymentAmountTotal",
     formatData: (params) => {
-      return parseFloat(params).toFixed(2);
+      return params ? parseFloat(params).toFixed(2) : 0;
     },
   },
 ]);

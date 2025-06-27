@@ -31,7 +31,7 @@ const {
   modalOptions,
   handleConfirm,
   closeModal,
-} = useModal();
+} = useModal({ title: "设备台账" });
 
 const sendForm = async () => {
   loading.value = true;
