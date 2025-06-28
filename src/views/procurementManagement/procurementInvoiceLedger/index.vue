@@ -47,13 +47,13 @@
         :tableLoading="loading"
         :tableData="dataList"
         :isSelection="true"
-        height="calc(100vh - 18.5em)"
+        height="calc(100vh - 15em)"
         :isShowSummary="true"
         :summaryMethod="summarizeMainTable"
         :page="{
           current: pagination.currentPage,
           size: pagination.pageSize,
-          total: pagination.total,
+          total: 0,
         }"
         @selection-change="handleSelectionChange"
         @pagination="onCurrentChange"

@@ -42,6 +42,7 @@
         :expand-row-keys="expandRowKeys"
         @expand-change="expandChange"
         @selection-change="handleSelectionChange"
+        @pagination="onCurrentChange"
       >
         <template #expand="{ row }">
           <ExpandTable ref="expandTableRef" />
@@ -87,6 +88,7 @@ const {
   pagination,
   getTableData,
   resetFilters,
+  onCurrentChange,
 } = usePaginationApi(
   gePurchaseListPage,
   {
@@ -99,6 +101,10 @@ const {
       slot: "expand",
     },
     {
+      label: "采购订单号",
+      prop: "purchaseContractNumber",
+    },
+    {
       label: "销售合同号",
       prop: "salesContractNo",
     },
@@ -109,6 +115,14 @@ const {
     {
       label: "项目名称",
       prop: "projectName",
+    },
+    {
+      label: "录入人",
+      prop: "recorderName",
+    },
+    {
+      label: "录入日期",
+      prop: "entryDate",
     },
     {
       label: "合同金额(元)",

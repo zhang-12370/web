@@ -218,7 +218,7 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="录入人">
+            <el-form-item label="录入人" prop="createUer">
               <el-input v-model="form.createUer" placeholder="请输入录入人" />
             </el-form-item>
           </el-col>
@@ -391,6 +391,7 @@ import {
 import { invoiceRegistrationSave } from "@/api/salesManagement/invoiceRegistration.js";
 import useFormData from "@/hooks/useFormData";
 import useUserStore from "@/store/modules/user";
+import dayjs from "dayjs";
 
 const { proxy } = getCurrentInstance();
 const userStore = useUserStore();
@@ -423,11 +424,14 @@ const data = reactive({
     projectName: "",
     productData: [],
     invoiceNo: "",
-    createUer: "",
-    issueDate: "",
+    createUer: userStore.nickName,
+    issueDate: dayjs().format("YYYY-MM-DD"),
   },
   rules: {
     salesLedgerId: [{ required: true, message: "请选择", trigger: "change" }],
+    createUer: [{ required: true, message: "请选择", trigger: "blur" }],
+    issueDate: [{ required: true, message: "请选择", trigger: "change" }],
+    createTime: [{ required: true, message: "请选择", trigger: "change" }],
   },
 });
 const { form, rules } = toRefs(data);
