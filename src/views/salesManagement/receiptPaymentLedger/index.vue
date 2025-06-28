@@ -207,17 +207,15 @@ const summarizeMainTable1 = (param) => {
     }
   );
   // 取最后一行数据;
-  // if (receiptRecord.value?.length > 0) {
-  //   const index = tableData.value.findIndex(
-  //     (item) => item.id == customerId.value
-  //   );
-  //   summarizeTable[summarizeTable.length - 1] =
-  //     tableData.value[index].unReceiptPaymentAmount.toFixed(2);
-  // } else {
-  //   summarizeTable[summarizeTable.length - 1] = 0.0;
-  // }
-  // const sb = tableData.findIndex((item) => item.id == customerId.value);
-  // console.log(sb);
+  if (receiptRecord.value?.length > 0) {
+    const index = tableData.value.findIndex(
+      (item) => item.id == customerId.value
+    );
+    summarizeTable[summarizeTable.length - 1] =
+      tableData.value[index].unReceiptPaymentAmount.toFixed(2);
+  } else {
+    summarizeTable[summarizeTable.length - 1] = 0.0;
+  }
   return summarizeTable;
 };
 

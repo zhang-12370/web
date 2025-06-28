@@ -208,20 +208,20 @@ const summarizeMainTable = (param) => {
 const summarizeMainTable1 = (param) => {
   let summarizeTable = proxy.summarizeTable(
     param,
-    ["invoiceAmount", "currentPaymentAmount", "payableAmount"],
+    ["invoiceAmount", "currentPaymentAmount"],
     {
       ticketsNum: { noDecimal: true }, // 不保留小数
       futureTickets: { noDecimal: true }, // 不保留小数
     }
   );
-  // if (originalTableDataSon.value.length > 0) {
-  //   summarizeTable[summarizeTable.length - 1] =
-  //     originalTableDataSon.value[
-  //       originalTableDataSon.value.length - 1
-  //     ].payableAmount.toFixed(2);
-  // } else {
-  //   summarizeTable[summarizeTable.length - 1] = 0.0;
-  // }
+  if (originalTableDataSon.value.length > 0) {
+    summarizeTable[summarizeTable.length - 1] =
+      originalTableDataSon.value[
+        originalTableDataSon.value.length - 1
+      ].payableAmount.toFixed(2);
+  } else {
+    summarizeTable[summarizeTable.length - 1] = 0.0;
+  }
   return summarizeTable;
 };
 /** 搜索按钮操作 */
