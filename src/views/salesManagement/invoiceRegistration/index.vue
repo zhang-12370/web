@@ -449,7 +449,7 @@ const formattedNumber = (row, column, cellValue) => {
 };
 
 const formattedInputNumber = (value) => {
-  return parseFloat(value).toFixed(2);
+  return value ? parseFloat(value).toFixed(2) : 0;
 };
 
 // 查询列表
