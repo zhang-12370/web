@@ -531,6 +531,8 @@ const openForm = () => {
   productData.value = [];
   getSalesLedgerWithProducts({ id: selectedRows.value[0].id }).then((res) => {
     form.value = { ...res };
+    form.value.createTime = dayjs().format("YYYY-MM-DD");
+    form.value.createUer = userStore.nickName;
     productData.value = form.value.productData.map((item) => {
       return item;
     });
