@@ -328,7 +328,7 @@
               ></el-input>
             </template>
           </el-table-column>
-          <el-table-column label="未开票数" prop="noInvoiceNum">
+          <el-table-column label="未开票数" prop="noInvoiceNum" width="100">
             <template #default="scope">
               <el-input
                 type="number"
@@ -356,12 +356,16 @@
             </template>
           </el-table-column>
           <el-table-column label="登记人" prop="register" width="100">
-            <template #default="{ row }">
-              <el-input v-model="row.register" placeholder="请输入登记人" />
-            </template>
+            <!-- <template #default="{ row }">
+              <el-input
+                v-model="row.register"
+                placeholder="请输入登记人"
+                disabled
+              />
+            </template> -->
           </el-table-column>
           <el-table-column label="登记日期" prop="registerDate" width="150">
-            <template #default="{ row }">
+            <!-- <template #default="{ row }">
               <el-date-picker
                 style="width: 100%"
                 v-model="row.registerDate"
@@ -372,7 +376,7 @@
                 clearable
                 disabled
               />
-            </template>
+            </template> -->
           </el-table-column>
         </el-table>
       </el-form>
