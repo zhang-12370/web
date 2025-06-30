@@ -155,6 +155,7 @@
           label="客户名称"
           prop="customerName"
           show-overflow-tooltip
+          width="240"
         />
         <el-table-column
           label="项目名称"

@@ -74,6 +74,14 @@ import dayjs from "dayjs";
 const { proxy } = getCurrentInstance();
 const tableColumn = ref([
   {
+    label: "销售合同号",
+    prop: "salesContractNo",
+  },
+  {
+    label: "客户合同号",
+    prop: "customerContractNo",
+  },
+  {
     label: "回款日期",
     prop: "receiptPaymentDate",
   },
@@ -84,10 +92,6 @@ const tableColumn = ref([
   {
     label: "项目名称",
     prop: "projectName",
-  },
-  {
-    label: "合同号",
-    prop: "customerContractNo",
   },
   {
     label: "项目名称",

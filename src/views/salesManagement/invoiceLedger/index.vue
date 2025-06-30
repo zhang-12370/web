@@ -26,6 +26,18 @@
             @clear="clearRange"
           />
         </el-form-item>
+        <el-form-item label="录入日期">
+          <el-date-picker
+            style="width: 100%"
+            v-model="searchForm.createTimeStart"
+            value-format="YYYY-MM-DD HH:mm:ss"
+            format="YYYY-MM-DD"
+            type="date"
+            placeholder="请选择"
+            clearable
+            @change="handleQuery"
+          />
+        </el-form-item>
         <el-form-item label="不显示有发票行">
           <el-checkbox v-model="searchForm.status" @change="handleQuery" />
         </el-form-item>
@@ -63,7 +75,9 @@
           label="客户名称"
           prop="customerName"
           show-overflow-tooltip
+          width="240"
         />
+        <el-table-column label="项目" prop="projectName" />
         <el-table-column label="产品大类" prop="productCategory" />
         <el-table-column label="规格型号" prop="specificationModel" />
         <el-table-column
@@ -337,6 +351,7 @@ const data = reactive({
     ],
     invoiceDateStart: dayjs().startOf("month").format("YYYY-MM-DD"),
     invoiceDateEnd: dayjs().endOf("month").format("YYYY-MM-DD"),
+    createTimeStart: "", // 录入日期
   },
   form: {
     salesLedgerId: "",
@@ -348,6 +363,7 @@ const data = reactive({
     invoiceDate: "",
     customerName: "",
     fileList: [],
+    createTime: "", // 录入日期
   },
   rules: {
     salesLedgerId: [{ required: true, message: "请选择", trigger: "change" }],
