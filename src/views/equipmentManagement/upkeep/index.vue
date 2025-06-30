@@ -80,6 +80,7 @@ import { onMounted } from "vue";
 import PlanModal from "./Modal/PlanModal.vue";
 import MaintenanceModal from "./Modal/MaintenanceModal.vue";
 import dayjs from "dayjs";
+import { ElMessageBox, ElMessage } from "element-plus";
 
 defineOptions({
   name: "设备保养",
@@ -138,6 +139,7 @@ const { filters, columns, dataList, pagination, getTableData, resetFilters } =
       label: "实际保养日期",
       align: "center",
       prop: "maintenanceActuallyTime",
+      formatData: (cell) => dayjs(cell).format("YYYY-MM-DD HH:mm:ss"),
     },
     {
       label: "保养结果",
