@@ -74,7 +74,9 @@ const setForm = (data) => {
   form.deviceLedgerId = data.deviceLedgerId;
   form.deviceName = data.deviceName;
   form.deviceModel = data.deviceModel;
-  form.maintenancePlanTime = data.maintenancePlanTime;
+  form.maintenancePlanTime = dayjs(data.maintenancePlanTime).format(
+    "YYYY-MM-DD HH:mm:ss"
+  );
 };
 
 const loadForm = () => {};
