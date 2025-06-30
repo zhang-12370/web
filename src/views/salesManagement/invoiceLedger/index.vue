@@ -65,11 +65,13 @@
           label="销售合同号"
           prop="salesContractNo"
           show-overflow-tooltip
+          width="180"
         />
         <el-table-column
           label="客户合同号"
           prop="customerContractNo"
           show-overflow-tooltip
+          width="180"
         />
         <el-table-column
           label="客户名称"
@@ -77,9 +79,14 @@
           show-overflow-tooltip
           width="240"
         />
-        <el-table-column label="项目" prop="projectName" />
+        <el-table-column label="项目" prop="projectName" width="150" />
         <el-table-column label="产品大类" prop="productCategory" />
-        <el-table-column label="规格型号" prop="specificationModel" />
+        <el-table-column
+          label="规格型号"
+          prop="specificationModel"
+          width="300"
+          show-overflow-tooltip
+        />
         <el-table-column
           label="发票号"
           prop="invoiceNo"
@@ -90,6 +97,7 @@
           prop="invoiceTotal"
           show-overflow-tooltip
           :formatter="formattedNumber"
+          width="120"
         />
         <el-table-column label="税率(%)" prop="taxRate" show-overflow-tooltip />
         <el-table-column
@@ -102,11 +110,13 @@
           prop="createTime"
           show-overflow-tooltip
           :formatter="formatDate"
+          width="180"
         />
         <el-table-column
           label="开票日期"
           prop="invoiceDate"
           show-overflow-tooltip
+          width="120"
         />
         <el-table-column
           label="发票"

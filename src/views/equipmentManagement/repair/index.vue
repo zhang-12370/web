@@ -15,14 +15,14 @@
           <el-button type="success" icon="Van" @click="addRepair">
             新增报修
           </el-button>
-          <el-button
+          <!-- <el-button
             type="danger"
             icon="Delete"
             :disabled="multipleList.length <= 0"
             @click="delRepairByIds(multipleList.map((item) => item.id))"
           >
             批量删除
-          </el-button>
+          </el-button> -->
         </div>
       </div>
       <PIMTable
@@ -39,7 +39,7 @@
       >
         <template #statusRef="{ row }">
           <el-tag v-if="row.status === 1" type="success">完结</el-tag>
-          <el-tag v-if="row.status === 0" type="error">待维修</el-tag>
+          <el-tag v-if="row.status === 0" type="danger">待维修</el-tag>
         </template>
         <template #operation="{ row }">
           <el-button
