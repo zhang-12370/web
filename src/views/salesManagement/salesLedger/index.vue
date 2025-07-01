@@ -727,8 +727,13 @@ const upload = reactive({
 });
 
 const changeDaterange = (value) => {
-  searchForm.entryDateStart = dayjs(value[0]).format("YYYY-MM-DD");
-  searchForm.entryDateEnd = dayjs(value[1]).format("YYYY-MM-DD");
+  if (value) {
+    searchForm.entryDateStart = dayjs(value[0]).format("YYYY-MM-DD");
+    searchForm.entryDateEnd = dayjs(value[1]).format("YYYY-MM-DD");
+  } else {
+    searchForm.entryDateStart = undefined;
+    searchForm.entryDateEnd = undefined;
+  }
   handleQuery();
 };
 
