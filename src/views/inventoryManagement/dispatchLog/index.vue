@@ -4,7 +4,7 @@
       <div>
         <span class="search_title">供应商名称：</span>
         <el-input
-          v-model="searchForm.customerName"
+          v-model="searchForm.supplierName"
           style="width: 240px"
           placeholder="请输入"
           @change="handleQuery"
@@ -38,67 +38,67 @@
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column
           label="出库日期"
-          prop="salesContractNo"
+          prop="inboundTime"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="供应商名称"
-          prop="customerName"
+          prop="supplierName"
           width="160"
           show-overflow-tooltip
         />
         <el-table-column
           label="产品大类"
-          prop="salesman"
+          prop="productCategory"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="规格型号"
-          prop="projectName"
+          prop="specificationModel"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="单位"
-          prop="contractAmount"
+          prop="unit"
           width="80"
           show-overflow-tooltip
         />
         <el-table-column
           label="出库数量"
-          prop="entryPersonName"
+          prop="inboundQuantity"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="含税单价"
-          prop="entryDate"
+          prop="taxInclusiveUnitPrice"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="含税总价"
-          prop="executionDate"
+          prop="taxInclusiveTotalPrice"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="税率"
-          prop="executionDate"
+          prop="taxRate"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="不含税总价"
-          prop="executionDate"
+          prop="taxExclusiveTotalPrice"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="出库人"
-          prop="executionDate"
+          prop="nickname"
           width="80"
           show-overflow-tooltip
         />
@@ -290,6 +290,10 @@ import {
   getSalesLedgerWithProducts,
   delLedger,
 } from "@/api/salesManagement/salesLedger.js";
+import {
+  getStockOutPage
+} from "@/api/inventoryManagement/stockOut.js";
+
 const userStore = useUserStore();
 const { proxy } = getCurrentInstance();
 const tableData = ref([]);
@@ -351,10 +355,10 @@ const paginationChange = (obj) => {
 };
 const getList = () => {
   tableLoading.value = true;
-  ledgerListPage({ ...searchForm.value, ...page })
+  getStockOutPage({ ...searchForm.value, ...page })
     .then((res) => {
       tableLoading.value = false;
-      tableData.value = res.records;
+      tableData.value = res.data.records;
       tableData.value.map((item) => {
         item.children = [];
       });

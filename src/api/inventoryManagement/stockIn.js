@@ -1,0 +1,48 @@
+import request from "@/utils/request";
+
+// 查询入库信息列表
+export const getStockInPage = (params) => {
+    return request({
+        url: "/stockin/listPage",
+        method: "get",
+        params,
+    });
+};
+
+// 修改库存信息
+export const updateStockIn = (data) => {
+    return request({
+        url: "/stockin/update",
+        method: "put",
+        data,
+    });
+};
+
+// 新增商品入库信息
+export function addSutockIn(data) {
+    return request({
+        url: '/stockin/add',
+        method: 'post',
+        data: data
+    })
+}
+
+// 删除入库信息
+export function delStockIn(ids) {
+    return request({
+        url: '/stockin/del',
+        method: 'delete',
+        data: ids
+    })
+}
+
+// 导出入库信息
+export function exportStockIn(query) {
+    return request({
+        url: '/stockin/export',
+        method: 'get',
+        params: query,
+        responseType: 'blob'
+    })
+}
+
