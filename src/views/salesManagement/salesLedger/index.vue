@@ -288,6 +288,7 @@
         </div>
       </template>
     </el-dialog>
+    <FileList ref="fileListRef" />
   </div>
 </template>
 
@@ -298,6 +299,7 @@ import { ref } from "vue";
 import { ElMessageBox } from "element-plus";
 import useUserStore from "@/store/modules/user";
 import { userListNoPage } from "@/api/system/user.js";
+import FileList from "./fileList.vue";
 import {
   ledgerListPage,
   productList,
@@ -809,8 +811,12 @@ const mathNum = () => {
  *
  * @param row 下载文件的相关信息对象
  */
+const fileListRef = ref(null)
 const downLoadFile = (row) => {
-  console.log('row', row)
+  getSalesLedgerWithProducts({ id: row.id, type: 1 }).then((res) => {
+    fileListRef.value.open(res.salesLedgerFiles)
+  });
+
 }
 getList();
 </script>
