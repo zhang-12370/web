@@ -43,10 +43,10 @@
             v-model="searchForm.entryDate"
             value-format="YYYY-MM-DD"
             format="YYYY-MM-DD"
-            type="date"
+            type="daterange"
             placeholder="请选择"
             clearable
-            @change="handleQuery"
+            @change="changeDaterange"
           />
         </el-form-item>
         <el-form-item>
@@ -648,7 +648,12 @@ const data = reactive({
     customerContractNo: "", // 客户合同编号
     salesContractNo: "", // 销售合同编号
     projectName: "", // 项目名称
-    entryDate: dayjs().format("YYYY-MM-DD"), // 录入日期
+    entryDate: [
+      dayjs().format("YYYY-MM-DD"),
+      dayjs().add(1, "day").format("YYYY-MM-DD"),
+    ], // 录入日期
+    entryDateStart: dayjs().format("YYYY-MM-DD"),
+    entryDateEnd: dayjs().add(1, "day").format("YYYY-MM-DD"),
   },
   form: {
     salesContractNo: "",
@@ -721,6 +726,12 @@ const upload = reactive({
   headers: { Authorization: "Bearer " + getToken() },
 });
 
+const changeDaterange = (value) => {
+  searchForm.entryDateStart = dayjs(value[0]).format("YYYY-MM-DD");
+  searchForm.entryDateEnd = dayjs(value[1]).format("YYYY-MM-DD");
+  handleQuery();
+};
+
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {
@@ -734,7 +745,8 @@ const paginationChange = (obj) => {
 };
 const getList = () => {
   tableLoading.value = true;
-  ledgerListPage({ ...searchForm, ...page })
+  const { entryDate, ...rest } = searchForm;
+  ledgerListPage({ ...rest, ...page })
     .then((res) => {
       tableLoading.value = false;
       tableData.value = res.records;
