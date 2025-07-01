@@ -3,40 +3,17 @@
     <div class="search_form">
       <el-form :inline="true" :model="searchForm">
         <el-form-item label="客户名称/合同号">
-          <el-input
-            v-model="searchForm.searchText"
-            style="width: 240px"
-            placeholder="输入客户名称/合同号搜索"
-            @change="handleQuery"
-            clearable
-            :prefix-icon="Search"
-          />
+          <el-input v-model="searchForm.searchText" style="width: 240px" placeholder="输入客户名称/合同号搜索"
+            @change="handleQuery" clearable :prefix-icon="Search" />
         </el-form-item>
         <el-form-item label="开票日期">
-          <el-date-picker
-            style="width: 240px"
-            v-model="searchForm.invoiceDate"
-            value-format="YYYY-MM-DD"
-            format="YYYY-MM-DD"
-            type="daterange"
-            start-placeholder="开始时间"
-            end-placeholder="结束时间"
-            clearable
-            @change="changeDateRange"
-            @clear="clearRange"
-          />
+          <el-date-picker style="width: 240px" v-model="searchForm.invoiceDate" value-format="YYYY-MM-DD"
+            format="YYYY-MM-DD" type="daterange" start-placeholder="开始时间" end-placeholder="结束时间" clearable
+            @change="changeDateRange" @clear="clearRange" />
         </el-form-item>
         <el-form-item label="录入日期">
-          <el-date-picker
-            style="width: 100%"
-            v-model="searchForm.createTimeStart"
-            value-format="YYYY-MM-DD HH:mm:ss"
-            format="YYYY-MM-DD"
-            type="date"
-            placeholder="请选择"
-            clearable
-            @change="handleQuery"
-          />
+          <el-date-picker style="width: 100%" v-model="searchForm.createTimeStart" value-format="YYYY-MM-DD HH:mm:ss"
+            format="YYYY-MM-DD" type="date" placeholder="请选择" clearable @change="handleQuery" />
         </el-form-item>
         <el-form-item label="不显示有发票行">
           <el-checkbox v-model="searchForm.status" @change="handleQuery" />
@@ -49,143 +26,46 @@
       </el-form>
     </div>
     <div class="table_list">
-      <el-table
-        :data="tableData"
-        border
-        v-loading="tableLoading"
-        @selection-change="handleSelectionChange"
-        :row-key="(row) => row.id"
-        show-summary
-        :summary-method="summarizeMainTable"
-        height="calc(100vh - 18.5em)"
-      >
+      <el-table :data="tableData" border v-loading="tableLoading" @selection-change="handleSelectionChange"
+        :row-key="(row) => row.id" show-summary :summary-method="summarizeMainTable" height="calc(100vh - 18.5em)">
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column align="center" label="序号" type="index" width="60" />
-        <el-table-column
-          label="销售合同号"
-          prop="salesContractNo"
-          show-overflow-tooltip
-          width="180"
-        />
-        <el-table-column
-          label="客户合同号"
-          prop="customerContractNo"
-          show-overflow-tooltip
-          width="180"
-        />
-        <el-table-column
-          label="客户名称"
-          prop="customerName"
-          show-overflow-tooltip
-          width="240"
-        />
+        <el-table-column label="销售合同号" prop="salesContractNo" show-overflow-tooltip width="180" />
+        <el-table-column label="客户合同号" prop="customerContractNo" show-overflow-tooltip width="180" />
+        <el-table-column label="客户名称" prop="customerName" show-overflow-tooltip width="240" />
         <el-table-column label="项目" prop="projectName" width="150" />
         <el-table-column label="产品大类" prop="productCategory" />
-        <el-table-column
-          label="规格型号"
-          prop="specificationModel"
-          width="300"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          label="发票号"
-          prop="invoiceNo"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          label="发票金额(元)"
-          prop="invoiceTotal"
-          show-overflow-tooltip
-          :formatter="formattedNumber"
-          width="120"
-        />
+        <el-table-column label="规格型号" prop="specificationModel" width="300" show-overflow-tooltip />
+        <el-table-column label="发票号" prop="invoiceNo" show-overflow-tooltip />
+        <el-table-column label="发票金额(元)" prop="invoiceTotal" show-overflow-tooltip :formatter="formattedNumber"
+          width="120" />
         <el-table-column label="税率(%)" prop="taxRate" show-overflow-tooltip />
-        <el-table-column
-          label="录入人"
-          prop="invoicePerson"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          label="录入日期"
-          prop="createTime"
-          show-overflow-tooltip
-          :formatter="formatDate"
-          width="180"
-        />
-        <el-table-column
-          label="开票日期"
-          prop="invoiceDate"
-          show-overflow-tooltip
-          width="120"
-        />
-        <el-table-column
-          label="发票"
-          prop="invoiceFileName"
-          width="120"
-          align="center"
-          show-overflow-tooltip
-        >
+        <el-table-column label="录入人" prop="invoicePerson" show-overflow-tooltip />
+        <el-table-column label="录入日期" prop="createTime" show-overflow-tooltip :formatter="formatDate" width="180" />
+        <el-table-column label="开票日期" prop="invoiceDate" show-overflow-tooltip width="120" />
+        <el-table-column label="发票" prop="invoiceFileName" width="120" align="center" show-overflow-tooltip>
           <template #default="scope">
-            <el-button
-              v-if="scope.row.invoiceFileName"
-              text
-              bg
-              type="primary"
-              @click="handleFile(scope.row.commonFiles)"
-            >
+            <el-button v-if="scope.row.invoiceFileName" text bg type="primary"
+              @click="handleFile(scope.row.commonFiles)">
               查看附件
             </el-button>
-            <el-button
-              v-else
-              link
-              type="primary"
-              @click="handleDownload(scope.row)"
-            >
+            <el-button v-else link type="primary" @click="handleDownload(scope.row)">
               上传
             </el-button>
           </template>
         </el-table-column>
         <el-table-column fixed="right" label="操作" width="150" align="center">
           <template #default="scope">
-            <el-button
-              link
-              type="primary"
-              size="small"
-              @click="openForm(scope.row)"
-              >编辑</el-button
-            >
-            <el-button
-              link
-              type="primary"
-              size="small"
-              @click="delInvoiceLedger(scope.row)"
-              >删除</el-button
-            >
+            <el-button link type="primary" size="small" @click="openForm(scope.row)">编辑</el-button>
+            <el-button link type="primary" size="small" @click="delInvoiceLedger(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
-      <pagination
-        v-show="total > 0"
-        :total="total"
-        layout="total, sizes, prev, pager, next, jumper"
-        :page="page.current"
-        :limit="page.size"
-        @pagination="paginationChange"
-      />
+      <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
+        :page="page.current" :limit="page.size" @pagination="paginationChange" />
     </div>
-    <el-dialog
-      v-model="dialogFormVisible"
-      title="开票台账页面"
-      width="70%"
-      @close="closeDia"
-    >
-      <el-form
-        :model="form"
-        label-width="140px"
-        label-position="top"
-        :rules="rules"
-        ref="formRef"
-      >
+    <el-dialog v-model="dialogFormVisible" title="开票台账页面" width="70%" @close="closeDia">
+      <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="销售合同号：" prop="salesContractNo">
@@ -194,79 +74,41 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="客户名称：" prop="customerName">
-              <el-input
-                v-model="form.customerName"
-                placeholder="自动填充"
-                clearable
-                disabled
-              />
+              <el-input v-model="form.customerName" placeholder="自动填充" clearable disabled />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="发票号：" prop="invoiceNo">
-              <el-input
-                v-model="form.invoiceNo"
-                placeholder="请输入"
-                clearable
-              />
+              <el-input v-model="form.invoiceNo" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="发票金额(元)：" prop="invoiceTotal">
-              <el-input
-                type="number"
-                :step="0.01"
-                v-model="form.invoiceTotal"
-                placeholder="请输入"
-                clearable
-              />
+              <el-input type="number" :step="0.01" v-model="form.invoiceTotal" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="开票人：" prop="invoicePerson">
-              <el-input
-                v-model="form.invoicePerson"
-                placeholder="请输入"
-                clearable
-                disabled
-              />
+              <el-input v-model="form.invoicePerson" placeholder="请输入" clearable disabled />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="开票日期：" prop="invoiceDate">
-              <el-date-picker
-                style="width: 100%"
-                v-model="form.invoiceDate"
-                value-format="YYYY-MM-DD"
-                format="YYYY-MM-DD"
-                type="date"
-                placeholder="请选择"
-                clearable
-              />
+              <el-date-picker style="width: 100%" v-model="form.invoiceDate" value-format="YYYY-MM-DD"
+                format="YYYY-MM-DD" type="date" placeholder="请选择" clearable />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="附件材料：" prop="remark">
-              <el-upload
-                v-model:file-list="fileList"
-                :action="upload.url"
-                multiple
-                ref="fileUpload"
-                auto-upload
-                :headers="upload.headers"
-                accept=".pdf"
-                :limit="1"
-                :before-upload="handleBeforeUpload"
-                :on-error="handleUploadError"
-                :on-success="handleUploadSuccess"
-                :on-remove="handleRemove"
-              >
+              <el-upload v-model:file-list="fileList" :action="upload.url" multiple ref="fileUpload" auto-upload
+                :headers="upload.headers" accept=".pdf" :limit="10" :before-upload="handleBeforeUpload"
+                :on-error="handleUploadError" :on-success="handleUploadSuccess" :on-remove="handleRemove">
                 <el-button type="primary">上传</el-button>
                 <template #tip>
                   <!--                  文件格式支持 doc，docx，xls，xlsx，ppt，pptx，pdf，txt，xml，jpg，jpeg，png，gif，bmp，rar，zip，7z-->
@@ -288,22 +130,10 @@
       <el-row :gutter="30">
         <el-col :span="24">
           <el-form-item label="附件材料：" prop="remark">
-            <el-upload
-              v-model:file-list="fileList"
-              :action="upload.url"
-              multiple
-              ref="fileUpload"
-              auto-upload
-              :headers="upload.headers"
-              accept=".pdf"
-              :limit="1"
-              style="width: 100%"
-              :on-exceed="handleExceed"
-              :before-upload="handleBeforeUpload"
-              :on-error="handleUploadError"
-              :on-success="handleUploadSuccess"
-              :on-remove="handleRemove"
-            >
+            <el-upload v-model:file-list="fileList" :action="upload.url" multiple ref="fileUpload" auto-upload
+              :headers="upload.headers" accept=".pdf" :limit="10" style="width: 100%" :on-exceed="handleExceed"
+              :before-upload="handleBeforeUpload" :on-error="handleUploadError" :on-success="handleUploadSuccess"
+              :on-remove="handleRemove">
               <el-button type="primary">上传</el-button>
               <template #tip>
                 <div class="el-upload__tip">文件格式仅支持 pdf</div>

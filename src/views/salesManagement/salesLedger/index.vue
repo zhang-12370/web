@@ -3,51 +3,24 @@
     <div class="search_form">
       <el-form :model="searchForm" :inline="true">
         <el-form-item label="客户名称：">
-          <el-input
-            v-model="searchForm.customerContractNo"
-            placeholder="请输入"
-            clearable
-            prefix-icon="Search"
-            @change="handleQuery"
-          />
+          <el-input v-model="searchForm.customerContractNo" placeholder="请输入" clearable prefix-icon="Search"
+            @change="handleQuery" />
         </el-form-item>
         <el-form-item label="客户合同号：">
-          <el-input
-            v-model="searchForm.customerContractNo"
-            placeholder="请输入"
-            clearable
-            prefix-icon="Search"
-            @change="handleQuery"
-          />
+          <el-input v-model="searchForm.customerContractNo" placeholder="请输入" clearable prefix-icon="Search"
+            @change="handleQuery" />
         </el-form-item>
         <el-form-item label="销售合同号：">
-          <el-input
-            v-model="searchForm.salesContractNo"
-            placeholder="请输入"
-            clearable
-            prefix-icon="Search"
-            @change="handleQuery"
-          />
+          <el-input v-model="searchForm.salesContractNo" placeholder="请输入" clearable prefix-icon="Search"
+            @change="handleQuery" />
         </el-form-item>
         <el-form-item label="项目名称：">
-          <el-input
-            v-model="searchForm.projectName"
-            placeholder="请输入"
-            clearable
-            prefix-icon="Search"
-            @change="handleQuery"
-          />
+          <el-input v-model="searchForm.projectName" placeholder="请输入" clearable prefix-icon="Search"
+            @change="handleQuery" />
         </el-form-item>
         <el-form-item label="录入日期：">
-          <el-date-picker
-            v-model="searchForm.entryDate"
-            value-format="YYYY-MM-DD"
-            format="YYYY-MM-DD"
-            type="daterange"
-            placeholder="请选择"
-            clearable
-            @change="changeDaterange"
-          />
+          <el-date-picker v-model="searchForm.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD" type="daterange"
+            placeholder="请选择" clearable @change="changeDaterange" />
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleQuery"> 搜索 </el-button>
@@ -65,177 +38,61 @@
           <el-button type="danger" plain @click="handleDelete">删除</el-button>
         </div>
       </div>
-      <el-table
-        :data="tableData"
-        border
-        v-loading="tableLoading"
-        @selection-change="handleSelectionChange"
-        :expand-row-keys="expandedRowKeys"
-        :row-key="(row) => row.id"
-        show-summary
-        style="width: 100%"
-        :summary-method="summarizeMainTable"
-        @expand-change="expandChange"
-        height="calc(100vh - 18.5em)"
-      >
+      <el-table :data="tableData" border v-loading="tableLoading" @selection-change="handleSelectionChange"
+        :expand-row-keys="expandedRowKeys" :row-key="(row) => row.id" show-summary style="width: 100%"
+        :summary-method="summarizeMainTable" @expand-change="expandChange" height="calc(100vh - 18.5em)">
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column type="expand">
           <template #default="props">
-            <el-table
-              :data="props.row.children"
-              border
-              show-summary
-              :summary-method="summarizeChildrenTable"
-            >
-              <el-table-column
-                align="center"
-                label="序号"
-                type="index"
-                width="60"
-              />
+            <el-table :data="props.row.children" border show-summary :summary-method="summarizeChildrenTable">
+              <el-table-column align="center" label="序号" type="index" width="60" />
               <el-table-column label="产品大类" prop="productCategory" />
               <el-table-column label="规格型号" prop="specificationModel" />
               <el-table-column label="单位" prop="unit" />
               <el-table-column label="数量" prop="quantity" />
               <el-table-column label="税率(%)" prop="taxRate" />
-              <el-table-column
-                label="含税单价(元)"
-                prop="taxInclusiveUnitPrice"
-                :formatter="formattedNumber"
-              />
-              <el-table-column
-                label="含税总价(元)"
-                prop="taxInclusiveTotalPrice"
-                :formatter="formattedNumber"
-              />
-              <el-table-column
-                label="不含税总价(元)"
-                prop="taxExclusiveTotalPrice"
-                :formatter="formattedNumber"
-              />
+              <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
+              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" />
+              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
             </el-table>
           </template>
         </el-table-column>
         <el-table-column align="center" label="序号" type="index" width="60" />
-        <el-table-column
-          label="销售合同号"
-          prop="salesContractNo"
-          width="180"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          label="客户合同号"
-          prop="customerContractNo"
-          width="180"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          label="客户名称"
-          prop="customerName"
-          width="300"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          label="业务员"
-          prop="salesman"
-          width="100"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          label="项目名称"
-          prop="projectName"
-          width="180"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          label="付款方式"
-          prop="paymentMethod"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          label="合同金额(元)"
-          prop="contractAmount"
-          width="180"
-          show-overflow-tooltip
-          :formatter="formattedNumber"
-        />
-        <el-table-column
-          label="录入人"
-          prop="entryPersonName"
-          width="100"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          label="录入日期"
-          prop="entryDate"
-          width="120"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          label="签订日期"
-          prop="executionDate"
-          width="120"
-          show-overflow-tooltip
-        />
-        <el-table-column
-          fixed="right"
-          label="操作"
-          min-width="60"
-          align="center"
-        >
+        <el-table-column label="销售合同号" prop="salesContractNo" width="180" show-overflow-tooltip />
+        <el-table-column label="客户合同号" prop="customerContractNo" width="180" show-overflow-tooltip />
+        <el-table-column label="客户名称" prop="customerName" width="300" show-overflow-tooltip />
+        <el-table-column label="业务员" prop="salesman" width="100" show-overflow-tooltip />
+        <el-table-column label="项目名称" prop="projectName" width="180" show-overflow-tooltip />
+        <el-table-column label="付款方式" prop="paymentMethod" show-overflow-tooltip />
+        <el-table-column label="合同金额(元)" prop="contractAmount" width="180" show-overflow-tooltip
+          :formatter="formattedNumber" />
+        <el-table-column label="录入人" prop="entryPersonName" width="100" show-overflow-tooltip />
+        <el-table-column label="录入日期" prop="entryDate" width="120" show-overflow-tooltip />
+        <el-table-column label="签订日期" prop="executionDate" width="120" show-overflow-tooltip />
+        <el-table-column fixed="right" label="操作" min-width="100" align="center">
           <template #default="scope">
-            <el-button
-              link
-              type="primary"
-              size="small"
-              @click="openForm('edit', scope.row)"
-              >编辑</el-button
-            >
+            <el-button link type="primary" size="small" @click="openForm('edit', scope.row)">编辑</el-button>
+            <el-button link type="primary" size="small" @click="downLoadFile(scope.row)">附件</el-button>
           </template>
         </el-table-column>
       </el-table>
-      <pagination
-        v-show="total > 0"
-        :total="total"
-        layout="total, sizes, prev, pager, next, jumper"
-        :page="page.current"
-        :limit="page.size"
-        @pagination="paginationChange"
-      />
+      <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
+        :page="page.current" :limit="page.size" @pagination="paginationChange" />
     </div>
-    <el-dialog
-      v-model="dialogFormVisible"
-      :title="operationType === 'add' ? '新增销售台账页面' : '编辑销售台账页面'"
-      width="70%"
-      @close="closeDia"
-    >
-      <el-form
-        :model="form"
-        label-width="140px"
-        label-position="top"
-        :rules="rules"
-        ref="formRef"
-      >
+    <el-dialog v-model="dialogFormVisible" :title="operationType === 'add' ? '新增销售台账页面' : '编辑销售台账页面'" width="70%"
+      @close="closeDia">
+      <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="销售合同号：" prop="salesContractNo">
-              <el-input
-                v-model="form.salesContractNo"
-                placeholder="自动生成"
-                clearable
-                disabled
-              />
+              <el-input v-model="form.salesContractNo" placeholder="自动生成" clearable disabled />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="业务员：" prop="salesman">
               <el-select v-model="form.salesman" placeholder="请选择" clearable>
-                <el-option
-                  v-for="item in userList"
-                  :key="item.nickName"
-                  :label="item.nickName"
-                  :value="item.nickName"
-                />
+                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
+                  :value="item.nickName" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -243,26 +100,13 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="客户合同号：" prop="customerContractNo">
-              <el-input
-                v-model="form.customerContractNo"
-                placeholder="请输入"
-                clearable
-              />
+              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="客户名称：" prop="customerId">
-              <el-select
-                v-model="form.customerId"
-                placeholder="请选择"
-                clearable
-              >
-                <el-option
-                  v-for="item in customerOption"
-                  :key="item.id"
-                  :label="item.customerName"
-                  :value="item.id"
-                >
+              <el-select v-model="form.customerId" placeholder="请选择" clearable>
+                <el-option v-for="item in customerOption" :key="item.id" :label="item.customerName" :value="item.id">
                   {{
                     item.customerName + "——" + item.taxpayerIdentificationNumber
                   }}
@@ -274,28 +118,13 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="项目名称：" prop="projectName">
-              <el-input
-                v-model="form.projectName"
-                placeholder="请输入"
-                clearable
-              />
+              <el-input v-model="form.projectName" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="录入人：" prop="entryPerson">
-              <el-select
-                v-model="form.entryPerson"
-                placeholder="请选择"
-                clearable
-                @change="changs"
-                disabled
-              >
-                <el-option
-                  v-for="item in userList"
-                  :key="item.userId"
-                  :label="item.nickName"
-                  :value="item.userId"
-                />
+              <el-select v-model="form.entryPerson" placeholder="请选择" clearable @change="changs" disabled>
+                <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -303,132 +132,61 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="录入日期：" prop="entryDate">
-              <el-date-picker
-                style="width: 100%"
-                v-model="form.entryDate"
-                value-format="YYYY-MM-DD"
-                format="YYYY-MM-DD"
-                type="date"
-                placeholder="请选择"
-                clearable
-                disabled
-              />
+              <el-date-picker style="width: 100%" v-model="form.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD"
+                type="date" placeholder="请选择" clearable disabled />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="签订日期：" prop="executionDate">
-              <el-date-picker
-                style="width: 100%"
-                v-model="form.executionDate"
-                value-format="YYYY-MM-DD"
-                format="YYYY-MM-DD"
-                type="date"
-                placeholder="请选择"
-                clearable
-              />
+              <el-date-picker style="width: 100%" v-model="form.executionDate" value-format="YYYY-MM-DD"
+                format="YYYY-MM-DD" type="date" placeholder="请选择" clearable />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="付款方式">
-              <el-input
-                v-model="form.paymentMethod"
-                placeholder="请输入"
-                clearable
-              />
+              <el-input v-model="form.paymentMethod" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-form-item label="产品信息：" prop="entryDate">
-            <el-button type="primary" @click="openProductForm('add')"
-              >添加</el-button
-            >
-            <el-button plain type="danger" @click="deleteProduct"
-              >删除</el-button
-            >
+            <el-button type="primary" @click="openProductForm('add')">添加</el-button>
+            <el-button plain type="danger" @click="deleteProduct">删除</el-button>
           </el-form-item>
         </el-row>
-        <el-table
-          :data="productData"
-          border
-          @selection-change="productSelected"
-          show-summary
-          :summary-method="summarizeMainTable"
-        >
+        <el-table :data="productData" border @selection-change="productSelected" show-summary
+          :summary-method="summarizeMainTable">
           <el-table-column align="center" type="selection" width="55" />
-          <el-table-column
-            align="center"
-            label="序号"
-            type="index"
-            width="60"
-          />
+          <el-table-column align="center" label="序号" type="index" width="60" />
           <el-table-column label="产品大类" prop="productCategory" />
           <el-table-column label="规格型号" prop="specificationModel" />
           <el-table-column label="单位" prop="unit" />
           <el-table-column label="数量" prop="quantity" />
           <el-table-column label="税率(%)" prop="taxRate" />
-          <el-table-column
-            label="含税单价(元)"
-            prop="taxInclusiveUnitPrice"
-            :formatter="formattedNumber"
-          />
-          <el-table-column
-            label="含税总价(元)"
-            prop="taxInclusiveTotalPrice"
-            :formatter="formattedNumber"
-          />
-          <el-table-column
-            label="不含税总价(元)"
-            prop="taxExclusiveTotalPrice"
-            :formatter="formattedNumber"
-          />
-          <el-table-column
-            fixed="right"
-            label="操作"
-            min-width="60"
-            align="center"
-          >
+          <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
+          <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" />
+          <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
+          <el-table-column fixed="right" label="操作" min-width="60" align="center">
             <template #default="scope">
-              <el-button
-                link
-                type="primary"
-                size="small"
-                @click="openProductForm('edit', scope.row)"
-                >编辑</el-button
-              >
+              <el-button link type="primary" size="small" @click="openProductForm('edit', scope.row)">编辑</el-button>
             </template>
           </el-table-column>
         </el-table>
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="备注·：" prop="remark">
-              <el-input
-                v-model="form.remark"
-                placeholder="请输入"
-                clearable
-                type="textarea"
-                :rows="2"
-              />
+              <el-input v-model="form.remark" placeholder="请输入" clearable type="textarea" :rows="2" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="附件材料：" prop="remark">
-              <el-upload
-                v-model:file-list="fileList"
-                :action="upload.url"
-                multiple
-                ref="fileUpload"
-                auto-upload
-                :headers="upload.headers"
-                :before-upload="handleBeforeUpload"
-                :on-error="handleUploadError"
-                :on-success="handleUploadSuccess"
-                :on-remove="handleRemove"
-              >
+              <el-upload v-model:file-list="fileList" :action="upload.url" multiple ref="fileUpload" auto-upload
+                :headers="upload.headers" :before-upload="handleBeforeUpload" :on-error="handleUploadError"
+                :on-success="handleUploadSuccess" :on-remove="handleRemove">
                 <el-button type="primary">上传</el-button>
                 <template #tip>
                   <div class="el-upload__tip">
@@ -448,53 +206,25 @@
         </div>
       </template>
     </el-dialog>
-    <el-dialog
-      v-model="productFormVisible"
-      :title="productOperationType === 'add' ? '新增产品' : '编辑产品'"
-      width="40%"
-      @close="closeProductDia"
-    >
-      <el-form
-        :model="productForm"
-        label-width="140px"
-        label-position="top"
-        :rules="productRules"
-        ref="productFormRef"
-      >
+    <el-dialog v-model="productFormVisible" :title="productOperationType === 'add' ? '新增产品' : '编辑产品'" width="40%"
+      @close="closeProductDia">
+      <el-form :model="productForm" label-width="140px" label-position="top" :rules="productRules" ref="productFormRef">
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="产品大类：" prop="productCategory">
               <!-- <el-select v-model="productForm.productCategory" placeholder="请选择" clearable>
                 <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.nickName"/>
               </el-select> -->
-              <el-tree-select
-                v-model="productForm.productCategory"
-                placeholder="请选择"
-                clearable
-                check-strictly
-                @change="getModels"
-                :data="productOptions"
-                :render-after-expand="false"
-                style="width: 100%"
-              />
+              <el-tree-select v-model="productForm.productCategory" placeholder="请选择" clearable check-strictly
+                @change="getModels" :data="productOptions" :render-after-expand="false" style="width: 100%" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="规格型号：" prop="productModelId">
-              <el-select
-                v-model="productForm.productModelId"
-                placeholder="请选择"
-                clearable
-                @change="getProductModel"
-              >
-                <el-option
-                  v-for="item in modelOptions"
-                  :key="item.id"
-                  :label="item.model"
-                  :value="item.id"
-                />
+              <el-select v-model="productForm.productModelId" placeholder="请选择" clearable @change="getProductModel">
+                <el-option v-for="item in modelOptions" :key="item.id" :label="item.model" :value="item.id" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -502,46 +232,25 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="单位：" prop="unit">
-              <el-input
-                v-model="productForm.unit"
-                placeholder="请输入"
-                clearable
-              />
+              <el-input v-model="productForm.unit" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="数量：" prop="quantity">
-              <el-input
-                type="number"
-                :step="0.1"
-                :min="0"
-                v-model="productForm.quantity"
-                placeholder="请输入"
-                clearable
-                @change="mathNum"
-              />
+              <el-input type="number" :step="0.1" :min="0" v-model="productForm.quantity" placeholder="请输入" clearable
+                @change="mathNum" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="含税单价(元)：" prop="taxInclusiveUnitPrice">
-              <el-input
-                v-model="productForm.taxInclusiveUnitPrice"
-                placeholder="请输入"
-                clearable
-                @change="mathNum"
-              />
+              <el-input v-model="productForm.taxInclusiveUnitPrice" placeholder="请输入" clearable @change="mathNum" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="税率(%)：" prop="taxRate">
-              <el-select
-                v-model="productForm.taxRate"
-                placeholder="请选择"
-                clearable
-                @change="mathNum"
-              >
+              <el-select v-model="productForm.taxRate" placeholder="请选择" clearable @change="mathNum">
                 <el-option label="1" value="1" />
                 <el-option label="6" value="6" />
                 <el-option label="13" value="13" />
@@ -552,36 +261,19 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="含税总价(元)：" prop="taxInclusiveTotalPrice">
-              <el-input
-                v-model="productForm.taxInclusiveTotalPrice"
-                placeholder="请输入"
-                clearable
-                disabled
-              />
+              <el-input v-model="productForm.taxInclusiveTotalPrice" placeholder="请输入" clearable disabled />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item
-              label="不含税总价(元)："
-              prop="taxExclusiveTotalPrice"
-            >
-              <el-input
-                v-model="productForm.taxExclusiveTotalPrice"
-                placeholder="请输入"
-                clearable
-                disabled
-              />
+            <el-form-item label="不含税总价(元)：" prop="taxExclusiveTotalPrice">
+              <el-input v-model="productForm.taxExclusiveTotalPrice" placeholder="请输入" clearable disabled />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="发票类型：" prop="invoiceType">
-              <el-select
-                v-model="productForm.invoiceType"
-                placeholder="请选择"
-                clearable
-              >
+              <el-select v-model="productForm.invoiceType" placeholder="请选择" clearable>
                 <el-option label="增普票" value="增普票" />
                 <el-option label="增专票" value="增专票" />
               </el-select>
@@ -1112,6 +804,14 @@ const mathNum = () => {
       );
   }
 };
+/**
+ * 下载文件
+ *
+ * @param row 下载文件的相关信息对象
+ */
+const downLoadFile = (row) => {
+  console.log('row', row)
+}
 getList();
 </script>
 
@@ -1119,9 +819,11 @@ getList();
 .ml-10 {
   margin-left: 10px;
 }
+
 .table_list {
   margin-top: unset;
 }
+
 .actions {
   display: flex;
   justify-content: space-between;
