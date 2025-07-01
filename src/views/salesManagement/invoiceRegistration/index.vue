@@ -154,7 +154,11 @@
           show-overflow-tooltip
           :formatter="formattedNumber"
         />
-        <el-table-column label="未开票金额(元)" show-overflow-tooltip>
+        <el-table-column
+          label="未开票金额(元)"
+          prop="noInvoiceAmountTotal"
+          show-overflow-tooltip
+        >
           <template #default="{ row, column }">
             <el-text type="danger">
               {{ formattedNumber(row, column, row.noInvoiceAmountTotal) }}
@@ -516,8 +520,8 @@ const expandChange = (row, expandedRows) => {
 const summarizeMainTable = (param) => {
   return proxy.summarizeTable(param, [
     "contractAmount",
-    "noInvoiceAmountTotal",
     "invoiceTotal",
+    "noInvoiceAmountTotal",
   ]);
 };
 // 子表合计方法

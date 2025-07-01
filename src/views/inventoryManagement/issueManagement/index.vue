@@ -40,7 +40,7 @@
       <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
         :page="page.current" :limit="page.size" @pagination="paginationChange" />
     </div>
-    <el-dialog v-model="dialogFormVisible" :title="'新增出库'" width="70%" @close="closeDia">
+    <el-dialog v-model="dialogFormVisible" :title="'新增出库'" width="40%" @close="closeDia">
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-form-item label="出库数量：" prop="salesContractNo">
           <el-input v-model="form.salesContractNo" placeholder="请输入" clearable />
@@ -100,7 +100,6 @@ const total = ref(0)
 const fileList = ref([])
 
 // 用户信息表单弹框数据
-const operationType = ref('')
 const dialogFormVisible = ref(false)
 const data = reactive({
   searchForm: {
@@ -184,32 +183,31 @@ const summarizeMainTable = (param) => {
 
 // 打开弹框
 const openForm = async (row) => {
-  operationType.value = type
-  form.value = {}
-  productData.value = []
-  let userLists = await userListNoPage()
-  userList.value = userLists.data
-  customerList().then(res => {
-    customerOption.value = res
-  })
-  console.log('userStore.id', userStore.id)
-  form.value.entryPerson = userStore.id
-  if (type === 'edit') {
-    currentId.value = row.id;
-    getSalesLedgerWithProducts({ id: row.id, type: 1 }).then(res => {
-      form.value = { ...res }
-      form.value.entryPerson = Number(res.entryPerson)
-      productData.value = form.value.productData
-      fileList.value = form.value.salesLedgerFiles
-    })
-  }
+  // form.value = {}
+  // productData.value = []
+  // let userLists = await userListNoPage()
+  // userList.value = userLists.data
+  // customerList().then(res => {
+  //   customerOption.value = res
+  // })
+  // console.log('userStore.id', userStore.id)
+  // form.value.entryPerson = userStore.id
+  // if (type === 'edit') {
+  //   currentId.value = row.id;
+  //   getSalesLedgerWithProducts({ id: row.id, type: 1 }).then(res => {
+  //     form.value = { ...res }
+  //     form.value.entryPerson = Number(res.entryPerson)
+  //     productData.value = form.value.productData
+  //     fileList.value = form.value.salesLedgerFiles
+  //   })
+  // }
   // let userAll = await userStore.getInfo()
   // userList.value.forEach(element => {
   //   if(userAll.user.nickName === element.nickName && userAll.user.userName === element.userName) {
   //     form.value.entryPerson = userAll.user.userId // 设置默认业务员为当前用户
   //   }
   // });
-  form.value.entryDate = getCurrentDate() // 设置默认录入日期为当前日期
+  // form.value.entryDate = getCurrentDate() // 设置默认录入日期为当前日期
   dialogFormVisible.value = true
 }
 

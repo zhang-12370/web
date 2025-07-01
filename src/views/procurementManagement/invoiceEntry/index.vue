@@ -42,7 +42,7 @@
         :expand-row-keys="expandRowKeys"
         @expand-change="expandChange"
         @selection-change="handleSelectionChange"
-        @pagination="onCurrentChange"
+        @pagination="changePage"
       >
         <template #expand="{ row }">
           <ExpandTable ref="expandTableRef" />
@@ -180,6 +180,11 @@ const handleDelete = () => {};
 const expandChange = async (row, expandedRows) => {
   await nextTick();
   expandTableRef.value.getList(row.id);
+};
+
+const changePage = ({ page }) => {
+  pagination.currentPage = page;
+  onCurrentChange(page);
 };
 
 onMounted(() => {

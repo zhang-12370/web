@@ -56,7 +56,7 @@
           total: 0,
         }"
         @selection-change="handleSelectionChange"
-        @pagination="onCurrentChange"
+        @pagination="changePage"
       >
         <template #commonFilesRef="{ row }">
           <el-button
@@ -236,6 +236,11 @@ const handleFiles = (fileList) => {
   fileList.forEach((e) => {
     proxy.$download.name(e.url);
   });
+};
+
+const changePage = ({ page }) => {
+  pagination.currentPage = page;
+  onCurrentChange(page);
 };
 
 onMounted(() => {
