@@ -60,7 +60,7 @@ const tableColumn = ref([
       if (params == 0) {
         return "离职";
       } else if (params == 1) {
-        return "在职";
+        return "入职";
       } else {
         return null;
       }
