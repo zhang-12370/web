@@ -122,6 +122,7 @@ const tableColumn = ref([
   {
     label: "紧急联系人",
     prop: "emergencyContact",
+    width: 120
   },
   {
     label: "联系电话",
@@ -134,10 +135,12 @@ const tableColumn = ref([
   {
     label: "合同开始日期",
     prop: "contractStartTime",
+    width: 120
   },
   {
     label: "合同结束日期",
     prop: "contractEndTime",
+    width: 120
   },
   {
     dataType: "action",

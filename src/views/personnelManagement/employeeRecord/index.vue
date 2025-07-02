@@ -1,0 +1,223 @@
+<template>
+  <div class="app-container">
+    <div class="search_form">
+      <div>
+        <span class="search_title">姓名：</span>
+        <el-input
+            v-model="searchForm.staffName"
+            style="width: 240px"
+            placeholder="请输入姓名搜索"
+            @change="handleQuery"
+            clearable
+            :prefix-icon="Search"
+        />
+        <el-button type="primary" @click="handleQuery" style="margin-left: 10px"
+        >搜索</el-button
+        >
+      </div>
+      <div>
+<!--        <el-button type="primary" @click="openForm('add')">新增入职</el-button>-->
+        <el-button @click="handleOut">导出</el-button>
+<!--        <el-button type="danger" plain @click="handleDelete">删除</el-button>-->
+      </div>
+    </div>
+    <div class="table_list">
+      <PIMTable
+          rowKey="id"
+          :column="tableColumn"
+          :tableData="tableData"
+          :page="page"
+          :isSelection="true"
+          @selection-change="handleSelectionChange"
+          :tableLoading="tableLoading"
+          @pagination="pagination"
+          :total="total"
+      ></PIMTable>
+    </div>
+    <form-dia ref="formDia" @close="handleQuery"></form-dia>
+  </div>
+</template>
+
+<script setup>
+import { Search } from "@element-plus/icons-vue";
+import {onMounted, ref} from "vue";
+import FormDia from "@/views/personnelManagement/employeeRecord/components/formDia.vue";
+import {ElMessageBox} from "element-plus";
+import {staffOnJobListPage} from "@/api/personnelManagement/employeeRecord.js";
+
+const data = reactive({
+  searchForm: {
+    staffName: "",
+  },
+});
+const { searchForm } = toRefs(data);
+const tableColumn = ref([
+  {
+    label: "状态",
+    prop: "staffState",
+    dataType: "tag",
+    formatData: (params) => {
+      if (params == 0) {
+        return "离职";
+      } else if (params == 1) {
+        return "在职";
+      } else {
+        return null;
+      }
+    },
+    formatType: (params) => {
+      if (params == 0) {
+        return "danger";
+      } else if (params == 1) {
+        return "primary";
+      } else {
+        return null;
+      }
+    },
+  },
+  {
+    label: "员工编号",
+    prop: "staffNo",
+  },
+  {
+    label: "姓名",
+    prop: "staffName",
+  },
+  {
+    label: "性别",
+    prop: "sex",
+  },
+  {
+    label: "籍贯",
+    prop: "nativePlace",
+  },
+  {
+    label: "岗位",
+    prop: "postJob",
+  },
+  {
+    label: "家庭住址",
+    prop: "adress",
+  },
+  {
+    label: "第一学历",
+    prop: "firstStudy",
+  },
+  {
+    label: "专业",
+    prop: "profession",
+  },
+  {
+    label: "身份证号",
+    prop: "identityCard",
+  },
+  {
+    label: "年龄",
+    prop: "age",
+  },
+  {
+    label: "联系电话",
+    prop: "phone",
+  },
+  {
+    label: "紧急联系人",
+    prop: "emergencyContact",
+    width: 120
+  },
+  {
+    label: "联系电话",
+    prop: "emergencyContactPhone",
+  },
+  {
+    label: "合同年限",
+    prop: "contractTerm",
+  },
+  // {
+  //   label: "合同开始日期",
+  //   prop: "contractStartTime",
+  //   width: 120
+  // },
+  {
+    label: "合同结束日期",
+    prop: "contractExpireTime",
+    width: 120
+  },
+  {
+    dataType: "action",
+    label: "操作",
+    align: "center",
+    fixed: 'right',
+    operation: [
+      {
+        name: "详情",
+        type: "text",
+        clickFun: (row) => {
+          openForm("edit", row);
+        },
+      },
+    ],
+  },
+]);
+const tableData = ref([]);
+const selectedRows = ref([]);
+const tableLoading = ref(false);
+const page = reactive({
+  current: 1,
+  size: 100,
+});
+const total = ref(0);
+const formDia = ref()
+const { proxy } = getCurrentInstance()
+
+// 查询列表
+/** 搜索按钮操作 */
+const handleQuery = () => {
+  page.current = 1;
+  getList();
+};
+const pagination = (obj) => {
+  page.current = obj.page;
+  page.size = obj.limit;
+  getList();
+};
+const getList = () => {
+  tableLoading.value = true;
+  staffOnJobListPage({...page, ...searchForm.value, staffState: 1}).then(res => {
+    tableLoading.value = false;
+    tableData.value = res.data.records
+    total.value = res.data.total;
+  }).catch(err => {
+    tableLoading.value = false;
+  })
+};
+// 表格选择数据
+const handleSelectionChange = (selection) => {
+  selectedRows.value = selection;
+};
+
+// 打开弹框
+const openForm = (type, row) => {
+  nextTick(() => {
+    formDia.value?.openDialog(type, row)
+  })
+};
+// 导出
+const handleOut = () => {
+  ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+    confirmButtonText: "确认",
+    cancelButtonText: "取消",
+    type: "warning",
+  })
+      .then(() => {
+        proxy.download("/staff/staffOnJob/export", {staffState: 1}, "在职员工台账.xlsx");
+      })
+      .catch(() => {
+        proxy.$modal.msg("已取消");
+      });
+};
+onMounted(() => {
+  getList();
+});
+</script>
+
+<style scoped></style>
