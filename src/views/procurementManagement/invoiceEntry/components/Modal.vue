@@ -1,12 +1,6 @@
 <template>
   <el-dialog :title="modalOptions.title" v-model="visible" width="70%">
-    <el-form
-      ref="formRef"
-      :model="form"
-      :rules="rules"
-      label-width="120px"
-      label-position="top"
-    >
+    <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" label-position="top">
       <el-row :gutter="30">
         <el-col :span="12">
           <el-form-item label="采购合同号：" prop="purchaseLedgerNo">
@@ -15,131 +9,61 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="销售合同号：" prop="salesContractNo">
-            <el-input
-              v-model="form.salesContractNo"
-              placeholder="自动填充"
-              clearable
-              disabled
-            />
+            <el-input v-model="form.salesContractNo" placeholder="自动填充" clearable disabled />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="供应商名称：" prop="supplierName">
-            <el-input
-              v-model="form.supplierName"
-              placeholder="自动填充"
-              clearable
-              disabled
-            />
+            <el-input v-model="form.supplierName" placeholder="自动填充" clearable disabled />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="项目名称：" prop="projectName">
-            <el-input
-              v-model="form.projectName"
-              placeholder="自动填充"
-              clearable
-              disabled
-            />
+            <el-input v-model="form.projectName" placeholder="自动填充" clearable disabled />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="发票号：" prop="invoiceNumber">
-            <el-input
-              v-model="form.invoiceNumber"
-              placeholder="请输入"
-              clearable
-            />
+            <el-input v-model="form.invoiceNumber" placeholder="请输入" clearable />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="发票金额(元)：" prop="invoiceAmount">
-            <el-input
-              type="number"
-              :step="0.01"
-              :min="0"
-              v-model="form.invoiceAmount"
-              placeholder="自动填充"
-              clearable
-              :disabled="true"
-            />
+            <el-input type="number" :step="0.01" :min="0" v-model="form.invoiceAmount" placeholder="自动填充" clearable />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="录入人：" prop="issUer">
-            <el-input
-              v-model="form.issUer"
-              placeholder="请输入"
-              clearable
-              disabled
-            />
+            <el-input v-model="form.issUer" placeholder="请输入" clearable disabled />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="开票日期：" prop="entryDate">
-            <el-date-picker
-              style="width: 100%"
-              v-model="form.entryDate"
-              type="date"
-              clearable
-            />
+            <el-date-picker style="width: 100%" v-model="form.entryDate" type="date" clearable />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="上传附件">
-            <FileUpload
-              :showTip="false"
-              accept="*"
-              :autoUpload="true"
-              :action="action"
-              :headers="{
-                Authorization: 'Bearer ' + getToken(),
-              }"
-              :limit="10"
-              @success="uploadSuccess"
-              @remove="removeFile"
-            />
+            <FileUpload :showTip="false" accept="*" :autoUpload="true" :action="action" :headers="{
+              Authorization: 'Bearer ' + getToken(),
+            }" :limit="10" @success="uploadSuccess" @remove="removeFile" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="录入日期：" prop="enterDate">
-            <el-date-picker
-              style="width: 100%"
-              v-model="form.enterDate"
-              type="date"
-              clearable
-            />
+            <el-date-picker style="width: 100%" v-model="form.enterDate" type="date" clearable />
           </el-form-item>
         </el-col>
       </el-row>
       <el-form-item label="产品信息："> </el-form-item>
-      <PIMTable
-        rowKey="id"
-        :column="columns"
-        :tableData="form.productData"
-        height="auto"
-      >
+      <PIMTable rowKey="id" :column="columns" :tableData="form.productData" height="auto">
         <template #ticketsNumRef="{ row }">
-          <el-input-number
-            v-model="row.ticketsNum"
-            placeholder="请选择"
-            :min="0"
-            :step="0.1"
-            clearable
-            style="width: 100%"
-            @change="invoiceNumBlur(row)"
-          />
+          <el-input-number v-model="row.ticketsNum" placeholder="请选择" :min="0" :step="0.1" clearable style="width: 100%"
+            @change="invoiceNumBlur(row)" />
         </template>
         <template #ticketsAmountRef="{ row }">
-          <el-input-number
-            v-model="row.ticketsAmount"
-            placeholder="请选择"
-            :min="0"
-            :step="0.1"
-            clearable
-            style="width: 100%"
-            @change="invoiceAmountBlur(row)"
-          />
+          <el-input-number v-model="row.ticketsAmount" placeholder="请选择" :min="0" :step="0.1" clearable
+            style="width: 100%" @change="invoiceAmountBlur(row)" />
         </template>
       </PIMTable>
     </el-form>
@@ -412,6 +336,8 @@ const submitForm = () => {
       if (code == 200) {
         closeModal();
       }
+    } else {
+      modalLoading.value = false;
     }
   });
 };
