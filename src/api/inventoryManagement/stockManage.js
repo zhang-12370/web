@@ -9,6 +9,14 @@ export const getStockManagePage = (params) => {
     });
 };
 
+export const getStockManageOutPage = (params) => {
+    return request({
+        url: "/stockmanagement/stockoutpage",
+        method: "get",
+        params,
+    });
+};
+
 // 修改库存信息
 export const updateStockManage = (data) => {
     return request({
@@ -45,3 +53,13 @@ export const stockOut = (data) => {
         data: data
     })
 }
+
+//根据id获取库存信息
+export function getStockManageById(id) {
+    return request({
+        url: '/stockmanagement/' + id,
+        method: 'get'
+    })
+}
+
+//

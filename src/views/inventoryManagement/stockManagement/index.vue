@@ -22,15 +22,15 @@
         <el-table-column label="库存日期" prop="boundTime" width="100" show-overflow-tooltip />
         <el-table-column label="入库日期" prop="inboundTime" width="100" show-overflow-tooltip />
         <el-table-column label="供应商名称" prop="supplierName" width="160" show-overflow-tooltip />
-        <el-table-column label="产品大类" prop="productCategory" width="100" show-overflow-tooltip />
-        <el-table-column label="规格型号" prop="specificationModel" width="100" show-overflow-tooltip />
+        <el-table-column label="产品大类" prop="productName" width="100" show-overflow-tooltip />
+        <el-table-column label="规格型号" prop="model" width="100" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" width="80" show-overflow-tooltip />
         <el-table-column label="出库数量" prop="stockQuantity" width="100" show-overflow-tooltip />
         <el-table-column label="含税单价" prop="taxInclusiveUnitPrice" width="100" show-overflow-tooltip />
         <el-table-column label="含税总价" prop="taxInclusiveTotalPrice" width="100" show-overflow-tooltip />
         <el-table-column label="税率(%)" prop="taxRate" width="100" show-overflow-tooltip />
         <el-table-column label="不含税总价" prop="taxExclusiveTotalPrice" width="100" show-overflow-tooltip />
-        <el-table-column label="入库人" prop="nickname" width="80" show-overflow-tooltip />
+        <el-table-column label="入库人" prop="nickName" width="80" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm('edit', scope.row);">编辑</el-button>
@@ -46,22 +46,26 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="供应商名称：" prop="supplierName">
-              <el-input v-model="form.salesContractNo" placeholder="请输入" clearable />
+              <el-input v-model="form.supplierName" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="产品大类：" prop="productCategory">
-              <el-select v-model="form.productCategory" placeholder="请选择" clearable>
-                <el-option v-for="item in userList" :key="item.productCategory" :label="item.productCategory"
-                  :value="item.productCategory" />
+            <el-form-item label="产品大类：" prop="productId">
+              <el-select v-model="form.productId" placeholder="请选择" clearable filterable @change="handleProductChange">
+                <el-option v-for="item in productList" :key="item.id" :label="item.productName"
+                           :value="item.id" />
               </el-select>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="规格型号：" prop="specificationModel">
-              <el-input v-model="form.specificationModel" placeholder="请输入" clearable />
+            <el-form-item label="规格型号：" prop="productManageId">
+              <el-select v-model="form.productModelId" placeholder="请先选择产品大类" clearable filterable :disabled="!form.productId"
+                         @change="handleModelChange">
+                <el-option v-for="item in productModelList" :key="item.id" :label="item.model"
+                           :value="item.id" />
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -79,7 +83,7 @@
           </el-col>
 
           <el-col :span="12">
-            <el-form-item label="出库时间：" prop="projectName">
+            <el-form-item label="入库时间：" prop="projectName">
               <el-date-picker style="width: 100%" v-model="form.inboundTime" value-format="YYYY-MM-DD" format="YYYY-MM-DD"
                 type="date" placeholder="请选择" clearable />
             </el-form-item>
@@ -88,7 +92,7 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="出库数量：" prop="customerContractNo">
+            <el-form-item label="库存数量：" prop="customerContractNo">
               <el-input v-model="form.stockQuantity" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
@@ -123,7 +127,7 @@
 
           <el-col :span="12">
             <el-form-item label="出库人：" prop="entryPerson">
-              <el-select v-model="form.inboundPerson" placeholder="请选择" clearable>
+              <el-select v-model="form.nickName" placeholder="请选择" clearable>
                 <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId" />
               </el-select>
             </el-form-item>
@@ -175,22 +179,24 @@ const data = reactive({
     supplierName: '',
   },
   form: {
-    productCategory: '',
-    specificationModel: '',
+    supplierId: null,
+    supplierName: '',
+    productId: null,
+    productName: '',
+    userId: userStore.userId,
+    nickName: '',
+    productModelId: null,
+    model: '',
     unit: '',
+    productrecordId: null,
     taxInclusiveUnitPrice: '',
     taxInclusiveTotalPrice: '',
-    taxExclusiveTotalPrice: '',
     taxRate: '',
-    stockQuantity: '',
-    supplierName:'',
-    customerId: '',
-    boundTime: '',
+    taxExclusiveTotalPrice: '',
     inboundTime: '',
-    inboundPerson: '',
-    userId: '',
-    supplierId: '',
-    productId: '',
+    inboundBatch: '',
+    stockQuantity: '',
+    boundTime: '',
   },
   rules: {
     supplierName: [{ required: true, message: '请输入供应商名称', trigger: 'blur' }],
@@ -203,7 +209,7 @@ const data = reactive({
     taxRate: [{ required: true, message: '请输入税率', trigger: 'blur' }],
     taxExclusiveTotalPrice: [{ required: true, message: '请输入不含税总价', trigger: 'blur' }],
     boundTime: [{ required: true, message: '请选择库存时间', trigger: 'change' }],
-    inboundTime: [{ required: true, message: '请选择出库时间', trigger: 'change' }],
+    inboundTime: [{ required: true, message: '请选择入库时间', trigger: 'change' }],
     inboundPerson: [{ required: true, message: '请选择出库人', trigger: 'change' }]
   }
 })
@@ -235,20 +241,6 @@ const getList = () => {
   })
 }
 
-// const findNodeById = (nodes, productId) => {
-//   for (let i = 0; i < nodes.length; i++) {
-//     if (nodes[i].value === productId) {
-//       return nodes[i].label; // 找到节点，返回该节点
-//     }
-//     if (nodes[i].children && nodes[i].children.length > 0) {
-//       const foundNode = findNodeById(nodes[i].children, productId);
-//       if (foundNode) {
-//         return foundNode.label; // 在子节点中找到，返回该节点
-//       }
-//     }
-//   }
-//   return null; // 没有找到节点，返回null
-// };
 // 表格选择数据
 const handleSelectionChange = (selection) => {
 
@@ -284,12 +276,6 @@ const openForm = async (type, row) => {
       fileList.value = form.value.salesLedgerFiles
     })
   }
-  // let userAll = await userStore.getInfo()
-  // userList.value.forEach(element => {
-  //   if(userAll.user.nickName === element.nickName && userAll.user.userName === element.userName) {
-  //     form.value.entryPerson = userAll.user.userId // 设置默认业务员为当前用户
-  //   }
-  // });
   form.value.entryDate = getCurrentDate() // 设置默认录入日期为当前日期
   dialogFormVisible.value = true
 }

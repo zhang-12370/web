@@ -25,12 +25,12 @@
         <el-table-column label="产品大类" prop="productName" width="100" show-overflow-tooltip />
         <el-table-column label="规格型号" prop="model" width="160" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" width="70" show-overflow-tooltip />
-        <el-table-column label="入库数量" prop="inboundQuantity" width="90" show-overflow-tooltip />
+        <el-table-column label="入库数量" prop="stockQuantity" width="90" show-overflow-tooltip />
         <el-table-column label="含税单价" prop="taxInclusiveUnitPrice" width="100" show-overflow-tooltip />
         <el-table-column label="含税总价" prop="taxInclusiveTotalPrice" width="100" show-overflow-tooltip />
         <el-table-column label="税率(%)" prop="taxRate" width="80" show-overflow-tooltip />
         <el-table-column label="不含税总价" prop="taxExclusiveTotalPrice" width="100" show-overflow-tooltip />
-        <el-table-column label="入库人" prop="nickname" width="80" show-overflow-tooltip />
+        <el-table-column label="入库人" prop="nickName" width="80" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm(scope.row);">出库</el-button>
@@ -72,15 +72,10 @@ import { ElMessageBox } from "element-plus";
 import useUserStore from '@/store/modules/user'
 import { userListNoPage } from "@/api/system/user.js";
 import {
-  ledgerListPage,
-  customerList,
-  addOrUpdateSalesLedger,
-  getSalesLedgerWithProducts, delLedger
-} from "@/api/salesManagement/salesLedger.js";
-import {
   getStockManagePage,
     delStockManage,
-    stockOut
+    stockOut,
+  getStockManageOutPage
 } from "@/api/inventoryManagement/stockManage.js";
 
 const userStore = useUserStore()
@@ -106,20 +101,23 @@ const data = reactive({
   },
   form: {
     supplierId: null,
-    productId: null,
-    userId: null,
     supplierName: '',
+    productId: null,
     productName: '',
+    userId: userStore.userId,
+    nickName: '',
+    productModelId: null,
     model: '',
     unit: '',
-    inboundTime: '',
-    inboundBatch: '',
-    inboundQuantity: '',
+    productrecordId: null,
     taxInclusiveUnitPrice: '',
     taxInclusiveTotalPrice: '',
     taxRate: '',
     taxExclusiveTotalPrice: '',
-    nickName: '',
+    inboundTime: '',
+    inboundBatch: '',
+    stockQuantity: '',
+    boundTime: '',
   },
   rules: {
     supplierName: [{ required: true, message: "请输入", trigger: "blur" }],
@@ -149,7 +147,7 @@ const paginationChange = (obj) => {
 }
 const getList = () => {
   tableLoading.value = true
-  getStockManagePage({ ...searchForm.value, ...page }).then(res => {
+  getStockManageOutPage({ ...searchForm.value, ...page }).then(res => {
     tableLoading.value = false
     tableData.value = res.data.records
     console.log('res', res.data.records)
