@@ -10,7 +10,7 @@
       <div>
         <!-- <el-button type="primary" @click="openForm('add')">新增出库</el-button> -->
         <el-button @click="handleOut">导出</el-button>
-        <el-button type="danger" plain @click="handleDelete">删除</el-button>
+        <!-- <el-button type="danger" plain @click="handleDelete">删除</el-button> -->
       </div>
     </div>
     <div class="table_list">
@@ -26,21 +26,21 @@
         <el-table-column label="规格型号" prop="projectName" width="160" show-overflow-tooltip />
         <el-table-column label="单位" prop="contractAmount" width="70" show-overflow-tooltip />
         <el-table-column label="入库数量" prop="entryPersonName" width="90" show-overflow-tooltip />
-        <el-table-column label="含税单价" prop="entryDate" width="100" show-overflow-tooltip />
-        <el-table-column label="含税总价" prop="executionDate" width="100" show-overflow-tooltip />
+        <el-table-column label="含税单价(元)" prop="entryDate" width="100" show-overflow-tooltip />
+        <el-table-column label="含税总价(元)" prop="executionDate" width="100" show-overflow-tooltip />
         <el-table-column label="税率(%)" prop="executionDate" width="80" show-overflow-tooltip />
-        <el-table-column label="不含税总价" prop="executionDate" width="100" show-overflow-tooltip />
+        <el-table-column label="不含税总价(元)" prop="executionDate" width="180" show-overflow-tooltip />
         <el-table-column label="入库人" prop="executionDate" width="80" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
-            <el-button link type="primary" size="small" @click="openForm(scope.row);">出库</el-button>
+            <el-button link type="primary" size="small" @click="openForm(scope.row);">领用</el-button>
           </template>
         </el-table-column>
       </el-table>
       <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
         :page="page.current" :limit="page.size" @pagination="paginationChange" />
     </div>
-    <el-dialog v-model="dialogFormVisible" :title="'新增出库'" width="40%" @close="closeDia">
+    <el-dialog v-model="dialogFormVisible" :title="'领用'" width="40%" @close="closeDia">
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-form-item label="出库数量：" prop="salesContractNo">
           <el-input v-model="form.salesContractNo" placeholder="请输入" clearable />
