@@ -8,7 +8,7 @@
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px">搜索</el-button>
       </div>
       <div>
-        <el-button type="primary" @click="openForm('add')">新增</el-button>
+        <!-- <el-button type="primary" @click="openForm('add')">新增</el-button> -->
         <el-button @click="handleOut">导出</el-button>
         <el-button type="danger" plain @click="handleDelete">删除</el-button>
       </div>
@@ -81,49 +81,40 @@
                 type="date" placeholder="请选择" clearable />
             </el-form-item>
           </el-col>
-
           <el-col :span="12">
             <el-form-item label="入库时间：" prop="projectName">
               <el-date-picker style="width: 100%" v-model="form.inboundTime" value-format="YYYY-MM-DD" format="YYYY-MM-DD"
                 type="date" placeholder="请选择" clearable />
             </el-form-item>
           </el-col>
-
         </el-row>
         <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="库存数量：" prop="customerContractNo">
-              <el-input v-model="form.stockQuantity" placeholder="请输入" clearable />
-            </el-form-item>
-          </el-col>
 
           <el-col :span="12">
             <el-form-item label="含税单价：" prop="customerId">
               <el-input v-model="form.taxInclusiveUnitPrice" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
-
-        </el-row>
-        <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="含税总价：" prop="customerContractNo">
               <el-input v-model="form.taxInclusiveTotalPrice" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
+        </el-row>
+        <el-row :gutter="30">
 
           <el-col :span="12">
             <el-form-item label="税率：" prop="customerId">
               <el-input v-model="form.taxRate" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
-
-        </el-row>
-        <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="不含税总价：" prop="entryDate">
               <el-input v-model="form.taxExclusiveTotalPrice" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
+        </el-row>
+        <el-row :gutter="30">
 
           <el-col :span="12">
             <el-form-item label="出库人：" prop="entryPerson">

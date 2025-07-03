@@ -26,7 +26,7 @@
 import {ref} from "vue";
 import {staffOnJobInfo} from "@/api/personnelManagement/employeeRecord.js";
 const { proxy } = getCurrentInstance()
-const emit = defineEmits(['confirm'])
+const emit = defineEmits(['close'])
 
 const dialogFormVisible = ref(false);
 const operationType = ref('')

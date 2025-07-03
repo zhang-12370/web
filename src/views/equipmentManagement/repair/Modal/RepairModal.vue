@@ -51,10 +51,17 @@ const sendForm = async () => {
   loading.value = false;
 };
 
+const openAdd = async () => {
+  openModal();
+  await nextTick();
+  await repairFormRef.value.loadDeviceName();
+};
+
 const openEdit = async (id) => {
   const { data } = await getRepairById(id);
   openModal(id);
   await nextTick();
+  await repairFormRef.value.loadDeviceName();
   await repairFormRef.value.setForm(data);
 };
 
@@ -64,7 +71,7 @@ const close = () => {
 };
 
 defineExpose({
-  openModal,
+  openAdd,
   openEdit,
 });
 </script>

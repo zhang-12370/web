@@ -19,6 +19,7 @@
             type="danger"
             icon="Delete"
             :disabled="multipleList.length <= 0"
+            @click="delRepairByIds(multipleList.map((item) => item.id))"
           >
             批量删除
           </el-button>
@@ -35,6 +36,7 @@
           total: pagination.total,
         }"
         @selection-change="handleSelectionChange"
+        @pagination="changePage"
       >
         <template #maintenanceResultRef="{ row }">
           <el-tag v-if="row.maintenanceResult === 1" type="success">
@@ -100,70 +102,78 @@ const handleSelectionChange = (selectionList) => {
 };
 
 // 表格钩子
-const { filters, columns, dataList, pagination, getTableData, resetFilters } =
-  usePaginationApi(getUpkeepPage, {}, [
-    {
-      label: "设备名称",
-      align: "center",
-      prop: "deviceName",
-    },
-    {
-      label: "规格型号",
-      align: "center",
-      prop: "deviceModel",
-    },
-    {
-      label: "计划保养日期",
-      align: "center",
-      prop: "maintenancePlanTime",
-      formatData: (cell) => dayjs(cell).format("YYYY-MM-DD"),
-    },
-    {
-      label: "录入人",
-      align: "center",
-      prop: "createUserName",
-    },
-    {
-      label: "录入日期",
-      align: "center",
-      prop: "createTime",
-      formatData: (cell) => dayjs(cell).format("YYYY-MM-DD HH:mm:ss"),
-      width: 200,
-    },
-    {
-      label: "实际保养人",
-      align: "center",
-      prop: "maintenanceActuallyName",
-    },
-    {
-      label: "实际保养日期",
-      align: "center",
-      prop: "maintenanceActuallyTime",
-      formatData: (cell) => dayjs(cell).format("YYYY-MM-DD HH:mm:ss"),
-    },
-    {
-      label: "保养结果",
-      align: "center",
-      prop: "maintenanceResult",
-      dataType: "slot",
-      slot: "maintenanceResultRef",
-    },
-    {
-      label: "状态",
-      align: "center",
-      prop: "status",
-      dataType: "slot",
-      slot: "statusRef",
-    },
-    {
-      fixed: "right",
-      label: "操作",
-      dataType: "slot",
-      slot: "operation",
-      align: "center",
-      width: "200px",
-    },
-  ]);
+const {
+  filters,
+  columns,
+  dataList,
+  pagination,
+  getTableData,
+  resetFilters,
+  onCurrentChange,
+} = usePaginationApi(getUpkeepPage, {}, [
+  {
+    label: "设备名称",
+    align: "center",
+    prop: "deviceName",
+  },
+  {
+    label: "规格型号",
+    align: "center",
+    prop: "deviceModel",
+  },
+  {
+    label: "计划保养日期",
+    align: "center",
+    prop: "maintenancePlanTime",
+    formatData: (cell) => dayjs(cell).format("YYYY-MM-DD"),
+  },
+  {
+    label: "录入人",
+    align: "center",
+    prop: "createUserName",
+  },
+  {
+    label: "录入日期",
+    align: "center",
+    prop: "createTime",
+    formatData: (cell) => dayjs(cell).format("YYYY-MM-DD HH:mm:ss"),
+    width: 200,
+  },
+  {
+    label: "实际保养人",
+    align: "center",
+    prop: "maintenanceActuallyName",
+  },
+  {
+    label: "实际保养日期",
+    align: "center",
+    prop: "maintenanceActuallyTime",
+    formatData: (cell) =>
+      cell ? dayjs(cell).format("YYYY-MM-DD HH:mm:ss") : "-",
+  },
+  {
+    label: "保养结果",
+    align: "center",
+    prop: "maintenanceResult",
+    dataType: "slot",
+    slot: "maintenanceResultRef",
+  },
+  {
+    label: "状态",
+    align: "center",
+    prop: "status",
+    dataType: "slot",
+    slot: "statusRef",
+  },
+  {
+    fixed: "right",
+    label: "操作",
+    dataType: "slot",
+    slot: "operation",
+    align: "center",
+    width: "200px",
+  },
+]);
 
 // 新增保养
 const addMaintain = () => {
@@ -179,6 +189,11 @@ const addPlan = () => {
 // 编辑计划
 const editPlan = (id) => {
   planModalRef.value.openEdit(id);
+};
+
+const changePage = ({ page }) => {
+  pagination.currentPage = page;
+  onCurrentChange(page);
 };
 
 // 单行删除

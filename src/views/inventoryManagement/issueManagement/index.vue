@@ -10,7 +10,7 @@
       <div>
         <!-- <el-button type="primary" @click="openForm('add')">新增出库</el-button> -->
         <el-button @click="handleOut">导出</el-button>
-        <el-button type="danger" plain @click="handleDelete">删除</el-button>
+        <!-- <el-button type="danger" plain @click="handleDelete">删除</el-button> -->
       </div>
     </div>
     <div class="table_list">
@@ -33,7 +33,7 @@
         <el-table-column label="入库人" prop="nickName" width="80" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
-            <el-button link type="primary" size="small" @click="openForm(scope.row);">出库</el-button>
+            <el-button link type="primary" size="small" @click="openForm(scope.row);">领用</el-button>
           </template>
         </el-table-column>
       </el-table>
