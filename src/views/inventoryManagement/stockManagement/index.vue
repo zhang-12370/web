@@ -147,12 +147,6 @@ import { ElMessageBox } from "element-plus";
 import useUserStore from '@/store/modules/user'
 import { userListNoPage } from "@/api/system/user.js";
 import {
-  ledgerListPage,
-  customerList,
-  addOrUpdateSalesLedger,
-  getSalesLedgerWithProducts, delLedger
-} from "@/api/salesManagement/salesLedger.js";
-import {
   getStockManagePage ,
   updateStockManage,
   delStockManage,
@@ -164,7 +158,7 @@ const tableData = ref([])
 const productData = ref([])
 const selectedRows = ref([])
 const userList = ref([])
-const customerOption = ref([])
+// const customerOption = ref([])
 const tableLoading = ref(false)
 const page = reactive({
   current: 1,
@@ -193,16 +187,24 @@ const data = reactive({
     customerId: '',
     boundTime: '',
     inboundTime: '',
+    inboundPerson: '',
     userId: '',
+    supplierId: '',
+    productId: '',
   },
   rules: {
-    salesman: [{ required: true, message: "请选择", trigger: "change" }],
-    customerContractNo: [{ required: true, message: "请输入", trigger: "blur" }],
-    customerId: [{ required: true, message: "请选择", trigger: "change" }],
-    projectName: [{ required: true, message: "请输入", trigger: "blur" }],
-    entryPerson: [{ required: true, message: "请选择", trigger: "change" }],
-    entryDate: [{ required: true, message: "请选择", trigger: "change" }],
-    executionDate: [{ required: true, message: "请选择", trigger: "change" }],
+    supplierName: [{ required: true, message: '请输入供应商名称', trigger: 'blur' }],
+    productCategory: [{ required: true, message: '请选择产品大类', trigger: 'change' }],
+    specificationModel: [{ required: true, message: '请输入规格型号', trigger: 'blur' }],
+    unit: [{ required: true, message: '请输入单位', trigger: 'blur' }],
+    stockQuantity: [{ required: true, message: '请输入出库数量', trigger: 'blur' }],
+    taxInclusiveUnitPrice: [{ required: true, message: '请输入含税单价', trigger: 'blur' }],
+    taxInclusiveTotalPrice: [{ required: true, message: '请输入含税总价', trigger: 'blur' }],
+    taxRate: [{ required: true, message: '请输入税率', trigger: 'blur' }],
+    taxExclusiveTotalPrice: [{ required: true, message: '请输入不含税总价', trigger: 'blur' }],
+    boundTime: [{ required: true, message: '请选择库存时间', trigger: 'change' }],
+    inboundTime: [{ required: true, message: '请选择出库时间', trigger: 'change' }],
+    inboundPerson: [{ required: true, message: '请选择出库人', trigger: 'change' }]
   }
 })
 const { searchForm, form, rules } = toRefs(data)
@@ -224,33 +226,34 @@ const getList = () => {
     tableLoading.value = false
     tableData.value = res.data.records
     console.log('res', res)
-    tableData.value.map(item => {
-      item.children = []
-    })
-    total.value = res.total
+    // tableData.value.map(item => {
+    //   item.children = []
+    // })
+    // total.value = res.total
   }).catch(() => {
     tableLoading.value = false
   })
 }
-const findNodeById = (nodes, productId) => {
-  for (let i = 0; i < nodes.length; i++) {
-    if (nodes[i].value === productId) {
-      return nodes[i].label; // 找到节点，返回该节点
-    }
-    if (nodes[i].children && nodes[i].children.length > 0) {
-      const foundNode = findNodeById(nodes[i].children, productId);
-      if (foundNode) {
-        return foundNode.label; // 在子节点中找到，返回该节点
-      }
-    }
-  }
-  return null; // 没有找到节点，返回null
-};
+
+// const findNodeById = (nodes, productId) => {
+//   for (let i = 0; i < nodes.length; i++) {
+//     if (nodes[i].value === productId) {
+//       return nodes[i].label; // 找到节点，返回该节点
+//     }
+//     if (nodes[i].children && nodes[i].children.length > 0) {
+//       const foundNode = findNodeById(nodes[i].children, productId);
+//       if (foundNode) {
+//         return foundNode.label; // 在子节点中找到，返回该节点
+//       }
+//     }
+//   }
+//   return null; // 没有找到节点，返回null
+// };
 // 表格选择数据
 const handleSelectionChange = (selection) => {
 
   // 过滤掉子数据
-  selectedRows.value = selection.filter(item => item.children !== undefined);
+  selectedRows.value = selection.filter(item => item.id);
   console.log('selection', selectedRows.value)
 }
 const expandedRowKeys = ref([])
@@ -267,11 +270,11 @@ const openForm = async (type, row) => {
   productData.value = []
   let userLists = await userListNoPage()
   userList.value = userLists.data
-  customerList().then(res => {
-    customerOption.value = res
-  })
-  console.log('userStore.id', userStore.id)
-  form.value.entryPerson = userStore.id
+  // customerList().then(res => {
+  //   customerOption.value = res
+  // })
+  // console.log('userStore.id', userStore.id)
+  // form.value.entryPerson = userStore.id
   if (type === 'edit') {
     currentId.value = row.id;
     getSalesLedgerWithProducts({ id: row.id, type: 1 }).then(res => {
@@ -331,7 +334,7 @@ const handleOut = () => {
     type: 'warning',
   }
   ).then(() => {
-    proxy.download("/sales/ledger/export", {}, '出库台账.xlsx')
+    proxy.download("/stockmanagement/export", {}, '库存信息.xlsx')
   }).catch(() => {
     proxy.$modal.msg("已取消")
   })
@@ -353,7 +356,7 @@ const handleDelete = () => {
     type: 'warning',
   }
   ).then(() => {
-    delLedger(ids).then(res => {
+    delStockManage(ids).then(res => {
       proxy.$modal.msgSuccess("删除成功")
       getList()
     })

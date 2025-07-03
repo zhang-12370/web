@@ -36,3 +36,12 @@ export function exportStockManage(query) {
         responseType: 'blob'
     })
 }
+
+//出库接口
+export const stockOut = (data) => {
+    return request({
+        url: '/stockmanagement/stockout',
+        method: 'post',
+        data: data
+    })
+}

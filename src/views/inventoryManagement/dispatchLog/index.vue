@@ -284,24 +284,24 @@ import { ElMessageBox } from "element-plus";
 import useUserStore from "@/store/modules/user";
 import { userListNoPage } from "@/api/system/user.js";
 import {
-  ledgerListPage,
-  customerList,
-  addOrUpdateSalesLedger,
-  getSalesLedgerWithProducts,
-  delLedger,
-} from "@/api/salesManagement/salesLedger.js";
-import {
-  getStockOutPage
+  getStockOutPage,
+  addStockOut,
+  updateStockOut,
+  delStockOut,
+  exportStockOut
 } from "@/api/inventoryManagement/stockOut.js";
 
 const userStore = useUserStore();
 const { proxy } = getCurrentInstance();
 const tableData = ref([]);
-const productData = ref([]);
+// const productData = ref([]);
 const selectedRows = ref([]);
 const userList = ref([]);
-const customerOption = ref([]);
+// const customerOption = ref([]);
 const tableLoading = ref(false);
+const supplierList = ref([])
+const productList = ref([])
+const productModelList = ref([])
 const page = reactive({
   current: 1,
   size: 100,
@@ -314,30 +314,30 @@ const operationType = ref("");
 const dialogFormVisible = ref(false);
 const data = reactive({
   searchForm: {
-    customerName: "",
+    supplierName: "",
   },
   form: {
-    salesContractNo: "",
-    salesman: "",
-    customerContractNo: "",
-    customerId: "",
-    projectName: "",
-    entryPerson: "",
-    entryDate: "",
-    maintenanceTime: "",
-    productData: [],
-    executionDate: "",
+    supplierId: null,
+    supplierName: '',
+    productId: null,
+    productCategory: '',
+    specificationModel: '',
+    unit: '',
+    inboundTime: '',
+    inboundBatch: '',
+    inboundQuantity: 0,
+    taxInclusiveUnitPrice: 0,
+    taxInclusiveTotalPrice: 0,
+    taxRate: 0,
+    taxExclusiveTotalPrice: 0,
+    userId: null,
+    nickname: ''
   },
   rules: {
-    salesman: [{ required: true, message: "请选择", trigger: "change" }],
-    customerContractNo: [
-      { required: true, message: "请输入", trigger: "blur" },
-    ],
-    customerId: [{ required: true, message: "请选择", trigger: "change" }],
-    projectName: [{ required: true, message: "请输入", trigger: "blur" }],
-    entryPerson: [{ required: true, message: "请选择", trigger: "change" }],
-    entryDate: [{ required: true, message: "请选择", trigger: "change" }],
-    executionDate: [{ required: true, message: "请选择", trigger: "change" }],
+    supplierId: [{ required: true, message: '请选择供应商', trigger: 'change' }],
+    productRecordid: [{ required: true, message: '请选择产品', trigger: 'change' }],
+    inboundTime: [{ required: true, message: '请选择入库时间', trigger: 'change' }],
+    inboundQuantity: [{ required: true, message: '请输入入库数量', trigger: 'blur' }]
   },
 });
 const { searchForm, form, rules } = toRefs(data);
@@ -368,24 +368,24 @@ const getList = () => {
       tableLoading.value = false;
     });
 };
-const findNodeById = (nodes, productId) => {
-  for (let i = 0; i < nodes.length; i++) {
-    if (nodes[i].value === productId) {
-      return nodes[i].label; // 找到节点，返回该节点
-    }
-    if (nodes[i].children && nodes[i].children.length > 0) {
-      const foundNode = findNodeById(nodes[i].children, productId);
-      if (foundNode) {
-        return foundNode.label; // 在子节点中找到，返回该节点
-      }
-    }
-  }
-  return null; // 没有找到节点，返回null
-};
+// const findNodeById = (nodes, productId) => {
+//   for (let i = 0; i < nodes.length; i++) {
+//     if (nodes[i].value === productId) {
+//       return nodes[i].label; // 找到节点，返回该节点
+//     }
+//     if (nodes[i].children && nodes[i].children.length > 0) {
+//       const foundNode = findNodeById(nodes[i].children, productId);
+//       if (foundNode) {
+//         return foundNode.label; // 在子节点中找到，返回该节点
+//       }
+//     }
+//   }
+//   return null; // 没有找到节点，返回null
+// };
 // 表格选择数据
 const handleSelectionChange = (selection) => {
   // 过滤掉子数据
-  selectedRows.value = selection.filter((item) => item.children !== undefined);
+  selectedRows.value = selection.filter((item) => item.id);
   console.log("selection", selectedRows.value);
 };
 const expandedRowKeys = ref([]);
@@ -468,7 +468,7 @@ const handleOut = () => {
     type: "warning",
   })
     .then(() => {
-      proxy.download("/sales/ledger/export", {}, "出库台账.xlsx");
+      proxy.download("/stockmanagement/export", {}, "出库台账.xlsx");
     })
     .catch(() => {
       proxy.$modal.msg("已取消");
@@ -489,7 +489,7 @@ const handleDelete = () => {
     type: "warning",
   })
     .then(() => {
-      delLedger(ids).then((res) => {
+      delStockOut(ids).then((res) => {
         proxy.$modal.msgSuccess("删除成功");
         getList();
       });
