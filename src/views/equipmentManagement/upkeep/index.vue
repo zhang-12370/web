@@ -19,6 +19,7 @@
             type="danger"
             icon="Delete"
             :disabled="multipleList.length <= 0"
+            @click="delRepairByIds(multipleList.map((item) => item.id))"
           >
             批量删除
           </el-button>
