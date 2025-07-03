@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :title="modalOptions.title" v-model="visible">
+  <el-dialog :title="modalOptions.title" v-model="visible" @close="close">
     <Form ref="formRef"></Form>
     <template #footer>
       <el-button @click="closeModal">{{ modalOptions.cancelText }}</el-button>
@@ -41,10 +41,15 @@ const sendForm = async () => {
   if (code == 200) {
     emits("success");
     ElMessage({ message: "操作成功", type: "success" });
-    closeModal();
+    close();
   } else {
     loading.value = false;
   }
+};
+
+const close = () => {
+  closeModal();
+  formRef.value.resetForm();
 };
 
 const loadForm = async (id) => {

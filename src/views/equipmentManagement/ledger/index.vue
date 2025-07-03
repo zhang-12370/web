@@ -22,10 +22,19 @@
         <div>
           <el-button type="primary" @click="add" icon="Plus"> 新增 </el-button>
           <el-button @click="handleOut" icon="download">导出</el-button>
+          <el-button
+            type="danger"
+            icon="Delete"
+            :disabled="multipleList.length <= 0"
+            @click="deleteRow(multipleList.map((item) => item.id))"
+          >
+            批量删除
+          </el-button>
         </div>
       </div>
       <PIMTable
         rowKey="id"
+        isSelection
         :column="columns"
         :tableData="dataList"
         :page="{
@@ -33,6 +42,8 @@
           size: pagination.pageSize,
           total: pagination.total,
         }"
+        @selection-change="handleSelectionChange"
+        @pagination="changePage"
       >
         <template #operation="{ row }">
           <el-button type="primary" text @click="edit(row.id)" icon="editPen">
@@ -55,7 +66,7 @@
 
 <script setup>
 import { usePaginationApi } from "@/hooks/usePaginationApi";
-import { Search } from "@element-plus/icons-vue";
+// import { Search } from "@element-plus/icons-vue";
 import { getLedgerPage, delLedger } from "@/api/equipmentManagement/ledger";
 import { onMounted, getCurrentInstance } from "vue";
 import Modal from "./Modal.vue";
@@ -65,80 +76,94 @@ defineOptions({
   name: "设备台账",
 });
 
+// 表格多选框选中项
+const multipleList = ref([]);
 const { proxy } = getCurrentInstance();
 const modalRef = ref();
-const { filters, columns, dataList, pagination, getTableData, resetFilters } =
-  usePaginationApi(
-    getLedgerPage,
+const {
+  filters,
+  columns,
+  dataList,
+  pagination,
+  getTableData,
+  resetFilters,
+  onCurrentChange,
+} = usePaginationApi(
+  getLedgerPage,
+  {
+    searchText: undefined,
+  },
+  [
     {
-      searchText: undefined,
+      label: "设备名称",
+      align: "center",
+      prop: "deviceName",
     },
-    [
-      {
-        label: "设备名称",
-        align: "center",
-        prop: "deviceName",
-      },
-      {
-        label: "规格型号",
-        align: "center",
-        prop: "deviceModel",
-      },
-      {
-        label: "供应商",
-        align: "center",
-        prop: "supplierName",
-      },
-      {
-        label: "单位",
-        align: "center",
-        prop: "unit",
-      },
-      {
-        label: "数量",
-        align: "center",
-        prop: "number",
-      },
-      {
-        label: "含税单价",
-        align: "center",
-        prop: "taxIncludingPriceUnit",
-      },
-      {
-        label: "含税总价",
-        align: "center",
-        prop: "taxIncludingPriceTotal",
-      },
-      {
-        label: "税率",
-        align: "center",
-        prop: "taxRate",
-      },
-      {
-        label: "不含税总价",
-        align: "center",
-        prop: "unTaxIncludingPriceTotal",
-      },
-      {
-        label: "录入人",
-        align: "center",
-        prop: "createUser",
-      },
-      {
-        label: "录入日期",
-        align: "center",
-        prop: "createTime",
-      },
-      {
-        fixed: "right",
-        label: "操作",
-        dataType: "slot",
-        slot: "operation",
-        align: "center",
-        width: "200px",
-      },
-    ]
-  );
+    {
+      label: "规格型号",
+      align: "center",
+      prop: "deviceModel",
+    },
+    {
+      label: "供应商",
+      align: "center",
+      prop: "supplierName",
+    },
+    {
+      label: "单位",
+      align: "center",
+      prop: "unit",
+    },
+    {
+      label: "数量",
+      align: "center",
+      prop: "number",
+    },
+    {
+      label: "含税单价",
+      align: "center",
+      prop: "taxIncludingPriceUnit",
+    },
+    {
+      label: "含税总价",
+      align: "center",
+      prop: "taxIncludingPriceTotal",
+    },
+    {
+      label: "税率",
+      align: "center",
+      prop: "taxRate",
+    },
+    {
+      label: "不含税总价",
+      align: "center",
+      prop: "unTaxIncludingPriceTotal",
+    },
+    {
+      label: "录入人",
+      align: "center",
+      prop: "createUser",
+    },
+    {
+      label: "录入日期",
+      align: "center",
+      prop: "createTime",
+    },
+    {
+      fixed: "right",
+      label: "操作",
+      dataType: "slot",
+      slot: "operation",
+      align: "center",
+      width: "200px",
+    },
+  ]
+);
+
+// 多选后做什么
+const handleSelectionChange = (selectionList) => {
+  multipleList.value = selectionList;
+};
 
 const add = () => {
   modalRef.value.openModal();
@@ -146,7 +171,10 @@ const add = () => {
 const edit = (id) => {
   modalRef.value.loadForm(id);
 };
-
+const changePage = ({ page }) => {
+  pagination.currentPage = page;
+  onCurrentChange(page);
+};
 const deleteRow = (id) => {
   ElMessageBox.confirm("此操作将永久删除该文件, 是否继续?", "提示", {
     confirmButtonText: "确定",

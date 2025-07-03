@@ -40,7 +40,8 @@ const setForm = (data) => {
   form.maintenanceName = data.maintenanceName ?? userStore.nickName;
   form.maintenanceResult = data.maintenanceResult;
   form.maintenanceTime =
-    data.maintenanceTime ?? dayjs().format("YYYY-MM-DD HH:mm:ss");
+    dayjs(data.maintenanceTime).format("YYYY-MM-DD HH:mm:ss") ??
+    dayjs().format("YYYY-MM-DD HH:mm:ss");
 };
 
 const getForm = () => {
