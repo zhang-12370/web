@@ -174,7 +174,7 @@ const mathNum = () => {
 
 const handleNumberInput = (value) => {
   // 移除所有非数字字符
-  let num = value.replace(/[^\d]/g, "");
+  let num = value.replace(/[^\d.]/g, "");
 
   // 限制长度为10
   if (num.length > 10) {
