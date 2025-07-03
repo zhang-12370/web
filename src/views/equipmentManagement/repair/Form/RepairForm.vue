@@ -97,9 +97,9 @@ const setForm = (data) => {
   form.remark = data.remark;
 };
 
-onMounted(() => {
-  loadDeviceName();
-});
+// onMounted(() => {
+//   loadDeviceName();
+// });
 
 defineExpose({
   loadDeviceName,
