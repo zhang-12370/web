@@ -190,17 +190,20 @@ const handleQuery = () => {
   page.current = 1
   getList()
 }
+
 const paginationChange = (obj) => {
   page.current = obj.page;
   page.size = obj.limit;
   getList()
 }
+
 const getList = () => {
   tableLoading.value = true
   getStockInPage({ ...searchForm.value, ...page }).then(res => {
     tableLoading.value = false
     tableData.value = res.data.records
-    ttotal.value = res.data.total
+    total.value = res.data.total
+    console.log('tableData:', tableData.value)
   }).catch(() => {
     tableLoading.value = false
   })
@@ -242,247 +245,251 @@ const loadProductList = async () => {
   }
   return null; // 没有找到节点，返回null
 };
+
 // 表格选择数据
-const handleSelectionChange = (selection) => {
+// const handleSelectionChange = (selection) => {
 
 // 加载规格型号列表
-const loadProductModels = async (productId) => {
-  if (!productId) {
-    productModelList.value = [];
-    return;
-  }
+  const loadProductModels = async (productId) => {
+    if (!productId) {
+      productModelList.value = [];
+      return;
+    }
 
-  try {
-    const res = await modelListPage({
-      id: productId,
-      current: 1,
-      size: 100
-    });
+    try {
+      const res = await modelListPage({
+        id: productId,
+        current: 1,
+        size: 100
+      });
 
-    productModelList.value = res.data.records.map(item => ({
-      id: item.id,
-      model: item.model,
-      unit: item.unit
-    }));
+      productModelList.value = res.data.records.map(item => ({
+        id: item.id,
+        model: item.model,
+        unit: item.unit
+      }));
 
-  } catch (error) {
-    console.error('加载规格型号失败:', error);
-    proxy.$modal.msgError('加载规格型号失败');
-  }
-};
+    } catch (error) {
+      console.error('加载规格型号失败:', error);
+      proxy.$modal.msgError('加载规格型号失败');
+    }
+  };
 
 // 产品选择变化
-const handleProductChange = (productId) => {
-  form.value.productModelId = null
-  form.value.productrecordId = null
-  resetPurchaseFields()
-  if (productId) {
-    loadProductModels(productId)
-  } else {
-    productModelList.value = []
+  const handleProductChange = (productId) => {
+    form.value.productModelId = null
+    form.value.productrecordId = null
+    resetPurchaseFields()
+    if (productId) {
+      loadProductModels(productId)
+    } else {
+      productModelList.value = []
+    }
   }
-}
 
 // 规格型号选择变化
-const handleModelChange = async (modelId) => {
-  if (!form.value.productId || !modelId) return
+  const handleModelChange = async (modelId) => {
+    if (!form.value.productId || !modelId) return
 
-  try {
-    // 根据产品ID和型号ID查询采购记录
-    const res = await getPurchaseRecords({
-      productId: form.value.productId,
-      productModelId: form.value.productModelId,
-      type: 2 // 假设2表示已批准的采购记录
-    })
+    try {
+      // 根据产品ID和型号ID查询采购记录
+      const res = await getPurchaseRecords({
+        productId: form.value.productId,
+        productModelId: form.value.productModelId,
+        type: 2 // 假设2表示已批准的采购记录
+      })
 
-    purchaseRecords.value = res.data.records
+      purchaseRecords.value = res.data.records
 
-    if (purchaseRecords.value.length > 0) {
-      // 默认取第一条采购记录
-      const record = purchaseRecords.value[0]
-      fillFormFromPurchaseRecord(record)
+      if (purchaseRecords.value.length > 0) {
+        // 默认取第一条采购记录
+        const record = purchaseRecords.value[0]
+        fillFormFromPurchaseRecord(record)
+      }
+    } catch (error) {
+      console.error('查询采购记录失败:', error)
+      proxy.$modal.msgError('查询采购记录失败')
     }
-  } catch (error) {
-    console.error('查询采购记录失败:', error)
-    proxy.$modal.msgError('查询采购记录失败')
   }
-}
 
 // 从采购记录填充表单
-const fillFormFromPurchaseRecord = (record) => {
-  form.value.productrecordId = record.id
-  form.value.taxInclusiveUnitPrice = record.taxInclusiveUnitPrice
-  form.value.taxRate = record.taxRate
-  form.value.taxInclusiveTotalPrice = record.taxInclusiveTotalPrice
-  form.value.taxExclusiveTotalPrice = record.taxExclusiveTotalPrice
-}
+  const fillFormFromPurchaseRecord = (record) => {
+    form.value.productrecordId = record.id
+    form.value.taxInclusiveUnitPrice = record.taxInclusiveUnitPrice
+    form.value.taxRate = record.taxRate
+    form.value.taxInclusiveTotalPrice = record.taxInclusiveTotalPrice
+    form.value.taxExclusiveTotalPrice = record.taxExclusiveTotalPrice
+  }
 
 // 重置采购相关字段
-const resetPurchaseFields = () => {
-  form.value.productrecordId = null
-  form.value.unit = ''
-  form.value.taxInclusiveUnitPrice = null
-  form.value.taxRate = null
-  form.value.taxInclusiveTotalPrice = null
-  form.value.taxExclusiveTotalPrice = null
-}
-
-const loadUserList = async () => {
-  try {
-    const res = await userListNoPage()
-    userList.value = res.data
-  } catch (error) {
-    console.error('加载用户列表失败:', error)
+  const resetPurchaseFields = () => {
+    form.value.productrecordId = null
+    form.value.unit = ''
+    form.value.taxInclusiveUnitPrice = null
+    form.value.taxRate = null
+    form.value.taxInclusiveTotalPrice = null
+    form.value.taxExclusiveTotalPrice = null
   }
-}
 
-const loadSupplierList = async () => {
-  try {
-    const res = await listSupplier()
-    supplierLists.value = res.data.records
-  } catch (error) {
-    console.error('加载供应商列表失败:', error)
+  const loadUserList = async () => {
+    try {
+      const res = await userListNoPage()
+      userList.value = res.data
+    } catch (error) {
+      console.error('加载用户列表失败:', error)
+    }
   }
-}
+
+  const loadSupplierList = async () => {
+    try {
+      const res = await listSupplier()
+      supplierLists.value = res.data.records
+    } catch (error) {
+      console.error('加载供应商列表失败:', error)
+    }
+  }
 
 // 打开弹框
-const openForm = async (type, row) => {
-  operationType.value = type
-  dialogFormVisible.value = true
-  // 加载必要数据
-  await Promise.all([
-    loadUserList(),
-    loadSupplierList(),
-    loadProductList()
-  ])
+  const openForm = async (type, row) => {
+    operationType.value = type
+    dialogFormVisible.value = true
+    // 加载必要数据
+    await Promise.all([
+      loadUserList(),
+      loadSupplierList(),
+      loadProductList()
+    ])
 
-  if (type === 'add') {
-    // 新增时重置表单
-    form.value = {
-      userId: userStore.userId // 设置默认入库人为当前用户
-    }
-  } else {
-    // 编辑时填充表单数据
-    form.value = { ...row ,
-      supplierId: row.supplierId,
-      productId: row.productId,
-      productModelId: row.productModelId,
-      userId: row.userId
-    }
-    if (row.productId) {
-      await loadProductModels(row.productId)
+    if (type === 'add') {
+      // 新增时重置表单
+      form.value = {
+        userId: userStore.userId // 设置默认入库人为当前用户
+      }
+    } else {
+      // 编辑时填充表单数据
+      form.value = {
+        ...row,
+        supplierId: row.supplierId,
+        productId: row.productId,
+        productModelId: row.productModelId,
+        userId: row.userId
+      }
+      if (row.productId) {
+        await loadProductModels(row.productId)
+      }
     }
   }
-}
 
 // 提交表单
-const submitForm = async () => {
-  try {
-    await proxy.$refs.formRef.validate()
+  const submitForm = async () => {
+    try {
+      await proxy.$refs.formRef.validate()
 
-    if (!form.value.productrecordId) {
-      proxy.$modal.msgError('请选择产品大类和规格型号以获取采购记录')
-      return
-    }
+      if (!form.value.productrecordId) {
+        proxy.$modal.msgError('请选择产品大类和规格型号以获取采购记录')
+        return
+      }
 
-    const submitData = {
-      productrecordId: form.value.productrecordId,
-      supplierId: form.value.supplierId,
-      inboundQuantity: form.value.inboundQuantity,
-      userId: form.value.userId,
-    }
+      const submitData = {
+        productrecordId: form.value.productrecordId,
+        supplierId: form.value.supplierId,
+        inboundQuantity: form.value.inboundQuantity,
+        userId: form.value.userId,
+      }
 
-    const apiMethod = operationType.value === 'add' ? addSutockIn : updateStockIn
-    await apiMethod(submitData)
+      const apiMethod = operationType.value === 'add' ? addSutockIn : updateStockIn
+      await apiMethod(submitData)
 
-    proxy.$modal.msgSuccess(operationType.value === 'add' ? '新增成功' : '修改成功')
-    closeDia()
-    getList()
-  } catch (error) {
-    console.error('提交失败:', error)
-    if (!error.errors) {
-      proxy.$modal.msgError('操作失败，请重试')
+      proxy.$modal.msgSuccess(operationType.value === 'add' ? '新增成功' : '修改成功')
+      closeDia()
+      getList()
+    } catch (error) {
+      console.error('提交失败:', error)
+      if (!error.errors) {
+        proxy.$modal.msgError('操作失败，请重试')
+      }
     }
   }
-}
 // 关闭弹框
-const closeDia = () => {
-  proxy.$refs.formRef.resetFields()
-  dialogFormVisible.value = false
-}
+  const closeDia = () => {
+    proxy.$refs.formRef.resetFields()
+    dialogFormVisible.value = false
+  }
 // 表格选择数据
-const handleSelectionChange = (selection) => {
-  // 过滤掉子数据
-  selectedRows.value = selection.filter(item => item.id);
-  console.log('selection', selectedRows.value)
-}
-const expandedRowKeys = ref([])
+  const handleSelectionChange = (selection) => {
+    // 过滤掉子数据
+    selectedRows.value = selection.filter(item => item.id);
+    console.log('selection', selectedRows.value)
+  }
+  const expandedRowKeys = ref([])
 
 // 主表合计方法
-const summarizeMainTable = (param) => {
-  return proxy.summarizeTable(param, ['contractAmount', 'taxInclusiveTotalPrice', 'taxExclusiveTotalPrice']);
-};
+  const summarizeMainTable = (param) => {
+    return proxy.summarizeTable(param, ['contractAmount', 'taxInclusiveTotalPrice', 'taxExclusiveTotalPrice']);
+  };
 
 // 导出
-const handleOut = () => {
-  ElMessageBox.confirm(
-    '选中的内容将被导出，是否确认导出？',
-    '导出', {
-    confirmButtonText: '确认',
-    cancelButtonText: '取消',
-    type: 'warning',
-  }
-  ).then(() => {
-    proxy.download("/stockin/export", {}, '入库台账.xlsx')
-  }).catch(() => {
-    proxy.$modal.msg("已取消")
-  })
-}
-// 删除
-const handleDelete = () => {
-  let ids = []
-  if (selectedRows.value.length > 0) {
-    ids = selectedRows.value.map(item => item.id);
-  } else {
-    proxy.$modal.msgWarning('请选择数据')
-    return
-  }
-  ElMessageBox.confirm(
-    '选中的内容将被删除，是否确认删除？',
-    '导出', {
-    confirmButtonText: '确认',
-    cancelButtonText: '取消',
-    type: 'warning',
-  }
-  ).then(() => {
-    delStockIn(ids).then(res => {
-      proxy.$modal.msgSuccess("删除成功")
-      getList()
+  const handleOut = () => {
+    ElMessageBox.confirm(
+        '选中的内容将被导出，是否确认导出？',
+        '导出', {
+          confirmButtonText: '确认',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }
+    ).then(() => {
+      proxy.download("/stockin/export", {}, '入库台账.xlsx')
+    }).catch(() => {
+      proxy.$modal.msg("已取消")
     })
-  }).catch(() => {
-    proxy.$modal.msg("已取消")
+  }
+// 删除
+  const handleDelete = () => {
+    let ids = []
+    if (selectedRows.value.length > 0) {
+      ids = selectedRows.value.map(item => item.id);
+    } else {
+      proxy.$modal.msgWarning('请选择数据')
+      return
+    }
+    ElMessageBox.confirm(
+        '选中的内容将被删除，是否确认删除？',
+        '导出', {
+          confirmButtonText: '确认',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }
+    ).then(() => {
+      delStockIn(ids).then(res => {
+        proxy.$modal.msgSuccess("删除成功")
+        getList()
+      })
+    }).catch(() => {
+      proxy.$modal.msg("已取消")
+    })
+  }
+
+// 获取当前日期并格式化为 YYYY-MM-DD
+  function getCurrentDate() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0'); // 月份从0开始
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  const productSelectedRows = ref([])
+  const productSelected = (selectedRows) => {
+    productSelectedRows.value = selectedRows;
+  };
+
+  const formattedNumber = (row, column, cellValue) => {
+    return parseFloat(cellValue).toFixed(2);
+  };
+  onMounted(() => {
+    getList()
   })
 }
-// 获取当前日期并格式化为 YYYY-MM-DD
-function getCurrentDate() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, '0'); // 月份从0开始
-  const day = String(today.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-const productSelectedRows = ref([])
-const productSelected = (selectedRows) => {
-  productSelectedRows.value = selectedRows;
-};
-
-const formattedNumber = (row, column, cellValue) => {
-  return parseFloat(cellValue).toFixed(2);
-};
-onMounted(() => {
-  getList()
-})
 </script>
 
 <style scoped lang="scss"></style>
