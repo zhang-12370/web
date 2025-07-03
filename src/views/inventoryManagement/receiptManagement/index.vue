@@ -62,9 +62,10 @@
           <el-table-column label="规格型号" prop="specificationModel" />
           <el-table-column label="单位" prop="unit" width="70" />
           <el-table-column label="采购数量" prop="quantity" width="100" />
+          <el-table-column label="待入库数量" prop="quantity0" width="100" />
           <el-table-column label="本次入库数量" prop="quantityStock" width="120">
             <template #default="scope">
-              <el-input v-model="scope.row.quantityStock" type="number" />
+              <el-input v-model="scope.row.quantityStock" type="number" :min="0" :max="scope.row.quantity0" />
             </template>
           </el-table-column>
           <el-table-column label="税率(%)" prop="taxRate" width="120" />
