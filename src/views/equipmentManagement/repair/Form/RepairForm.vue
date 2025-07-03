@@ -57,12 +57,13 @@
 <script setup>
 import useFormData from "@/hooks/useFormData";
 import { getDeviceLedger } from "@/api/equipmentManagement/ledger";
-import { onMounted } from "vue";
+import useUserStore from "@/store/modules/user";
 
 defineOptions({
   name: "设备报修表单",
 });
 
+const userStore = useUserStore();
 const deviceOptions = ref([]);
 
 const loadDeviceName = async () => {
@@ -75,7 +76,7 @@ const { form, resetForm } = useFormData({
   deviceName: undefined, // 设备名称
   deviceModel: undefined, // 规格型号
   repairTime: undefined, // 报修日期
-  repairName: undefined, // 报修人
+  repairName: userStore.nickName, // 报修人
   remark: undefined, // 故障现象
 });
 
