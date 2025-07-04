@@ -9,13 +9,6 @@ export const getStockManagePage = (params) => {
     });
 };
 
-export const getStockManageOutPage = (params) => {
-    return request({
-        url: "/stockmanagement/stockoutpage",
-        method: "get",
-        params,
-    });
-};
 
 // 修改库存信息
 export const updateStockManage = (data) => {

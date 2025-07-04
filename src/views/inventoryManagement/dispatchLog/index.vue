@@ -231,7 +231,7 @@ const summarizeMainTable = (param) => {
 
 // 导出
 const handleOut = () => {
-  ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+  ElMessageBox.confirm("是否确认导出？", "导出", {
     confirmButtonText: "确认",
     cancelButtonText: "取消",
     type: "warning",

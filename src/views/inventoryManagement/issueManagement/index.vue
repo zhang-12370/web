@@ -75,16 +75,13 @@ import {
   getStockManagePage,
     delStockManage,
     stockOut,
-  getStockManageOutPage
 } from "@/api/inventoryManagement/stockManage.js";
 
 const userStore = useUserStore()
 const { proxy } = getCurrentInstance()
 const tableData = ref([])
-const productData = ref([])
 const selectedRows = ref([])
 const userList = ref([])
-const customerOption = ref([])
 const tableLoading = ref(false)
 const page = reactive({
   current: 1,
@@ -98,37 +95,17 @@ const dialogFormVisible = ref(false)
 const data = reactive({
   searchForm: {
     supplierName: '',
+    inboundQuantity:'',
+    inboundTime:'',
+    nickName: '',
+    userId: '',
   },
   form: {
-    supplierId: null,
-    supplierName: '',
-    productId: null,
-    productName: '',
-    userId: userStore.userId,
-    nickName: '',
-    productModelId: null,
-    model: '',
-    unit: '',
-    productrecordId: null,
-    taxInclusiveUnitPrice: '',
-    taxInclusiveTotalPrice: '',
-    taxRate: '',
-    taxExclusiveTotalPrice: '',
-    inboundTime: '',
-    inboundBatch: '',
-    stockQuantity: '',
-    boundTime: '',
+    productrecordId: '',
   },
   rules: {
-    supplierName: [{ required: true, message: "请输入", trigger: "blur" }],
-    productCategory: [{ required: true, message: "请选择", trigger: "change" }],
-    specificationModel: [{ required: true, message: "请输入", trigger: "blur" }],
-    unit: [{ required: true, message: "请输入", trigger: "blur" }],
     inboundTime: [{ required: true, message: "请选择", trigger: "change" }],
-    inboundBatch: [{ required: true, message: "请输入", trigger: "blur" }],
     inboundQuantity: [{ required: true, message: "请输入", trigger: "blur" }],
-    taxInclusiveUnitPrice: [{ required: true, message: "请输入", trigger: "blur" }],
-    taxRate: [{ required: true, message: "请输入", trigger: "blur" }],
     nickname: [{ required: true, message: "请选择", trigger: "change" }]
   }
 })
@@ -147,7 +124,7 @@ const paginationChange = (obj) => {
 }
 const getList = () => {
   tableLoading.value = true
-  getStockManageOutPage({ ...searchForm.value, ...page }).then(res => {
+  getStockManagePage({ ...searchForm.value, ...page }).then(res => {
     tableLoading.value = false
     tableData.value = res.data.records
     console.log('res', res.data.records)
@@ -155,6 +132,7 @@ const getList = () => {
     tableLoading.value = false
   })
 }
+
 const findNodeById = (nodes, productId) => {
   for (let i = 0; i < nodes.length; i++) {
     if (nodes[i].value === productId) {
@@ -171,7 +149,6 @@ const findNodeById = (nodes, productId) => {
 };
 // 表格选择数据
 const handleSelectionChange = (selection) => {
-
   // 过滤掉子数据
   selectedRows.value = selection.filter(item => item.id);
   console.log('selection', selectedRows.value)
@@ -191,12 +168,12 @@ const openForm = async (row) => {
   form.value = {}
   // 初始化表单数据
   form.value = {
+    productrecordId: '',
     inboundQuantity: '', // 出库数量清空
     inboundTime: getCurrentDate(), // 默认当前日期
     nickName: '', // 默认当前用户
   }
   console.log('form',form.value)
-
   // 加载用户列表
   try {
     const userLists = await userListNoPage()
@@ -212,10 +189,11 @@ const submitForm = () => {
     if (valid && currentRowId.value) {
       const outData = {
         id: currentRowId.value, // 原始记录ID
-        outQuantity: form.value.inboundQuantity, // 出库数量
-        outTime: form.value.inboundTime, // 出库时间
+        Quantity: form.value.inboundQuantity, // 出库数量
+        Time: form.value.inboundTime, // 出库时间
         userId: form.value.userId // 操作人
       }
+      console.log(outData)
 
       stockOut(outData).then(res => {
         proxy.$modal.msgSuccess("提交成功")
@@ -236,7 +214,7 @@ const closeDia = () => {
 // 导出
 const handleOut = () => {
   ElMessageBox.confirm(
-    '选中的内容将被导出，是否确认导出？',
+    '是否确认导出？',
     '导出', {
     confirmButtonText: '确认',
     cancelButtonText: '取消',

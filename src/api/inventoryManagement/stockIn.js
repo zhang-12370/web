@@ -46,5 +46,14 @@ export function exportStockIn(query) {
     })
 }
 
+export function selectProductRecordListByPuechaserId(query) {
+    return request({
+        url: '/stockin/productlist',
+        method: 'get',
+        params: query
+    })
+}
+
+
 //
 
