@@ -3,7 +3,7 @@
     <el-dialog
         v-model="dialogFormVisible"
         title="上传附件"
-        width="70%"
+        width="50%"
         @close="closeDia"
     >
       <div style="margin-bottom: 10px;text-align: right">
@@ -68,14 +68,14 @@ const tableColumn = ref([
     label: "文件名称",
     prop: "name",
   },
-  {
-    label: "上传人",
-    prop: "unit",
-  },
-  {
-    label: "上传时间",
-    prop: "standardValue",
-  },
+  // {
+  //   label: "上传人",
+  //   prop: "createUser",
+  // },
+  // {
+  //   label: "上传时间",
+  //   prop: "createTime",
+  // },
   {
     dataType: "action",
     label: "操作",
@@ -85,7 +85,7 @@ const tableColumn = ref([
         name: "下载",
         type: "text",
         clickFun: (row) => {
-          openForm("edit", row);
+          downLoadFile(row);
         },
       }
     ],
@@ -97,7 +97,7 @@ const tableLoading = ref(false);
 const headers = ref({
   Authorization: "Bearer " + getToken(),
 });
-const uploadUrl = ref(import.meta.env.VITE_APP_BASE_API + "/common/upload"); // 上传的图片服务器地址
+const uploadUrl = ref(import.meta.env.VITE_APP_BASE_API + "/file/upload"); // 上传的图片服务器地址
 
 // 打开弹框
 const openDialog = (row) => {
@@ -106,7 +106,7 @@ const openDialog = (row) => {
   getList()
 }
 const getList = () => {
-  qualityInspectFileListPage(currentId.value).then(res => {
+  qualityInspectFileListPage({inspectId: currentId.value}).then(res => {
     tableData.value = res.data.records;
   })
 }
@@ -124,7 +124,10 @@ const closeDia = () => {
 function handleUploadSuccess(res, file) {
   // 如果上传成功
   if (res.code == 200) {
-    uploadFile(res)
+    const fileRow = {}
+    fileRow.name = res.data.originalName
+    fileRow.url = res.data.tempPath
+    uploadFile(fileRow)
   } else {
     proxy.$modal.msgError("文件上传失败");
   }
@@ -139,6 +142,10 @@ function uploadFile(file) {
 // 上传失败处理
 function handleUploadError() {
   proxy.$modal.msgError("文件上传失败");
+}
+// 下载附件
+const downLoadFile = (row) => {
+  proxy.$download.name(row.url);
 }
 // 删除
 const handleDelete = () => {

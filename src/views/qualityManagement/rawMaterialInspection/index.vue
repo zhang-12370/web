@@ -6,7 +6,7 @@
         <el-input
             v-model="searchForm.supplier"
             style="width: 240px"
-            placeholder="请输入姓名搜索"
+            placeholder="请输入供应商搜索"
             @change="handleQuery"
             clearable
             :prefix-icon="Search"
