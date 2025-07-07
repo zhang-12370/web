@@ -77,29 +77,49 @@
             </template>
           </el-dropdown>
         </template>
+        <template #operation="{ row }">
+          <el-button
+            type="primary"
+            text
+            :icon="EditPen"
+            @click="openEdit(row.id)"
+          >
+            编辑
+          </el-button>
+        </template>
       </PIMTable>
     </div>
-    <Modal ref="modalRef" @uploadSuccess="uploadSuccess"></Modal>
+    <UploadModal ref="modalRef" @uploadSuccess="uploadSuccess"></UploadModal>
+    <EditModal ref="editmodalRef" @success="getTableData"></EditModal>
   </div>
 </template>
 
 <script setup>
 import { ref, getCurrentInstance } from "vue";
 import { usePaginationApi } from "@/hooks/usePaginationApi";
-import { Files, Download, Search, Upload } from "@element-plus/icons-vue";
+import {
+  Files,
+  Download,
+  Search,
+  Upload,
+  EditPen,
+} from "@element-plus/icons-vue";
 import {
   productRecordPage,
   productUploadFile,
 } from "@/api/procurementManagement/procurementInvoiceLedger.js";
 import { onMounted } from "vue";
 import { ElMessageBox } from "element-plus";
-import Modal from "./Modal/UploadModal.vue";
+import UploadModal from "./Modal/UploadModal.vue";
+import EditModal from "./Modal/EditModal.vue";
 
 defineOptions({
   name: "来票台账",
 });
 
 const modalRef = ref();
+const editmodalRef = ref();
+
 const { proxy } = getCurrentInstance();
 const multipleVal = ref([]);
 const {
@@ -191,14 +211,14 @@ const {
       slot: "commonFilesRef",
       width: 150,
     },
-    // {
-    //   fixed: "right",
-    //   width: 120,
-    //   label: "操作",
-    //   dataType: "slot",
-    //   slot: "operation",
-    //   align: "center",
-    // },
+    {
+      fixed: "right",
+      width: 120,
+      label: "操作",
+      dataType: "slot",
+      slot: "operation",
+      align: "center",
+    },
   ],
   {},
   {
@@ -263,13 +283,17 @@ const handleCommand = (command, row) => {
       break;
     case "upload":
       console.log(row.commonFiles);
-      openModal(row.ticketRegistrationId);
+      openUoload(row.ticketRegistrationId);
       break;
   }
 };
 
-const openModal = (id) => {
+const openUoload = (id) => {
   modalRef.value.handleImport(id);
+};
+
+const openEdit = (id) => {
+  editmodalRef.value.open(id);
 };
 
 // 上传成功后做什么
