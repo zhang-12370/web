@@ -59,34 +59,44 @@
         @pagination="changePage"
       >
         <template #commonFilesRef="{ row }">
-          <el-button
+          <el-dropdown
             v-if="row.commonFiles.length !== 0"
-            text
-            icon="Files"
-            type="danger"
-            @click="handleFiles(row.commonFiles)"
+            @command="(command) => handleCommand(command, row)"
           >
-            附件下载
-          </el-button>
+            <el-button link :icon="Files" type="danger"> 附件 </el-button>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item :icon="Download" command="download">
+                  下载
+                </el-dropdown-item>
+                <el-dropdown-item :icon="Upload" command="upload">
+                  上传
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
           <el-text v-else type="danger">暂无附件</el-text>
         </template>
       </PIMTable>
     </div>
+    <Modal ref="modalRef"></Modal>
   </div>
 </template>
 
 <script setup>
 import { ref, getCurrentInstance } from "vue";
 import { usePaginationApi } from "@/hooks/usePaginationApi";
-import { Search } from "@element-plus/icons-vue";
+import { Files, Download, Search, Upload } from "@element-plus/icons-vue";
 import { productRecordPage } from "@/api/procurementManagement/procurementInvoiceLedger.js";
 import { onMounted } from "vue";
 import { ElMessageBox } from "element-plus";
+import Modal from "./Modal/UploadModal.vue";
 
 defineOptions({
   name: "来票台账",
 });
 
+const modalRef = ref();
 const { proxy } = getCurrentInstance();
 const multipleVal = ref([]);
 const {
@@ -241,6 +251,22 @@ const handleFiles = (fileList) => {
 const changePage = ({ page }) => {
   pagination.currentPage = page;
   onCurrentChange(page);
+};
+
+const handleCommand = (command, row) => {
+  switch (command) {
+    case "download":
+      handleFiles(row.commonFiles);
+      break;
+    case "upload":
+      console.log(row.commonFiles);
+      openModal();
+      break;
+  }
+};
+
+const openModal = () => {
+  modalRef.value.handleImport();
 };
 
 onMounted(() => {
