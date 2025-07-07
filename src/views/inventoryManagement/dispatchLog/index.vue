@@ -4,7 +4,7 @@
       <div>
         <span class="search_title">供应商名称：</span>
         <el-input
-          v-model="searchForm.customerName"
+          v-model="searchForm.supplierName"
           style="width: 240px"
           placeholder="请输入"
           @change="handleQuery"
@@ -16,7 +16,7 @@
         >
       </div>
       <div>
-        <el-button type="primary" @click="openForm('add')">新增</el-button>
+        <!-- <el-button type="primary" @click="openForm('add')">新增</el-button> -->
         <el-button @click="handleOut">导出</el-button>
         <el-button type="danger" plain @click="handleDelete">删除</el-button>
       </div>
@@ -38,71 +38,71 @@
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column
           label="出库日期"
-          prop="salesContractNo"
+          prop="inboundTime"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="供应商名称"
-          prop="customerName"
+          prop="supplierName"
           width="160"
           show-overflow-tooltip
         />
         <el-table-column
           label="产品大类"
-          prop="salesman"
+          prop="productCategory"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="规格型号"
-          prop="projectName"
+          prop="specificationModel"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="单位"
-          prop="contractAmount"
+          prop="unit"
           width="80"
           show-overflow-tooltip
         />
         <el-table-column
           label="出库数量"
-          prop="entryPersonName"
+          prop="inboundQuantity"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
-          label="含税单价"
+          label="含税单价(元)"
           prop="entryDate"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
-          label="含税总价"
+          label="含税总价(元)"
           prop="executionDate"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
-          label="税率"
+          label="税率(%)"
           prop="executionDate"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
-          label="不含税总价"
+          label="不含税总价(元)"
           prop="executionDate"
-          width="100"
+          width="180"
           show-overflow-tooltip
         />
         <el-table-column
           label="出库人"
-          prop="executionDate"
+          prop="nickname"
           width="80"
           show-overflow-tooltip
         />
-        <el-table-column
+        <!-- <el-table-column
           fixed="right"
           label="操作"
           min-width="60"
@@ -117,7 +117,7 @@
               >编辑</el-button
             >
           </template>
-        </el-table-column>
+        </el-table-column> -->
       </el-table>
       <pagination
         v-show="total > 0"
@@ -128,152 +128,6 @@
         @pagination="paginationChange"
       />
     </div>
-    <el-dialog
-      v-model="dialogFormVisible"
-      :title="operationType === 'add' ? '新增出库' : '编辑出库'"
-      width="70%"
-      @close="closeDia"
-    >
-      <el-form
-        :model="form"
-        label-width="140px"
-        label-position="top"
-        :rules="rules"
-        ref="formRef"
-      >
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="供应商名称：" prop="salesContractNo">
-              <el-input
-                v-model="form.salesContractNo"
-                placeholder="请输入"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="产品大类：" prop="salesman">
-              <el-select v-model="form.salesman" placeholder="请选择" clearable>
-                <el-option
-                  v-for="item in userList"
-                  :key="item.nickName"
-                  :label="item.nickName"
-                  :value="item.nickName"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="规格型号：" prop="customerContractNo">
-              <el-input
-                v-model="form.customerContractNo"
-                placeholder="请输入"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="单位：" prop="customerId">
-              <el-input
-                v-model="form.customerContractNo"
-                placeholder="请输入"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="出库时间：" prop="projectName">
-              <el-date-picker
-                style="width: 100%"
-                v-model="form.entryDate"
-                value-format="YYYY-MM-DD"
-                format="YYYY-MM-DD"
-                type="date"
-                placeholder="请选择"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="出库数量：" prop="customerContractNo">
-              <el-input
-                v-model="form.customerContractNo"
-                placeholder="请输入"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="含税单价：" prop="customerId">
-              <el-input
-                v-model="form.customerContractNo"
-                placeholder="请输入"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="含税总价：" prop="customerContractNo">
-              <el-input
-                v-model="form.customerContractNo"
-                placeholder="请输入"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="税率：" prop="customerId">
-              <el-input
-                v-model="form.customerContractNo"
-                placeholder="请输入"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="不含税总价：" prop="entryDate">
-              <el-input
-                v-model="form.customerContractNo"
-                placeholder="请输入"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="出库人：" prop="entryPerson">
-              <el-select
-                v-model="form.entryPerson"
-                placeholder="请选择"
-                clearable
-              >
-                <el-option
-                  v-for="item in userList"
-                  :key="item.userId"
-                  :label="item.nickName"
-                  :value="item.userId"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确认</el-button>
-          <el-button @click="closeDia">取消</el-button>
-        </div>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
@@ -284,20 +138,17 @@ import { ElMessageBox } from "element-plus";
 import useUserStore from "@/store/modules/user";
 import { userListNoPage } from "@/api/system/user.js";
 import {
-  ledgerListPage,
-  customerList,
-  addOrUpdateSalesLedger,
-  getSalesLedgerWithProducts,
-  delLedger,
-} from "@/api/salesManagement/salesLedger.js";
+  getStockOutPage,
+  delStockOut,
+} from "@/api/inventoryManagement/stockOut.js";
+
 const userStore = useUserStore();
 const { proxy } = getCurrentInstance();
 const tableData = ref([]);
-const productData = ref([]);
 const selectedRows = ref([]);
 const userList = ref([]);
-const customerOption = ref([]);
 const tableLoading = ref(false);
+const productList = ref([])
 const page = reactive({
   current: 1,
   size: 100,
@@ -310,33 +161,29 @@ const operationType = ref("");
 const dialogFormVisible = ref(false);
 const data = reactive({
   searchForm: {
-    customerName: "",
+    supplierName: "",
   },
   form: {
-    salesContractNo: "",
-    salesman: "",
-    customerContractNo: "",
-    customerId: "",
-    projectName: "",
-    entryPerson: "",
-    entryDate: "",
-    maintenanceTime: "",
-    productData: [],
-    executionDate: "",
-  },
-  rules: {
-    salesman: [{ required: true, message: "请选择", trigger: "change" }],
-    customerContractNo: [
-      { required: true, message: "请输入", trigger: "blur" },
-    ],
-    customerId: [{ required: true, message: "请选择", trigger: "change" }],
-    projectName: [{ required: true, message: "请输入", trigger: "blur" }],
-    entryPerson: [{ required: true, message: "请选择", trigger: "change" }],
-    entryDate: [{ required: true, message: "请选择", trigger: "change" }],
-    executionDate: [{ required: true, message: "请选择", trigger: "change" }],
+    supplierId: null,
+    supplierName: '',
+    productId: null,
+    productName: '',
+    userId: userStore.userId,
+    nickname: '',
+    model: '',
+    productModelId: null,
+    unit: '',
+    productrecordId: null,
+    taxInclusiveUnitPrice: '',
+    taxInclusiveTotalPrice: '',
+    taxRate: '',
+    taxExclusiveTotalPrice: '',
+    inboundTime: '',
+    inboundBatch: '',
+    inboundQuantity: ''
   },
 });
-const { searchForm, form, rules } = toRefs(data);
+const { searchForm } = toRefs(data);
 
 // 查询列表
 /** 搜索按钮操作 */
@@ -351,10 +198,10 @@ const paginationChange = (obj) => {
 };
 const getList = () => {
   tableLoading.value = true;
-  ledgerListPage({ ...searchForm.value, ...page })
+  getStockOutPage({ ...searchForm.value, ...page })
     .then((res) => {
       tableLoading.value = false;
-      tableData.value = res.records;
+      tableData.value = res.data.records;
       tableData.value.map((item) => {
         item.children = [];
       });
@@ -364,24 +211,11 @@ const getList = () => {
       tableLoading.value = false;
     });
 };
-const findNodeById = (nodes, productId) => {
-  for (let i = 0; i < nodes.length; i++) {
-    if (nodes[i].value === productId) {
-      return nodes[i].label; // 找到节点，返回该节点
-    }
-    if (nodes[i].children && nodes[i].children.length > 0) {
-      const foundNode = findNodeById(nodes[i].children, productId);
-      if (foundNode) {
-        return foundNode.label; // 在子节点中找到，返回该节点
-      }
-    }
-  }
-  return null; // 没有找到节点，返回null
-};
+
 // 表格选择数据
 const handleSelectionChange = (selection) => {
   // 过滤掉子数据
-  selectedRows.value = selection.filter((item) => item.children !== undefined);
+  selectedRows.value = selection.filter((item) => item.id);
   console.log("selection", selectedRows.value);
 };
 const expandedRowKeys = ref([]);
@@ -395,81 +229,21 @@ const summarizeMainTable = (param) => {
   ]);
 };
 
-// 打开弹框
-const openForm = async (type, row) => {
-  operationType.value = type;
-  form.value = {};
-  productData.value = [];
-  let userLists = await userListNoPage();
-  userList.value = userLists.data;
-  customerList().then((res) => {
-    customerOption.value = res;
-  });
-  console.log("userStore.id", userStore.id);
-  form.value.entryPerson = userStore.id;
-  if (type === "edit") {
-    currentId.value = row.id;
-    getSalesLedgerWithProducts({ id: row.id, type: 1 }).then((res) => {
-      form.value = { ...res };
-      form.value.entryPerson = Number(res.entryPerson);
-      productData.value = form.value.productData;
-      fileList.value = form.value.salesLedgerFiles;
-    });
-  }
-  // let userAll = await userStore.getInfo()
-  // userList.value.forEach(element => {
-  //   if(userAll.user.nickName === element.nickName && userAll.user.userName === element.userName) {
-  //     form.value.entryPerson = userAll.user.userId // 设置默认业务员为当前用户
-  //   }
-  // });
-  form.value.entryDate = getCurrentDate(); // 设置默认录入日期为当前日期
-  dialogFormVisible.value = true;
-};
-
-// 提交表单
-const submitForm = () => {
-  proxy.$refs["formRef"].validate((valid) => {
-    if (valid) {
-      if (productData.value.length > 0) {
-        form.value.productData = proxy.HaveJson(productData.value);
-      } else {
-        proxy.$modal.msgWarning("请添加产品信息");
-        return;
-      }
-      let tempFileIds = [];
-      if (fileList.value.length > 0) {
-        tempFileIds = fileList.value.map((item) => item.tempId);
-      }
-      form.value.tempFileIds = tempFileIds;
-      form.value.type = 1;
-      addOrUpdateSalesLedger(form.value).then((res) => {
-        proxy.$modal.msgSuccess("提交成功");
-        closeDia();
-        getList();
-      });
-    }
-  });
-};
-// 关闭弹框
-const closeDia = () => {
-  proxy.resetForm("formRef");
-  dialogFormVisible.value = false;
-};
-
 // 导出
 const handleOut = () => {
-  ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+  ElMessageBox.confirm("是否确认导出？", "导出", {
     confirmButtonText: "确认",
     cancelButtonText: "取消",
     type: "warning",
   })
     .then(() => {
-      proxy.download("/sales/ledger/export", {}, "出库台账.xlsx");
+      proxy.download("/stockmanagement/export", {}, "出库台账.xlsx");
     })
     .catch(() => {
       proxy.$modal.msg("已取消");
     });
 };
+
 // 删除
 const handleDelete = () => {
   let ids = [];
@@ -485,7 +259,7 @@ const handleDelete = () => {
     type: "warning",
   })
     .then(() => {
-      delLedger(ids).then((res) => {
+      delStockOut(ids).then((res) => {
         proxy.$modal.msgSuccess("删除成功");
         getList();
       });
