@@ -66,3 +66,11 @@ export function productRecordPage(query) {
     params: query,
   });
 }
+
+export function productUploadFile(data) {
+  return request({
+    url: "/file/uploadFile",
+    method: "post",
+    data: data,
+  });
+}

@@ -59,14 +59,15 @@
         @pagination="changePage"
       >
         <template #commonFilesRef="{ row }">
-          <el-dropdown
-            v-if="row.commonFiles.length !== 0"
-            @command="(command) => handleCommand(command, row)"
-          >
+          <el-dropdown @command="(command) => handleCommand(command, row)">
             <el-button link :icon="Files" type="danger"> 附件 </el-button>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item :icon="Download" command="download">
+                <el-dropdown-item
+                  v-if="row.commonFiles.length !== 0"
+                  :icon="Download"
+                  command="download"
+                >
                   下载
                 </el-dropdown-item>
                 <el-dropdown-item :icon="Upload" command="upload">
@@ -75,11 +76,10 @@
               </el-dropdown-menu>
             </template>
           </el-dropdown>
-          <el-text v-else type="danger">暂无附件</el-text>
         </template>
       </PIMTable>
     </div>
-    <Modal ref="modalRef"></Modal>
+    <Modal ref="modalRef" @uploadSuccess="uploadSuccess"></Modal>
   </div>
 </template>
 
@@ -87,7 +87,10 @@
 import { ref, getCurrentInstance } from "vue";
 import { usePaginationApi } from "@/hooks/usePaginationApi";
 import { Files, Download, Search, Upload } from "@element-plus/icons-vue";
-import { productRecordPage } from "@/api/procurementManagement/procurementInvoiceLedger.js";
+import {
+  productRecordPage,
+  productUploadFile,
+} from "@/api/procurementManagement/procurementInvoiceLedger.js";
 import { onMounted } from "vue";
 import { ElMessageBox } from "element-plus";
 import Modal from "./Modal/UploadModal.vue";
@@ -260,13 +263,25 @@ const handleCommand = (command, row) => {
       break;
     case "upload":
       console.log(row.commonFiles);
-      openModal();
+      openModal(row.ticketRegistrationId);
       break;
   }
 };
 
-const openModal = () => {
-  modalRef.value.handleImport();
+const openModal = (id) => {
+  modalRef.value.handleImport(id);
+};
+
+// 上传成功后做什么
+const uploadSuccess = async (data) => {
+  const { code } = await productUploadFile({
+    ticketRegistrationId: data.id,
+    tempFileIds: data.tempFileIds,
+  });
+  if (code === 200) {
+    proxy.$modal.msgSuccess("提交成功");
+    getTableData();
+  }
 };
 
 onMounted(() => {
