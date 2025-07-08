@@ -19,18 +19,19 @@
         :summary-method="summarizeMainTable" height="calc(100vh - 18.5em)">
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column align="center" label="序号" type="index" width="60" />
-        <el-table-column label="入库时间" prop="inboundTime" width="100" show-overflow-tooltip />
-        <el-table-column label="入库批次" prop="inboundBatch" width="160" show-overflow-tooltip />
+        <el-table-column label="入库时间" prop="createDate" width="100" show-overflow-tooltip />
+        <el-table-column label="入库批次" prop="inboundBatches" width="160" show-overflow-tooltip />
         <el-table-column label="供应商名称" prop="supplierName" width="160" show-overflow-tooltip />
-        <el-table-column label="产品大类" prop="productName" width="100" show-overflow-tooltip />
-        <el-table-column label="规格型号" prop="model" width="160" show-overflow-tooltip />
+        <el-table-column label="产品大类" prop="productCategory" width="100" show-overflow-tooltip />
+        <el-table-column label="规格型号" prop="specificationModel" width="160" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" width="70" show-overflow-tooltip />
-        <el-table-column label="入库数量" prop="stockQuantity" width="90" show-overflow-tooltip />
+        <el-table-column label="入库数量" prop="inboundNum" width="90" show-overflow-tooltip />
+        <el-table-column label="待出库数量" prop="inboundNum0" width="90" show-overflow-tooltip />
         <el-table-column label="含税单价" prop="taxInclusiveUnitPrice" width="100" show-overflow-tooltip />
         <el-table-column label="含税总价" prop="taxInclusiveTotalPrice" width="100" show-overflow-tooltip />
         <el-table-column label="税率(%)" prop="taxRate" width="80" show-overflow-tooltip />
         <el-table-column label="不含税总价" prop="taxExclusiveTotalPrice" width="100" show-overflow-tooltip />
-        <el-table-column label="入库人" prop="nickName" width="80" show-overflow-tooltip />
+        <el-table-column label="入库人" prop="createBy" width="80" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm(scope.row);">领用</el-button>
@@ -71,6 +72,9 @@ import { ref } from 'vue'
 import { ElMessageBox } from "element-plus";
 import useUserStore from '@/store/modules/user'
 import { userListNoPage } from "@/api/system/user.js";
+import {
+  getStockInPage
+} from "@/api/inventoryManagement/stockIn.js";
 import {
   getStockManagePage,
     delStockManage,
@@ -124,7 +128,7 @@ const paginationChange = (obj) => {
 }
 const getList = () => {
   tableLoading.value = true
-  getStockManagePage({ ...searchForm.value, ...page }).then(res => {
+  getStockInPage({ ...searchForm.value, ...page }).then(res => {
     tableLoading.value = false
     tableData.value = res.data.records
     console.log('res', res.data.records)
@@ -161,10 +165,15 @@ const summarizeMainTable = (param) => {
 };
 const currentRowId = ref(null) // 新增：存储当前操作的行ID
 
+const currentRowNum = ref(0)
+const salesLedgerProductId = ref(null);
+
 // 打开弹框
 const openForm = async (row) => {
   dialogFormVisible.value = true
   currentRowId.value = row.id
+  currentRowNum.value = row.inboundNum0
+  salesLedgerProductId.value = row.salesLedgerProductId
   form.value = {}
   // 初始化表单数据
   form.value = {
@@ -185,13 +194,18 @@ const openForm = async (row) => {
 
 // 提交表单
 const submitForm = () => {
+  let num = Number(form.value.inboundQuantity)
+  if(num < 1 || num > currentRowNum.value){
+    return proxy.$modal.msgWarning("请填入有效数字")
+  }
   proxy.$refs["formRef"].validate(valid => {
     if (valid && currentRowId.value) {
       const outData = {
         id: currentRowId.value, // 原始记录ID
-        Quantity: form.value.inboundQuantity, // 出库数量
-        Time: form.value.inboundTime, // 出库时间
-        userId: form.value.userId // 操作人
+        salesLedgerProductId: salesLedgerProductId.value,
+        quantity: form.value.inboundQuantity, // 出库数量
+        time: form.value.inboundTime, // 出库时间
+        userId: form.value.nickName // 操作人
       }
       console.log(outData)
 
@@ -221,7 +235,7 @@ const handleOut = () => {
     type: 'warning',
   }
   ).then(() => {
-    proxy.download("/stockmanagement/export", {}, '入库台账.xlsx')
+    proxy.download("/stockin/export", {}, '入库台账.xlsx')
   }).catch(() => {
     proxy.$modal.msg("已取消")
   })

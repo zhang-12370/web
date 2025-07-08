@@ -19,18 +19,18 @@
         :summary-method="summarizeMainTable" height="calc(100vh - 18.5em)">
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column align="center" label="序号" type="index" width="60" />
-        <el-table-column label="库存日期" prop="boundTime" width="100" show-overflow-tooltip />
-        <el-table-column label="入库日期" prop="inboundTime" width="100" show-overflow-tooltip />
+        <el-table-column label="库存日期" prop="createDate" width="100" show-overflow-tooltip />
+        <el-table-column label="入库日期" prop="createDate" width="100" show-overflow-tooltip />
         <el-table-column label="供应商名称" prop="supplierName" width="160" show-overflow-tooltip />
-        <el-table-column label="产品大类" prop="productName" width="100" show-overflow-tooltip />
-        <el-table-column label="规格型号" prop="model" width="100" show-overflow-tooltip />
+        <el-table-column label="产品大类" prop="productCategory" width="100" show-overflow-tooltip />
+        <el-table-column label="规格型号" prop="specificationModel" width="100" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" width="80" show-overflow-tooltip />
-        <el-table-column label="库存数量" prop="stockQuantity" width="100" show-overflow-tooltip />
+        <el-table-column label="库存数量" prop="inboundNum0" width="100" show-overflow-tooltip />
         <el-table-column label="含税单价" prop="taxInclusiveUnitPrice" width="100" show-overflow-tooltip />
         <el-table-column label="含税总价" prop="taxInclusiveTotalPrice" width="100" show-overflow-tooltip />
         <el-table-column label="税率(%)" prop="taxRate" width="100" show-overflow-tooltip />
         <el-table-column label="不含税总价" prop="taxExclusiveTotalPrice" width="100" show-overflow-tooltip />
-        <el-table-column label="入库人" prop="nickName" width="80" show-overflow-tooltip />
+        <el-table-column label="入库人" prop="createBy" width="80" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm('edit', scope.row);">编辑</el-button>
@@ -51,9 +51,9 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="产品大类：" prop="productId">
-              <el-select v-model="form.productId" placeholder="请选择" clearable filterable @change="handleProductChange">
+              <el-select v-model="form.productCategory" placeholder="请选择" clearable filterable @change="handleProductChange">
                 <el-option v-for="item in productList" :key="item.id" :label="item.productName"
-                           :value="item.id" />
+                           :value="item.productName" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -61,7 +61,7 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="规格型号：" prop="productManageId">
-              <el-select v-model="form.productModelId" placeholder="请先选择产品大类" clearable filterable :disabled="!form.productId"
+              <el-select v-model="form.specificationModel" placeholder="请先选择产品大类" clearable filterable :disabled="!form.productCategory"
                          @change="handleModelChange">
                 <el-option v-for="item in productModelList" :key="item.id" :label="item.model"
                            :value="item.id" />
@@ -77,13 +77,13 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="库存时间：" prop="projectName">
-              <el-date-picker style="width: 100%" v-model="form.boundTime" value-format="YYYY-MM-DD" format="YYYY-MM-DD"
+              <el-date-picker style="width: 100%" v-model="form.createDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD"
                 type="date" placeholder="请选择" clearable />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="入库时间：" prop="projectName">
-              <el-date-picker style="width: 100%" v-model="form.inboundTime" value-format="YYYY-MM-DD" format="YYYY-MM-DD"
+              <el-date-picker style="width: 100%" v-model="form.createDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD"
                 type="date" placeholder="请选择" clearable />
             </el-form-item>
           </el-col>
@@ -118,7 +118,7 @@
 
           <el-col :span="12">
             <el-form-item label="出库人：" prop="entryPerson">
-              <el-select v-model="form.nickName" placeholder="请选择" clearable>
+              <el-select v-model="form.createBy" placeholder="请选择" clearable>
                 <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId" />
               </el-select>
             </el-form-item>
@@ -141,6 +141,7 @@ import { ref } from 'vue'
 import { ElMessageBox } from "element-plus";
 import useUserStore from '@/store/modules/user'
 import { userListNoPage } from "@/api/system/user.js";
+import { productTreeList,modelList } from "@/api/basicData/product.js"
 import {
   getStockManagePage ,
   updateStockManage,
@@ -153,6 +154,8 @@ const tableData = ref([])
 const productData = ref([])
 const selectedRows = ref([])
 const userList = ref([])
+const productList = ref([])
+const productModelList = ref([])
 // const customerOption = ref([])
 const tableLoading = ref(false)
 const page = reactive({
@@ -259,13 +262,25 @@ const openForm = async (type, row) => {
   // console.log('userStore.id', userStore.id)
   // form.value.entryPerson = userStore.id
   if (type === 'edit') {
-    currentId.value = row.id;
-    getSalesLedgerWithProducts({ id: row.id, type: 1 }).then(res => {
-      form.value = { ...res }
-      form.value.entryPerson = Number(res.entryPerson)
-      productData.value = form.value.productData
-      fileList.value = form.value.salesLedgerFiles
+    form.value = { ...row }
+    productTreeList().then(res =>{
+      productList.value = res
+      productList.value.forEach(i =>{
+        if (i.label === row.productCategory) {
+          modelList({ id: i.id }).then((res) => {
+            productModelList.value = res;
+          });
+        }
+      })
     })
+
+
+    // getSalesLedgerWithProducts({ id: row.id, type: 1 }).then(res => {
+
+    //   form.value.entryPerson = Number(res.entryPerson)
+    //   productData.value = form.value.productData
+    //   fileList.value = form.value.salesLedgerFiles
+    // })
   }
   form.value.entryDate = getCurrentDate() // 设置默认录入日期为当前日期
   dialogFormVisible.value = true
@@ -275,18 +290,18 @@ const openForm = async (type, row) => {
 const submitForm = () => {
   proxy.$refs["formRef"].validate(valid => {
     if (valid) {
-      if (productData.value.length > 0) {
-        form.value.productData = proxy.HaveJson(productData.value)
-      } else {
-        proxy.$modal.msgWarning('请添加产品信息')
-        return
-      }
-      let tempFileIds = []
-      if (fileList.value.length > 0) {
-        tempFileIds = fileList.value.map(item => item.tempId)
-      }
-      form.value.tempFileIds = tempFileIds
-      form.value.type = 1
+      // if (productData.value.length > 0) {
+      //   form.value.productData = proxy.HaveJson(productData.value)
+      // } else {
+      //   proxy.$modal.msgWarning('请添加产品信息')
+      //   return
+      // }
+      // let tempFileIds = []
+      // if (fileList.value.length > 0) {
+      //   tempFileIds = fileList.value.map(item => item.tempId)
+      // }
+      // form.value.tempFileIds = tempFileIds
+      // form.value.type = 1
       addOrUpdateSalesLedger(form.value).then(res => {
         proxy.$modal.msgSuccess("提交成功")
         closeDia()
@@ -333,7 +348,7 @@ const handleDelete = () => {
     type: 'warning',
   }
   ).then(() => {
-    delStockManage(ids).then(res => {
+    delStockManage({ids:ids}).then(res => {
       proxy.$modal.msgSuccess("删除成功")
       getList()
     })

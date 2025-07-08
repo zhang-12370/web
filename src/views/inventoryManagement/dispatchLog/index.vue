@@ -38,7 +38,7 @@
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column
           label="出库日期"
-          prop="inboundTime"
+          prop="createDate"
           width="100"
           show-overflow-tooltip
         />
@@ -68,37 +68,37 @@
         />
         <el-table-column
           label="出库数量"
-          prop="inboundQuantity"
+          prop="inboundNum"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="含税单价(元)"
-          prop="entryDate"
+          prop="taxInclusiveUnitPrice"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="含税总价(元)"
-          prop="executionDate"
+          prop="taxInclusiveTotalPrice"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="税率(%)"
-          prop="executionDate"
+          prop="taxRate"
           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="不含税总价(元)"
-          prop="executionDate"
+          prop="taxExclusiveTotalPrice"
           width="180"
           show-overflow-tooltip
         />
         <el-table-column
           label="出库人"
-          prop="nickname"
+          prop="createBy"
           width="80"
           show-overflow-tooltip
         />
@@ -259,7 +259,7 @@ const handleDelete = () => {
     type: "warning",
   })
     .then(() => {
-      delStockOut(ids).then((res) => {
+      delStockOut({ids:ids}).then((res) => {
         proxy.$modal.msgSuccess("删除成功");
         getList();
       });
