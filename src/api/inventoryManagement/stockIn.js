@@ -13,7 +13,7 @@ export const getStockInPage = (params) => {
 export const updateStockIn = (data) => {
     return request({
         url: "/stockin/update",
-        method: "put",
+        method: "post",
         data,
     });
 };
