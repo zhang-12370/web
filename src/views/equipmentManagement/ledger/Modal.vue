@@ -48,8 +48,8 @@ const sendForm = async () => {
 };
 
 const close = () => {
-  closeModal();
   formRef.value.resetForm();
+  closeModal();
 };
 
 const loadForm = async (id) => {

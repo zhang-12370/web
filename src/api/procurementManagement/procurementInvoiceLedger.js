@@ -66,3 +66,27 @@ export function productRecordPage(query) {
     params: query,
   });
 }
+
+export function productUploadFile(data) {
+  return request({
+    url: "/file/uploadFile",
+    method: "post",
+    data: data,
+  });
+}
+
+export function getProductRecordById(params) {
+  return request({
+    url: "/purchase/registration/getProductRecordById",
+    method: "get",
+    params: params,
+  });
+}
+
+export function updateRegistration(data) {
+  return request({
+    url: "/purchase/registration/updateRegistration",
+    method: "post",
+    data: data,
+  });
+}

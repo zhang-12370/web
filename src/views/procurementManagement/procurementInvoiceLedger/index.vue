@@ -59,33 +59,66 @@
         @pagination="changePage"
       >
         <template #commonFilesRef="{ row }">
+          <el-dropdown @command="(command) => handleCommand(command, row)">
+            <el-button link :icon="Files" type="danger"> 附件 </el-button>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item
+                  v-if="row.commonFiles.length !== 0"
+                  :icon="Download"
+                  command="download"
+                >
+                  下载
+                </el-dropdown-item>
+                <el-dropdown-item :icon="Upload" command="upload">
+                  上传
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </template>
+        <template #operation="{ row }">
           <el-button
-            v-if="row.commonFiles.length !== 0"
+            type="primary"
             text
-            icon="Files"
-            type="danger"
-            @click="handleFiles(row.commonFiles)"
+            :icon="EditPen"
+            @click="openEdit(row.id)"
           >
-            附件下载
+            编辑
           </el-button>
-          <el-text v-else type="danger">暂无附件</el-text>
         </template>
       </PIMTable>
     </div>
+    <UploadModal ref="modalRef" @uploadSuccess="uploadSuccess"></UploadModal>
+    <EditModal ref="editmodalRef" @success="getTableData"></EditModal>
   </div>
 </template>
 
 <script setup>
 import { ref, getCurrentInstance } from "vue";
 import { usePaginationApi } from "@/hooks/usePaginationApi";
-import { Search } from "@element-plus/icons-vue";
-import { productRecordPage } from "@/api/procurementManagement/procurementInvoiceLedger.js";
+import {
+  Files,
+  Download,
+  Search,
+  Upload,
+  EditPen,
+} from "@element-plus/icons-vue";
+import {
+  productRecordPage,
+  productUploadFile,
+} from "@/api/procurementManagement/procurementInvoiceLedger.js";
 import { onMounted } from "vue";
 import { ElMessageBox } from "element-plus";
+import UploadModal from "./Modal/UploadModal.vue";
+import EditModal from "./Modal/EditModal.vue";
 
 defineOptions({
   name: "来票台账",
 });
+
+const modalRef = ref();
+const editmodalRef = ref();
 
 const { proxy } = getCurrentInstance();
 const multipleVal = ref([]);
@@ -178,14 +211,14 @@ const {
       slot: "commonFilesRef",
       width: 150,
     },
-    // {
-    //   fixed: "right",
-    //   width: 120,
-    //   label: "操作",
-    //   dataType: "slot",
-    //   slot: "operation",
-    //   align: "center",
-    // },
+    {
+      fixed: "right",
+      width: 120,
+      label: "操作",
+      dataType: "slot",
+      slot: "operation",
+      align: "center",
+    },
   ],
   {},
   {
@@ -241,6 +274,38 @@ const handleFiles = (fileList) => {
 const changePage = ({ page }) => {
   pagination.currentPage = page;
   onCurrentChange(page);
+};
+
+const handleCommand = (command, row) => {
+  switch (command) {
+    case "download":
+      handleFiles(row.commonFiles);
+      break;
+    case "upload":
+      console.log(row.commonFiles);
+      openUoload(row.ticketRegistrationId);
+      break;
+  }
+};
+
+const openUoload = (id) => {
+  modalRef.value.handleImport(id);
+};
+
+const openEdit = (id) => {
+  editmodalRef.value.open(id);
+};
+
+// 上传成功后做什么
+const uploadSuccess = async (data) => {
+  const { code } = await productUploadFile({
+    ticketRegistrationId: data.id,
+    tempFileIds: data.tempFileIds,
+  });
+  if (code === 200) {
+    proxy.$modal.msgSuccess("提交成功");
+    getTableData();
+  }
 };
 
 onMounted(() => {
