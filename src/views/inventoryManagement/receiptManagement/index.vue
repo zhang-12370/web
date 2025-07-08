@@ -399,7 +399,7 @@ const searchByContractNo = async () =>
           type: 'warning',
         }
     ).then(() => {
-      delStockIn(ids).then(res => {
+      delStockIn({ids:ids}).then(res => {
         proxy.$modal.msgSuccess("删除成功")
         getList()
       })

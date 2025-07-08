@@ -31,7 +31,7 @@ export function addSutockIn(data) {
 export function delStockIn(ids) {
     return request({
         url: '/stockin/del',
-        method: 'delete',
+        method: 'post',
         data: ids
     })
 }
