@@ -240,6 +240,7 @@ const searchByContractNo = async () =>
   const openForm = async (type, row) => {
     operationType.value = type
     dialogFormVisible.value = true
+    selectedRows.value = []
 
     if (type === 'add') {
       // 新增时初始化表单
