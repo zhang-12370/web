@@ -9,10 +9,19 @@ export const getStockInPage = (params) => {
     });
 };
 
-// 修改库存信息
+// 修改入库存信息
 export const updateStockIn = (data) => {
     return request({
         url: "/stockin/update",
+        method: "post",
+        data,
+    });
+};
+
+// 修改库存信息
+export const updateManagement = (data) => {
+    return request({
+        url: "/stockin/updateManagement",
         method: "post",
         data,
     });

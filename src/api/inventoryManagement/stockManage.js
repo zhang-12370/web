@@ -3,7 +3,7 @@ import request from "@/utils/request";
 // 查询库存信息列表
 export const getStockManagePage = (params) => {
     return request({
-        url: "/stockin/listPage",
+        url: "/stockin/listPageCopy",
         method: "get",
         params,
     });

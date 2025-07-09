@@ -19,7 +19,7 @@
         :summary-method="summarizeMainTable" height="calc(100vh - 18.5em)">
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column align="center" label="序号" type="index" width="60" />
-        <el-table-column label="入库时间" prop="createDate" width="100" show-overflow-tooltip />
+        <el-table-column label="入库时间" prop="createTime" width="100" show-overflow-tooltip />
         <el-table-column label="入库批次" prop="inboundBatches" width="160" show-overflow-tooltip />
         <el-table-column label="供应商名称" prop="supplierName" width="160" show-overflow-tooltip />
         <el-table-column label="产品大类" prop="productCategory" width="100" show-overflow-tooltip />

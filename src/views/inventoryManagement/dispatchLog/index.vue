@@ -38,7 +38,7 @@
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column
           label="出库日期"
-          prop="createDate"
+          prop="createTime"
           width="100"
           show-overflow-tooltip
         />
