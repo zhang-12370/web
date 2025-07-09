@@ -199,13 +199,13 @@
         <template #tip>
           <div class="el-upload__tip text-center">
             <span>仅允许导入xls、xlsx格式文件。</span>
-            <el-link
+            <!-- <el-link
               type="primary"
               :underline="false"
               style="font-size: 12px; vertical-align: baseline"
               @click="importTemplate"
               >下载模板</el-link
-            >
+            > -->
           </div>
         </template>
       </el-upload>
@@ -350,6 +350,7 @@ const pagination = (obj) => {
 };
 /** 提交上传文件 */
 function submitFileForm() {
+  console.log(upload.url + '?updateSupport=' + upload.updateSupport)
   proxy.$refs["uploadRef"].submit();
 }
 const getList = () => {
@@ -367,6 +368,8 @@ const upload = reactive({
   title: "",
   // 是否禁用上传
   isUploading: false,
+  // 是否更新已经存在的用户数据
+  updateSupport: 1,
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken() },
   // 上传的地址
@@ -377,6 +380,19 @@ function handleImport() {
   upload.title = "供应商导入";
   upload.open = true;
 }
+
+/**文件上传中处理 */
+const handleFileUploadProgress = (event, file, fileList) => {
+  upload.isUploading = true;
+};
+
+/** 文件上传成功处理 */
+const handleFileSuccess = (response, file, fileList) => {
+  upload.open = false;
+  upload.isUploading = false;
+  proxy.$refs["uploadRef"].handleRemove(file);
+  getList();
+};
 // 表格选择数据
 const handleSelectionChange = (selection) => {
   selectedRows.value = selection;
