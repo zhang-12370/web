@@ -26,7 +26,7 @@
         <el-table-column label="规格型号" prop="specificationModel" width="160" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" width="70" show-overflow-tooltip />
         <el-table-column label="入库数量" prop="inboundNum" width="90" show-overflow-tooltip />
-        <el-table-column label="待出库数量" prop="inboundNum0" width="90" show-overflow-tooltip />
+        <el-table-column label="库存数量" prop="inboundNum0" width="90" show-overflow-tooltip />
         <el-table-column label="含税单价" prop="taxInclusiveUnitPrice" width="100" show-overflow-tooltip />
         <el-table-column label="含税总价" prop="taxInclusiveTotalPrice" width="100" show-overflow-tooltip />
         <el-table-column label="税率(%)" prop="taxRate" width="80" show-overflow-tooltip />

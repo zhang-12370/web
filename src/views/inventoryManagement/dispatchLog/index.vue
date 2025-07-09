@@ -39,7 +39,7 @@
         <el-table-column
           label="出库日期"
           prop="createTime"
-          width="100"
+          width="160"
           show-overflow-tooltip
         />
         <el-table-column
