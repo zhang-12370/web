@@ -125,39 +125,47 @@
           label="销售合同号"
           prop="salesContractNo"
           show-overflow-tooltip
+          width="200"
         />
         <el-table-column
           label="客户合同号"
           prop="customerContractNo"
+          width="200"
           show-overflow-tooltip
         />
         <el-table-column
           label="客户名称"
           prop="customerName"
           show-overflow-tooltip
+          width="240"
         />
         <el-table-column label="业务员" prop="salesman" show-overflow-tooltip />
         <el-table-column
           label="项目名称"
           prop="projectName"
           show-overflow-tooltip
+          width="200"
         />
         <el-table-column
           label="合同金额(元)"
           prop="contractAmount"
           show-overflow-tooltip
           :formatter="formattedNumber"
+          width="120"
+
         />
         <el-table-column
           label="已开票金额(元)"
           prop="invoiceTotal"
           show-overflow-tooltip
           :formatter="formattedNumber"
+          width="120"
         />
         <el-table-column
           label="未开票金额(元)"
           prop="noInvoiceAmountTotal"
           show-overflow-tooltip
+          width="120"
         >
           <template #default="{ row, column }">
             <el-text type="danger">

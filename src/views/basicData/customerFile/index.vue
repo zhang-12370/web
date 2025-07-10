@@ -258,7 +258,7 @@ const tableColumn = ref([
   {
     label: "地址及联系方式",
     prop: "addressPhone",
-    width: 220,
+    width: 250,
   },
   {
     label: "联系人",
@@ -267,18 +267,22 @@ const tableColumn = ref([
   {
     label: "联系电话",
     prop: "contactPhone",
+    width:150
   },
   {
     label: "银行基本户",
     prop: "basicBankAccount",
+    width: 220,
   },
   {
     label: "银行账号",
     prop: "bankAccount",
+    width: 220,
   },
   {
     label: "开户行号",
     prop: "bankCode",
+    width:220
   },
   {
     label: "维护人",
@@ -287,6 +291,7 @@ const tableColumn = ref([
   {
     label: "维护时间",
     prop: "maintenanceTime",
+    width: 100,
   },
   {
     dataType: "action",
