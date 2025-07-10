@@ -89,6 +89,7 @@ const tableColumn = ref([
   {
     label: "申请部门",
     prop: "approveDeptName",
+		width: 220
   },
   {
     label: "审批事由",
@@ -97,7 +98,7 @@ const tableColumn = ref([
   },
   {
     label: "申请人",
-    prop: "approveUser",
+    prop: "approveUserName",
   },
   {
     label: "申请日期",
@@ -110,7 +111,7 @@ const tableColumn = ref([
   },
   {
     label: "当前审批人",
-    prop: "checkCompany",
+    prop: "approveUserCurrentName",
     width: 120
   },
   {
