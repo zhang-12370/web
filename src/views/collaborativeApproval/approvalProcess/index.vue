@@ -2,11 +2,11 @@
   <div class="app-container">
     <div class="search_form">
       <div>
-        <span class="search_title">供应商：</span>
+        <span class="search_title">流程编号：</span>
         <el-input
-            v-model="searchForm.supplier"
+            v-model="searchForm.approveId"
             style="width: 240px"
-            placeholder="请输入供应商搜索"
+            placeholder="请输入流程编号搜索"
             @change="handleQuery"
             clearable
             :prefix-icon="Search"
@@ -43,14 +43,13 @@
 import { Search } from "@element-plus/icons-vue";
 import {onMounted, ref} from "vue";
 import {ElMessageBox} from "element-plus";
-import {qualityInspectDel, qualityInspectListPage} from "@/api/qualityManagement/rawMaterialInspection.js";
 import InfoFormDia from "@/views/collaborativeApproval/approvalProcess/components/infoFormDia.vue";
 import ApprovalDia from "@/views/collaborativeApproval/approvalProcess/components/approvalDia.vue";
 import {approveProcessDelete, approveProcessListPage} from "../../../api/collaborativeApproval/approvalProcess.js";
 
 const data = reactive({
   searchForm: {
-    supplier: "",
+		approveId: "",
   },
 });
 const { searchForm } = toRefs(data);
@@ -85,7 +84,7 @@ const tableColumn = ref([
   {
     label: "流程编号",
     prop: "approveId",
-    width: 230
+    width: 170
   },
   {
     label: "申请部门",
@@ -94,6 +93,7 @@ const tableColumn = ref([
   {
     label: "审批事由",
     prop: "approveReason",
+		width: 200
   },
   {
     label: "申请人",
@@ -199,7 +199,7 @@ const openApprovalDia = (type, row) => {
 const handleDelete = () => {
   let ids = [];
   if (selectedRows.value.length > 0) {
-    ids = selectedRows.value.map((item) => item.id);
+    ids = selectedRows.value.map((item) => item.approveId);
   } else {
     proxy.$modal.msgWarning("请选择数据");
     return;

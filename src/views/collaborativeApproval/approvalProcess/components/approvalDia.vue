@@ -49,6 +49,7 @@
 
 <script setup>
 import {getCurrentInstance, ref} from "vue";
+import {approveProcessDetails} from "../../../../api/collaborativeApproval/approvalProcess.js";
 const emit = defineEmits(['close'])
 const { proxy } = getCurrentInstance()
 
@@ -79,6 +80,9 @@ const formRef = ref(null);
 const openDialog = (type, row) => {
   operationType.value = type;
   dialogFormVisible.value = true;
+	approveProcessDetails({id: row.approveId}).then((res) => {
+		console.log(res)
+	})
 }
 // 提交审批
 const submitForm = () => {
