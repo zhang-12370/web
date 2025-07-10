@@ -92,26 +92,25 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row :gutter="30">
+        <el-row :gutter="30" v-for="(contact, index) in formYYs.contactList" :key="index">
           <el-col :span="12">
             <el-form-item label="联系人：" prop="contactPerson">
-              <el-input
-                v-model="form.contactPerson"
-                placeholder="请输入"
-                clearable
-              />
+              <el-input v-model="contact.contactPerson" placeholder="请输入" clearable  />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="联系电话：" prop="contactPhone">
-              <el-input
-                v-model="form.contactPhone"
-                placeholder="请输入"
-                clearable
-              />
+              <div style="display: flex; align-items: center;width: 100%;">
+                <el-input v-model="contact.contactPhone" placeholder="请输入" clearable />
+                <el-button   @click="removeContact(index)" type="danger" circle style="margin-left: 5px;">
+                  <el-icon><Close /></el-icon>
+                </el-button>
+              </div>
             </el-form-item>
           </el-col>
         </el-row>
+        <el-button @click="addNewContact" style="margin-bottom: 10px;">+ 新增联系人</el-button>
+
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="银行基本户：" prop="basicBankAccount">
@@ -318,6 +317,14 @@ const total = ref(0);
 // 用户信息表单弹框数据
 const operationType = ref("");
 const dialogFormVisible = ref(false);
+const formYYs = ref({    // 其他字段...
+  contactList: [
+    {
+      contactPerson: "",
+      contactPhone: ""
+    }
+  ]
+});
 const data = reactive({
   searchForm: {
     customerName: "",
@@ -342,8 +349,8 @@ const data = reactive({
     ],
     companyAddress: [{ required: true, message: "请输入", trigger: "blur" }],
     companyPhone: [{ required: true, message: "请输入", trigger: "blur" }],
-    contactPerson: [{ required: true, message: "请输入", trigger: "blur" }],
-    contactPhone: [{ required: true, message: "请输入", trigger: "blur" }],
+    // contactPerson: [{ required: true, message: "请输入", trigger: "blur" }],
+    // contactPhone: [{ required: true, message: "请输入", trigger: "blur" }],
     maintainer: [{ required: false, message: "请选择", trigger: "change" }],
     maintenanceTime: [
       { required: false, message: "请选择", trigger: "change" },
@@ -366,7 +373,18 @@ const upload = reactive({
   url: import.meta.env.VITE_APP_BASE_API + "/basic/customer/importData",
 });
 const { searchForm, form, rules } = toRefs(data);
+const addNewContact = () => {
+  formYYs.value.contactList.push({
+    contactPerson: "",
+    contactPhone: ""
+  });
+};
 
+const removeContact = (index) => {
+  if (formYYs.value.contactList.length > 1) {
+    formYYs.value.contactList.splice(index, 1);
+  }
+};
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {
@@ -404,6 +422,12 @@ const openForm = (type, row) => {
   operationType.value = type;
   form.value = {};
   form.value.maintainer = userStore.nickName;
+  formYYs.value.contactList = [
+    {
+      contactPerson: "",
+      contactPhone: ""
+    }
+  ];
   form.value.maintenanceTime = getCurrentDate();
   userListNoPage().then((res) => {
     userList.value = res.data;
@@ -411,6 +435,13 @@ const openForm = (type, row) => {
   if (type === "edit") {
     getCustomer(row.id).then((res) => {
       form.value = { ...res.data };
+      formYYs.value.contactList = res.data.contactPerson.split(",").map((item, index) => {
+        return {
+          contactPerson: item,
+          contactPhone: res.data.contactPhone.split(",")[index]
+        }
+      });
+
     });
   }
   dialogFormVisible.value = true;
@@ -429,6 +460,11 @@ const submitForm = () => {
 };
 // 提交新增
 const submitAdd = () => {
+  if(formYYs.value.contactList.length < 1){
+    return proxy.$modal.msgWarning("请至少添加一个联系人");
+  }
+  form.value.contactPerson = formYYs.value.contactList.map(item => item.contactPerson).join(",");
+  form.value.contactPhone = formYYs.value.contactList.map(item => item.contactPhone).join(",");
   addCustomer(form.value).then((res) => {
     proxy.$modal.msgSuccess("提交成功");
     closeDia();
