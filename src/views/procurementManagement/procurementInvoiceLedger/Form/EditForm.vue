@@ -12,7 +12,7 @@
         </el-form-item>
       </el-col>
       <el-col :span="12">
-        <el-form-item label="来票金额：">
+        <el-form-item label="含税总价(元)：">
           <el-text type="primary">{{ form.taxInclusiveTotalPrice }}</el-text>
         </el-form-item>
       </el-col>
@@ -32,7 +32,7 @@
         </el-form-item>
       </el-col>
       <el-col :span="12">
-        <el-form-item label="来票金额：">
+        <el-form-item label="本次来票金额(元)：">
           <el-text type="success">{{ form.ticketsAmount }}</el-text>
         </el-form-item>
       </el-col>
