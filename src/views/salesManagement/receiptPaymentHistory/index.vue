@@ -76,30 +76,32 @@ const tableColumn = ref([
   {
     label: "销售合同号",
     prop: "salesContractNo",
+    width:240
   },
   {
     label: "客户合同号",
     prop: "customerContractNo",
+    width:240
   },
   {
     label: "回款日期",
     prop: "receiptPaymentDate",
+    width:100
   },
   {
     label: "客户名称",
     prop: "customerName",
+    width:240
   },
   {
     label: "项目名称",
     prop: "projectName",
-  },
-  {
-    label: "项目名称",
-    prop: "projectName",
+    width:200
   },
   {
     label: "回款金额（元）",
     prop: "receiptPaymentAmount",
+    width:150,
     formatData: (params) => {
       return params ? parseFloat(params).toFixed(2) : 0;
     },
@@ -128,6 +130,7 @@ const tableColumn = ref([
   {
     label: "登记日期",
     prop: "createTime",
+    width:100
   },
 ]);
 const tableData = ref([]);

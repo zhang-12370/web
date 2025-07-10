@@ -493,7 +493,7 @@ const findNodeById = (nodes, productId) => {
     if (nodes[i].children && nodes[i].children.length > 0) {
       const foundNode = findNodeById(nodes[i].children, productId);
       if (foundNode) {
-        return foundNode.label; // 在子节点中找到，返回该节点
+        return foundNode; // 在子节点中找到，返回该节点
       }
     }
   }
