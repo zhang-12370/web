@@ -65,6 +65,7 @@
         :summary-method="summarizeMainTable"
         :expand-row-keys="expandedRowKeys"
         @expand-change="expandChange"
+
         height="calc(100vh - 18.5em)"
       >
         <el-table-column align="center" type="selection" width="55" />

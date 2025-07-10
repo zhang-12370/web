@@ -3,7 +3,7 @@
     <div class="search_form">
       <el-form :inline="true" :model="searchForm">
         <el-form-item label="客户名称/合同号">
-          <el-input v-model="searchForm.searchText" style="width: 240px" placeholder="输入客户名称/合同号搜索"
+          <el-input v-model="searchForm.searchText" style="width: 240px" placeholder="输入客户名称/销售合同号搜索"
             @change="handleQuery" clearable :prefix-icon="Search" />
         </el-form-item>
         <el-form-item label="开票日期">

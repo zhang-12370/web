@@ -10,10 +10,10 @@
           :prefix-icon="Search"
         />
       </el-form-item>
-      <el-form-item label="合同号">
+      <el-form-item label="客户合同号">
         <el-input
           v-model="searchForm.customerContractNo"
-          placeholder="输入合同号"
+          placeholder="输入客户合同号"
           @change="handleQuery"
           clearable
           :prefix-icon="Search"
