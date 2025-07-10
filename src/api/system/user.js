@@ -135,6 +135,14 @@ export function deptTreeSelect() {
   })
 }
 // 查询用户列表
+export function userListNoPageByTenantId() {
+  return request({
+    url: '/system/user/userListNoPageByTenantId',
+    method: 'get'
+  })
+}
+
+// 查询用户列表
 export function userListNoPage() {
   return request({
     url: '/system/user/userListNoPage',
