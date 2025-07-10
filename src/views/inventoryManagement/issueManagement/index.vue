@@ -21,9 +21,9 @@
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column label="入库时间" prop="createTime" width="100" show-overflow-tooltip />
         <el-table-column label="入库批次" prop="inboundBatches" width="160" show-overflow-tooltip />
-        <el-table-column label="供应商名称" prop="supplierName" width="160" show-overflow-tooltip />
+        <el-table-column label="供应商名称" prop="supplierName" width="240" show-overflow-tooltip />
         <el-table-column label="产品大类" prop="productCategory" width="100" show-overflow-tooltip />
-        <el-table-column label="规格型号" prop="specificationModel" width="160" show-overflow-tooltip />
+        <el-table-column label="规格型号" prop="specificationModel" width="200" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" width="70" show-overflow-tooltip />
         <el-table-column label="入库数量" prop="inboundNum" width="90" show-overflow-tooltip />
         <el-table-column label="库存数量" prop="inboundNum0" width="90" show-overflow-tooltip />
@@ -44,7 +44,7 @@
     <el-dialog v-model="dialogFormVisible" :title="'新增出库'" width="40%" @close="closeDia">
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-form-item label="出库数量：" prop="salesContractNo">
-          <el-input v-model="form.inboundQuantity" placeholder="请输入" clearable />
+          <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="form.inboundQuantity" placeholder="请输入" clearable />
         </el-form-item>
         <el-form-item label="出库日期：" prop="projectName">
           <el-date-picker style="width: 100%" v-model="form.inboundTime" value-format="YYYY-MM-DD" format="YYYY-MM-DD"

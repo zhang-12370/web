@@ -69,6 +69,7 @@ const tableColumn = ref([
   {
     label: "供应商名称",
     prop: "supplierName",
+    width:240
   },
   {
     label: "付款金额",

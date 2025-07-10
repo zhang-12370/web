@@ -306,15 +306,12 @@
             :formatter="formattedNumber"
             width="150"
           />
-          <el-table-column label="本次开票数" prop="currentInvoiceNum">
+          <el-table-column label="本次开票数" prop="currentInvoiceNum" width="150">
             <template #default="scope">
-              <el-input
-                type="number"
-                :step="0.1"
-                min="0"
+              <el-input-number :step="0.1" :min="0" style="width: 100%"
                 v-model="scope.row.currentInvoiceNum"
                 @blur="invoiceNumBlur(scope.row)"
-              ></el-input>
+              ></el-input-number>
             </template>
           </el-table-column>
           <el-table-column
@@ -323,13 +320,10 @@
             width="150"
           >
             <template #default="scope">
-              <el-input
-                type="number"
-                :step="0.01"
-                min="0"
+              <el-input-number :step="0.01" :min="0" style="width: 100%"
                 v-model="scope.row.currentInvoiceAmount"
                 @blur="invoiceAmountBlur(scope.row)"
-              ></el-input>
+              ></el-input-number>
             </template>
           </el-table-column>
           <el-table-column label="未开票数" prop="noInvoiceNum" width="100">

@@ -275,12 +275,9 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="本次回款金额：" prop="receiptPaymentAmount">
-              <el-input
-                type="number"
-                min="0"
+              <el-input-number :step="0.01" :min="0" style="width: 100%" 
                 v-model="form.receiptPaymentAmount"
                 placeholder="请输入"
-                :step="0.01"
                 clearable
               />
             </el-form-item>

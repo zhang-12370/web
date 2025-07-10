@@ -28,7 +28,7 @@
       </el-col>
       <el-col :span="12">
         <el-form-item label="来票数：">
-          <el-input v-model="form.ticketsNum" @input="inputTicketsNum" />
+          <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="form.ticketsNum" @input="inputTicketsNum" />
         </el-form-item>
       </el-col>
       <el-col :span="12">

@@ -21,9 +21,9 @@
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column label="库存日期" prop="createTime" width="100" show-overflow-tooltip />
         <el-table-column label="入库日期" prop="createTime" width="100" show-overflow-tooltip />
-        <el-table-column label="供应商名称" prop="supplierName" width="160" show-overflow-tooltip />
+        <el-table-column label="供应商名称" prop="supplierName" width="240" show-overflow-tooltip />
         <el-table-column label="产品大类" prop="productCategory" width="100" show-overflow-tooltip />
-        <el-table-column label="规格型号" prop="specificationModel" width="100" show-overflow-tooltip />
+        <el-table-column label="规格型号" prop="specificationModel" width="200" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" width="80" show-overflow-tooltip />
         <el-table-column label="库存数量" prop="inboundNum0" width="100" show-overflow-tooltip />
         <el-table-column label="含税单价" prop="taxInclusiveUnitPrice" width="100" show-overflow-tooltip />

@@ -143,36 +143,44 @@ const {
       label: "采购合同号",
       prop: "purchaseContractNumber",
       align: "center",
+      width: 150,
     },
     {
       label: "销售合同号",
       prop: "salesContractNo",
       align: "center",
+      width: 150,
     },
     {
       label: "客户名称",
       prop: "customerName",
       align: "center",
+      width: 150,
     },
     {
       label: "供应商名称",
       prop: "supplierName",
       align: "center",
+      width: 240,
     },
     {
       label: "规格型号",
       prop: "specificationModel",
       align: "center",
+      width: 150,
     },
     {
       label: "发票号",
       prop: "invoiceNumber",
       align: "center",
+
+      width: 200,
     },
     {
       label: "合同金额(元)",
       prop: "taxInclusiveTotalPrice",
       align: "center",
+      width: 120,
       formatData: (cell) => {
         return cell ? parseFloat(cell).toFixed(2) : 0;
       },
@@ -181,11 +189,13 @@ const {
       label: "开票日期",
       prop: "createdAt",
       align: "center",
+      width: 100,
     },
     {
       label: "开票金额",
       prop: "ticketsAmount",
       align: "center",
+      width: 100,
       formatData: (cell) => {
         return cell ? parseFloat(cell).toFixed(2) : 0;
       },
@@ -194,6 +204,7 @@ const {
       label: "不含税金额",
       prop: "unTicketsPrice",
       align: "center",
+      width: 100,
       formatData: (cell) => {
         return cell ? parseFloat(cell).toFixed(2) : 0;
       },
@@ -202,6 +213,7 @@ const {
       label: "增值税",
       prop: "invoiceAmount",
       align: "center",
+      width: 100,
     },
     {
       label: "附件",
