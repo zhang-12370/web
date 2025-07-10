@@ -3,7 +3,7 @@ import request from "@/utils/request";
 // 查询库存信息列表
 export const getStockManagePage = (params) => {
     return request({
-        url: "/stockmanagement/page",
+        url: "/stockin/listPageCopy",
         method: "get",
         params,
     });
@@ -22,8 +22,8 @@ export const updateStockManage = (data) => {
 // 删除库存信息
 export function delStockManage(ids) {
     return request({
-        url: '/stockmanagement/del',
-        method: 'delete',
+        url: '/stockin/del',
+        method: 'post',
         data: ids
     })
 }

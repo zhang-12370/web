@@ -3,7 +3,7 @@ import request from "@/utils/request";
 //查询出库列表
 export const getStockOutPage = (params) => {
     return request({
-        url: "/stockout/page",
+        url: "/stockmanagement/listPage",
         method: "get",
         params,
     });
@@ -30,8 +30,8 @@ export const updateStockOut = (data) => {
 //删除出库信息
 export const delStockOut = (ids) => {
     return request({
-        url: '/stockout/del',
-        method: 'delete',
+        url: '/stockmanagement/del',
+        method: 'post',
         data: ids
     })
 }
@@ -39,7 +39,7 @@ export const delStockOut = (ids) => {
 //导出出库信息
 export const exportStockOut = (query) => {
     return request({
-        url: '/stockout/export',
+        url: '/stockmanagement/export',
         method: 'get',
         params: query,
         responseType: 'blob'
