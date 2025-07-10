@@ -98,6 +98,7 @@ const tableColumn = ref([
   {
     label: "家庭住址",
     prop: "adress",
+    width:200
   },
   {
     label: "第一学历",
@@ -106,10 +107,12 @@ const tableColumn = ref([
   {
     label: "专业",
     prop: "profession",
+    width:100
   },
   {
     label: "身份证号",
     prop: "identityCard",
+    width:200
   },
   {
     label: "年龄",
@@ -118,6 +121,7 @@ const tableColumn = ref([
   {
     label: "联系电话",
     prop: "phone",
+    width:150
   },
   {
     label: "紧急联系人",
@@ -125,8 +129,9 @@ const tableColumn = ref([
     width: 120
   },
   {
-    label: "联系电话",
+    label: "紧急联系人电话",
     prop: "emergencyContactPhone",
+    width:150
   },
   {
     label: "合同年限",
