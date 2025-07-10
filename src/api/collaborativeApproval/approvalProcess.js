@@ -46,3 +46,11 @@ export function approveProcessDelete(query) {
         data: query,
     })
 }
+// 删除审批流程
+export function approveProcessDetails(query) {
+    return request({
+        url: '/approveNode/details',
+        method: 'get',
+        params: query,
+    })
+}
