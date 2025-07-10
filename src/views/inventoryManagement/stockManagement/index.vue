@@ -140,7 +140,7 @@ import pagination from '@/components/PIMTable/Pagination.vue'
 import { ref } from 'vue'
 import { ElMessageBox } from "element-plus";
 import useUserStore from '@/store/modules/user'
-import { userListNoPage } from "@/api/system/user.js";
+import { userListNoPageByTenantId } from "@/api/system/user.js";
 import { productTreeList,modelList } from "@/api/basicData/product.js"
 import {
   getStockManagePage ,
@@ -257,7 +257,7 @@ const openForm = async (type, row) => {
   operationType.value = type
   form.value = {}
   productData.value = []
-  let userLists = await userListNoPage()
+  let userLists = await userListNoPageByTenantId()
   userList.value = userLists.data
   // customerList().then(res => {
   //   customerOption.value = res
