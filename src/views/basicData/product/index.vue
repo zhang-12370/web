@@ -55,7 +55,7 @@
                 >
                   编辑
                 </el-button>
-                <el-button type="primary" link @click="openProDia('add', data)">
+                <el-button type="primary" link @click="openProDia('add', data)" :disabled="node.level >= 3">
                   添加产品
                 </el-button>
                 <el-button

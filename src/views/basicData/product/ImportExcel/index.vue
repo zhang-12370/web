@@ -9,6 +9,7 @@
       :headers="upload.headers"
       :action="upload.url + '?updateSupport=' + upload.updateSupport"
       :disabled="upload.isUploading"
+      :showTip="false"
       @success="handleFileSuccess"
     />
     <template #footer>
