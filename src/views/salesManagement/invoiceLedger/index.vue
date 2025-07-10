@@ -86,7 +86,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="发票金额(元)：" prop="invoiceTotal">
-              <el-input type="number" :step="0.01" v-model="form.invoiceTotal" placeholder="请输入" clearable />
+              <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="form.invoiceTotal" placeholder="请输入" clearable />
             </el-form-item>
           </el-col>
         </el-row>

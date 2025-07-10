@@ -125,39 +125,47 @@
           label="销售合同号"
           prop="salesContractNo"
           show-overflow-tooltip
+          width="200"
         />
         <el-table-column
           label="客户合同号"
           prop="customerContractNo"
+          width="200"
           show-overflow-tooltip
         />
         <el-table-column
           label="客户名称"
           prop="customerName"
           show-overflow-tooltip
+          width="240"
         />
         <el-table-column label="业务员" prop="salesman" show-overflow-tooltip />
         <el-table-column
           label="项目名称"
           prop="projectName"
           show-overflow-tooltip
+          width="200"
         />
         <el-table-column
           label="合同金额(元)"
           prop="contractAmount"
           show-overflow-tooltip
           :formatter="formattedNumber"
+          width="120"
+
         />
         <el-table-column
           label="已开票金额(元)"
           prop="invoiceTotal"
           show-overflow-tooltip
           :formatter="formattedNumber"
+          width="120"
         />
         <el-table-column
           label="未开票金额(元)"
           prop="noInvoiceAmountTotal"
           show-overflow-tooltip
+          width="120"
         >
           <template #default="{ row, column }">
             <el-text type="danger">
@@ -306,15 +314,12 @@
             :formatter="formattedNumber"
             width="150"
           />
-          <el-table-column label="本次开票数" prop="currentInvoiceNum">
+          <el-table-column label="本次开票数" prop="currentInvoiceNum" width="150">
             <template #default="scope">
-              <el-input
-                type="number"
-                :step="0.1"
-                min="0"
+              <el-input-number :step="0.1" :min="0" style="width: 100%"
                 v-model="scope.row.currentInvoiceNum"
                 @blur="invoiceNumBlur(scope.row)"
-              ></el-input>
+              ></el-input-number>
             </template>
           </el-table-column>
           <el-table-column
@@ -323,13 +328,10 @@
             width="150"
           >
             <template #default="scope">
-              <el-input
-                type="number"
-                :step="0.01"
-                min="0"
+              <el-input-number :step="0.01" :min="0" style="width: 100%"
                 v-model="scope.row.currentInvoiceAmount"
                 @blur="invoiceAmountBlur(scope.row)"
-              ></el-input>
+              ></el-input-number>
             </template>
           </el-table-column>
           <el-table-column label="未开票数" prop="noInvoiceNum" width="100">

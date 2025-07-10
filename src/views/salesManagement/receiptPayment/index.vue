@@ -146,11 +146,14 @@
           label="销售合同号"
           prop="salesContractNo"
           show-overflow-tooltip
+          width="240"
         />
         <el-table-column
           label="客户合同号"
           prop="customerContractNo"
           show-overflow-tooltip
+          width="240"
+
         />
         <el-table-column
           label="客户名称"
@@ -162,22 +165,26 @@
           label="项目名称"
           prop="projectName"
           show-overflow-tooltip
+          width="200"
         />
         <el-table-column
           label="产品大类"
           prop="productCategory"
           show-overflow-tooltip
+          width="100"
         />
         <el-table-column
           label="发票号"
           prop="invoiceNo"
           show-overflow-tooltip
+          width="200"
         />
         <el-table-column
           label="发票金额(元)"
           prop="invoiceTotal"
           show-overflow-tooltip
           :formatter="formattedNumber"
+          width="150"
         />
         <el-table-column label="税率(%)" prop="taxRate" show-overflow-tooltip />
         <el-table-column
@@ -185,11 +192,13 @@
           prop="receiptPaymentAmountTotal"
           show-overflow-tooltip
           :formatter="formattedNumber"
+          width="150"
         />
         <el-table-column
           label="待回款金额(元)"
           prop="noReceiptAmount"
           show-overflow-tooltip
+          width="150"
         >
           <template #default="{ row, column }">
             <el-text type="danger">
@@ -276,12 +285,9 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="本次回款金额：" prop="receiptPaymentAmount">
-              <el-input
-                type="number"
-                min="0"
+              <el-input-number :step="0.01" :min="0" style="width: 100%" 
                 v-model="form.receiptPaymentAmount"
                 placeholder="请输入"
-                :step="0.01"
                 clearable
               />
             </el-form-item>

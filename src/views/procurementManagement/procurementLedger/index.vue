@@ -76,42 +76,50 @@
         <el-table-column
           label="采购合同号"
           prop="purchaseContractNumber"
+          width="200"
           show-overflow-tooltip
         />
         <el-table-column
           label="销售合同号"
           prop="salesContractNo"
+          width="200"
           show-overflow-tooltip
         />
         <el-table-column
           label="供应商名称"
+          width="240"
           prop="supplierName"
           show-overflow-tooltip
         />
         <el-table-column
           label="项目名称"
           prop="projectName"
+          width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="付款方式"
+          width="100"
           prop="paymentMethod"
           show-overflow-tooltip
         />
         <el-table-column
           label="合同金额(元)"
           prop="contractAmount"
+           width="100"
           show-overflow-tooltip
           :formatter="formattedNumber"
         />
         <el-table-column
           label="录入人"
           prop="recorderName"
+           width="100"
           show-overflow-tooltip
         />
         <el-table-column
           label="录入日期"
           prop="entryDate"
+           width="100"
           show-overflow-tooltip
         />
         <el-table-column
@@ -423,10 +431,12 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="数量：" prop="quantity">
-              <el-input
+              <el-input-number
+              :step="0.1"
+                clearable
+                style="width: 100%"
                 v-model="productForm.quantity"
                 placeholder="请输入"
-                clearable
                 @change="mathNum"
               />
             </el-form-item>

@@ -120,6 +120,7 @@ const tableColumn = ref([
   {
     label: "供应商名称",
     prop: "supplierName",
+    width:240
   },
   {
     label: "发票金额(元)",

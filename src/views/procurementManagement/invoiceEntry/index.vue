@@ -24,8 +24,8 @@
           <el-button type="primary" @click="handleAdd('add')">
             新增登记
           </el-button>
-          <el-button @click="handleOut">导出</el-button>
-          <el-button type="danger" plain @click="handleDelete">删除</el-button>
+<!--          <el-button @click="handleOut">导出</el-button>-->
+<!--          <el-button type="danger" plain @click="handleDelete">删除</el-button>-->
         </div>
       </div>
       <PIMTable
@@ -103,18 +103,22 @@ const {
     {
       label: "采购订单号",
       prop: "purchaseContractNumber",
+      width:150
     },
     {
       label: "销售合同号",
       prop: "salesContractNo",
+      width:150
     },
     {
       label: "供应商名称",
       prop: "supplierName",
+      width:240
     },
     {
       label: "项目名称",
       prop: "projectName",
+      width:150
     },
     {
       label: "录入人",
@@ -123,10 +127,12 @@ const {
     {
       label: "录入日期",
       prop: "entryDate",
+      width:100
     },
     {
       label: "合同金额(元)",
       prop: "contractAmount",
+      width:150,
       formatData: (val) => {
         return val ? parseFloat(val).toFixed(2) : 0;
       },
@@ -134,6 +140,7 @@ const {
     {
       label: "已开票金额(元)",
       prop: "receiptPaymentAmount",
+      width:150,
       formatData: (val) => {
         return val ? parseFloat(val).toFixed(2) : 0;
       },
@@ -141,6 +148,7 @@ const {
     {
       label: "待开票金额(元)",
       prop: "unReceiptPaymentAmount",
+      width:150,
       formatData: (val) => {
         return val ? parseFloat(val).toFixed(2) : 0;
       },
@@ -178,8 +186,10 @@ const handleOut = () => {};
 const handleDelete = () => {};
 
 const expandChange = async (row, expandedRows) => {
-  await nextTick();
-  expandTableRef.value.getList(row.id);
+  if (expandedRows.length > 0) {
+    await nextTick();
+    expandTableRef.value.getList(row.id);
+  }
 };
 
 const changePage = ({ page }) => {

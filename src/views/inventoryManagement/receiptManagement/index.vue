@@ -21,9 +21,9 @@
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column label="入库时间" prop="createTime" width="100" show-overflow-tooltip />
         <el-table-column label="入库批次" prop="inboundBatches" width="160" show-overflow-tooltip />
-        <el-table-column label="供应商名称" prop="supplierName" width="160" show-overflow-tooltip />
+        <el-table-column label="供应商名称" prop="supplierName" width="240" show-overflow-tooltip />
         <el-table-column label="产品大类" prop="productCategory" width="100" show-overflow-tooltip />
-        <el-table-column label="规格型号" prop="specificationModel" width="160" show-overflow-tooltip />
+        <el-table-column label="规格型号" prop="specificationModel" width="200" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" width="70" show-overflow-tooltip />
         <el-table-column label="入库数量" prop="inboundNum" width="90" show-overflow-tooltip />
         <el-table-column label="含税单价" prop="taxInclusiveUnitPrice" width="100" show-overflow-tooltip />
@@ -80,9 +80,9 @@
           <el-table-column label="供应商" prop="supplierName" width="100" />
           <el-table-column label="采购数量" prop="quantity" width="100" />
           <el-table-column label="待入库数量" prop="quantity0" width="100" />
-          <el-table-column label="本次入库数量" prop="quantityStock" width="120">
+          <el-table-column label="本次入库数量" prop="quantityStock" width="150">
             <template #default="scope">
-              <el-input v-model="scope.row.quantityStock" type="number" :min="0" :max="scope.row.quantity0" />
+              <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="scope.row.quantityStock"  :max="scope.row.quantity0" />
             </template>
           </el-table-column>
           <el-table-column label="税率(%)" prop="taxRate" width="120" />
