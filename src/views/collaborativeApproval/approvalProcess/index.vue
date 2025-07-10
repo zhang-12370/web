@@ -46,6 +46,8 @@ import {ElMessageBox} from "element-plus";
 import InfoFormDia from "@/views/collaborativeApproval/approvalProcess/components/infoFormDia.vue";
 import ApprovalDia from "@/views/collaborativeApproval/approvalProcess/components/approvalDia.vue";
 import {approveProcessDelete, approveProcessListPage} from "../../../api/collaborativeApproval/approvalProcess.js";
+import useUserStore from "@/store/modules/user";
+const userStore = useUserStore();
 
 const data = reactive({
   searchForm: {
@@ -58,6 +60,7 @@ const tableColumn = ref([
     label: "审批状态",
     prop: "approveStatus",
     dataType: "tag",
+		width: 100,
     formatData: (params) => {
       if (params == 0) {
         return "待审核";
@@ -103,6 +106,7 @@ const tableColumn = ref([
   {
     label: "申请日期",
     prop: "approveTime",
+		width: 120
   },
   {
     label: "结束日期",
@@ -127,6 +131,7 @@ const tableColumn = ref([
         clickFun: (row) => {
           openForm("edit", row);
         },
+				disabled: (row) => row.approveStatus == 2 || row.approveStatus == 1
       },
       {
         name: "审核",
@@ -134,6 +139,7 @@ const tableColumn = ref([
         clickFun: (row) => {
           openApprovalDia("approval", row);
         },
+				disabled: (row) => row.approveUserCurrentId == null || row.approveStatus == 2
       },
       {
         name: "详情",
