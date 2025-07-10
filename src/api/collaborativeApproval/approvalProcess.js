@@ -38,11 +38,26 @@ export function approveProcessUpdate(query) {
         data: query,
     })
 }
+// 提交审批
+export function updateApproveNode(query) {
+    return request({
+        url: '/approveNode/updateApproveNode',
+        method: 'post',
+        data: query,
+    })
+}
 // 删除审批流程
 export function approveProcessDelete(query) {
     return request({
         url: '/approveProcess/deleteIds',
         method: 'delete',
         data: query,
+    })
+}
+// 查询审批流程
+export function approveProcessDetails(query) {
+    return request({
+        url: '/approveNode/details/' + query,
+        method: 'get',
     })
 }
