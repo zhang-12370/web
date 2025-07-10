@@ -182,7 +182,6 @@ const openDialog = (type, row) => {
 	approverNodes.value = [
 		{ id: 1, userId: null }
 	]
-	console.log(userStore)
   form.value.approveUser = userStore.id;
   form.value.approveTime = getCurrentDate();
   
