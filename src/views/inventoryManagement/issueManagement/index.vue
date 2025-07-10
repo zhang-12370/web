@@ -71,7 +71,7 @@ import pagination from '@/components/PIMTable/Pagination.vue'
 import { ref } from 'vue'
 import { ElMessageBox } from "element-plus";
 import useUserStore from '@/store/modules/user'
-import { userListNoPage } from "@/api/system/user.js";
+import { userListNoPageByTenantId } from "@/api/system/user.js";
 import {
   getStockInPage
 } from "@/api/inventoryManagement/stockIn.js";
@@ -185,7 +185,7 @@ const openForm = async (row) => {
   console.log('form',form.value)
   // 加载用户列表
   try {
-    const userLists = await userListNoPage()
+    const userLists = await userListNoPageByTenantId()
     userList.value = userLists.data
   } catch (error) {
     console.error('加载用户列表失败:', error)
