@@ -46,6 +46,7 @@ import {ElMessageBox} from "element-plus";
 import {qualityInspectDel, qualityInspectListPage} from "@/api/qualityManagement/rawMaterialInspection.js";
 import InfoFormDia from "@/views/collaborativeApproval/approvalProcess/components/infoFormDia.vue";
 import ApprovalDia from "@/views/collaborativeApproval/approvalProcess/components/approvalDia.vue";
+import {approveProcessDelete, approveProcessListPage} from "../../../api/collaborativeApproval/approvalProcess.js";
 
 const data = reactive({
   searchForm: {
@@ -56,53 +57,55 @@ const { searchForm } = toRefs(data);
 const tableColumn = ref([
   {
     label: "审批状态",
-    prop: "checkResult",
+    prop: "approveStatus",
     dataType: "tag",
     formatData: (params) => {
       if (params == 0) {
         return "待审核";
       } else if (params == 1) {
-        return "已完成";
+        return "审核中";
       } else if (params == 2) {
-        return "不通过";
+        return "审核完成";
       } else {
-        return '审核中';
+        return '不通过';
       }
     },
     formatType: (params) => {
-      if (params == '不合格') {
-        return "danger";
-      } else if (params == '合格') {
+      if (params == 0) {
+        return "warning";
+      } else if (params == 1) {
+        return "primary";
+      }  else if (params == 2) {
         return "success";
       } else {
-        return null;
+        return 'danger';
       }
     },
   },
   {
     label: "流程编号",
-    prop: "supplier",
+    prop: "approveId",
     width: 230
   },
   {
     label: "申请部门",
-    prop: "checkName",
+    prop: "approveDeptName",
   },
   {
     label: "审批事由",
-    prop: "productName",
+    prop: "approveReason",
   },
   {
     label: "申请人",
-    prop: "model",
+    prop: "approveUser",
   },
   {
     label: "申请日期",
-    prop: "unit",
+    prop: "approveTime",
   },
   {
     label: "结束日期",
-    prop: "quantity",
+    prop: "approveOverTime",
     width: 120
   },
   {
@@ -166,7 +169,7 @@ const pagination = (obj) => {
 };
 const getList = () => {
   tableLoading.value = true;
-  qualityInspectListPage({...page, ...searchForm.value, inspectType: 0}).then(res => {
+  approveProcessListPage({...page, ...searchForm.value,}).then(res => {
     tableLoading.value = false;
     tableData.value = res.data.records
     page.total = res.data.total;
@@ -207,24 +210,10 @@ const handleDelete = () => {
     type: "warning",
   })
       .then(() => {
-        qualityInspectDel(ids).then((res) => {
+        approveProcessDelete(ids).then((res) => {
           proxy.$modal.msgSuccess("删除成功");
           getList();
         });
-      })
-      .catch(() => {
-        proxy.$modal.msg("已取消");
-      });
-};
-// 导出
-const handleOut = () => {
-  ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
-    confirmButtonText: "确认",
-    cancelButtonText: "取消",
-    type: "warning",
-  })
-      .then(() => {
-        proxy.download("/quality/qualityInspect/export", {inspectType: 0}, "原材料检验.xlsx");
       })
       .catch(() => {
         proxy.$modal.msg("已取消");

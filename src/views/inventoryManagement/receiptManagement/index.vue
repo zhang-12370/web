@@ -240,6 +240,7 @@ const searchByContractNo = async () =>
   const openForm = async (type, row) => {
     operationType.value = type
     dialogFormVisible.value = true
+    selectedRows.value = []
 
     if (type === 'add') {
       // 新增时初始化表单
@@ -270,6 +271,7 @@ const searchByContractNo = async () =>
           ...item,
           quantityStock: item.quantityStock || 0 // 如果已有入库数量则保留
         }))
+        selectedRows.value = productList.value
       } catch (error) {
         console.error('加载产品失败:', error)
         proxy.$modal.msgError('加载产品失败')
