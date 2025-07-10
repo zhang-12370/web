@@ -153,7 +153,7 @@
         <el-row>
           <el-form-item label="产品信息：" prop="entryDate">
             <el-button type="primary" @click="openProductForm('add')">添加</el-button>
-            <el-button plain type="danger" @click="deleteProduct">删除</el-button>
+            <el-button plain type="danger" @click="deleteProduct" >删除</el-button>
           </el-form-item>
         </el-row>
         <el-table :data="productData" border @selection-change="productSelected" show-summary
@@ -631,7 +631,8 @@ function handleRemove(file) {
 const submitForm = () => {
   proxy.$refs["formRef"].validate((valid) => {
     if (valid) {
-      if (productData.value.length > 0) {
+			console.log('productData.value--', productData.value)
+      if (productData.value !== null && productData.value.length > 0) {
         form.value.productData = proxy.HaveJson(productData.value);
       } else {
         proxy.$modal.msgWarning("请添加产品信息");
