@@ -137,7 +137,7 @@ const data = reactive({
     unit: [{ required: false, message: "请输入", trigger: "blur" }],
     quantity: [{ required: true, message: "请输入", trigger: "blur" }],
     checkCompany: [{ required: false, message: "请输入", trigger: "blur" }],
-    checkResult: [{ required: false, message: "请输入", trigger: "blur" }],
+    checkResult: [{ required: true, message: "请选择检测结果", trigger: "change" }],
   },
 });
 const { form, rules } = toRefs(data);
