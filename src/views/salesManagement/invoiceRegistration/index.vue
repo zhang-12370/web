@@ -320,7 +320,7 @@
             <template #default="scope">
               <el-input-number :step="0.1" :min="0" style="width: 100%"
                 v-model="scope.row.currentInvoiceNum"
-                @blur="invoiceNumBlur(scope.row)"
+                @change="invoiceNumBlur(scope.row)"
               ></el-input-number>
             </template>
           </el-table-column>
@@ -332,7 +332,7 @@
             <template #default="scope">
               <el-input-number :step="0.01" :min="0" style="width: 100%"
                 v-model="scope.row.currentInvoiceAmount"
-                @blur="invoiceAmountBlur(scope.row)"
+                @change="invoiceAmountBlur(scope.row)"
               ></el-input-number>
             </template>
           </el-table-column>
@@ -539,6 +539,7 @@ const summarizeChildrenTable = (param) => {
     "currentInvoiceAmount",
     "noInvoiceNum",
     "noInvoiceAmount",
+    "currentInvoiceNum",
   ]);
 };
 // 打开弹框
