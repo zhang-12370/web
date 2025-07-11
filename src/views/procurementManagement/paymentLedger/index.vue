@@ -86,6 +86,7 @@
             :tableLoading="tableLoadingSon"
             :isShowSummary="isShowSummarySon"
             :summaryMethod="summarizeMainTable1"
+						height="calc(100vh - 18.5em)"
           >
             <template #payableAmountSlot="{ row }">
               <el-text type="danger">
@@ -164,10 +165,12 @@ const tableColumnSon = ref([
   {
     label: "发生日期",
     prop: "happenTime",
+		width: 110,
   },
   {
     label: "发票金额(元)",
     prop: "invoiceAmount",
+		width: 200,
     formatData: (params) => {
       return params ? parseFloat(params).toFixed(2) : 0;
     },
@@ -175,6 +178,7 @@ const tableColumnSon = ref([
   {
     label: "付款金额(元)",
     prop: "currentPaymentAmount",
+		width: 200,
     formatData: (params) => {
       return params ? parseFloat(params).toFixed(2) : 0;
     },
@@ -182,6 +186,7 @@ const tableColumnSon = ref([
   {
     label: "应付金额(元)",
     dataType: "slot",
+		width: 200,
     prop: "payableAmount",
     slot: "payableAmountSlot",
   },

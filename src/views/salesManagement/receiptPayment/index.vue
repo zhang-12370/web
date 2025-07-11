@@ -184,7 +184,7 @@
           prop="invoiceTotal"
           show-overflow-tooltip
           :formatter="formattedNumber"
-          width="150"
+          width="200"
         />
         <el-table-column label="税率(%)" prop="taxRate" show-overflow-tooltip />
         <el-table-column
@@ -192,13 +192,13 @@
           prop="receiptPaymentAmountTotal"
           show-overflow-tooltip
           :formatter="formattedNumber"
-          width="150"
+          width="200"
         />
         <el-table-column
           label="待回款金额(元)"
           prop="noReceiptAmount"
           show-overflow-tooltip
-          width="150"
+          width="200"
         >
           <template #default="{ row, column }">
             <el-text type="danger">
