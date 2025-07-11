@@ -53,7 +53,11 @@
                   :key="node.id"
                   style="margin-right: 30px; text-align: center; margin-bottom: 10px;"
                 >
-                  <div>节点{{ index + 1 }} →</div>
+                  <div>
+                    <span v-if="index === 0">发起</span>
+                    <span v-else>审批</span>
+                    →
+                  </div>
                   <el-select
                     v-model="node.userId"
                     placeholder="选择人员"
@@ -126,8 +130,8 @@ import {
   approveProcessAdd, approveProcessGetInfo,
   approveProcessUpdate,
   getDept
-} from "../../../../api/collaborativeApproval/approvalProcess.js";
-import {userListNoPage, getUserProfile} from "../../../../api/system/user.js";
+} from "@/api/collaborativeApproval/approvalProcess.js";
+import {userListNoPageByTenantId} from "@/api/system/user.js";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 import useUserStore from "@/store/modules/user";
@@ -174,7 +178,7 @@ function removeApproverNode(index) {
 const openDialog = (type, row) => {
   operationType.value = type;
   dialogFormVisible.value = true;
-  userListNoPage().then((res) => {
+	userListNoPageByTenantId().then((res) => {
     userList.value = res.data;
   });
   getProductOptions();

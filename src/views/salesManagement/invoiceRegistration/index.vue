@@ -151,7 +151,7 @@
           prop="contractAmount"
           show-overflow-tooltip
           :formatter="formattedNumber"
-          width="120"
+					width="220"
 
         />
         <el-table-column
@@ -297,16 +297,18 @@
           />
           <el-table-column label="单位" prop="unit" />
           <el-table-column label="数量" prop="quantity" width="70" />
-          <el-table-column label="税率(%)" prop="taxRate" width="70" />
+          <el-table-column label="税率(%)" prop="taxRate" width="80" />
           <el-table-column
             label="含税单价(元)"
             prop="taxInclusiveUnitPrice"
             :formatter="formattedNumber"
+						width="200"
           />
           <el-table-column
             label="含税总价(元)"
             prop="taxInclusiveTotalPrice"
             :formatter="formattedNumber"
+						width="200"
           />
           <el-table-column
             label="不含税总价(元)"
@@ -314,7 +316,7 @@
             :formatter="formattedNumber"
             width="150"
           />
-          <el-table-column label="本次开票数" prop="currentInvoiceNum" width="150">
+          <el-table-column label="本次开票数" prop="currentInvoiceNum" width="180">
             <template #default="scope">
               <el-input-number :step="0.1" :min="0" style="width: 100%"
                 v-model="scope.row.currentInvoiceNum"
@@ -325,7 +327,7 @@
           <el-table-column
             label="本次开票金额(元)"
             prop="currentInvoiceAmount"
-            width="150"
+            width="180"
           >
             <template #default="scope">
               <el-input-number :step="0.01" :min="0" style="width: 100%"
@@ -334,7 +336,7 @@
               ></el-input-number>
             </template>
           </el-table-column>
-          <el-table-column label="未开票数" prop="noInvoiceNum" width="100">
+          <el-table-column label="未开票数" prop="noInvoiceNum" width="120">
             <template #default="scope">
               <el-input
                 type="number"
@@ -347,7 +349,7 @@
           <el-table-column
             label="未开票金额(元)"
             prop="noInvoiceAmount"
-            width="150"
+            width="200"
           >
             <template #default="scope">
               <el-input

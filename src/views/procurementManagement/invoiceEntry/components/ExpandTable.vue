@@ -4,6 +4,8 @@
     :column="columns"
     :tableData="dataList"
     :tableLoading="loading"
+		:summaryMethod="summarizeChildrenTable"
+		:isShowSummary="true"
     height="auto"
   >
   </PIMTable>
@@ -13,6 +15,7 @@
 import { usePaginationApi } from "@/hooks/usePaginationApi";
 import { productList } from "@/api/procurementManagement/procurementLedger.js";
 import { nextTick } from "vue";
+const { proxy } = getCurrentInstance();
 
 defineOptions({
   name: "来票登记折叠表",
@@ -56,6 +59,7 @@ const {
     {
       label: "含税单价(元)",
       prop: "taxInclusiveUnitPrice",
+			width:200,
       formatData: (val) => {
         return val ? parseFloat(val).toFixed(2) : "-";
       },
@@ -63,6 +67,7 @@ const {
     {
       label: "含税总价(元)",
       prop: "taxInclusiveTotalPrice",
+			width:200,
       formatData: (val) => {
         return val ? parseFloat(val).toFixed(2) : "-";
       },
@@ -70,6 +75,7 @@ const {
     {
       label: "不含税总价(元)",
       prop: "taxExclusiveTotalPrice",
+			width:200,
       formatData: (val) => {
         return val ? parseFloat(val).toFixed(2) : "-";
       },
@@ -77,6 +83,7 @@ const {
     {
       label: "本次来票金额(元)",
       prop: "ticketsAmount",
+			width:200,
       formatData: (val) => {
         return val ? parseFloat(val).toFixed(2) : "-";
       },
@@ -88,6 +95,7 @@ const {
     {
       label: "未来票金额(元)",
       prop: "futureTicketsAmount",
+			width:200,
       formatData: (val) => {
         return val ? parseFloat(val).toFixed(2) : "-";
       },
@@ -105,7 +113,25 @@ const getList = async (id) => {
   filters.salesLedgerId = id;
   getTableData();
 };
-
+// 子表合计方法
+const summarizeChildrenTable = (param) => {
+	return proxy.summarizeTable(
+		param,
+		[
+			"taxInclusiveUnitPrice",
+			"taxInclusiveTotalPrice",
+			"taxExclusiveTotalPrice",
+			"ticketsNum",
+			"ticketsAmount",
+			"futureTickets",
+			"futureTicketsAmount",
+		],
+		{
+			ticketsNum: { noDecimal: true }, // 不保留小数
+			futureTickets: { noDecimal: true }, // 不保留小数
+		}
+	);
+};
 defineExpose({
   getList,
 });

@@ -101,7 +101,7 @@ const tableColumn = ref([
   {
     label: "回款金额（元）",
     prop: "receiptPaymentAmount",
-    width:150,
+    width:200,
     formatData: (params) => {
       return params ? parseFloat(params).toFixed(2) : 0;
     },

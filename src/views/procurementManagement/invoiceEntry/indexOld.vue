@@ -296,19 +296,19 @@
           <el-table-column label="录入日期" prop="createTime" width="120" />
           <el-table-column
             label="含税单价(元)"
-            width="150"
+            width="200"
             prop="taxInclusiveUnitPrice"
             :formatter="formattedNumber"
           />
           <el-table-column
             label="含税总价(元)"
-            width="150"
+            width="200"
             prop="taxInclusiveTotalPrice"
             :formatter="formattedNumber"
           />
           <el-table-column
             label="不含税总价(元)"
-            width="150"
+            width="200"
             prop="taxExclusiveTotalPrice"
             :formatter="formattedNumber"
           />
@@ -331,7 +331,7 @@
             :min="0"
             :step="0.1"
             :formatter="formattedNumber"
-            width="170"
+            width="200"
           >
             <template #default="scope">
               <el-input-number

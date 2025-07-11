@@ -12,8 +12,8 @@
         </el-form-item>
       </el-col>
       <el-col :span="12">
-        <el-form-item label="含税总价(元)：">
-          <el-text type="primary">{{ form.taxInclusiveTotalPrice }}</el-text>
+        <el-form-item label="含税单价(元)：">
+          <el-text type="primary">{{ form.taxInclusiveUnitPrice }}</el-text>
         </el-form-item>
       </el-col>
       <el-col :span="12">
@@ -36,6 +36,11 @@
           <el-text type="success">{{ form.ticketsAmount }}</el-text>
         </el-form-item>
       </el-col>
+      <el-col :span="12">
+        <el-form-item label="未来票数：">
+          <el-text type="success">{{ form.futureTickets }}</el-text>
+        </el-form-item>
+      </el-col>
     </el-row>
   </el-form>
 </template>
@@ -43,6 +48,7 @@
 <script setup>
 import useFormData from "@/hooks/useFormData";
 import { getProductRecordById } from "@/api/procurementManagement/procurementInvoiceLedger";
+const { proxy } = getCurrentInstance()
 
 defineOptions({
   name: "来票台账表单",
@@ -56,7 +62,7 @@ const { form, resetForm } = useFormData({
   invoiceNumber: undefined, // 发票号
   ticketsNum: undefined, // 来票数
   ticketsAmount: undefined, // 来票金额
-  taxInclusiveTotalPrice: undefined, // 含税总价
+	taxInclusiveUnitPrice: undefined, // 含税单价
 });
 
 const load = async (id) => {
@@ -69,12 +75,18 @@ const load = async (id) => {
     form.invoiceNumber = data.invoiceNumber;
     form.ticketsNum = data.ticketsNum;
     form.ticketsAmount = data.ticketsAmount.toFixed(2);
-    form.taxInclusiveTotalPrice = data.taxInclusiveTotalPrice;
+    form.taxInclusiveUnitPrice = data.taxInclusiveUnitPrice;
+    form.futureTickets = data.futureTickets;
   }
 };
 
 const inputTicketsNum = (val) => {
-  form.ticketsAmount = (val * form.taxInclusiveTotalPrice).toFixed(2);
+	if (Number(form.ticketsNum) > Number(form.futureTickets)) {
+		proxy.$modal.msgWarning("开票数不得大于未开票数");
+		form.ticketsNum = form.futureTickets
+		return;
+	}
+  form.ticketsAmount = (val * form.taxInclusiveUnitPrice).toFixed(2);
 };
 
 defineExpose({

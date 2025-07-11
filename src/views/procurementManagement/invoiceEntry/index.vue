@@ -24,8 +24,8 @@
           <el-button type="primary" @click="handleAdd('add')">
             新增登记
           </el-button>
-<!--          <el-button @click="handleOut">导出</el-button>-->
-<!--          <el-button type="danger" plain @click="handleDelete">删除</el-button>-->
+          <el-button @click="handleOut">导出</el-button>
+          <el-button type="danger" plain @click="handleDelete">删除</el-button>
         </div>
       </div>
       <PIMTable
@@ -40,6 +40,8 @@
           total: pagination.total,
         }"
         :expand-row-keys="expandRowKeys"
+        :summaryMethod="summarizeMainTable"
+        :isShowSummary="true"
         @expand-change="expandChange"
         @selection-change="handleSelectionChange"
         @pagination="changePage"
@@ -65,10 +67,11 @@
 
 <script setup>
 import { usePaginationApi } from "@/hooks/usePaginationApi";
-import { gePurchaseListPage } from "@/api/procurementManagement/invoiceEntry.js";
+import {delRegistration, gePurchaseListPage} from "@/api/procurementManagement/invoiceEntry.js";
 import { nextTick, onMounted, getCurrentInstance } from "vue";
 import ExpandTable from "./components/ExpandTable.vue";
 import Modal from "./components/Modal.vue";
+import {ElMessageBox} from "element-plus";
 
 defineOptions({
   name: "来票登记",
@@ -113,7 +116,7 @@ const {
     {
       label: "供应商名称",
       prop: "supplierName",
-      width:240
+      width:200
     },
     {
       label: "项目名称",
@@ -127,12 +130,12 @@ const {
     {
       label: "录入日期",
       prop: "entryDate",
-      width:100
+      width:110
     },
     {
       label: "合同金额(元)",
       prop: "contractAmount",
-      width:150,
+      width:200,
       formatData: (val) => {
         return val ? parseFloat(val).toFixed(2) : 0;
       },
@@ -140,7 +143,7 @@ const {
     {
       label: "已开票金额(元)",
       prop: "receiptPaymentAmount",
-      width:150,
+      width:200,
       formatData: (val) => {
         return val ? parseFloat(val).toFixed(2) : 0;
       },
@@ -148,7 +151,7 @@ const {
     {
       label: "待开票金额(元)",
       prop: "unReceiptPaymentAmount",
-      width:150,
+      width:200,
       formatData: (val) => {
         return val ? parseFloat(val).toFixed(2) : 0;
       },
@@ -182,8 +185,44 @@ const handleEdit = (type, id) => {
   modalRef.value.open(type, id);
 };
 
-const handleOut = () => {};
-const handleDelete = () => {};
+// 导出
+const handleOut = () => {
+	ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+		confirmButtonText: "确认",
+		cancelButtonText: "取消",
+		type: "warning",
+	})
+		.then(() => {
+			proxy.download("/purchase/registration/export", {}, "来票登记.xlsx");
+		})
+		.catch(() => {
+			proxy.$modal.msg("已取消");
+		});
+};
+// 删除
+const handleDelete = () => {
+	let ids = [];
+	if (selectedRows.value.length > 0) {
+		ids = selectedRows.value.map((item) => item.id);
+	} else {
+		proxy.$modal.msgWarning("请选择数据");
+		return;
+	}
+	ElMessageBox.confirm("选中的内容将被删除，是否确认删除？", "导出", {
+		confirmButtonText: "确认",
+		cancelButtonText: "取消",
+		type: "warning",
+	})
+		.then(() => {
+			delRegistration(ids).then((res) => {
+				proxy.$modal.msgSuccess("删除成功");
+				getList();
+			});
+		})
+		.catch(() => {
+			proxy.$modal.msg("已取消");
+		});
+};
 
 const expandChange = async (row, expandedRows) => {
   if (expandedRows.length > 0) {
@@ -196,7 +235,17 @@ const changePage = ({ page }) => {
   pagination.currentPage = page;
   onCurrentChange(page);
 };
-
+// 主表合计方法
+const summarizeMainTable = (param) => {
+	return proxy.summarizeTable(
+		param,
+		["contractAmount", "receiptPaymentAmount", "unReceiptPaymentAmount"],
+		{
+			ticketsNum: { noDecimal: true }, // 不保留小数
+			futureTickets: { noDecimal: true }, // 不保留小数
+		}
+	);
+};
 onMounted(() => {
   getTableData();
 });

@@ -38,7 +38,7 @@
         <el-table-column label="规格型号" prop="specificationModel" width="300" show-overflow-tooltip />
         <el-table-column label="发票号" prop="invoiceNo" width="200" show-overflow-tooltip />
         <el-table-column label="发票金额(元)" prop="invoiceTotal" show-overflow-tooltip :formatter="formattedNumber"
-          width="120" />
+          width="200" />
         <el-table-column label="税率(%)" prop="taxRate" show-overflow-tooltip />
         <el-table-column label="录入人" prop="invoicePerson" show-overflow-tooltip />
         <el-table-column label="录入日期" prop="createTime" show-overflow-tooltip :formatter="formatDate" width="180" />

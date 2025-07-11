@@ -64,7 +64,7 @@
         <el-table-column label="业务员" prop="salesman" width="100" show-overflow-tooltip />
         <el-table-column label="项目名称" prop="projectName" width="180" show-overflow-tooltip />
         <el-table-column label="付款方式" prop="paymentMethod" show-overflow-tooltip />
-        <el-table-column label="合同金额(元)" prop="contractAmount" width="180" show-overflow-tooltip
+        <el-table-column label="合同金额(元)" prop="contractAmount" width="220" show-overflow-tooltip
           :formatter="formattedNumber" />
         <el-table-column label="录入人" prop="entryPersonName" width="100" show-overflow-tooltip />
         <el-table-column label="录入日期" prop="entryDate" width="120" show-overflow-tooltip />

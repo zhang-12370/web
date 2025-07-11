@@ -106,7 +106,7 @@
         <el-table-column
           label="合同金额(元)"
           prop="contractAmount"
-           width="100"
+           width="200"
           show-overflow-tooltip
           :formatter="formattedNumber"
         />
