@@ -9,13 +9,21 @@
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="员工编号：" prop="staffNo">
-              <el-input v-model="form.staffNo" placeholder="请输入" clearable :disabled="operationType !== 'add'"/>
+            <el-form-item label="姓名：" prop="staffName">
+              <!-- <el-input v-model="form.staffName" placeholder="请输入" clearable/> -->
+              <el-select v-model="form.staffName" placeholder="请选择人员" style="width: 100%" @change="handleSelect">
+              <el-option
+                v-for="item in personList"
+                :key="item.id"
+                :label="item.staffName"
+                :value="item.staffName"
+              />
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="姓名：" prop="staffName">
-              <el-input v-model="form.staffName" placeholder="请输入" clearable/>
+            <el-form-item label="员工编号：" prop="staffNo">
+              <el-input v-model="form.staffNo" placeholder="请输入" clearable :disabled="operationType !== 'add'"/>
             </el-form-item>
           </el-col>
         </el-row>
@@ -135,7 +143,7 @@
 
 <script setup>
 import {ref} from "vue";
-import {getStaffJoinInfo, staffJoinAdd, staffJoinUpdate} from "@/api/personnelManagement/onboarding.js";
+import {getStaffJoinInfo, staffJoinAdd, staffJoinUpdate,getStaffOnJob} from "@/api/personnelManagement/onboarding.js";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 
@@ -184,6 +192,7 @@ const { form, rules } = toRefs(data);
 
 // 打开弹框
 const openDialog = (type, row) => {
+  getList()
   operationType.value = type;
   dialogFormVisible.value = true;
   if (operationType.value === 'edit') {
@@ -217,6 +226,58 @@ const closeDia = () => {
   dialogFormVisible.value = false;
   emit('close')
 };
+
+const personList = ref([]);
+
+/**
+ * 获取当前在职人员列表
+ */
+const getList = () => {
+  getStaffOnJob().then(res => {
+    personList.value = res.data
+  })
+};
+
+const handleSelect = (val) => {
+  let obj = personList.value.find(item => item.staffName === val)
+  let {
+    sex,
+    phone,
+    staffNo,
+    nativePlace,
+    postJob,
+    adress,
+    firstStudy,
+    profession,
+    identityCard,
+    age,
+    emergencyContact,
+    emergencyContactPhone,
+    contractTerm,
+    contractStartTime,
+    contractEndTime,
+    staffName
+  } = obj
+  form.value = {
+    sex,
+    phone,
+    staffNo,
+    nativePlace,
+    postJob,
+    adress,
+    firstStudy,
+    profession,
+    identityCard,
+    age,
+    emergencyContact,
+    emergencyContactPhone,
+    contractTerm,
+    contractStartTime,
+    contractEndTime,
+    staffName
+  }
+
+}
 defineExpose({
   openDialog,
 });
