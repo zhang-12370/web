@@ -160,6 +160,7 @@ const data = reactive({
 });
 const { form, rules } = toRefs(data);
 const productOptions = ref([]);
+const currentApproveStatus = ref(0)
 
 // 审批人节点相关
 const approverNodes = ref([
@@ -178,6 +179,7 @@ function removeApproverNode(index) {
 const openDialog = (type, row) => {
   operationType.value = type;
   dialogFormVisible.value = true;
+	currentApproveStatus.value = row.approveStatus
 	userListNoPageByTenantId().then((res) => {
     userList.value = res.data;
   });
@@ -240,7 +242,7 @@ const submitForm = () => {
   }
   proxy.$refs.formRef.validate(valid => {
     if (valid) {
-      if (operationType.value === "add") {
+      if (operationType.value === "add" || currentApproveStatus.value == 3) {
         approveProcessAdd(form.value).then(res => {
           proxy.$modal.msgSuccess("提交成功");
           closeDia();
