@@ -61,7 +61,7 @@
         </template>
       </PIMTable>
     </div>
-    <Modal ref="modalRef"></Modal>
+    <Modal ref="modalRef" @refreshList="getTableData"></Modal>
   </div>
 </template>
 
@@ -203,7 +203,13 @@ const handleOut = () => {
 const handleDelete = () => {
 	let ids = [];
 	if (selectedRows.value.length > 0) {
-		ids = selectedRows.value.map((item) => item.id);
+    // 新增判断：如果有选中的数据没有ticketRegistrationId，提示并终止
+    const noTicket = selectedRows.value.some(item => !item.ticketRegistrationId);
+    if (noTicket) {
+      proxy.$modal.msgWarning("采购台账还未进行来票登记,无法进行删除操作");
+      return;
+    }
+		ids = selectedRows.value.map((item) => item.ticketRegistrationId);
 	} else {
 		proxy.$modal.msgWarning("请选择数据");
 		return;

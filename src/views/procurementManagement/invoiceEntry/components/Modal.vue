@@ -152,6 +152,7 @@
 
 <script setup>
 import { ref, getCurrentInstance } from "vue";
+import { defineEmits } from 'vue';
 import { useModal } from "@/hooks/useModal";
 import useFormData from "@/hooks/useFormData";
 import FileUpload from "@/components/Upload/FileUpload.vue";
@@ -212,6 +213,8 @@ const {
 } = useModal({
   title: "来票登记",
 });
+
+const emit = defineEmits(['refreshList']);
 
 const columns = [
   {
@@ -377,7 +380,7 @@ const calculateinvoiceAmount = () => {
   let invoiceAmountTotal = 0;
   form.productData.forEach((item) => {
     if (item.ticketsAmount) {
-      invoiceAmountTotal += item.ticketsAmount;
+      invoiceAmountTotal += Number(item.ticketsAmount);
     }
   });
   form.invoiceAmount = invoiceAmountTotal.toFixed(2);
@@ -397,6 +400,11 @@ const uploadSuccess = (response) => {
 const removeFile = (file) => {
   const { tempId } = file.response.data;
   form.tempFileIds = form.tempFileIds.filter((item) => item !== tempId);
+};
+
+const closeAndRefresh = () => {
+  closeModal();
+  emit('refreshList');
 };
 
 const submitForm = () => {
@@ -422,7 +430,7 @@ const submitForm = () => {
       });
       modalLoading.value = false;
       if (code == 200) {
-        closeModal();
+        closeAndRefresh();
       }
     } else {
       modalLoading.value = false;
@@ -432,6 +440,7 @@ const submitForm = () => {
 
 defineExpose({
   open,
+  closeAndRefresh,
 });
 </script>
 

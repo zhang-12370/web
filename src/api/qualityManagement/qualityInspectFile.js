@@ -8,7 +8,7 @@ export function qualityInspectFileListPage(query) {
         params: query,
     })
 }
-// 查询附件列表
+// 保存附件列表
 export function qualityInspectFileAdd(query) {
     return request({
         url: '/quality/qualityInspectFile/add',
@@ -16,7 +16,7 @@ export function qualityInspectFileAdd(query) {
         data: query,
     })
 }
-// 查询附件列表
+// 删除附件列表
 export function qualityInspectFileDel(query) {
     return request({
         url: '/quality/qualityInspectFile/del',
