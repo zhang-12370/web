@@ -29,9 +29,17 @@
           :tableLoading="tableLoading"
           :isSelection="true"
           @selection-change="handleSelectionChange"
-          height="600"
+          height="500"
       >
       </PIMTable>
+			<pagination
+				style="margin: 10px 0"
+				v-show="total > 0"
+				@pagination="paginationSearch"
+				:total="total"
+				:page="page.current"
+				:limit="page.size"
+			/>
       <template #footer>
         <div class="dialog-footer">
           <el-button @click="closeDia">取消</el-button>
@@ -57,6 +65,7 @@ import {
   qualityInspectFileDel,
   qualityInspectFileListPage
 } from "@/api/qualityManagement/qualityInspectFile.js";
+import Pagination from "@/components/PIMTable/Pagination.vue";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 
@@ -68,14 +77,6 @@ const tableColumn = ref([
     label: "文件名称",
     prop: "name",
   },
-  // {
-  //   label: "上传人",
-  //   prop: "createUser",
-  // },
-  // {
-  //   label: "上传时间",
-  //   prop: "createTime",
-  // },
   {
     dataType: "action",
     label: "操作",
@@ -91,6 +92,11 @@ const tableColumn = ref([
     ],
   },
 ]);
+const page = reactive({
+	current: 1,
+	size: 100,
+});
+const total = ref(0);
 const tableData = ref([]);
 const fileList = ref([]);
 const tableLoading = ref(false);
@@ -105,9 +111,15 @@ const openDialog = (row) => {
   currentId.value = row.id;
   getList()
 }
+const paginationSearch = (obj) => {
+	page.current = obj.page;
+	page.size = obj.limit;
+	getList();
+};
 const getList = () => {
-  qualityInspectFileListPage({inspectId: currentId.value}).then(res => {
+  qualityInspectFileListPage({inspectId: currentId.value, ...page}).then(res => {
     tableData.value = res.data.records;
+		total.value = res.data.total;
   })
 }
 // 表格选择数据
