@@ -222,7 +222,7 @@ const handleOut = () => {
     type: "warning",
   })
       .then(() => {
-        proxy.download("/quality/qualityInspect/export", {inspectType: 2}, "过程检验.xlsx");
+        proxy.download("/quality/qualityInspect/export", {inspectType: 2}, "出厂检验.xlsx");
       })
       .catch(() => {
         proxy.$modal.msg("已取消");
