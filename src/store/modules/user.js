@@ -52,7 +52,7 @@ const useUserStore = defineStore(
             this.avatar = avatar
             this.currentFactoryName = user.currentFactoryName
             this.nickName = user.nickName
-            this.currentDeptId = user.currentDeptId
+            this.currentDeptId = user.tenantId
             resolve(res)
           }).catch(error => {
             reject(error)
