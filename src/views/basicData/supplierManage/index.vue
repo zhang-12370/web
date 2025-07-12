@@ -244,6 +244,11 @@ const tableColumn = ref([
     width: 250,
   },
   {
+    label: "纳税人识别号",
+    prop: "taxpayerIdentificationNum",
+    width: 230,
+  },
+  {
     label: "公司地址",
     prop: "companyAddress",
     width: 220,
