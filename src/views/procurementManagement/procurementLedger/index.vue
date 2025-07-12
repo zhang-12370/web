@@ -94,7 +94,7 @@
         <el-table-column
           label="项目名称"
           prop="projectName"
-          width="100"
+          width="420"
           show-overflow-tooltip
         />
         <el-table-column
@@ -134,6 +134,7 @@
               type="primary"
               size="small"
               @click="openForm('edit', scope.row)"
+							:disabled="scope.row.receiptPaymentAmount>0 || scope.row.recorderName !== userStore.nickName"
               >编辑</el-button
             >
           </template>
@@ -288,7 +289,7 @@
           <el-table-column label="规格型号" prop="specificationModel" />
           <el-table-column label="单位" prop="unit" width="70" />
           <el-table-column label="数量" prop="quantity" width="70" />
-          <el-table-column label="税率(%)" prop="taxRate" width="70" />
+          <el-table-column label="税率(%)" prop="taxRate" width="80" />
           <el-table-column
             label="含税单价(元)"
             prop="taxInclusiveUnitPrice"
@@ -988,6 +989,12 @@ const handleOut = () => {
 const handleDelete = () => {
   let ids = [];
   if (selectedRows.value.length > 0) {
+		// 检查是否有他人维护的数据
+		const unauthorizedData = selectedRows.value.filter(item => item.recorderName !== userStore.nickName);
+		if (unauthorizedData.length > 0) {
+			proxy.$modal.msgWarning("不可删除他人维护的数据");
+			return;
+		}
     ids = selectedRows.value.map((item) => item.id);
   } else {
     proxy.$modal.msgWarning("请选择数据");

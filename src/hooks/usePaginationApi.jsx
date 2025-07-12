@@ -28,7 +28,7 @@ export function usePaginationApi(
 
   /** 分页配置 */
   const pagination = reactive({
-    pageSize: 10,
+    pageSize: 100,
     currentPage: 1,
     pageSizes: [10, 15, 20],
     total: 0,

@@ -220,10 +220,12 @@ const columns = [
   {
     label: "产品大类",
     prop: "productCategory",
+		width: 120,
   },
   {
     label: "规格型号",
     prop: "specificationModel",
+		width: 120,
   },
   {
     label: "单位",

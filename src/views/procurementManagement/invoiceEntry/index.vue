@@ -116,12 +116,12 @@ const {
     {
       label: "供应商名称",
       prop: "supplierName",
-      width:200
+      width:300
     },
     {
       label: "项目名称",
       prop: "projectName",
-      width:150
+      width:400
     },
     {
       label: "录入人",

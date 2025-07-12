@@ -152,7 +152,7 @@ const {
     {
       label: "客户名称",
       prop: "customerName",
-      width: 150,
+      width: 240,
     },
     {
       label: "供应商名称",
