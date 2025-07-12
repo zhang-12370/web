@@ -23,14 +23,14 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="员工编号：" prop="staffNo">
-              <el-input v-model="form.staffNo" placeholder="请输入" clearable :disabled="operationType !== 'add'"/>
+              <el-input v-model="form.staffNo" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="性别：" prop="sex">
-              <el-select v-model="form.sex">
+              <el-select v-model="form.sex" disabled>
                 <el-option label="男" value="男" />
                 <el-option label="女" value="女" />
               </el-select>
@@ -38,67 +38,67 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="籍贯：" prop="nativePlace">
-              <el-input v-model="form.nativePlace" placeholder="请输入" clearable/>
+              <el-input v-model="form.nativePlace" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="岗位：" prop="postJob">
-              <el-input v-model="form.postJob" placeholder="请输入" clearable/>
+              <el-input v-model="form.postJob" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="家庭住址：" prop="adress">
-              <el-input v-model="form.adress" placeholder="请输入" clearable/>
+              <el-input v-model="form.adress" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="第一学历：" prop="firstStudy">
-              <el-input v-model="form.firstStudy" placeholder="请输入" clearable/>
+              <el-input v-model="form.firstStudy" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="专业：" prop="profession">
-              <el-input v-model="form.profession" placeholder="请输入" clearable/>
+              <el-input v-model="form.profession" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="身份证号：" prop="identityCard">
-              <el-input v-model="form.identityCard" placeholder="请输入" clearable/>
+              <el-input v-model="form.identityCard" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="年龄：" prop="age">
-              <el-input-number v-model="form.age" :precision="0" :step="1" style="width: 100%"/>
+              <el-input-number v-model="form.age" :precision="0" :step="1" style="width: 100%" disabled/>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="联系电话：" prop="phone">
-              <el-input v-model="form.phone" placeholder="请输入" clearable/>
+              <el-input v-model="form.phone" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="紧急联系人：" prop="emergencyContact">
-              <el-input v-model="form.emergencyContact" placeholder="请输入" clearable/>
+              <el-input v-model="form.emergencyContact" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="紧急联系人联系电话：" prop="emergencyContactPhone">
-              <el-input v-model="form.emergencyContactPhone" placeholder="请输入" clearable/>
+              <el-input v-model="form.emergencyContactPhone" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="合同年限：" prop="contractTerm">
-              <el-input-number v-model="form.contractTerm" :precision="0" :step="1" style="width: 100%"/>
+              <el-input-number v-model="form.contractTerm" :precision="0" :step="1" style="width: 100%" disabled/>
             </el-form-item>
           </el-col>
         </el-row>
@@ -106,6 +106,7 @@
           <el-col :span="12">
             <el-form-item label="合同开始日期：" prop="contractStartTime">
               <el-date-picker
+								disabled
                   v-model="form.contractStartTime"
                   type="date"
                   placeholder="请选择日期"
@@ -119,6 +120,7 @@
           <el-col :span="12">
             <el-form-item label="合同结束日期：" prop="contractEndTime">
               <el-date-picker
+								disabled
                   v-model="form.contractEndTime"
                   type="date"
                   placeholder="请选择日期"
