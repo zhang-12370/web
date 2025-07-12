@@ -297,6 +297,7 @@ const tableColumn = ref([
     dataType: "action",
     label: "操作",
     align: "center",
+		fixed: 'right',
     operation: [
       {
         name: "编辑",
@@ -304,6 +305,9 @@ const tableColumn = ref([
         clickFun: (row) => {
           openForm("edit", row);
         },
+				disabled: (row) => {
+					return row.maintainer !== userStore.nickName
+				}
       },
     ],
   },
@@ -507,6 +511,12 @@ const handleOut = () => {
 const handleDelete = () => {
   let ids = [];
   if (selectedRows.value.length > 0) {
+    // 检查是否有他人维护的数据
+    const unauthorizedData = selectedRows.value.filter(item => item.maintainer !== userStore.nickName);
+    if (unauthorizedData.length > 0) {
+      proxy.$modal.msgWarning("不可删除他人维护的数据");
+      return;
+    }
     ids = selectedRows.value.map((item) => item.id);
   } else {
     proxy.$modal.msgWarning("请选择数据");
