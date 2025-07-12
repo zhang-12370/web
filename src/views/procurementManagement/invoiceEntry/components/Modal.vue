@@ -412,7 +412,7 @@ const closeAndRefresh = () => {
 const submitForm = () => {
   formRef.value.validate(async (valid, fields) => {
     if (valid) {
-      modalLoading.value = true;
+      // modalLoading.value = true;
       const { code } = await addOrUpdateRegistration({
         purchaseLedgerId: id.value,
         purchaseContractNumber: form.purchaseLedgerNo,

@@ -33,7 +33,7 @@
         <el-table-column label="入库人" prop="createBy" width="80" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
-            <el-button link type="primary" size="small" @click="openForm('edit', scope.row);">编辑</el-button>
+            <el-button link type="primary" size="small" @click="openForm('edit', scope.row);" :disabled="scope.row.createUser !== userStore.id">编辑</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -82,7 +82,7 @@
           <el-table-column label="待入库数量" prop="quantity0" width="100" />
           <el-table-column label="本次入库数量" prop="quantityStock" width="150">
             <template #default="scope">
-              <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="scope.row.quantityStock"  :max="scope.row.quantity0" />
+              <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="scope.row.quantityStock" :max="scope.row.quantity0" />
             </template>
           </el-table-column>
           <el-table-column label="税率(%)" prop="taxRate" width="120" />
@@ -258,7 +258,6 @@ const searchByContractNo = async () =>
       }
       productList.value = [] // 清空产品列表
     } else {
-
       form.value = JSON.parse(JSON.stringify(row))
       try {
         loadingProducts.value = true
@@ -269,7 +268,7 @@ const searchByContractNo = async () =>
         });
         productList.value = res.data.map(item => ({
           ...item,
-          quantityStock: item.quantityStock || 0 // 如果已有入库数量则保留
+          quantityStock: row.inboundNum // 如果已有入库数量则保留
         }))
         selectedRows.value = productList.value
       } catch (error) {
@@ -388,6 +387,12 @@ const searchByContractNo = async () =>
   const handleDelete = () => {
     let ids = []
     if (selectedRows.value.length > 0) {
+			// 检查是否有他人维护的数据
+			const unauthorizedData = selectedRows.value.filter(item => item.createUser !== userStore.id);
+			if (unauthorizedData.length > 0) {
+				proxy.$modal.msgWarning("不可删除他人维护的数据");
+				return;
+			}
       ids = selectedRows.value.map(item => item.id);
     } else {
       proxy.$modal.msgWarning('请选择数据')
