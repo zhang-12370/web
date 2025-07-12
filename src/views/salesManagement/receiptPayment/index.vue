@@ -66,7 +66,7 @@
         :expand-row-keys="expandedRowKeys"
         @expand-change="expandChange"
 
-        height="calc(100vh - 18.5em)"
+        height="calc(100vh - 21.5em)"
       >
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column type="expand">
@@ -119,6 +119,7 @@
                     size="small"
                     @click="changeEditType(scope.row)"
                     v-if="!scope.row.editType"
+										:disabled="scope.row.registrant !== userStore.nickName"
                     >编辑</el-button
                   >
                   <el-button
@@ -127,6 +128,7 @@
                     size="small"
                     @click="saveReceiptPayment(scope.row)"
                     v-if="scope.row.editType"
+										:disabled="scope.row.registrant !== userStore.nickName"
                     >保存</el-button
                   >
                   <el-button
@@ -134,6 +136,7 @@
                     type="primary"
                     size="small"
                     @click="delReceiptRecord(scope.row)"
+										:disabled="scope.row.registrant !== userStore.nickName"
                     >删除</el-button
                   >
                 </template>
@@ -165,7 +168,7 @@
           label="项目名称"
           prop="projectName"
           show-overflow-tooltip
-          width="200"
+          width="340"
         />
         <el-table-column
           label="产品大类"

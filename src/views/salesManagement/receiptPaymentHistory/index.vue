@@ -56,7 +56,7 @@
         :isShowSummary="isShowSummarySon"
         :summaryMethod="summarizeMainTable1"
         :tableLoading="tableLoading"
-        :total="total"
+        :total="page.total"
         @pagination="pagination"
         @selection-change="handleSelectionChange"
       ></PIMTable>
@@ -139,6 +139,7 @@ const tableLoading = ref(false);
 const page = reactive({
   current: 1,
   size: 100,
+	total: 0,
 });
 const total = ref(0);
 
@@ -174,7 +175,7 @@ const getList = () => {
   receiptPaymentHistoryListPage({ ...rest, ...page }).then((res) => {
     tableLoading.value = false;
     tableData.value = res.records;
-    total.value = res.total;
+		page.total = res.total;
   });
 };
 // 子表合计方法
