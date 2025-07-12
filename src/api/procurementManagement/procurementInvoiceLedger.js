@@ -33,6 +33,14 @@ export function delInvoice(query) {
     data: query,
   });
 }
+// 删除来票台账
+export function delRegistration(query) {
+  return request({
+    url: "/purchase/registration/delRegistration",
+    method: "delete",
+    data: query,
+  });
+}
 // 删除附件
 export function delCommonFile(query) {
   return request({

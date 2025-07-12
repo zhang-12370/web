@@ -81,10 +81,18 @@
           <el-button
             type="primary"
             text
-            :icon="EditPen"
             @click="openEdit(row.id)"
+						:disabled="row.issUerId !== userStore.id"
           >
             编辑
+          </el-button>
+          <el-button
+            type="primary"
+            text
+						:disabled="row.issUerId !== userStore.id"
+            @click="handleDelete(row)"
+          >
+            删除
           </el-button>
         </template>
       </PIMTable>
@@ -105,13 +113,17 @@ import {
   EditPen,
 } from "@element-plus/icons-vue";
 import {
-  productRecordPage,
-  productUploadFile,
+	delRegistration,
+	productRecordPage,
+	productUploadFile,
 } from "@/api/procurementManagement/procurementInvoiceLedger.js";
 import { onMounted } from "vue";
 import { ElMessageBox } from "element-plus";
 import UploadModal from "./Modal/UploadModal.vue";
 import EditModal from "./Modal/EditModal.vue";
+import useUserStore from "@/store/modules/user.js";
+import {delInvoiceLedgerByRegProductId} from "@/api/salesManagement/invoiceLedger.js";
+const userStore = useUserStore();
 
 defineOptions({
   name: "来票台账",
@@ -204,17 +216,22 @@ const {
       width: 200,
     },
     {
+      label: "录入人",
+      prop: "issUer",
+      width: 200,
+    },
+    {
       label: "附件",
       align: "center",
       prop: "commonFiles",
       dataType: "slot",
 			fixed: "right",
       slot: "commonFilesRef",
-      width: 150,
+      width: 120,
     },
     {
       fixed: "right",
-      width: 120,
+      width: 150,
       label: "操作",
       dataType: "slot",
       slot: "operation",
@@ -307,6 +324,26 @@ const uploadSuccess = async (data) => {
     proxy.$modal.msgSuccess("提交成功");
     getTableData();
   }
+};
+// 删除
+const handleDelete = (row) => {
+	let ids = [];
+	ids.push(row.id);
+	ElMessageBox.confirm("该开票台账将被删除,是否确认删除", {
+		confirmButtonText: "确认",
+		cancelButtonText: "取消",
+		type: "warning",
+	})
+		.then(() => {
+			loading.value = true;
+			delRegistration(ids).then((res) => {
+				getTableData();
+			});
+			loading.value = false;
+		})
+		.catch(() => {
+			proxy.$modal.msg("已取消");
+		});
 };
 
 onMounted(() => {
