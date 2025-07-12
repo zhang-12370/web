@@ -439,6 +439,7 @@ const changeDaterange = (value) => {
 /** 搜索按钮操作 */
 const handleQuery = () => {
   page.current = 1;
+	expandedRowKeys.value = [];
   getList();
 };
 const paginationChange = (obj) => {
