@@ -269,6 +269,10 @@ const tableColumn = ref([
       return params ? parseFloat(params).toFixed(2) : 0;
     },
   },
+  {
+    label: "录入人",
+    prop: "issUer",
+  },
 ]);
 const tableData = ref([]);
 const selectedRows = ref([]);
@@ -441,6 +445,12 @@ const closeDia = () => {
 const handleDelete = () => {
   let ids = [];
   if (selectedRows.value.length > 0) {
+		// 检查是否有他人维护的数据
+		const unauthorizedData = selectedRows.value.filter(item => item.issUer !== userStore.nickName);
+		if (unauthorizedData.length > 0) {
+			proxy.$modal.msgWarning("不可删除他人维护的数据");
+			return;
+		}
     ids = selectedRows.value.map((item) => item.id);
   } else {
     proxy.$modal.msgWarning("请选择数据");
