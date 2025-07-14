@@ -179,7 +179,6 @@ function removeApproverNode(index) {
 const openDialog = (type, row) => {
   operationType.value = type;
   dialogFormVisible.value = true;
-	currentApproveStatus.value = row.approveStatus
 	userListNoPageByTenantId().then((res) => {
     userList.value = res.data;
   });
@@ -194,6 +193,7 @@ const openDialog = (type, row) => {
   // 获取当前用户信息并设置部门ID
   form.value.approveDeptId = userStore.currentDeptId
   if (operationType.value === 'edit') {
+		currentApproveStatus.value = row.approveStatus
     approveProcessGetInfo({id: row.approveId,approveReason: '1'}).then(res => {
 			form.value = {...res.data}
       // 反显审批人
