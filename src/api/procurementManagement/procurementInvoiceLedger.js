@@ -98,3 +98,28 @@ export function updateRegistration(data) {
     data: data,
   });
 }
+
+// 查询付款登记子列表
+export function registrationListPageGetById(query) {
+  return request({
+    url: "/purchase/registration/getById",
+    method: "get",
+    params: query,
+  });
+}
+// 修改付款流水
+export function updatePaymentRegistration(query) {
+  return request({
+    url: "/purchase/registration/updatePaymentRegistration",
+    method: "put",
+    data: query,
+  });
+}
+// 删除付款流水
+export function delPaymentRegistration(query) {
+  return request({
+    url: "/purchase/registration/delPaymentRegistration",
+    method: "delete",
+    data: query,
+  });
+}

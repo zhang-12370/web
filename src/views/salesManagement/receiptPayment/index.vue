@@ -86,10 +86,13 @@
               <el-table-column label="回款日期" prop="receiptPaymentDate" />
               <el-table-column label="回款金额" prop="receiptPaymentAmount">
                 <template #default="scope">
-                  <el-input
-                    v-model="scope.row.receiptPaymentAmount"
-                    :disabled="!scope.row.editType"
-                  ></el-input>
+									<el-input-number :step="0.01" :min="0" style="width: 100%"
+																	 v-model="scope.row.receiptPaymentAmount"
+																	 :disabled="!scope.row.editType"
+																	 :precision="2"
+																	 placeholder="请输入"
+																	 clearable
+									/>
                 </template>
               </el-table-column>
               <el-table-column label="回款方式" prop="receiptPaymentType">
@@ -288,7 +291,8 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="本次回款金额：" prop="receiptPaymentAmount">
-              <el-input-number :step="0.01" :min="0" style="width: 100%" 
+              <el-input-number :step="0.01" :min="0" style="width: 100%"
+															 :precision="2"
                 v-model="form.receiptPaymentAmount"
                 placeholder="请输入"
                 clearable

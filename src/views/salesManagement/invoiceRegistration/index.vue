@@ -319,6 +319,7 @@
           <el-table-column label="本次开票数" prop="currentInvoiceNum" width="180">
             <template #default="scope">
               <el-input-number :step="0.1" :min="0" style="width: 100%"
+															 :precision="2"
                 v-model="scope.row.currentInvoiceNum"
                 @change="invoiceNumBlur(scope.row)"
               ></el-input-number>
@@ -331,6 +332,7 @@
           >
             <template #default="scope">
               <el-input-number :step="0.01" :min="0" style="width: 100%"
+															 :precision="2"
                 v-model="scope.row.currentInvoiceAmount"
                 @change="invoiceAmountBlur(scope.row)"
               ></el-input-number>

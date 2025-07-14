@@ -463,6 +463,7 @@
 							<el-input-number
 								:step="0.1"
 								clearable
+								:precision="2"
 								style="width: 100%"
 								v-model="productForm.quantity"
 								placeholder="请输入"

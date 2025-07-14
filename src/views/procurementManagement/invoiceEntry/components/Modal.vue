@@ -123,6 +123,7 @@
             placeholder="请输入"
             :min="0"
             :step="0.1"
+						:precision="2"
             clearable
             style="width: 100%"
             @change="invoiceNumBlur(row)"
@@ -133,6 +134,7 @@
             v-model="row.ticketsAmount"
             placeholder="请输入"
             :min="0"
+						:precision="2"
             :step="0.1"
             clearable
             style="width: 100%"

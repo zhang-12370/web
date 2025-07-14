@@ -54,7 +54,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="数量：" prop="quantity">
-              <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="form.quantity" placeholder="请输入" clearable/>
+              <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="form.quantity" placeholder="请输入" clearable :precision="2"/>
             </el-form-item>
           </el-col>
         </el-row>

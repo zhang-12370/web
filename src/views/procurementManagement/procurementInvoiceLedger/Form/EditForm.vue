@@ -28,12 +28,12 @@
       </el-col>
       <el-col :span="12">
         <el-form-item label="来票数：">
-          <el-input-number :step="0.1" :min="0" style="width: 100%" v-model="form.ticketsNum" @change="inputTicketsNum" />
+          <el-input-number :step="0.1" :min="0" style="width: 100%" v-model="form.ticketsNum" @change="inputTicketsNum" :precision="2"/>
         </el-form-item>
       </el-col>
       <el-col :span="12">
         <el-form-item label="本次来票金额(元)：">
-					<el-input-number :step="0.1" :min="0" style="width: 100%" v-model="form.ticketsAmount" @change="inputTicketsAmount" />
+					<el-input-number :step="0.1" :min="0" style="width: 100%" v-model="form.ticketsAmount" @change="inputTicketsAmount" :precision="2"/>
         </el-form-item>
       </el-col>
       <el-col :span="12">

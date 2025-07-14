@@ -250,12 +250,14 @@
           <el-col :span="12">
             <el-form-item label="含税单价(元)：" prop="taxInclusiveUnitPrice">
               <el-input-number :step="0.01" :min="0" v-model="productForm.taxInclusiveUnitPrice" style="width: 100%"
+															 :precision="2"
 															 placeholder="请输入" clearable @change="calculateFromUnitPrice" />
             </el-form-item>
           </el-col>
 					<el-col :span="12">
 						<el-form-item label="数量：" prop="quantity">
 							<el-input-number  :step="0.1" :min="0" v-model="productForm.quantity" placeholder="请输入" clearable
+																:precision="2"
 																@change="calculateFromQuantity" style="width: 100%" />
 						</el-form-item>
 					</el-col>
