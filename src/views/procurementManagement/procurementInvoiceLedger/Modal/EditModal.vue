@@ -21,6 +21,7 @@ defineOptions({
 });
 const emits = defineEmits(["success"]);
 
+const saleLedgerProjectId = ref('')
 const editFormRef = ref();
 const {
   id,
@@ -32,10 +33,11 @@ const {
   closeModal,
 } = useModal({ title: "来票台账" });
 
-const open = async (id) => {
-  openModal(id);
+const open = async (row) => {
+  openModal(row.id);
+	saleLedgerProjectId.value = row.saleLedgerProjectId;
   await nextTick();
-  editFormRef.value.load(id);
+  editFormRef.value.load(row.id);
 };
 
 const close = () => {
@@ -45,6 +47,7 @@ const close = () => {
 
 const sendForm = async () => {
   const form = editFormRef.value.form;
+	form.saleLedgerProjectId = saleLedgerProjectId.value;
   const { code } = await updateRegistration(form);
   if (code === 200) {
     emits("success");

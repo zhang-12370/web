@@ -81,7 +81,7 @@
           <el-button
             type="primary"
             text
-            @click="openEdit(row.id)"
+            @click="openEdit(row)"
 						:disabled="row.issUerId !== userStore.id"
           >
             编辑
@@ -310,8 +310,8 @@ const openUoload = (id) => {
   modalRef.value.handleImport(id);
 };
 
-const openEdit = (id) => {
-  editmodalRef.value.open(id);
+const openEdit = (row) => {
+  editmodalRef.value.open(row);
 };
 
 // 上传成功后做什么
