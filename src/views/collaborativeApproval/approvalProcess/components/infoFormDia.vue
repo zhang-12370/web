@@ -54,8 +54,7 @@
                   style="margin-right: 30px; text-align: center; margin-bottom: 10px;"
                 >
                   <div>
-                    <span v-if="index === 0">发起</span>
-                    <span v-else>审批</span>
+                    <span>审批人</span>
                     →
                   </div>
                   <el-select
@@ -179,7 +178,6 @@ function removeApproverNode(index) {
 const openDialog = (type, row) => {
   operationType.value = type;
   dialogFormVisible.value = true;
-	currentApproveStatus.value = row.approveStatus
 	userListNoPageByTenantId().then((res) => {
     userList.value = res.data;
   });
@@ -194,6 +192,7 @@ const openDialog = (type, row) => {
   // 获取当前用户信息并设置部门ID
   form.value.approveDeptId = userStore.currentDeptId
   if (operationType.value === 'edit') {
+		currentApproveStatus.value = row.approveStatus
     approveProcessGetInfo({id: row.approveId,approveReason: '1'}).then(res => {
 			form.value = {...res.data}
       // 反显审批人

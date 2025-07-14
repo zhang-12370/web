@@ -158,7 +158,6 @@ const data = reactive({
 const { form } = toRefs(data);
 // 节点标题
 const getNodeTitle = (index, len) => {
-  if (index === 0) return '发起';
   if (index === len - 1) return '结束';
   return '审批';
 };

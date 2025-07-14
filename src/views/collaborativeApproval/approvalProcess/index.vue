@@ -69,6 +69,8 @@ const tableColumn = ref([
         return "审核中";
       } else if (params == 2) {
         return "审核完成";
+      } else if (params == 4) {
+        return "已重新提交";
       } else {
         return '不通过';
       }
@@ -78,8 +80,10 @@ const tableColumn = ref([
         return "warning";
       } else if (params == 1) {
         return "primary";
-      }  else if (params == 2) {
+      } else if (params == 2) {
         return "success";
+      } else if (params == 4) {
+        return "";
       } else {
         return 'danger';
       }
@@ -132,7 +136,7 @@ const tableColumn = ref([
         clickFun: (row) => {
           openForm("edit", row);
         },
-				disabled: (row) => row.approveStatus == 2 || row.approveStatus == 1
+				disabled: (row) => row.approveStatus == 2 || row.approveStatus == 1 || row.approveStatus == 4
       },
       {
         name: "审核",
@@ -140,7 +144,7 @@ const tableColumn = ref([
         clickFun: (row) => {
           openApprovalDia("approval", row);
         },
-				disabled: (row) => row.approveUserCurrentId == null || row.approveStatus == 2 || row.approveStatus == 3 || row.approveUserCurrentId !== userStore.id
+				disabled: (row) => row.approveUserCurrentId == null || row.approveStatus == 2 || row.approveStatus == 3 || row.approveStatus == 4 || row.approveUsercurrentId !== userStore.id
       },
       {
         name: "详情",
