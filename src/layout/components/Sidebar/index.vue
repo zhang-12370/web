@@ -37,7 +37,8 @@ const getMenuBackground = computed(() => {
   if (settingsStore.isDark) {
     return 'var(--sidebar-bg)'
   }
-  return sideTheme.value === 'theme-dark' ? variables.menuBg : variables.menuLightBg
+  // 浅色主题时，直接用主题色
+  return sideTheme.value === 'theme-dark' ? variables.menuBg : settingsStore.theme
 })
 
 // 获取菜单文字颜色
