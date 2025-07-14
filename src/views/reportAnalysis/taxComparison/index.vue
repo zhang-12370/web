@@ -4,7 +4,7 @@
       <el-form-item label="日期">
         <el-date-picker
           style="width: 240px"
-          v-model="filters.dateRange"
+          v-model="filters.month"
           value-format="YYYY-MM"
           format="YYYY-MM"
           type="month"
@@ -55,7 +55,7 @@ const {
 } = usePaginationApi(
   getTaxList,
   {
-    dateRange: [], // 来票日期
+    month: [], // 来票日期
   },
   [
     {
