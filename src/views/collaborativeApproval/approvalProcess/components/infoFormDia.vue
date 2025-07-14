@@ -54,8 +54,7 @@
                   style="margin-right: 30px; text-align: center; margin-bottom: 10px;"
                 >
                   <div>
-                    <span v-if="index === 0">发起</span>
-                    <span v-else>审批</span>
+                    <span>审批人</span>
                     →
                   </div>
                   <el-select
