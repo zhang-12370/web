@@ -131,6 +131,7 @@ const getList = () => {
   getStockInPage({ ...searchForm.value, ...page }).then(res => {
     tableLoading.value = false
     tableData.value = res.data.records
+    total.value = res.data.total
     console.log('res', res.data.records)
   }).catch(() => {
     tableLoading.value = false

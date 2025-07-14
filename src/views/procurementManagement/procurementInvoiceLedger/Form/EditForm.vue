@@ -23,7 +23,7 @@
       </el-col>
       <el-col :span="12">
         <el-form-item label="发票号：">
-          <el-input v-model="form.invoiceNumber" />
+          <el-input disabled v-model="form.invoiceNumber" />
         </el-form-item>
       </el-col>
       <el-col :span="12">
@@ -95,6 +95,8 @@ const inputTicketsNum = (val) => {
 	
 	// 确保所有数值都转换为数字类型进行计算
 	const ticketsAmount = Number(val) * Number(form.taxInclusiveUnitPrice);
+	const futureTickets = Number(form.futureTickets) - Number(val);
+	form.futureTickets = Number(futureTickets.toFixed(2));
 	form.ticketsAmount = Number(ticketsAmount.toFixed(2));
 };
 const inputTicketsAmount = (val) => {

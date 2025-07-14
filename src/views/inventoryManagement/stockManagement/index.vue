@@ -232,7 +232,7 @@ const getList = () => {
     // tableData.value.map(item => {
     //   item.children = []
     // })
-    // total.value = res.total
+    total.value = res.data.total
   }).catch(() => {
     tableLoading.value = false
   })
