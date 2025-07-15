@@ -289,8 +289,9 @@ const handleFiles = (fileList) => {
   });
 };
 
-const changePage = ({ page }) => {
+const changePage = ({ page, limit }) => {
   pagination.currentPage = page;
+	pagination.pageSize = limit;
   onCurrentChange(page);
 };
 

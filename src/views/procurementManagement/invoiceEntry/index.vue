@@ -237,8 +237,9 @@ const expandChange = async (row, expandedRows) => {
   }
 };
 
-const changePage = ({ page }) => {
+const changePage = ({ page, limit }) => {
   pagination.currentPage = page;
+  pagination.pageSize = limit;
   onCurrentChange(page);
 };
 // 主表合计方法
