@@ -2,7 +2,7 @@
   <div>
     <el-dialog
         v-model="dialogFormVisible"
-        :title="operationType === 'add' ? '新增原材料检验' : '编辑原材料检验'"
+        :title="operationType === 'add' ? '新增出厂检验' : '编辑出厂检验'"
         width="70%"
         @close="closeDia"
     >
