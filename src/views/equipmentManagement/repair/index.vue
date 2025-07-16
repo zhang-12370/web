@@ -1,5 +1,51 @@
 <template>
   <div class="app-container">
+    <el-form :model="filters" :inline="true">
+      <el-form-item label="设备名称">
+        <el-input
+            v-model="filters.deviceName"
+            style="width: 240px"
+            placeholder="请输入设备名称"
+            clearable
+            :prefix-icon="Search"
+            @change="getTableData"
+        />
+      </el-form-item>
+      <el-form-item label="规格型号">
+        <el-input
+            v-model="filters.deviceModel"
+            style="width: 240px"
+            placeholder="请选择规格型号"
+            clearable
+            :prefix-icon="Search"
+            @change="getTableData"
+        />
+      </el-form-item>
+      <el-form-item label="故障现象">
+        <el-input
+            v-model="filters.remark"
+            style="width: 240px"
+            placeholder="请输入故障现象"
+            clearable
+            :prefix-icon="Search"
+            @change="getTableData"
+        />
+      </el-form-item>
+      <el-form-item label="维修人">
+        <el-input
+            v-model="filters.maintenanceName"
+            style="width: 240px"
+            placeholder="请输入维修人"
+            clearable
+            :prefix-icon="Search"
+            @change="getTableData"
+        />
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="getTableData">搜索</el-button>
+        <el-button @click="resetFilters">重置</el-button>
+      </el-form-item>
+    </el-form>
     <div class="table_list">
       <div class="actions">
         <el-text class="mx-1" size="large">设备报修</el-text>

@@ -2,13 +2,37 @@
   <div class="app-container">
     <div class="search_form">
       <el-form :model="filters" :inline="true">
-        <el-form-item label="采购合同号：">
+        <el-form-item label="供应商名称">
+          <el-input
+              v-model="filters.supplierName"
+              placeholder="请输入名称搜索"
+              clearable
+              :prefix-icon="Search"
+              @change="handleQuery"
+          />
+        </el-form-item>
+        <el-form-item label="采购订单号：">
           <el-input
             v-model="filters.purchaseContractNumber"
             placeholder="请输入"
             clearable
             prefix-icon="Search"
             @change="getTableData"
+          />
+        </el-form-item>
+
+        <el-form-item label="销售合同号">
+          <el-input
+              v-model="filters.salesContractNo"
+              placeholder="请输入销售合同号"
+              clearable
+          />
+        </el-form-item>
+        <el-form-item label="项目名称">
+          <el-input
+              v-model="filters.projectName"
+              placeholder="请输入项目名称"
+              clearable
           />
         </el-form-item>
         <el-form-item>

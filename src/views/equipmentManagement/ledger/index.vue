@@ -1,21 +1,51 @@
 <template>
   <div class="app-container">
-    <!-- <el-form :model="filters" :inline="true">
-      <el-form-item label="搜索">
+    <el-form :model="filters" :inline="true">
+      <el-form-item label="设备名称">
         <el-input
-          v-model="filters.searchText"
+          v-model="filters.deviceName"
           style="width: 240px"
-          placeholder="请输入"
+          placeholder="请输入设备名称"
           clearable
           :prefix-icon="Search"
           @change="getTableData"
+        />
+      </el-form-item>
+      <el-form-item label="规格型号">
+        <el-input
+            v-model="filters.deviceModel"
+            style="width: 240px"
+            placeholder="请输入规格型号"
+            clearable
+            :prefix-icon="Search"
+            @change="getTableData"
+        />
+      </el-form-item>
+      <el-form-item label="供应商">
+        <el-input
+            v-model="filters.supplierName"
+            style="width: 240px"
+            placeholder="请输入供应商"
+            clearable
+            :prefix-icon="Search"
+            @change="getTableData"
+        />
+      </el-form-item>
+      <el-form-item label="单位">
+        <el-input
+            v-model="filters.unit"
+            style="width: 240px"
+            placeholder="请输入单位"
+            clearable
+            :prefix-icon="Search"
+            @change="getTableData"
         />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="getTableData">搜索</el-button>
         <el-button @click="resetFilters">重置</el-button>
       </el-form-item>
-    </el-form> -->
+    </el-form>
     <div class="table_list">
       <div class="actions">
         <div></div>

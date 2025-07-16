@@ -2,7 +2,7 @@
   <div class="app-container">
     <div class="search_form">
       <el-form :inline="true" :model="searchForm">
-        <el-form-item label="开票登记">
+        <el-form-item label="客户名称">
           <el-input
             v-model="searchForm.customerName"
             style="width: 240px"
