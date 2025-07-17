@@ -2,10 +2,10 @@
   <el-drawer v-model="visible" :title="modalOptions.title" direction="ltr">
     <MaintenanceForm ref="maintenanceFormRef" />
     <template #footer>
+			<el-button type="primary" @click="sendForm" :loading="loading">
+				{{ modalOptions.confirmText }}
+			</el-button>
       <el-button @click="closeModal">{{ modalOptions.cancelText }}</el-button>
-      <el-button type="primary" @click="sendForm" :loading="loading">
-        {{ modalOptions.confirmText }}
-      </el-button>
     </template>
   </el-drawer>
 </template>
