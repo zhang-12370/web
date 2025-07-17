@@ -197,8 +197,11 @@
         :headers="upload.headers"
         :action="upload.url + '?updateSupport=' + upload.updateSupport"
         :disabled="upload.isUploading"
-        :on-progress="handleFileUploadProgress"
-        :on-success="handleFileSuccess"
+        :before-upload="upload.beforeUpload"
+        :on-progress="upload.onProgress"
+        :on-success="upload.onSuccess"
+        :on-error="upload.onError"
+        :on-change="upload.onChange"
         :auto-upload="false"
         drag
       >
@@ -380,6 +383,40 @@ const upload = reactive({
   headers: { Authorization: "Bearer " + getToken() },
   // 上传的地址
   url: import.meta.env.VITE_APP_BASE_API + "/basic/customer/importData",
+  // 文件上传前的回调
+  beforeUpload: (file) => {
+    console.log('文件即将上传', file);
+    // 可以在此处做文件类型或大小校验
+    const isValid = file.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' || file.name.endsWith('.xlsx') || file.name.endsWith('.xls');
+    if (!isValid) {
+      proxy.$modal.msgError("只能上传 Excel 文件");
+    }
+    return isValid;
+  },
+  // 文件状态改变时的回调
+  onChange: (file, fileList) => {
+    console.log('文件状态改变', file, fileList);
+  },
+  // 文件上传成功时的回调
+  onSuccess: (response, file, fileList) => {
+    console.log('上传成功', response, file, fileList);
+    if(response.code === 200){
+      proxy.$modal.msgSuccess("文件上传成功");
+    }else if(response.code === 500){
+      proxy.$modal.msgError(response.msg);
+    }else{
+      proxy.$modal.msgWarning(response.msg);
+    }
+  },
+  // 文件上传失败时的回调
+  onError: (error, file, fileList) => {
+    console.error('上传失败', error, file, fileList);
+    proxy.$modal.msgError("文件上传失败");
+  },
+  // 文件上传进度回调
+  onProgress: (event, file, fileList) => {
+    console.log('上传中...', event.percent);
+  }
 });
 const { searchForm, form, rules } = toRefs(data);
 const addNewContact = () => {
