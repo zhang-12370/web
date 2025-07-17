@@ -201,8 +201,9 @@ const add = () => {
 const edit = (id) => {
   modalRef.value.loadForm(id);
 };
-const changePage = ({ page }) => {
+const changePage = ({ page, limit }) => {
   pagination.currentPage = page;
+	pagination.pageSize = limit;
   onCurrentChange(page);
 };
 const deleteRow = (id) => {
