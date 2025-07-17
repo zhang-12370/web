@@ -398,6 +398,7 @@ const delInvoiceLedger = (row) => {
   })
     .then(() => {
       delInvoiceLedgerByRegProductId(row.id).then((res) => {
+				proxy.$modal.msgSuccess("删除成功");
         getList();
       });
     })
