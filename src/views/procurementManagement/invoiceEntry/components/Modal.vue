@@ -77,6 +77,8 @@
               style="width: 100%"
               v-model="form.entryDate"
               type="date"
+              value-format="YYYY-MM-DD"
+              format="YYYY-MM-DD"
               clearable
             />
           </el-form-item>
@@ -103,6 +105,8 @@
               style="width: 100%"
               v-model="form.enterDate"
               type="date"
+              value-format="YYYY-MM-DD"
+              format="YYYY-MM-DD"
               clearable
             />
           </el-form-item>
