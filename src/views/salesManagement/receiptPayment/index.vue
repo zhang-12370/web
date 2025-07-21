@@ -83,7 +83,7 @@
                 type="index"
                 width="60"
               />
-              <el-table-column label="回款日期" prop="receiptPaymentDate" />
+              <el-table-column label="回款日期" prop="receiptPaymentDate"  width="130"/>
               <el-table-column label="回款金额" prop="receiptPaymentAmount">
                 <template #default="scope">
 									<el-input-number :step="0.01" :min="0" style="width: 100%"
@@ -112,9 +112,9 @@
                   </el-select>
                 </template>
               </el-table-column>
-              <el-table-column label="登记人" prop="registrant" />
-              <el-table-column label="登记日期" prop="createTime" />
-              <el-table-column label="操作" width="150">
+              <el-table-column label="登记人" prop="registrant" width="90"/>
+              <el-table-column label="登记日期" prop="createTime"   width="130"/>
+              <el-table-column label="操作" width="150" align="center">
                 <template #default="scope">
                   <el-button
                     link

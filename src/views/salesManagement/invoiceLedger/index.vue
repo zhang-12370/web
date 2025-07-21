@@ -33,9 +33,9 @@
         <el-table-column label="销售合同号" prop="salesContractNo" show-overflow-tooltip width="180" />
         <el-table-column label="客户合同号" prop="customerContractNo" show-overflow-tooltip width="180" />
         <el-table-column label="客户名称" prop="customerName" show-overflow-tooltip width="240" />
-        <el-table-column label="项目" prop="projectName" width="200" />
+        <el-table-column label="项目" prop="projectName" width="320" />
         <el-table-column label="产品大类" prop="productCategory" width="200" />
-        <el-table-column label="规格型号" prop="specificationModel" width="300" show-overflow-tooltip />
+        <el-table-column label="规格型号" prop="specificationModel" width="160" show-overflow-tooltip />
         <el-table-column label="发票号" prop="invoiceNo" width="200" show-overflow-tooltip />
         <el-table-column label="发票金额(元)" prop="invoiceTotal" show-overflow-tooltip :formatter="formattedNumber"
           width="200" />

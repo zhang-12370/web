@@ -81,7 +81,7 @@
               />
               <el-table-column label="单位" prop="unit" width="70" />
               <el-table-column label="数量" prop="quantity" width="70" />
-              <el-table-column label="税率(%)" prop="taxRate" width="70" />
+              <el-table-column label="税率(%)" prop="taxRate" width="80" />
               <el-table-column
                 label="含税单价(元)"
                 prop="taxInclusiveUnitPrice"
@@ -139,7 +139,7 @@
           show-overflow-tooltip
           width="240"
         />
-        <el-table-column label="业务员" prop="salesman" show-overflow-tooltip />
+        <el-table-column label="业务员" prop="salesman" show-overflow-tooltip width="90"/>
         <el-table-column
           label="项目名称"
           prop="projectName"
