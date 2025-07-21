@@ -7,8 +7,8 @@
               v-model="filters.supplierName"
               placeholder="请输入名称搜索"
               clearable
-              :prefix-icon="Search"
-              @change="handleQuery"
+              prefix-icon="Search"
+              @change="getTableData"
           />
         </el-form-item>
         <el-form-item label="采购订单号：">

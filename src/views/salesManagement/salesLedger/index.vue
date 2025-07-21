@@ -299,7 +299,7 @@
 <script setup>
 import { getToken } from "@/utils/auth";
 import pagination from "@/components/PIMTable/Pagination.vue";
-import { ref } from "vue";
+import {onMounted, ref} from "vue";
 import { ElMessageBox } from "element-plus";
 import useUserStore from "@/store/modules/user";
 import { userListNoPage } from "@/api/system/user.js";
@@ -981,7 +981,9 @@ const downLoadFile = (row) => {
   });
 
 }
-getList();
+onMounted(() => {
+	getList();
+});
 </script>
 
 <style scoped lang="scss">

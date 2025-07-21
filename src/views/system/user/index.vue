@@ -512,6 +512,7 @@ import {
 } from "@/api/system/user";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
+import {onMounted} from "vue";
 
 const router = useRouter();
 const appStore = useAppStore();
@@ -893,7 +894,8 @@ function submitForm() {
     }
   });
 }
-
-getDeptTree();
-getList();
+onMounted(() => {
+	getDeptTree();
+	getList();
+});
 </script>

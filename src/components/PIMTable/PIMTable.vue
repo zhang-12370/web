@@ -301,7 +301,7 @@ const props = defineProps({
   },
   rowKey: {
     type: String,
-    default: undefined,
+    default: 'id',
   },
   page: {
     type: Object,

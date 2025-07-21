@@ -171,6 +171,7 @@
 
 <script setup>
 import { getServer } from '@/api/monitor/server'
+import {onMounted} from "vue";
 
 const server = ref([])
 const { proxy } = getCurrentInstance()
@@ -183,5 +184,7 @@ function getList() {
   })
 }
 
-getList()
+onMounted(() => {
+	getList();
+});
 </script>

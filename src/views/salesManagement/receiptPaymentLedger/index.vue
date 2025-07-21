@@ -138,7 +138,7 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import {onMounted, ref} from "vue";
 import { invoiceLedgerSalesAccount } from "../../../api/salesManagement/invoiceLedger.js";
 import { customerInteractions } from "../../../api/salesManagement/receiptPayment.js";
 import Pagination from "../../../components/PIMTable/Pagination.vue";
@@ -259,7 +259,9 @@ const handlePagination = ({ page, limit }) => {
   receiptRecord.value = originReceiptRecord.value.slice(start, end);
 };
 
-getList();
+onMounted(() => {
+	getList();
+});
 </script>
 
 <style scoped lang="scss">
