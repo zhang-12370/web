@@ -15,9 +15,9 @@
 													placeholder="请选择" clearable @change="changeDaterange" />
 				</el-form-item>
 				<el-form-item label="状态:">
-					<el-select v-model="searchForm.status" placeholder="请选择状态" style="width: 140px" clearable>
+					<el-select v-model="searchForm.status" placeholder="请选择状态" @change="handleQuery" style="width: 140px" clearable>
 						<el-option label="待排产" :value="1"></el-option>
-						<el-option label="已排产" :value="0"></el-option>
+						<el-option label="已排产" :value="3"></el-option>
 						<el-option label="排产中" :value="2"></el-option>
 					</el-select>
 				</el-form-item>
@@ -73,7 +73,7 @@ const tableColumn = ref([
 		prop: "status",
 		dataType: "tag",
 		formatData: (params) => {
-			if (params == 0) {
+			if (params == 3) {
 				return "已排产";
 			} else if (params == 1) {
 				return "待排产";
@@ -82,7 +82,7 @@ const tableColumn = ref([
 			}
 		},
 		formatType: (params) => {
-			if (params == 0) {
+			if (params == 3) {
 				return "success";
 			} else if (params == 1) {
 				return "primary";
@@ -220,6 +220,12 @@ const openForm = (type, row) => {
 const handleDelete = () => {
 	let ids = [];
 	if (selectedRows.value.length > 0) {
+		// 新增：判断是否有已排产的数据
+		const hasScheduled = selectedRows.value.some(item => item.status == 3);
+		if (hasScheduled) {
+			proxy.$modal.msgWarning("已排产数据不能取消排产");
+			return;
+		}
 		ids = selectedRows.value.map((item) => item.id);
 	} else {
 		proxy.$modal.msgWarning("请选择数据");
