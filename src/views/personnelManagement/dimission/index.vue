@@ -11,6 +11,22 @@
             clearable
             :prefix-icon="Search"
         />
+        <span style="margin-left: 10px;"  class="search_title">合同开始日期：</span>
+        <el-date-picker
+            v-model="searchForm.entryDateStart"
+            type="date"
+            placeholder="请选择合同开始日期"
+            size="default"
+            @change="(date) => handleDateChange(date,1)"
+        />
+        <span style="margin-left: 10px;" class="search_title">合同结束日期：</span>
+        <el-date-picker
+            v-model="searchForm.entryDateEnd"
+            type="date"
+            placeholder="请选择合同结束日期"
+            size="default"
+            @change="(date) => handleDateChange(date,2)"
+        />
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px"
         >搜索</el-button
         >
@@ -44,6 +60,7 @@ import {onMounted, ref} from "vue";
 import FormDia from "@/views/personnelManagement/dimission/components/formDia.vue";
 import {staffJoinDel, staffJoinListPage} from "@/api/personnelManagement/onboarding.js";
 import {ElMessageBox} from "element-plus";
+import dayjs from "dayjs";
 
 const data = reactive({
   searchForm: {
@@ -173,6 +190,21 @@ const page = reactive({
 const formDia = ref()
 const { proxy } = getCurrentInstance()
 
+
+const handleDateChange = (value,type) => {
+  searchForm.value.entryDateEnd = null
+  searchForm.value.entryDateStart = null
+  if(type === 1){
+    if (value) {
+      searchForm.value.entryDateStart = dayjs(value).format("YYYY-MM-DD");
+    }
+  }else{
+    if (value) {
+      searchForm.value.entryDateEnd = dayjs(value).format("YYYY-MM-DD");
+    }
+  }
+  getList();
+};
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {

@@ -41,6 +41,24 @@
             @change="getTableData"
         />
       </el-form-item>
+      <el-form-item label="报修日期">
+        <el-date-picker
+            v-model="filters.repairTimeStr"
+            type="date"
+            placeholder="请选择报修日期"
+            size="default"
+            @change="(date) => handleDateChange(date,2)"
+        />
+      </el-form-item>
+      <el-form-item label="维修日期">
+        <el-date-picker
+            v-model="filters.maintenanceTimeStr"
+            type="date"
+            placeholder="请选择维修日期"
+            size="default"
+            @change="(date) => handleDateChange(date,1)"
+        />
+      </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="getTableData">搜索</el-button>
         <el-button @click="resetFilters">重置</el-button>
@@ -207,6 +225,22 @@ const {
     },
   ]
 );
+
+// type === 1 维修 2报修间
+const handleDateChange = (value,type) => {
+  filters.maintenanceTimeStr = null
+  filters.c = null
+  if(type === 1){
+    if (value) {
+      filters.maintenanceTimeStr = dayjs(value).format("YYYY-MM-DD");
+    }
+  }else{
+    if (value) {
+      filters.repairTimeStr = dayjs(value).format("YYYY-MM-DD");
+    }
+  }
+  getTableData();
+};
 
 // 多选后做什么
 const handleSelectionChange = (selectionList) => {

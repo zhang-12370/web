@@ -28,6 +28,9 @@
               :prefix-icon="Search"
           />
         </div>
+        <span  style="margin-left: 10px" class="search_title">检测日期：</span>
+        <el-date-picker  v-model="searchForm.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD" type="daterange"
+                         placeholder="请选择" clearable @change="changeDaterange" />
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px">搜索</el-button>
       </div>
       <div>
@@ -61,12 +64,19 @@ import FormDia from "@/views/qualityManagement/nonconformingManagement/component
 import {ElMessageBox} from "element-plus";
 import {qualityUnqualifiedDel, qualityUnqualifiedListPage} from "@/api/qualityManagement/nonconformingManagement.js";
 import InspectionFormDia from "@/views/qualityManagement/nonconformingManagement/components/inspectionFormDia.vue";
+import dayjs from "dayjs";
 
 const data = reactive({
   searchForm: {
     inspectType: "",
     inspectState: "",
     productName: "",
+    entryDate: [
+      dayjs().format("YYYY-MM-DD"),
+      dayjs().add(1, "day").format("YYYY-MM-DD"),
+    ], // 录入日期
+    entryDateStart: dayjs().format("YYYY-MM-DD"),
+    entryDateEnd: dayjs().add(1, "day").format("YYYY-MM-DD"),
   },
 });
 const { searchForm } = toRefs(data);
@@ -200,6 +210,15 @@ const formDia = ref()
 const inspectionFormDia = ref()
 const { proxy } = getCurrentInstance()
 
+const changeDaterange = (value) => {
+  searchForm.value.entryDateStart = undefined;
+  searchForm.value.entryDateEnd = undefined;
+  if (value) {
+    searchForm.value.entryDateStart = dayjs(value[0]).format("YYYY-MM-DD");
+    searchForm.value.entryDateEnd = dayjs(value[1]).format("YYYY-MM-DD");
+  }
+  getList();
+};
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {
@@ -213,7 +232,9 @@ const pagination = (obj) => {
 };
 const getList = () => {
   tableLoading.value = true;
-  qualityUnqualifiedListPage({...page, ...searchForm.value}).then(res => {
+  const params = { ...searchForm.value, ...page };
+  params.entryDate = undefined
+  qualityUnqualifiedListPage(params).then(res => {
     tableLoading.value = false;
     tableData.value = res.data.records
     page.total = res.data.total;
