@@ -581,7 +581,7 @@ const getAmountHalfYearNum = async () => {
 .data-card {
 	background: #fff;
 	border-radius: 12px;
-	padding: 14px;
+	padding: 14px 10px 10px 10px;
 	min-width: 160px;
 	box-shadow: 0 2px 8px #eee;
 	display: flex;
