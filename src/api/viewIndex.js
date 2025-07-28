@@ -1,48 +1,43 @@
 // 首页接口
 import request from '@/utils/request'
 
-// 本月合同金额
-export const getContractAmount = () => {
+// 销售-采购-库存数据
+export const getBusiness = () => {
     return request({
-        url: '/sales/ledger/getContractAmount',
+        url: '/home/business',
         method: 'get'
     })
 }
-// 本月开票金额
-export const getInvoiceAmount = () => {
+// 客户合同金额分析
+export const analysisCustomerContractAmounts = () => {
     return request({
-        url: '/invoiceLedger/getInvoiceAmount',
+        url: '/home/analysisCustomerContractAmounts',
         method: 'get'
     })
 }
-// 本月回款金额
-export const getReceiptAmount = () => {
+// 质检分析
+export const qualityStatistics = () => {
     return request({
-        url: '/receiptPayment/getReceiptAmount',
+        url: '/home/qualityStatistics',
         method: 'get'
     })
 }
-// 客户合同金额TOP5统计
-export const getTopFiveList = () => {
+// 应收应付统计
+export const statisticsReceivablePayable = (query) => {
     return request({
-        url: '/sales/ledger/getTopFiveList',
+        url: '/home/statisticsReceivablePayable',
+        method: 'get',
+        params: query
+    })
+}
+// 待办事项
+export const homeTodos = () => {
+    return request({
+        url: '/home/todos',
         method: 'get'
     })
 }
-// 回款饼状图
-export const getAmountMouth = () => {
-    return request({
-        url: '/receiptPayment/getAmountMouth',
-        method: 'get'
-    })
-}
-// 付款饼状图
-export const paymentMonthList = () => {
-    return request({
-        url: '/purchase/paymentRegistration/paymentMonthList',
-        method: 'get'
-    })
-}
+
 // 线形图
 export const getAmountHalfYear = () => {
     return request({
