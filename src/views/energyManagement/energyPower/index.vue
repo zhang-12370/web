@@ -127,11 +127,11 @@ const tableColumn = ref([
 		prop: "dayNum",
 		width: 150,
 	},
-	{
-		label: "累计用电量",
-		prop: "sumNum",
-		width: 150,
-	},
+	// {
+	// 	label: "累计用电量",
+	// 	prop: "sumNum",
+	// 	width: 150,
+	// },
 	{
 		label: "每日限制电量",
 		prop: "everyNum",
