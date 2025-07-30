@@ -1,0 +1,201 @@
+<template>
+	<div class="app-container">
+		<div class="search_form">
+			<div>
+				<span class="search_title">反馈日期：</span>
+				<el-date-picker
+					style="width: 100%"
+					v-model="searchForm.feedbackDate"
+					value-format="YYYY-MM-DD"
+					format="YYYY-MM-DD"
+					type="date"
+					placeholder="请选择"
+					clearable
+				/>
+				<el-button type="primary" @click="handleQuery" style="margin-left: 10px"
+				>搜索</el-button
+				>
+			</div>
+			<div>
+				<el-button type="primary" @click="openForm('add')">新增</el-button>
+				<el-button type="danger" plain @click="handleDelete">删除</el-button>
+			</div>
+		</div>
+		<div class="table_list">
+			<PIMTable
+				rowKey="id"
+				:column="tableColumn"
+				:tableData="tableData"
+				:page="page"
+				:isSelection="true"
+				@selection-change="handleSelectionChange"
+				:tableLoading="tableLoading"
+				@pagination="pagination"
+			></PIMTable>
+		</div>
+		<form-dia ref="formDia" @close="handleQuery"></form-dia>
+	</div>
+</template>
+
+<script setup>
+import {Search} from "@element-plus/icons-vue";
+import {onMounted, ref} from "vue";
+import FormDia from "@/views/customerService/feedbackRegistration/components/formDia.vue";
+import {ElMessageBox} from "element-plus";
+import {afterSalesServiceDelete, afterSalesServiceListPage} from "@/api/customerService/index.js";
+import useUserStore from "@/store/modules/user.js";
+const { proxy } = getCurrentInstance();
+const userStore = useUserStore()
+
+const data = reactive({
+	searchForm: {
+		feedbackDate: "",
+	},
+});
+const { searchForm } = toRefs(data);
+
+const tableColumn = ref([
+	{
+		label: "处理状态",
+		prop: "status",
+		dataType: "tag",
+		formatData: (params) => {
+			if (params == 1) {
+				return "待处理";
+			} else if (params == 2) {
+				return "已处理";
+			} else {
+				return null;
+			}
+		},
+		formatType: (params) => {
+			if (params == 1) {
+				return "danger";
+			} else if (params == 2) {
+				return "success";
+			} else {
+				return null;
+			}
+		},
+	},
+	{
+		label: "反馈日期",
+		prop: "feedbackDate",
+		width: 150,
+	},
+	{
+		label: "登记人",
+		prop: "checkNickName",
+	},
+	{
+		label: "客户名称",
+		prop: "customerName",
+		width: 200,
+	},
+	{
+		label: "问题描述",
+		prop: "proDesc",
+		width:300
+	},
+	{
+		label: "关联部门",
+		prop: "deptName",
+		width: 200,
+	},
+	{
+		dataType: "action",
+		label: "操作",
+		align: "center",
+		fixed: 'right',
+		operation: [
+			{
+				name: "编辑",
+				type: "text",
+				clickFun: (row) => {
+					openForm("edit", row);
+				},
+				disabled: (row) => {
+					return row.checkUserId !== userStore.id || row.status !== 1
+				}
+			},
+		],
+	},
+]);
+const tableData = ref([]);
+const tableLoading = ref(false);
+const page = reactive({
+	current: 1,
+	size: 100,
+	total: 0,
+});
+const selectedRows = ref([]);
+
+// 表格选择数据
+const handleSelectionChange = (selection) => {
+	selectedRows.value = selection;
+};
+const formDia = ref()
+
+// 查询列表
+/** 搜索按钮操作 */
+const handleQuery = () => {
+	page.current = 1;
+	getList();
+};
+const pagination = (obj) => {
+	page.current = obj.page;
+	page.size = obj.limit;
+	getList();
+};
+const getList = () => {
+	tableLoading.value = true;
+	afterSalesServiceListPage({ ...searchForm.value, ...page }).then((res) => {
+		tableLoading.value = false;
+		tableData.value = res.data.records;
+		page.total = res.data.total;
+	});
+};
+
+// 打开弹框
+const openForm = (type, row) => {
+	nextTick(() => {
+		formDia.value?.openDialog(type, row)
+	})
+};
+
+const handleDelete = () => {
+	let ids = [];
+	if (selectedRows.value.length > 0) {
+		ids = selectedRows.value.map((item) => item.id);
+	} else {
+		proxy.$modal.msgWarning("请选择数据");
+		return;
+	}
+	ElMessageBox.confirm("选中的内容将被删除，是否确认删除？", "删除提示", {
+		confirmButtonText: "确认",
+		cancelButtonText: "取消",
+		type: "warning",
+	})
+		.then(() => {
+			tableLoading.value = true;
+			afterSalesServiceDelete(ids)
+				.then((res) => {
+					proxy.$modal.msgSuccess("删除成功");
+					getList();
+				})
+				.finally(() => {
+					tableLoading.value = false;
+				});
+		})
+		.catch(() => {
+			proxy.$modal.msg("已取消");
+		});
+};
+onMounted(() => {
+	getList();
+});
+</script>
+
+<style scoped>
+
+</style>
