@@ -4,7 +4,7 @@
 			<div>
 				<span class="search_title">设备名称：</span>
 				<el-input
-					v-model="searchForm.customerName"
+					v-model="searchForm.name"
 					style="width: 240px"
 					placeholder="请输入"
 					@change="handleQuery"
@@ -39,7 +39,7 @@ import {listPageByTrend} from "@/api/energyManagement/index.js";
 
 const data = reactive({
 	searchForm: {
-		customerName: "",
+		name: "",
 	},
 });
 const { searchForm } = toRefs(data);
