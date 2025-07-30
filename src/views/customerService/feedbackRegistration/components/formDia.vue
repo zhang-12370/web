@@ -2,7 +2,7 @@
   <div>
     <el-dialog
         v-model="dialogFormVisible"
-        title="设备能耗"
+        title="售后登记"
         width="70%"
         @close="closeDia"
     >
@@ -60,6 +60,7 @@
 								v-model="form.proDesc"
 								placeholder="请输入"
 								clearable
+								type="textarea"
 							/>
 						</el-form-item>
 					</el-col>

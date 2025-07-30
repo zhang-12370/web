@@ -33,3 +33,11 @@ export function afterSalesServiceUpdate(query) {
     data: query,
   })
 }
+// 反馈登记-提交处理
+export function afterSalesServiceDispose(query) {
+  return request({
+    url: '/afterSalesService/dispose',
+    method: 'post',
+    data: query,
+  })
+}
