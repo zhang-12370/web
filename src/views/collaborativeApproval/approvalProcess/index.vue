@@ -11,6 +11,14 @@
             clearable
             :prefix-icon="Search"
         />
+        <span class="search_title ml10">审批状态：</span>
+				<el-select v-model="searchForm.approveStatus" clearable @change="handleQuery" style="width: 240px">
+					<el-option label="待审核" :value="0" />
+					<el-option label="审核中" :value="1" />
+					<el-option label="审核完成" :value="2" />
+					<el-option label="审核未通过" :value="3" />
+					<el-option label="已重新提交" :value="4" />
+				</el-select>
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px"
         >搜索</el-button
         >
@@ -53,6 +61,7 @@ const userStore = useUserStore();
 const data = reactive({
   searchForm: {
 		approveId: "",
+		approveStatus: "",
   },
 });
 const { searchForm } = toRefs(data);
