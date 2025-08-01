@@ -398,6 +398,7 @@ const productFormData = reactive({
   },
   productRules: {
     productCategory: [{ required: true, message: "请选择", trigger: "change" }],
+		productModelId: [{ required: true, message: "请选择", trigger: "change" }],
     specificationModel: [
       { required: true, message: "请选择", trigger: "change" },
     ],
