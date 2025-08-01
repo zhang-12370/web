@@ -4,10 +4,12 @@
 			<el-form :model="searchForm" :inline="true">
 				<el-form-item label="客户名称:">
 					<el-input v-model="searchForm.customerName" placeholder="请输入" clearable prefix-icon="Search"
+										style="width: 200px;"
 										@change="handleQuery" />
 				</el-form-item>
 				<el-form-item label="项目名称:">
 					<el-input v-model="searchForm.projectName" placeholder="请输入" clearable prefix-icon="Search"
+										style="width: 200px;"
 										@change="handleQuery" />
 				</el-form-item>
 				<el-form-item label="派工日期:">
