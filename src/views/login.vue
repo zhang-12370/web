@@ -181,7 +181,7 @@ getUserLoginFacotryList()
 <style lang='scss' scoped>
 .login {
   height: 100%;
-  background-image: url("../assets/indexViews/ZQHXView.png");
+  background-image: url("../assets/indexViews/WDSYView.png");
   background-size: cover;
   position: relative;
 }
@@ -196,14 +196,15 @@ getUserLoginFacotryList()
 .login-form {
   position: absolute;
   top: 50%;
-  right: 15%;
-  transform: translate(0, -50%);
+  right: 50%;
+  transform: translate(50%, -50%);
   border-radius: 6px;
   background: #ffffff;
   width: 420px;
   height: 500px;
   padding: 40px;
   z-index: 1;
+	box-shadow: 0 0 5px 1px #ccc;
   .el-input {
     height: 40px;
     input {
