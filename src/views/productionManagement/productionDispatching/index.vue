@@ -13,7 +13,7 @@
 				/>
 				<span class="search_title ml10">项目名称：</span>
 				<el-input
-					v-model="searchForm.customerName"
+					v-model="searchForm.projectName"
 					style="width: 240px"
 					placeholder="请输入"
 					@change="handleQuery"
@@ -54,7 +54,8 @@ import {schedulingListPage} from "@/api/productionManagement/productionOrder.js"
 
 const data = reactive({
 	searchForm: {
-		staffName: "",
+		customerName: "",
+		projectName: "",
 		entryDate: [
 			dayjs().format("YYYY-MM-DD"),
 			dayjs().add(1, "day").format("YYYY-MM-DD"),
