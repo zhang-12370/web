@@ -58,6 +58,7 @@
               v-model="form.invoiceAmount"
               placeholder="自动填充"
               clearable
+              :disabled="true"
             />
           </el-form-item>
         </el-col>

@@ -277,7 +277,7 @@ const xAxis1 = ref([{
 }])
 const yAxis = [{
 	type: 'category',
-	data: ['预付账款', '应付账款', '预收账款', '应收账款',]
+	data: [ '应付账款', '应收账款',]
 }]
 const yAxis1 = [{
 	type: 'value'
@@ -399,10 +399,10 @@ const statisticsReceivable = (type) => {
 	console.log(type)
 	statisticsReceivablePayable({type: radio1.value}).then((res) => {
 		barSeries.value[0].data = [
-			{ value: res.data.prepayMoney, itemStyle: { color: barColors2[0] } },
-			{ value: res.data.payableMoney, itemStyle: { color: barColors2[1] } },
-			{ value: res.data.advanceMoney, itemStyle: { color: barColors2[2] } },
-			{ value: res.data.receivableMoney, itemStyle: { color: barColors2[3] } }
+			// { value: res.data.prepayMoney, itemStyle: { color: barColors2[0] } },
+			{ value: res.data.payableMoney, itemStyle: { color: barColors2[0] } },
+			// { value: res.data.advanceMoney, itemStyle: { color: barColors2[2] } },
+			{ value: res.data.receivableMoney, itemStyle: { color: barColors2[1] } }
 		]
 	})
 }
