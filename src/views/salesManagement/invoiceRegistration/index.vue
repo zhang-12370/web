@@ -454,6 +454,7 @@ const data = reactive({
     salesLedgerId: [{ required: true, message: "请选择", trigger: "change" }],
     createUer: [{ required: true, message: "请选择", trigger: "blur" }],
     issueDate: [{ required: true, message: "请选择", trigger: "change" }],
+    invoiceNo: [{ required: true, message: "请输入", trigger: "change" }],
     createTime: [{ required: true, message: "请选择", trigger: "change" }],
   },
 });
