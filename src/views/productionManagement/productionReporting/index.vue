@@ -59,7 +59,7 @@
 							type="index"
 							width="60"
 						/>
-						<el-table-column label="本次生产数量" prop="finishedNum" align="center">
+						<el-table-column label="本次生产数量" prop="finishedNum" align="center" width="400">
 							<template #default="scope">
 								<el-input-number :step="0.01" :min="0" style="width: 100%"
 																 v-model="scope.row.finishedNum"
@@ -72,7 +72,7 @@
 							</template>
 						</el-table-column>
 <!--						<el-table-column label="待生产数量" prop="pendingNum" width="240" align="center"></el-table-column>-->
-						<el-table-column label="生产人" prop="schedulingUserId" width="240">
+						<el-table-column label="生产人" prop="schedulingUserId" width="400">
 							<template #default="scope">
 								<el-select
 									v-model="scope.row.schedulingUserId"
@@ -89,7 +89,7 @@
 								</el-select>
 							</template>
 						</el-table-column>
-						<el-table-column label="生产日期" prop="schedulingDate" width="240">
+						<el-table-column label="生产日期" prop="schedulingDate" width="400">
 							<template #default="scope">
 								<el-date-picker
 									v-model="scope.row.schedulingDate"

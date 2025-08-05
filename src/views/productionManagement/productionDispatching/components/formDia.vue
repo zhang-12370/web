@@ -3,7 +3,7 @@
     <el-dialog
         v-model="dialogFormVisible"
         title="生产派工"
-        width="70%"
+        width="50%"
         @close="closeDia"
     >
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">

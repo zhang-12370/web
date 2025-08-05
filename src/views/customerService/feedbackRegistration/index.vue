@@ -12,7 +12,7 @@
 					clearable
 					@change="handleQuery"
 				/>
-        <span style = "margin-left: 10px;" class="search_title">处理状态：</span>
+        <span style="margin-left: 10px;" class="search_title">处理状态：</span>
         <el-select v-model="searchForm.status" placeholder="请选择状态" @change="handleQuery" style="width: 140px" clearable>
           <el-option label="待处理" :value="1"></el-option>
           <el-option label="已处理" :value="2"></el-option>
