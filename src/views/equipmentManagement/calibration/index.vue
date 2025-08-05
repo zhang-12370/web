@@ -13,6 +13,17 @@
 					style="width: 160px"
 					@change="handleQuery"
 				/>
+				<span class="search_title ml10">录入日期：</span>
+				<el-date-picker
+					v-model="searchForm.entryDate"
+					value-format="YYYY-MM-DD"
+					format="YYYY-MM-DD"
+					type="date"
+					placeholder="请选择"
+					clearable
+					style="width: 160px"
+					@change="handleQuery"
+				/>
 				<span class="search_title ml10">计量器具编号：</span>
 				<el-input v-model="searchForm.code" placeholder="请输入编号" clearable style="width: 240px" @change="handleQuery"/>
 <!--				<span class="search_title ml10">状态：</span>-->
@@ -57,7 +68,7 @@ const data = reactive({
 	searchForm: {
 		recordDate: "",
 		code: "",
-		status: "",
+		entryDate: "",
 	},
 });
 const { searchForm } = toRefs(data);
