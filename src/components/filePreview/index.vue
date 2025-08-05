@@ -88,6 +88,7 @@ const isImage = computed(() => {
 });
 
 const isPdf = computed(() => {
+  console.log(fileUrl.value)
   return /\.pdf$/i.test(fileUrl.value);
 });
 
@@ -163,7 +164,7 @@ const errorHandler = () => {
 };
 
 const open = (url) => {
-  fileUrl.value = javaApi + url;
+  fileUrl.value = window.location.protocol+'//'+window.location.host+ url;
   dialogVisible.value = true;
 };
 const handleClose = () => {
