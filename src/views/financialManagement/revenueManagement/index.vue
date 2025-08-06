@@ -105,7 +105,7 @@ const {
 } = usePaginationApi(
   listPage,
   {
-    searchText: undefined,
+    incomeMethod: undefined,
   },
   [
     {
