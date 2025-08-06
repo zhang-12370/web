@@ -140,6 +140,7 @@ const data = reactive({
 		nextDate: "",
 		userId: "",
 		recordDate: "",
+    tempFileIds: []
 	},
 	rules: {
 		code: [{required: true, message: "请输入", trigger: "blur"}],
@@ -191,6 +192,7 @@ function handleUploadSuccess(res, file, uploadFiles) {
 	proxy.$modal.closeLoading();
 	if (res.code === 200) {
 		file.tempId = res.data.tempId;
+    form.value.tempFileIds.push(res.data.tempId)
 		proxy.$modal.msgSuccess("上传成功");
 	} else {
 		proxy.$modal.msgError(res.msg);
@@ -214,11 +216,13 @@ const submitForm = () => {
 			if (operationType.value === "add") {
 				measuringInstrumentAdd(form.value).then(response => {
 					proxy.$modal.msgSuccess("新增成功")
+          form.value.tempFileIds = []
 					closeDia()
 				})
 			} else {
 				measuringInstrumentUpdate(form.value).then(response => {
 					proxy.$modal.msgSuccess("修改成功")
+          form.value.tempFileIds = []
 					closeDia()
 				})
 			}
