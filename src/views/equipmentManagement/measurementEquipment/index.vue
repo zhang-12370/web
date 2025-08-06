@@ -142,7 +142,7 @@ const tableColumn = ref([
 				name: "检定校准",
 				type: "text",
 				clickFun: (row) => {
-					openCalibrationDia("add", row);
+					openCalibrationDia("verifying", row);
 				},
 			},
 			{
