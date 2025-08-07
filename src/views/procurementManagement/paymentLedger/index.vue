@@ -4,7 +4,7 @@
       <div>
         <span class="search_title">供应商名称:</span>
         <el-input
-          v-model="searchForm.supplierNameOrContractNo"
+          v-model="searchForm.supplierName"
           style="width: 240px"
           placeholder="输入供应商名称"
           @change="handleQuery"
