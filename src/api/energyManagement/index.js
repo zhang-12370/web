@@ -28,7 +28,7 @@ export function areaListPage(query) {
 // 时间周期-分页查询
 export function periodListPage(query) {
   return request({
-    url: '/electricityConsumptionPeriod/listPage',
+    url: '/energyPeriod/listPage',
     method: 'get',
     params: query,
   })
@@ -53,7 +53,7 @@ export function areaDelete(query) {
 // 时间周期-删除
 export function periodDelete(query) {
   return request({
-    url: '/electricityConsumptionPeriod/delete',
+    url: '/energyPeriod/delete',
     method: 'delete',
     data: query,
   })
@@ -80,7 +80,7 @@ export function areaAdd(query) {
 // 时间周期-新增
 export function periodAdd(query) {
   return request({
-    url: '/electricityConsumptionPeriod/add',
+    url: '/energyPeriod/add',
     method: 'post',
     data: query,
   })
@@ -104,7 +104,7 @@ export function areaUpdate(query) {
 // 时间周期-修改
 export function periodUpdate(query) {
   return request({
-    url: '/electricityConsumptionPeriod/update',
+    url: '/energyPeriod/update',
     method: 'post',
     data: query,
   })
