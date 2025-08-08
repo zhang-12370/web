@@ -3,10 +3,10 @@
     <div style="background: white;color: black;font-size: 30px;" class="logo">
         <div class="logo-one" style="font-weight: bold">
 <!--            <img src="/src/assets/img/logo.png" style="width: 50px;height: 50px;margin: 0 10px" />-->
-            <div><i>淮南东方医院集团DeepSeek应用平台</i></div>
+            <div><i>大模型AI小智正在为您服务</i></div>
         </div>
         <div class="input">
-            <input type="text" v-model="keyWord" class="input-text" placeholder="给DeepSeek发送消息"  @keyup.enter="sendMsg" />
+            <input type="text" v-model="keyWord" class="input-text" placeholder="给小智发送消息"  @keyup.enter="sendMsg" />
             <div style="font-size: 13px;color: #808080;display: flex;justify-content: space-between;padding: 10px;">
                 <div style="display: flex;justify-content: center;align-items: center;">
 <!--                    <div style="display: flex;justify-content: center;align-items: center;">-->
@@ -29,43 +29,37 @@
             <div class="keywords">
                 <div class="keywordss" @click="sendMsgDefault(keyWordOne)">
                     <p class="fontSize aaa">{{keyWordOne}}</p>
-                    <p class="fontSize">选择科空:根据病情选择相应的科室(如内科、外科、儿科等)</p>
-                    <p class="fontSize">挂号方式:现场挂号:在医院挂号窗口排队办理。线上挂号:通过医院官网、微</p>
-                    <p class="fontSize">信公众号或第三方平台预约...</p>
+                    <p class="fontSize">阀门、管道或容器密封失效导致气体泄漏（如氯气、氨气）。</p>
+                    <p class="fontSize">后果：中毒、爆炸、环境污染。</p>
                 </div>
                 <div class="keywordss" @click="sendMsgDefault(keyWordTwo)">
                     <p class="fontSize aaa">{{keyWordTwo}}</p>
-                    <p class="fontSize">普通病房:探视时问一般为每天上午10:00-12:00，下午14:00-20.00。每次探视人</p>
-                    <p class="fontSize">数不超过2人，探视时间不超过30分钟。</p>
-                    <p class="fontSize">重症监护室(1CU):探视时问较短，通常为每天15:00-16:00。探视人数.</p>
+                    <p class="fontSize">钢瓶或罐体因材料疲劳、腐蚀或超压破裂</p>
+                    <p class="fontSize">原因：未定期检测、违规充装或外部撞击。。</p>
                 </div>
             </div>
             <div class="keywords">
                 <div class="keywordss" @click="sendMsgDefault(keyWordFive)">
                     <p class="fontSize aaa">{{keyWordFive}}</p>
-                    <p class="fontSize">选择体检套餐:根据个人需求选择基础套轻或专项检杏套。</p>
-                    <p class="fontSize">预约方式:线上预约:通过医院官网、微信公众号或第三方平台预约。电话豫</p>
-                    <p class="fontSize">约:拨打医院体检中心电话进行预约。现场预约:直接到体检中心</p>
+                    <p class="fontSize">装卸过程中违规操作（如野蛮搬运、混装禁忌物质）。</p>
+                    <p class="fontSize">运输途中未固定容器，导致碰撞或倾倒。</p>
                 </div>
                 <div class="keywordss" @click="sendMsgDefault(keyWordSix)">
                     <p class="fontSize aaa">{{keyWordSix}}</p>
-                    <p class="fontSize">医生确认出院:主治医生评估患者病情后，开具出院。</p>
-                    <p class="fontSize">结算费用:患者或家属携带住院押金单、医保卡等材料到出院结算窗口办理。核</p>
-                    <p class="fontSize">对费用明细，支付自费部分或办理医保报销..</p>
+                    <p class="fontSize">缺乏泄漏应急预案，人员培训不足。</p>
+                    <p class="fontSize">救援设备（如防毒面具、堵漏工具）缺失或失效。</p>
                 </div>
             </div>
             <div class="keywords">
                 <div class="keywordss" @click="sendMsgDefault(keyWordServen)">
                     <p class="fontSize aaa">{{keyWordServen}}</p>
-                    <p class="fontSize">院内投诉:直接向医院医务科或患者服务中心反映问题。填写投诉表，提供详细</p>
-                    <p class="fontSize">情况和证据(如病历、录音等)。</p>
-                    <p class="fontSize">上级部门投诉:向当地卫生能康委员会或医疗纠纷调解委员会投诉。拨打…</p>
+                    <p class="fontSize">未取得运输资质（如ADR/RID等国际规范）。</p>
+                    <p class="fontSize">路线规划不合规（如穿越人口密集区）。</p>
                 </div>
                 <div class="keywordss" @click="sendMsgDefault(keyWordEight)">
                     <p class="fontSize aaa">{{keyWordEight}}</p>
-                    <p class="fontSize">申请转院:患者或家属向主治医生提出转院申请。医生评估病情，确认是否需要</p>
-                    <p class="fontSize">转院。</p>
-                    <p class="fontSize">开具转院证明:主治医生开具转院证明，说明转院原因和病情..…</p>
+                    <p class="fontSize">传感器部署（如红外气体探测器、电化学传感器）。</p>
+                    <p class="fontSize">实时数据传输至监控平台，触发报警。</p>
                 </div>
             </div>
         </div>
@@ -81,22 +75,13 @@ import {useRoute,useRouter} from "vue-router"
 const route = useRoute();
 const router = useRouter();
 const keyWord = ref('');
-const keyWordOne = ref('医院挂号流程是怎样的?');
-const keyWordTwo = ref('医院探视时问有哪些规定?');
-const keyWordFive = ref('医院如何预约体检?');
-const keyWordSix = ref('医院如何办理出院手续?');
-const keyWordServen = ref('医院如何投诉医疗服务质量?');
-const keyWordEight = ref('医院如何办理转院手续?');
+const keyWordOne = ref('危险气体泄漏怎么办');
+const keyWordTwo = ref('运输容器失效怎么办');
+const keyWordFive = ref('操作不当怎么办');
+const keyWordSix = ref('应急响应不足怎么办');
+const keyWordServen = ref('合规性问题');
+const keyWordEight = ref('泄漏监测技术有哪些');
 
-onMounted(() => {
-    // const script = document.createElement('script');
-    // script.src = '/src/assets/js/index.js';
-    // // script.type = 'module'
-    // script.onload = () => {
-    //     console.log('index.js 已加载');
-    // };
-    // document.head.appendChild(script);
-});
 const sendMsg = () => {
     router.push({ path: '/main/MobileChat',query:{ keyWord: keyWord.value} })
 }
@@ -144,13 +129,13 @@ const sendMsgDefault = (value) => {
 
         .aaa {
           font-weight: bold;
-          font-size: 12px;
+          font-size: 15px !important;
         }
 
         .fontSize {
-          font-size: 10px;
-          height: 15px;
-          line-height: 15px;
+          font-size: 13px;
+          height: 20px;
+          line-height: 20px;
           margin: 6px;
         }
       }
