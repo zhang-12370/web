@@ -11,11 +11,12 @@
             clearable
             :prefix-icon="Search"
         />
-        <span  style="margin-left: 10px" class="search_title">检测日期：</span>
-        <el-date-picker  v-model="searchForm.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD" type="daterange"
-                        placeholder="请选择" clearable @change="changeDaterange" />
+        <span style="margin-left: 10px" class="search_title">检测日期：</span>
+        <el-date-picker v-model="searchForm.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD" type="daterange"
+                        placeholder="请选择" clearable @change="changeDaterange"/>
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px"
-        >搜索</el-button
+        >搜索
+        </el-button
         >
       </div>
       <div>
@@ -40,18 +41,42 @@
     <InspectionFormDia ref="inspectionFormDia" @close="handleQuery"></InspectionFormDia>
     <FormDia ref="formDia" @close="handleQuery"></FormDia>
     <files-dia ref="filesDia" @close="handleQuery"></files-dia>
+    <el-dialog v-model="dialogFormVisible" title="编辑检验员" width="70%"
+               @close="closeDia">
+      <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
+        <el-form-item label="检验员：" prop="checkName">
+          <el-select v-model="form.checkName" placeholder="请选择" clearable>
+            <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
+                       :value="item.nickName"/>
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submitForm">确认</el-button>
+          <el-button @click="closeDia">取消</el-button>
+        </div>
+      </template>
+    </el-dialog>
+
   </div>
 </template>
 
 <script setup>
-import { Search } from "@element-plus/icons-vue";
+import {Search} from "@element-plus/icons-vue";
 import {onMounted, ref} from "vue";
 import InspectionFormDia from "@/views/qualityManagement/rawMaterialInspection/components/inspectionFormDia.vue";
 import FormDia from "@/views/qualityManagement/rawMaterialInspection/components/formDia.vue";
 import {ElMessageBox} from "element-plus";
-import {qualityInspectDel, qualityInspectListPage} from "@/api/qualityManagement/rawMaterialInspection.js";
+import {
+  downloadQualityInspect,
+  qualityInspectDel,
+  qualityInspectListPage, qualityInspectUpdate,
+  submitQualityInspect
+} from "@/api/qualityManagement/rawMaterialInspection.js";
 import FilesDia from "@/views/qualityManagement/rawMaterialInspection/components/filesDia.vue";
 import dayjs from "dayjs";
+import {userListNoPage} from "@/api/system/user.js";
 
 const data = reactive({
   searchForm: {
@@ -63,8 +88,11 @@ const data = reactive({
     entryDateStart: dayjs().format("YYYY-MM-DD"),
     entryDateEnd: dayjs().add(1, "day").format("YYYY-MM-DD"),
   },
+  rules: {
+    checkName: [{required: true, message: "请选择", trigger: "change"}],
+  },
 });
-const { searchForm } = toRefs(data);
+const {searchForm, rules} = toRefs(data);
 const tableColumn = ref([
   {
     label: "检测日期",
@@ -107,12 +135,23 @@ const tableColumn = ref([
     prop: "checkResult",
     dataType: "tag",
     formatType: (params) => {
-      if (params == '不合格') {
+      if (params === '不合格') {
         return "danger";
-      } else if (params == '合格') {
+      } else if (params === '合格') {
         return "success";
       } else {
         return null;
+      }
+    },
+  },
+  {
+    label: "提交状态",
+    prop: "inspectState",
+    formatData: (params) => {
+      if (params) {
+        return "已提交";
+      } else {
+        return "未提交";
       }
     },
   },
@@ -121,7 +160,7 @@ const tableColumn = ref([
     label: "操作",
     align: "center",
     fixed: "right",
-    width: 190,
+    width: 250,
     operation: [
       {
         name: "编辑",
@@ -131,17 +170,35 @@ const tableColumn = ref([
         },
       },
       {
-        name: "新增检验记录",
-        type: "text",
-        clickFun: (row) => {
-          openInspectionForm("edit", row);
-        },
-      },
-      {
         name: "附件",
         type: "text",
         clickFun: (row) => {
           openFilesFormDia(row);
+        },
+      },
+      {
+        name: "提交",
+        type: "text",
+        clickFun: (row) => {
+          submit(row.id);
+        },
+      },
+      {
+        name: "分配检验员",
+        type: "text",
+        clickFun: (row) => {
+          if (!row.checkName) {
+            open(row)
+          } else {
+            proxy.$modal.msgError("检验员已存在");
+          }
+        },
+      },
+      {
+        name: "下载",
+        type: "text",
+        clickFun: (row) => {
+          downLoadFile(row);
         },
       },
     ],
@@ -150,15 +207,21 @@ const tableColumn = ref([
 const tableData = ref([]);
 const selectedRows = ref([]);
 const tableLoading = ref(false);
+const userList = ref([]);
+const dialogFormVisible = ref(false);
+const form = ref({
+  checkName: ""
+});
 const page = reactive({
   current: 1,
   size: 100,
   total: 0
 });
+const currentRow = ref(null)
 const formDia = ref()
 const filesDia = ref()
 const inspectionFormDia = ref()
-const { proxy } = getCurrentInstance()
+const {proxy} = getCurrentInstance()
 const changeDaterange = (value) => {
   searchForm.value.entryDateStart = undefined;
   searchForm.value.entryDateEnd = undefined;
@@ -181,7 +244,7 @@ const pagination = (obj) => {
 };
 const getList = () => {
   tableLoading.value = true;
-  const params = { ...searchForm.value, ...page };
+  const params = {...searchForm.value, ...page};
   params.entryDate = undefined
   qualityInspectListPage({...params, inspectType: 0}).then(res => {
     tableLoading.value = false;
@@ -253,6 +316,62 @@ const handleOut = () => {
         proxy.$modal.msg("已取消");
       });
 };
+
+// 提价
+const submit = async (id) => {
+  const res = await submitQualityInspect({id: id})
+  if (res.code === 200) {
+    proxy.$modal.msgSuccess("提交成功");
+    getList();
+  }
+}
+
+// 关闭弹框
+const closeDia = () => {
+  proxy.resetForm("formRef");
+  dialogFormVisible.value = false;
+};
+
+const submitForm = () => {
+  if (currentRow.value) {
+    const data = {
+      ...form.value,
+      id: currentRow.value.id
+    }
+    qualityInspectUpdate(data).then(res => {
+      proxy.$modal.msgSuccess("提交成功");
+      closeDia();
+      getList();
+    })
+  }
+};
+
+const open = async (row) => {
+  let userLists = await userListNoPage();
+  userList.value = userLists.data;
+  currentRow.value = row
+  dialogFormVisible.value = true
+}
+
+const downLoadFile = (row) => {
+  downloadQualityInspect({id: row.id}).then(res => {
+    // 创建 blob 对象
+    const blob = new Blob([res.data], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
+    const downloadUrl = window.URL.createObjectURL(blob)
+
+    // 创建临时 <a> 标签进行下载
+    const link = document.createElement('a')
+    link.href = downloadUrl
+    link.download = '检验报告.docx' // 这里和后端一致
+    document.body.appendChild(link)
+    link.click()
+
+    // 清理
+    document.body.removeChild(link)
+    window.URL.revokeObjectURL(downloadUrl)
+  })
+};
+
 onMounted(() => {
   getList();
 });
