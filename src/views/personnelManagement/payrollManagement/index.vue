@@ -13,7 +13,7 @@
 				/>
 				<span class="search_title ml10">月份：</span>
 				<el-date-picker
-					v-model="searchForm.payDate"
+					v-model="searchForm.payDateStr"
 					type="month"
 					@change="handleQuery"
 					value-format="YYYY-MM"
@@ -61,7 +61,7 @@ import {compensationDelete, compensationListPage} from "@/api/personnelManagemen
 const data = reactive({
 	searchForm: {
 		name: "",
-		payDate: "",
+		payDateStr: "",
 	},
 });
 const { searchForm } = toRefs(data);
