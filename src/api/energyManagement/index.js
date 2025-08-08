@@ -17,6 +17,23 @@ export function listPageByTrend(query) {
     params: query,
   })
 }
+// 区域-分页查询
+export function areaListPage(query) {
+  return request({
+    url: '/electricityConsumptionArea/listPage',
+    method: 'get',
+    params: query,
+  })
+}
+// 时间周期-分页查询
+export function periodListPage(query) {
+  return request({
+    url: '/electricityConsumptionPeriod/listPage',
+    method: 'get',
+    params: query,
+  })
+}
+
 // 设备能耗-删除
 export function equipmentEnergyDelete(query) {
   return request({
@@ -25,10 +42,45 @@ export function equipmentEnergyDelete(query) {
     data: query,
   })
 }
+// 区域-删除
+export function areaDelete(query) {
+  return request({
+    url: '/electricityConsumptionArea/delete',
+    method: 'delete',
+    data: query,
+  })
+}
+// 时间周期-删除
+export function periodDelete(query) {
+  return request({
+    url: '/electricityConsumptionPeriod/delete',
+    method: 'delete',
+    data: query,
+  })
+}
+
+
 // 设备能耗-新增
 export function equipmentEnergyAdd(query) {
   return request({
     url: '/equipmentEnergyConsumption/add',
+    method: 'post',
+    data: query,
+  })
+}
+// 区域-新增
+export function areaAdd(query) {
+  return request({
+    url: '/electricityConsumptionArea/add',
+    method: 'post',
+    data: query,
+  })
+}
+
+// 时间周期-新增
+export function periodAdd(query) {
+  return request({
+    url: '/electricityConsumptionPeriod/add',
     method: 'post',
     data: query,
   })
@@ -41,6 +93,24 @@ export function equipmentEnergyUpdate(query) {
     data: query,
   })
 }
+//区域-修改
+export function areaUpdate(query) {
+  return request({
+    url: '/electricityConsumptionArea/update',
+    method: 'post',
+    data: query,
+  })
+}
+// 时间周期-修改
+export function periodUpdate(query) {
+  return request({
+    url: '/electricityConsumptionPeriod/update',
+    method: 'post',
+    data: query,
+  })
+}
+
+
 // 设备下拉框查询
 export function deviceList(query) {
   return request({
