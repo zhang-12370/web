@@ -22,6 +22,7 @@ import { download } from "@/utils/request";
 import "virtual:svg-icons-register";
 import SvgIcon from "@/components/SvgIcon";
 import elementIcons from "@/components/SvgIcon/svgicon";
+import "./assets/fonts/font.css";
 
 import "./permission"; // permission control
 
