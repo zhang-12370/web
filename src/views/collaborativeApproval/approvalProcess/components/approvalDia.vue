@@ -228,7 +228,7 @@ const openDialog = (type, row) => {
     activities.value = res.data
     // 增加isApproval字段
     activities.value.forEach(item => {
-			if (item.url.includes('word')) {
+			if (item.url && item.url.includes('word')) {
 				item.urlTem = item.url.replaceAll('word', 'img')
 			} else {
 				item.urlTem = item.url
