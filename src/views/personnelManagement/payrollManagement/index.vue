@@ -15,6 +15,7 @@
 				<el-date-picker
 					v-model="searchForm.payDate"
 					type="month"
+					@change="handleQuery"
 					value-format="YYYY-MM"
 					format="YYYY-MM"
 					placeholder="请选择月份"
