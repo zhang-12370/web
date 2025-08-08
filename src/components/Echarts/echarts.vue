@@ -1,6 +1,7 @@
 <template>
-  <div>
+  <div style="position: relative;">
     <div ref="chartRef" :style="chartStyle"></div>
+    <slot></slot>
   </div>
 </template>
 
@@ -89,7 +90,7 @@ let chartInstance = null
 
 // Methods
 function generateChart(option) {
-  const copiedOption = JSON.parse(JSON.stringify(option)) // ✅ 深拷贝
+  const copiedOption = option 
   
   if (copiedOption.series && copiedOption.series.length > 0) {
     copiedOption.series.forEach((s, index) => {
@@ -118,7 +119,7 @@ function renderChart() {
     series: props.series,
     grid: props.grid,
     legend: props.legend,
-    tooltip: props.tooltip
+    tooltip: props.tooltip,
   }
   
   chartInstance.clear()
@@ -147,7 +148,7 @@ onBeforeUnmount(() => {
 
 // Watch all reactive props that affect the chart
 watch(
-    () => [props.xAxis, props.series],
+    () => [props.xAxis, props.series, props.legend, props.tooltip],
     () => {
       if (chartInstance) {
         renderChart()
