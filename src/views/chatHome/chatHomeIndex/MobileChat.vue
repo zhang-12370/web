@@ -141,7 +141,7 @@ const sendText = () => {
     chatList.value.push(chatMsg)
     let chatGPT = {
       headImg: headPortrait,
-      name: 'DeepSeek',
+      name: '小智',
       time: new Date().toLocaleTimeString(),
       msg: "",
       chatType: 0, //信息类型，0文字，1图片
