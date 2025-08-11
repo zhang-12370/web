@@ -4,7 +4,7 @@
 			<div>
 				<span class="search_title">设备名称：</span>
 				<el-input
-					v-model="searchForm.name"
+					v-model="searchForm.deviceName"
 					style="width: 240px"
 					placeholder="请输入"
 					@change="handleQuery"
@@ -101,35 +101,35 @@ const selectedRows = ref([]);
 const tableColumn = ref([
 	{
 		label: "设备名称",
-		prop: "name",
+		prop: "deviceName",
 		width: 200,
 	},
 	{
 		label: "规格型号",
-		prop: "code",
+		prop: "deviceModel",
 		width: 200,
 	},
 	{
 		label: "额定流量",
-		prop: "flowRating",
+		prop: "ratedRate",
 	},
 	{
 		label: "实际流量",
-		prop: "flowActual",
+		prop: "actualTraffic",
 	},
 	{
 		label: "运行时间",
-		prop: "runDate",
+		prop: "runTime",
 		width:150
 	},
 	{
 		label: "当日用水量",
-		prop: "dayNum",
+		prop: "waterDay",
 		width: 150,
 	},
 	{
 		label: "每日限制水量",
-		prop: "everyNum",
+		prop: "waterDayLimit",
 		width:220
 	},
 	{
@@ -175,7 +175,7 @@ const upload = reactive({
 	// 设置上传的请求头部
 	headers: { Authorization: "Bearer " + getToken() },
 	// 上传的地址
-	url: import.meta.env.VITE_APP_BASE_API + "/waterEquipmentConsumption/importData",
+	url: import.meta.env.VITE_APP_BASE_API + "/waterRecord/importData",
 	// 文件上传前的回调
 	beforeUpload: (file) => {
 		console.log('文件即将上传', file);
@@ -257,7 +257,7 @@ function handleImport() {
 }
 function importTemplate() {
 	proxy.download(
-		"/waterEquipmentConsumption/export",
+		"/waterRecord/export",
 		{},
 		'用水设备导入模版.xlsx'
 	);

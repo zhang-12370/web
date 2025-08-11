@@ -4,7 +4,7 @@ import request from "@/utils/request";
 // 用水设备-分页查询
 export function waterEquipmentListPage(query) {
   return request({
-    url: '/waterEquipmentConsumption/listPage',
+    url: '/waterRecord/listPage',
     method: 'get',
     params: query,
   })
@@ -13,7 +13,7 @@ export function waterEquipmentListPage(query) {
 // 用水趋势-分页查询
 export function listPageByWaterTrend(query) {
   return request({
-    url: '/waterEquipmentConsumption/listPageByTrend',
+    url: '/waterRecord/listPageByTrend',
     method: 'get',
     params: query,
   })
@@ -22,7 +22,7 @@ export function listPageByWaterTrend(query) {
 // 用水设备-删除
 export function waterEquipmentDelete(query) {
   return request({
-    url: '/waterEquipmentConsumption/delete',
+    url: '/waterRecord/delete',
     method: 'delete',
     data: query,
   })
@@ -31,7 +31,7 @@ export function waterEquipmentDelete(query) {
 // 用水设备-新增
 export function waterEquipmentAdd(query) {
   return request({
-    url: '/waterEquipmentConsumption/add',
+    url: '/waterRecord/add',
     method: 'post',
     data: query,
   })
@@ -40,7 +40,7 @@ export function waterEquipmentAdd(query) {
 // 用水设备-修改
 export function waterEquipmentUpdate(query) {
   return request({
-    url: '/waterEquipmentConsumption/update',
+    url: '/waterRecord/update',
     method: 'post',
     data: query,
   })
@@ -49,8 +49,9 @@ export function waterEquipmentUpdate(query) {
 // 用水设备下拉框查询
 export function waterDeviceList(query) {
   return request({
-    url: '/waterEquipmentConsumption/deviceList',
+    url: '/device/ledger/page',
     method: 'get',
+    params: query,
   })
 }
 
