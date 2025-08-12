@@ -8,6 +8,7 @@ export function qualityInspectListPage(query) {
         params: query,
     })
 }
+
 // 新增原材料检验
 export function qualityInspectAdd(query) {
     return request({
@@ -16,6 +17,7 @@ export function qualityInspectAdd(query) {
         data: query,
     })
 }
+
 // 修改原材料检验
 export function qualityInspectUpdate(query) {
     return request({
@@ -24,6 +26,7 @@ export function qualityInspectUpdate(query) {
         data: query,
     })
 }
+
 // 删除原材料检验
 export function qualityInspectDel(query) {
     return request({
@@ -32,3 +35,23 @@ export function qualityInspectDel(query) {
         data: query,
     })
 }
+
+// 提交原材料检验
+export function submitQualityInspect(data) {
+    return request({
+        url: '/quality/qualityInspect/submit',
+        method: 'post',
+        data: data,
+    })
+}
+
+// 提交原材料检验
+export function downloadQualityInspect(data) {
+    return request({
+        url: '/quality/qualityInspect/down',
+        method: 'post',
+        data: data,
+        responseType: "blob",
+    })
+}
+

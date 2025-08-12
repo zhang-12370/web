@@ -8,7 +8,7 @@
       </el-col>
       <el-col :span="12">
         <el-form-item label="规格型号" prop="deviceModel">
-          <el-input v-model="form.deviceModel" placeholder="请输入规格型号" />
+          <el-input v-model="form.deviceModel" :disabled="form.deviceModel != null ? true : false" placeholder="请输入规格型号" />
         </el-form-item>
       </el-col>
       <el-col :span="12">

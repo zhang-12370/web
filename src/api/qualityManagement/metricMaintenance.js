@@ -8,6 +8,7 @@ export function qualityTestStandardListPage(query) {
         params: query,
     })
 }
+
 // 新增指标列表
 export function qualityTestStandardAdd(query) {
     return request({
@@ -16,6 +17,7 @@ export function qualityTestStandardAdd(query) {
         data: query,
     })
 }
+
 // 修改指标列表
 export function qualityTestStandardUpdate(query) {
     return request({
@@ -24,11 +26,20 @@ export function qualityTestStandardUpdate(query) {
         data: query,
     })
 }
+
 // 删除指标列表
 export function qualityTestStandardDel(query) {
     return request({
         url: '/quality/qualityTestStandard/del',
         method: 'delete',
         data: query,
+    })
+}
+
+// 删除指标列表
+export function qualityInspectDetailByProductId(productId) {
+    return request({
+        url: '/quality/qualityTestStandard/product/' + productId,
+        method: 'get',
     })
 }
