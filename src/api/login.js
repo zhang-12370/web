@@ -93,3 +93,15 @@ export function loginCheckFactory(username, password, factoryId) {
     data: data
   })
 }
+
+export function tideLogin(data) {
+  return request({
+    url: '/tide/tideLogin',
+    headers: {
+      isToken: false,
+      repeatSubmit: false
+    },
+    method: 'post',
+    data: data
+  })
+}
