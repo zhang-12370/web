@@ -44,10 +44,12 @@
     </div>
     <info-form-dia ref="infoFormDia" @close="handleQuery"></info-form-dia>
     <approval-dia ref="approvalDia" @close="handleQuery"></approval-dia>
+    <FileList ref="fileListRef" />
   </div>
 </template>
 
 <script setup>
+import FileList from "./fileList.vue";
 import { Search } from "@element-plus/icons-vue";
 import {onMounted, ref} from "vue";
 import {ElMessageBox} from "element-plus";
@@ -116,11 +118,12 @@ const tableColumn = ref([
   {
     label: "申请人",
     prop: "approveUserName",
+    width: 120
   },
   {
     label: "申请日期",
     prop: "approveTime",
-		width: 120
+		width: 200
   },
   {
     label: "结束日期",
@@ -137,7 +140,7 @@ const tableColumn = ref([
     label: "操作",
     align: "center",
     fixed: "right",
-    width: 150,
+    width: 230,
     operation: [
       {
         name: "编辑",
@@ -162,6 +165,13 @@ const tableColumn = ref([
           openApprovalDia('view', row);
         },
       },
+      {
+        name: "附件",
+        type: "text",
+        clickFun: (row) => {
+          downLoadFile(row);
+        },
+      },
     ],
   },
 ]);
@@ -183,6 +193,11 @@ const handleQuery = () => {
   page.current = 1;
   getList();
 };
+const fileListRef = ref(null)
+const downLoadFile = (row) => {
+  fileListRef.value.open(row.commonFileList)
+
+}
 const pagination = (obj) => {
   page.current = obj.page;
   page.size = obj.limit;

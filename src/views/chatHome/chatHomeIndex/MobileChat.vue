@@ -203,7 +203,7 @@ onActivated(() => {
   }
   chatList.value.push(replyMsg)
   scrollBottom()
-
+  loading.value = false
   // 如果有查询关键字，则模拟流式输出
   if (route.query.keyWord) {
     simulateStreamingOutput(replyMsg, route.query.keyWord)
