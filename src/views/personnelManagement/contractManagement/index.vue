@@ -12,7 +12,7 @@
       </div>
       <div>
         <!--        <el-button type="primary" @click="openForm('add')">新增入职</el-button>-->
-        <el-button type="info" @click="handleImport">导入</el-button>
+<!--        <el-button type="info" @click="handleImport">导入</el-button>-->
         <el-button @click="handleOut">导出</el-button>
         <!--        <el-button type="danger" plain @click="handleDelete">删除</el-button>-->
       </div>
@@ -65,6 +65,7 @@
         </div>
       </template>
     </el-dialog>
+    <files-dia ref="filesDia"></files-dia>
   </div>
 </template>
 
@@ -76,7 +77,7 @@ import { ElMessageBox } from "element-plus";
 import { staffOnJobListPage } from "@/api/personnelManagement/employeeRecord.js";
 import dayjs from "dayjs";
 import { getToken } from "@/utils/auth.js";
-
+import FilesDia from "./filesDia.vue";
 const data = reactive({
   searchForm: {
     staffName: "",
@@ -190,6 +191,7 @@ const tableColumn = ref([
     label: "操作",
     align: "center",
     fixed: 'right',
+    width: 120,
     operation: [
       {
         name: "详情",
@@ -198,9 +200,17 @@ const tableColumn = ref([
           openForm("edit", row);
         },
       },
+      {
+        name: "附件",
+        type: "text",
+        clickFun: (row) => {
+          openFilesFormDia(row);
+        },
+      },
     ],
   },
 ]);
+const filesDia = ref()
 const tableData = ref([]);
 const selectedRows = ref([]);
 const tableLoading = ref(false);
@@ -220,6 +230,13 @@ const changeDaterange = (value) => {
     searchForm.value.entryDateEnd = dayjs(value[1]).format("YYYY-MM-DD");
   }
   getList();
+};
+// 打开附件弹框
+const openFilesFormDia = (row) => {
+  console.log(row)
+  nextTick(() => {
+    filesDia.value?.openDialog( row,'合同')
+  })
 };
 // 查询列表
 /** 搜索按钮操作 */
