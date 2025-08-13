@@ -42,7 +42,7 @@
           :total="page.total"
       ></PIMTable>
     </div>
-    <info-form-dia ref="infoFormDia" @close="handleQuery"></info-form-dia>
+    <info-form-dia ref="infoFormDia" @close="handleQuery" :approveType="approveType"></info-form-dia>
     <approval-dia ref="approvalDia" @close="handleQuery"></approval-dia>
     <FileList ref="fileListRef" />
   </div>
@@ -57,6 +57,15 @@ import InfoFormDia from "@/views/collaborativeApproval/approvalProcess/component
 import ApprovalDia from "@/views/collaborativeApproval/approvalProcess/components/approvalDia.vue";
 import {approveProcessDelete, approveProcessListPage} from "@/api/collaborativeApproval/approvalProcess.js";
 import useUserStore from "@/store/modules/user";
+
+// 定义组件接收的props
+const props = defineProps({
+  approveType: {
+    type: [Number, String],
+    default: 0
+  }
+});
+
 const userStore = useUserStore();
 
 
@@ -205,7 +214,7 @@ const pagination = (obj) => {
 };
 const getList = () => {
   tableLoading.value = true;
-  approveProcessListPage({...page, ...searchForm.value,}).then(res => {
+  approveProcessListPage({...page, ...searchForm.value,approveType:props.approveType}).then(res => {
     tableLoading.value = false;
     tableData.value = res.data.records
     page.total = res.data.total;
