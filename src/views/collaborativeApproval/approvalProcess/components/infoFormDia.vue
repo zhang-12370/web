@@ -189,6 +189,12 @@ const data = reactive({
 const { form, rules } = toRefs(data);
 const productOptions = ref([]);
 const currentApproveStatus = ref(0)
+const props = defineProps({
+  approveType: {
+    type: [Number, String],
+    default: 0
+  }
+})
 
 // 审批人节点相关
 const approverNodes = ref([
@@ -265,6 +271,7 @@ function convertIdToValue(data) {
 const submitForm = () => {
   // 收集所有节点的审批人id
   form.value.approveUserIds = approverNodes.value.map(node => node.userId).join(',')
+  form.value.approveType = props.approveType
   // 审批人必填校验
   const hasEmptyApprover = approverNodes.value.some(node => !node.userId)
   if (hasEmptyApprover) {
