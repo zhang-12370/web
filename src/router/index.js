@@ -71,33 +71,33 @@ export const constantRoutes = [
       }
     ]
   },
-  {
-    path: '/equipment',
-    component: Layout,
-    redirect: '/equipment/iot-monitor',
-    children: [
-      {
-        path: 'iot-monitor',
-        component: () => import('@/views/equipmentManagement/iotMonitor/index.vue'),
-        name: 'IoTMonitor',
-        meta: { title: 'IoT监控', icon: 'monitor', noCache: true }
-      }
-    ]
-  },
-  {
-    path: '/main/MobileChat',
-    component: Layout,
-    redirect: '',
-    hidden: true,
-    children: [
-      {
-        path: '',
-        component: () => import('@/views/chatHome/chatHomeIndex/MobileChat'),
-        name: 'MobileChat',
-        meta: { title: 'AI对话', icon: 'dashboard', affix: true}
-      }
-    ]
-  },
+  // {
+  //   path: '/equipment',
+  //   component: Layout,
+  //   redirect: '/equipment/iot-monitor',
+  //   children: [
+  //     {
+  //       path: 'iot-monitor',
+  //       component: () => import('@/views/equipmentManagement/iotMonitor/index.vue'),
+  //       name: 'IoTMonitor',
+  //       meta: { title: 'IoT监控', icon: 'monitor', noCache: true }
+  //     }
+  //   ]
+  // },
+  // {
+  //   path: '/main/MobileChat',
+  //   component: Layout,
+  //   redirect: '',
+  //   hidden: true,
+  //   children: [
+  //     {
+  //       path: '',
+  //       component: () => import('@/views/chatHome/chatHomeIndex/MobileChat'),
+  //       name: 'MobileChat',
+  //       meta: { title: 'AI对话', icon: 'dashboard', affix: true}
+  //     }
+  //   ]
+  // },
   {
     path: '/user',
     component: Layout,
