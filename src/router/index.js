@@ -72,6 +72,19 @@ export const constantRoutes = [
     ]
   },
   {
+    path: '/equipment',
+    component: Layout,
+    redirect: '/equipment/iot-monitor',
+    children: [
+      {
+        path: 'iot-monitor',
+        component: () => import('@/views/equipmentManagement/iotMonitor/index.vue'),
+        name: 'IoTMonitor',
+        meta: { title: 'IoT监控', icon: 'monitor', noCache: true }
+      }
+    ]
+  },
+  {
     path: '/main/MobileChat',
     component: Layout,
     redirect: '',
