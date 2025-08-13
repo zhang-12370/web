@@ -90,3 +90,4 @@ export function waterBillDelete(query) {
     data: query,
   })
 }
+
