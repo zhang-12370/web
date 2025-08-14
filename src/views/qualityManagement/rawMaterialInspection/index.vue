@@ -41,7 +41,7 @@
     <InspectionFormDia ref="inspectionFormDia" @close="handleQuery"></InspectionFormDia>
     <FormDia ref="formDia" @close="handleQuery"></FormDia>
     <files-dia ref="filesDia" @close="handleQuery"></files-dia>
-    <el-dialog v-model="dialogFormVisible" title="编辑检验员" width="70%"
+    <el-dialog v-model="dialogFormVisible" title="编辑检验员" width="30%"
                @close="closeDia">
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-form-item label="检验员：" prop="checkName">
@@ -199,9 +199,9 @@ const tableColumn = ref([
             proxy.$modal.msgError("检验员已存在");
           }
         },
-        disabled: (row) => {
-          return row.inspectState;
-        }
+				disabled: (row) => {
+					return row.inspectState == 1 || row.checkName;
+				}
       },
       {
         name: "下载",
