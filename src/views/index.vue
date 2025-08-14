@@ -68,11 +68,11 @@
 					<li v-for="item in todoList" :key="item.id">
 						<div style="display: flex;flex-direction: column;justify-content: space-between;width: 100%;gap: 20px">
 							<div style="display: flex;justify-content: space-between;align-items: center;">
-								<div class="todo-title">流程编号：{{item.approveId}}</div>
-								<div class="todo-division">申请部门：{{item.approveDeptName}}</div>
+								<div class="todo-title">待办编号：{{item.approveId}}</div>
+								<div class="todo-division">部门：{{item.approveDeptName}}</div>
 								<div class="todo-time">{{item.approveTime}}</div>
 							</div>
-							<div class="todo-division">审批事由：{{item.approveReason}}</div>
+							<div class="todo-division">待办事由：{{item.approveReason}}</div>
 						</div>
 					</li>
 				</ul>
