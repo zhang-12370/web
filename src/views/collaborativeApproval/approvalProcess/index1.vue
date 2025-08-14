@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div class="container">
     <!-- 引入index.vue组件并传递参数 -->
     <ApprovalProcessIndex :approveType="1" />
   </div>
@@ -15,7 +15,7 @@ defineOptions({
 </script>
 
 <style scoped>
-.app-container {
+.container {
   width: 100%;
   height: 100%;
 }
