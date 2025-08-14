@@ -44,6 +44,7 @@
 		</div>
 		<form-dia ref="formDia" @close="handleQuery"></form-dia>
 		<calibration-dia ref="calibrationDia" @close="handleQuery"></calibration-dia>
+    <files-dia ref="filesDia"></files-dia>
 	</div>
 </template>
 
@@ -57,6 +58,7 @@ import {
 	measuringInstrumentDelete,
 	measuringInstrumentListPage
 } from "@/api/equipmentManagement/measurementEquipment.js";
+import FilesDia from "./filesDia.vue";
 const { proxy } = getCurrentInstance();
 const userStore = useUserStore()
 
@@ -150,7 +152,7 @@ const tableColumn = ref([
 				name: "附件",
 				type: "text",
 				clickFun: (row) => {
-					openCalibrationDia("add", row);
+          openFilesFormDia(row);
 				},
 			},
 		],
@@ -158,12 +160,21 @@ const tableColumn = ref([
 ]);
 const tableData = ref([]);
 const tableLoading = ref(false);
+const filesDia = ref()
 const page = reactive({
 	current: 1,
 	size: 100,
 	total: 0,
 });
 const selectedRows = ref([]);
+
+// 打开附件弹框
+const openFilesFormDia = (row) => {
+  console.log(row)
+  nextTick(() => {
+    filesDia.value?.openDialog( row,'计量器具台账')
+  })
+};
 
 // 表格选择数据
 const handleSelectionChange = (selection) => {
