@@ -136,6 +136,7 @@ const tableColumn = ref([
 		dataType: "action",
 		label: "操作",
 		align: "center",
+		width: '130',
 		fixed: 'right',
 		operation: [
 			{
