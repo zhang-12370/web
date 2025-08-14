@@ -65,8 +65,10 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="检验员：" prop="checkName">
-              <el-input v-model="form.checkName" placeholder="请输入" clearable/>
-            
+							<el-select v-model="form.checkName" placeholder="请选择" clearable>
+								<el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
+													 :value="item.nickName"/>
+							</el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -84,6 +86,17 @@
           </el-col>
         </el-row>
       </el-form>
+			<PIMTable
+				rowKey="id"
+				:column="tableColumn"
+				:tableData="tableData"
+				:tableLoading="tableLoading"
+				height="400"
+			>
+				<template #slot="{ row }">
+					<el-input v-model="row.testValue" clearable/>
+				</template>
+			</PIMTable>
       <template #footer>
         <div class="dialog-footer">
           <el-button type="primary" @click="submitForm">确认</el-button>
@@ -99,6 +112,9 @@ import {ref} from "vue";
 import {getOptions} from "@/api/procurementManagement/procurementLedger.js";
 import {productTreeList} from "@/api/basicData/product.js";
 import {qualityInspectAdd, qualityInspectUpdate} from "@/api/qualityManagement/rawMaterialInspection.js";
+import {qualityInspectDetailByProductId} from "@/api/qualityManagement/metricMaintenance.js";
+import {userListNoPage} from "@/api/system/user.js";
+import {qualityInspectParamInfo} from "@/api/qualityManagement/qualityInspectParam.js";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 
@@ -129,21 +145,54 @@ const data = reactive({
     checkResult: [{ required: true, message: "请输入", trigger: "change" }],
   },
 });
+const userList = ref([]);
 const { form, rules } = toRefs(data);
 const supplierList = ref([]);
 const productOptions = ref([]);
+const tableColumn = ref([
+	{
+		label: "指标",
+		prop: "parameterItem",
+	},
+	{
+		label: "单位",
+		prop: "unit",
+	},
+	{
+		label: "标准值",
+		prop: "standardValue",
+	},
+	{
+		label: "内控值",
+		prop: "controlValue",
+	},
+	{
+		label: "检验值",
+		prop: "testValue",
+		dataType: 'slot',
+		slot: 'slot',
+	},
+]);
+const tableData = ref([]);
+const tableLoading = ref(false);
+const currentProductId = ref(0);
 
 // 打开弹框
-const openDialog = (type, row) => {
-  operationType.value = type;
-  dialogFormVisible.value = true;
-  getOptions().then((res) => {
-    supplierList.value = res.data;
-  });
-  getProductOptions();
-  if (operationType.value === 'edit') {
-    form.value = {...row}
-  }
+const openDialog = async (type, row) => {
+	operationType.value = type;
+	dialogFormVisible.value = true;
+	getOptions().then((res) => {
+		supplierList.value = res.data;
+	});
+	let userLists = await userListNoPage();
+	userList.value = userLists.data;
+	form.value = {}
+	getProductOptions();
+	if (operationType.value === 'edit') {
+		form.value = {...row}
+		currentProductId.value = row.productId || 0
+		getQualityInspectParamList(row.id)
+	}
 }
 const getProductOptions = () => {
   productTreeList().then((res) => {
@@ -151,7 +200,11 @@ const getProductOptions = () => {
   });
 };
 const getModels = (value) => {
+	currentProductId.value = value
   form.value.productName = findNodeById(productOptions.value, value);
+	if (currentProductId) {
+		getList();
+	}
 };
 const findNodeById = (nodes, productId) => {
   for (let i = 0; i < nodes.length; i++) {
@@ -186,19 +239,35 @@ const submitForm = () => {
   proxy.$refs.formRef.validate(valid => {
     if (valid) {
       form.value.inspectType = 1
+			if (operationType.value === "add") {
+				tableData.value.forEach((item) => {
+					delete item.id
+				})
+			}
+			const data = {...form.value, qualityInspectParams: tableData.value}
       if (operationType.value === "add") {
-        qualityInspectAdd(form.value).then(res => {
+        qualityInspectAdd(data).then(res => {
           proxy.$modal.msgSuccess("提交成功");
           closeDia();
         })
       } else {
-        qualityInspectUpdate(form.value).then(res => {
+        qualityInspectUpdate(data).then(res => {
           proxy.$modal.msgSuccess("提交成功");
           closeDia();
         })
       }
     }
   })
+}
+const getList = () => {
+	qualityInspectDetailByProductId(currentProductId.value).then(res => {
+		tableData.value = res.data;
+	})
+}
+const getQualityInspectParamList = (id) => {
+	qualityInspectParamInfo(id).then(res => {
+		tableData.value = res.data;
+	})
 }
 // 关闭弹框
 const closeDia = () => {
