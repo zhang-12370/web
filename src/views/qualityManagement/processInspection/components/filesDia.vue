@@ -46,18 +46,13 @@
         </div>
       </template>
     </el-dialog>
+		<filePreview ref="filePreviewRef" />
   </div>
 </template>
 
 <script setup>
 import {ref} from "vue";
-import {getStaffJoinInfo, staffJoinAdd, staffJoinUpdate} from "@/api/personnelManagement/onboarding.js";
-import {Search} from "@element-plus/icons-vue";
-import {
-  qualityInspectParamDel,
-  qualityInspectParamInfo,
-  qualityInspectParamUpdate
-} from "@/api/qualityManagement/qualityInspectParam.js";
+import filePreview from '@/components/filePreview/index.vue'
 import {ElMessageBox} from "element-plus";
 import {getToken} from "@/utils/auth.js";
 import {
@@ -72,6 +67,7 @@ const emit = defineEmits(['close'])
 const dialogFormVisible = ref(false);
 const currentId = ref('')
 const selectedRows = ref([]);
+const filePreviewRef = ref()
 const tableColumn = ref([
   {
     label: "文件名称",
@@ -88,7 +84,14 @@ const tableColumn = ref([
         clickFun: (row) => {
           downLoadFile(row);
         },
-      }
+      },
+			{
+				name: "预览",
+				type: "text",
+				clickFun: (row) => {
+					lookFile(row);
+				},
+			}
     ],
   },
 ]);
@@ -157,6 +160,10 @@ function uploadFile(file) {
 // 上传失败处理
 function handleUploadError() {
   proxy.$modal.msgError("文件上传失败");
+}
+// 预览附件
+const lookFile = (row) => {
+	filePreviewRef.value.open(row.url)
 }
 // 删除
 const handleDelete = () => {
