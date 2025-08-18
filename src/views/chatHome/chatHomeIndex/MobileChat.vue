@@ -140,7 +140,7 @@ const sendText = () => {
     }
     chatList.value.push(chatMsg)
     let chatGPT = {
-      headImg: headPortrait,
+      headImg: chatGPTHeadImg,
       name: '小智',
       time: new Date().toLocaleTimeString(),
       msg: "",
@@ -185,7 +185,7 @@ onActivated(() => {
     uid: '1002'
   })
   chatList.value.push({
-    headImg: chatGPTHeadImg,
+    headImg: headPortrait,
     name: '卧龙',
     time: new Date().toLocaleTimeString(),
     msg: route.query.keyWord,
