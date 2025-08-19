@@ -104,9 +104,9 @@
           <el-col :span="12">
             <el-form-item label="业务员" prop="salesperson">
               <el-select v-model="form.salesperson" placeholder="请选择业务员" style="width: 100%">
-                <el-option label="张三" value="张三"></el-option>
-                <el-option label="李四" value="李四"></el-option>
-                <el-option label="王五" value="王五"></el-option>
+                <el-option label="陈志强" value="陈志强"></el-option>
+                <el-option label="刘雅婷" value="刘雅婷"></el-option>
+                <el-option label="王建国" value="王建国"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -209,9 +209,9 @@
         </el-form-item>
         <el-form-item label="转单给" prop="newSalesperson">
           <el-select v-model="newSalesperson" placeholder="请选择新业务员" style="width: 100%">
-            <el-option label="张三" value="张三"></el-option>
-            <el-option label="李四" value="李四"></el-option>
-            <el-option label="王五" value="王五"></el-option>
+            <el-option label="陈志强" value="陈志强"></el-option>
+            <el-option label="刘雅婷" value="刘雅婷"></el-option>
+            <el-option label="王建国" value="王建国"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="转单原因" prop="transferReason">
@@ -247,7 +247,7 @@ const orderList = ref([
     id: 1,
     orderNo: 'ORD202312001',
     customer: '上海科技有限公司',
-    salesperson: '张三',
+    salesperson: '陈志强',
     orderDate: '2023-12-01',
     amount: 50000.00,
     paymentMethod: '全款到付',
@@ -258,7 +258,7 @@ const orderList = ref([
     id: 2,
     orderNo: 'ORD202312002',
     customer: '深圳电子有限公司',
-    salesperson: '李四',
+    salesperson: '刘雅婷',
     orderDate: '2023-12-02',
     amount: 35000.00,
     paymentMethod: '分期付款',
@@ -269,7 +269,7 @@ const orderList = ref([
     id: 3,
     orderNo: 'ORD202312003',
     customer: '北京贸易公司',
-    salesperson: '王五',
+    salesperson: '王建国',
     orderDate: '2023-12-03',
     amount: 28000.00,
     paymentMethod: '月结',

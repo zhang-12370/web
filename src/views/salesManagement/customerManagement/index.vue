@@ -140,9 +140,9 @@
           <el-col :span="12">
             <el-form-item label="负责业务员" prop="salesperson">
               <el-select v-model="form.salesperson" placeholder="请选择业务员" style="width: 100%">
-                <el-option label="张三" value="张三"></el-option>
-                <el-option label="李四" value="李四"></el-option>
-                <el-option label="王五" value="王五"></el-option>
+                <el-option label="陈志强" value="陈志强"></el-option>
+                <el-option label="刘雅婷" value="刘雅婷"></el-option>
+                <el-option label="王建国" value="王建国"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -176,9 +176,9 @@
         </el-form-item>
         <el-form-item label="重新分配">
           <el-select v-model="newSalesperson" placeholder="请选择新业务员" style="width: 100%">
-            <el-option label="张三" value="张三"></el-option>
-            <el-option label="李四" value="李四"></el-option>
-            <el-option label="王五" value="王五"></el-option>
+            <el-option label="陈志强" value="陈志强"></el-option>
+            <el-option label="刘雅婷" value="刘雅婷"></el-option>
+            <el-option label="王建国" value="王建国"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="分配原因">
@@ -213,34 +213,34 @@ const customerList = ref([
   {
     id: 1,
     name: '上海科技有限公司',
-    contactPerson: '张经理',
+    contactPerson: '陈志强',
     phone: '021-12345678',
     email: 'zhang@shanghai-tech.com',
     region: '华东区',
     level: 'VIP客户',
-    salesperson: '张三',
+    salesperson: '陈志强',
     status: '活跃'
   },
   {
     id: 2,
     name: '深圳电子有限公司',
-    contactPerson: '李总',
+    contactPerson: '刘雅婷',
     phone: '0755-87654321',
     email: 'li@shenzhen-elec.com',
     region: '华南区',
     level: '重要客户',
-    salesperson: '李四',
+    salesperson: '刘雅婷',
     status: '活跃'
   },
   {
     id: 3,
     name: '北京贸易公司',
-    contactPerson: '王经理',
+    contactPerson: '王建国',
     phone: '010-11223344',
     email: 'wang@beijing-trade.com',
     region: '华北区',
     level: '普通客户',
-    salesperson: '王五',
+    salesperson: '王建国',
     status: '潜在'
   }
 ])
