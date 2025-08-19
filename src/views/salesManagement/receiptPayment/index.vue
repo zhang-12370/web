@@ -514,7 +514,7 @@ const openForm = () => {
     return;
   }
   if (selectedRows.value[0].noReceiptAmount == 0) {
-    proxy.$modal.warning("无需再回款");
+    proxy.$modal.msgWarning("无需再回款");
     return;
   }
   invoiceInfo({ id: selectedRows.value[0].id }).then((res) => {
