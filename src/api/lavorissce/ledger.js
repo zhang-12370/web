@@ -1,11 +1,11 @@
 import request from '@/utils/request'
 
 // 分页查询
-export function lavorIssueListPage(params) {
+export function lavorIssueListPage(query) {
     return request({
         url: '/lavorIssue/listPage',
         method: 'get',
-        params
+        params: query
     })
 }
 
