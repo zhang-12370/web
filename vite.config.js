@@ -8,8 +8,8 @@ export default defineConfig(({ mode, command }) => {
   const { VITE_APP_ENV } = env;
   const baseUrl =
     VITE_APP_ENV == "development"
-      ? "http://114.132.189.42:8092" // 开发环境后端接口
-      : "http://114.132.189.42:8092"; // 生产环境后端接口
+      ? "http://192.168.1.138:7788" // 开发环境后端接口
+      : "http://114.132.189.42:7003"; // 生产环境后端接口
 
   return {
     // 部署生产环境和开发环境下的URL。
@@ -45,7 +45,7 @@ export default defineConfig(({ mode, command }) => {
     },
     // vite 相关配置
     server: {
-      port: 80,
+      port: 8001,
       host: true,
       open: true,
       proxy: {
