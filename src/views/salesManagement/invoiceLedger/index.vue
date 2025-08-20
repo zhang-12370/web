@@ -43,7 +43,7 @@
         <el-table-column label="录入人" prop="invoicePerson" show-overflow-tooltip />
         <el-table-column label="录入日期" prop="createTime" show-overflow-tooltip :formatter="formatDate" width="180" />
         <el-table-column label="开票日期" prop="invoiceDate" show-overflow-tooltip width="120" />
-        <el-table-column label="发票" prop="invoiceFileName" width="120" align="center" show-overflow-tooltip>
+        <el-table-column label="发票" prop="invoiceFileName" width="120" align="center" show-overflow-tooltip fixed="right">
           <template #default="scope">
             <el-button v-if="scope.row.invoiceFileName" text bg type="primary"
               @click="handleFile(scope.row.commonFiles)">

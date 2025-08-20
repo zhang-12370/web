@@ -1,5 +1,5 @@
 <template>
-  <el-drawer v-model="visible" :title="modalOptions.title" direction="ltr">
+  <el-dialog v-model="visible" :title="modalOptions.title" direction="ltr">
     <MaintenanceForm ref="maintenanceFormRef" />
     <template #footer>
 			<el-button type="primary" @click="sendForm" :loading="loading">
@@ -7,7 +7,7 @@
 			</el-button>
       <el-button @click="closeModal">{{ modalOptions.cancelText }}</el-button>
     </template>
-  </el-drawer>
+  </el-dialog>
 </template>
 
 <script setup>
