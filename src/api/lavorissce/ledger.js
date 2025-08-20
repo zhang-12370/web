@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 
 // 分页查询
-export function lavorIssueListPage(query) {
+export function listPage(query) {
     return request({
         url: '/lavorIssue/listPage',
         method: 'get',
@@ -13,6 +13,14 @@ export function lavorIssueListPage(query) {
 export function statistics(params) {
     return request({
         url: '/lavorIssue/statistics',
+        method: 'get',
+        params
+    })
+}
+
+export function statisticsList(params) {
+    return request({
+        url: '/lavorIssue/statisticsList',
         method: 'get',
         params
     })
