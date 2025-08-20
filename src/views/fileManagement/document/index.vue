@@ -862,7 +862,7 @@ const removeCategory = (node, data) => {
 // 选择分类
 const handleNodeClick = (val, node, el) => {
   // 判断是否为叶子节点
-  isShowButton.value = !(val.children && val.children.length > 0);
+  isShowButton.value = true;
   // 只有叶子节点才执行以下逻辑
   currentId.value = val.id;
   currentParentId.value = val.parentId;

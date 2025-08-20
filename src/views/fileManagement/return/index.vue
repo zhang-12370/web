@@ -81,10 +81,6 @@
         @selection-change="handleSelectionChange"
         @pagination="handlePagination"
       />
-      
-      <div v-if="returnList.length === 0" class="empty-data">
-        暂无数据
-      </div>
     </div>
 
     <!-- 归还新增/编辑对话框 -->
