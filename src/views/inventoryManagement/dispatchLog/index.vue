@@ -39,7 +39,7 @@
         <el-table-column
           label="出库日期"
           prop="createTime"
-          min-width="250"
+          min-width="130"
           show-overflow-tooltip
         />
         <el-table-column
@@ -75,13 +75,13 @@
         <el-table-column
           label="含税单价(元)"
           prop="taxInclusiveUnitPrice"
-          width="100"
+          width="200"
           show-overflow-tooltip
         />
         <el-table-column
           label="含税总价(元)"
           prop="taxInclusiveTotalPrice"
-          width="100"
+          width="200"
           show-overflow-tooltip
         />
         <el-table-column
