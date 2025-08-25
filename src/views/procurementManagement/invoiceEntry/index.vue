@@ -165,7 +165,7 @@ const {
       },
     },
     {
-      label: "已开票金额(元)",
+      label: "已来票金额(元)",
       prop: "receiptPaymentAmount",
       width:200,
       formatData: (val) => {
@@ -173,7 +173,7 @@ const {
       },
     },
     {
-      label: "待开票金额(元)",
+      label: "待来票金额(元)",
       prop: "unReceiptPaymentAmount",
       width:200,
       formatData: (val) => {
