@@ -338,7 +338,7 @@ const sealApplications = ref([
     applicant: '陈志强',
     department: '销售部',
     sealType: '合同专用章',
-    applyTime: '2024-01-15 10:30:00',
+    applyTime: '2025-01-15 10:30:00',
     status: 'pending',
     reason: '客户合同需要盖章'
   },
@@ -348,7 +348,7 @@ const sealApplications = ref([
     applicant: '王建国',
     department: '财务部',
     sealType: '财务专用章',
-    applyTime: '2024-01-14 14:20:00',
+    applyTime: '2025-01-14 14:20:00',
     status: 'approved',
     reason: '季度财务报告需要盖章'
   },
@@ -358,7 +358,7 @@ const sealApplications = ref([
     applicant: '孙明华',
     department: '法务部',
     sealType: '公章',
-    applyTime: '2024-01-13 09:15:00',
+    applyTime: '2025-01-13 09:15:00',
     status: 'rejected',
     reason: '公司章程修改需要盖章'
   }
@@ -371,7 +371,7 @@ const regulations = ref([
     category: 'hr',
     version: 'v2.1',
     publisher: '人事部',
-    publishTime: '2024-01-10 09:00:00',
+    publishTime: '2025-01-10 09:00:00',
     status: 'active',
     readCount: 45,
     content: '为规范员工考勤管理，提高工作效率，特制定本制度...'
@@ -382,7 +382,7 @@ const regulations = ref([
     category: 'finance',
     version: 'v1.5',
     publisher: '财务部',
-    publishTime: '2024-01-08 14:30:00',
+    publishTime: '2025-01-08 14:30:00',
     status: 'active',
     readCount: 38,
     content: '为规范财务报销流程，加强财务管理，特制定本制度...'
@@ -393,7 +393,7 @@ const regulations = ref([
     category: 'safety',
     version: 'v3.0',
     publisher: '安全部',
-    publishTime: '2024-01-05 16:00:00',
+    publishTime: '2025-01-05 16:00:00',
     status: 'active',
     readCount: 52,
     content: '为确保员工人身安全，预防安全事故发生，特制定本制度...'
@@ -401,15 +401,15 @@ const regulations = ref([
 ])
 
 const versionHistory = ref([
-  { version: 'v2.1', updateTime: '2024-01-10 09:00:00', updater: '人事部', changeLog: '更新考勤时间规定' },
+  { version: 'v2.1', updateTime: '2025-01-10 09:00:00', updater: '人事部', changeLog: '更新考勤时间规定' },
   { version: 'v2.0', updateTime: '2023-12-15 10:30:00', updater: '人事部', changeLog: '新增加班管理规定' },
   { version: 'v1.0', updateTime: '2023-11-01 14:00:00', updater: '人事部', changeLog: '首次发布' }
 ])
 
 const readStatusList = ref([
-  { employee: '陈志强', department: '销售部', readTime: '2024-01-11 10:30:00', confirmTime: '2024-01-11 10:35:00', status: 'confirmed' },
-  { employee: '刘雅婷', department: '技术部', readTime: '2024-01-11 14:20:00', confirmTime: '', status: 'unconfirmed' },
-  { employee: '王建国', department: '财务部', readTime: '2024-01-12 09:15:00', confirmTime: '2024-01-12 09:20:00', status: 'confirmed' }
+  { employee: '陈志强', department: '销售部', readTime: '2025-01-11 10:30:00', confirmTime: '2025-01-11 10:35:00', status: 'confirmed' },
+  { employee: '刘雅婷', department: '技术部', readTime: '2025-01-11 14:20:00', confirmTime: '', status: 'unconfirmed' },
+  { employee: '王建国', department: '财务部', readTime: '2025-01-12 09:15:00', confirmTime: '2025-01-12 09:20:00', status: 'confirmed' }
 ])
 
 // 方法

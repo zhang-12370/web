@@ -145,7 +145,7 @@ const mockData = [
     oldPrice: 50.00,
     newPrice: 55.00,
     priceChange: 10.00,
-    effectiveTime: '2024-12-01 00:00:00',
+    effectiveTime: '2025-12-01 00:00:00',
     status: 'active',
     reason: '市场价格变动',
     remark: '市场价格上涨'
@@ -158,7 +158,7 @@ const mockData = [
     oldPrice: 80.00,
     newPrice: 75.00,
     priceChange: -6.25,
-    effectiveTime: '2024-12-01 00:00:00',
+    effectiveTime: '2025-12-01 00:00:00',
     status: 'active',
     reason: '成本变化',
     remark: '成本下降'

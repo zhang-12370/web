@@ -159,7 +159,7 @@ const mockData = [
     status: 'completed',
     qualifiedQuantity: 240,
     unqualifiedQuantity: 10,
-    inspectionTime: '2024-12-01 16:30:00',
+    inspectionTime: '2025-12-01 16:30:00',
     inspector: '陈志强',
     remark: '质检完成'
   }

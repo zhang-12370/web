@@ -257,8 +257,8 @@ const initData = () => {
 			type: '金属材料',
 			status: '检测中',
 			progress: 75,
-			createTime: '2024-01-15 09:30:00',
-			updateTime: '2024-01-20 14:20:00'
+			createTime: '2025-01-15 09:30:00',
+			updateTime: '2025-01-20 14:20:00'
 		},
 		{
 			id: 'SP002',
@@ -266,8 +266,8 @@ const initData = () => {
 			type: '塑料制品',
 			status: '已完成',
 			progress: 100,
-			createTime: '2024-01-10 10:15:00',
-			updateTime: '2024-01-18 16:45:00'
+			createTime: '2025-01-10 10:15:00',
+			updateTime: '2025-01-18 16:45:00'
 		},
 		{
 			id: 'SP003',
@@ -275,8 +275,8 @@ const initData = () => {
 			type: '电子元件',
 			status: '待检测',
 			progress: 0,
-			createTime: '2024-01-22 08:45:00',
-			updateTime: '2024-01-22 08:45:00'
+			createTime: '2025-01-22 08:45:00',
+			updateTime: '2025-01-22 08:45:00'
 		},
 		{
 			id: 'EQ001',
@@ -284,8 +284,8 @@ const initData = () => {
 			type: '光谱仪',
 			status: '使用中',
 			progress: 60,
-			createTime: '2024-01-05 14:20:00',
-			updateTime: '2024-01-20 11:30:00'
+			createTime: '2025-01-05 14:20:00',
+			updateTime: '2025-01-20 11:30:00'
 		},
 		{
 			id: 'EQ002',
@@ -293,8 +293,8 @@ const initData = () => {
 			type: '显微镜',
 			status: '空闲',
 			progress: 0,
-			createTime: '2024-01-08 16:10:00',
-			updateTime: '2024-01-19 09:15:00'
+			createTime: '2025-01-08 16:10:00',
+			updateTime: '2025-01-19 09:15:00'
 		}
 	]
 	

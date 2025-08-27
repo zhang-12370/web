@@ -95,7 +95,7 @@ const mockData = [
     supplierName: '供应商A',
     status: 'received',
     arrivalQuantity: 250,
-    arrivalTime: '2024-12-01 15:30:00',
+    arrivalTime: '2025-12-01 15:30:00',
     remark: '正常到货'
   }
 ]

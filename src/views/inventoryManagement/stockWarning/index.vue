@@ -558,11 +558,11 @@ const generateMockData = () => {
       warningLevel: '紧急',
       warningThreshold: 20,
       isEnabled: true,
-      warningTime: '2024-01-15 08:30:00',
+      warningTime: '2025-01-15 08:30:00',
       warningDuration: 3,
-      lastUpdateTime: '2024-01-15 10:00:00',
-      expectedRefillTime: '2024-01-16 14:00:00',
-      expectedShortageTime: '2024-01-15 18:30:00', // 今天下午6:30缺气
+      lastUpdateTime: '2025-01-15 10:00:00',
+      expectedRefillTime: '2025-01-16 14:00:00',
+      expectedShortageTime: '2025-01-15 18:30:00', // 今天下午6:30缺气
       warningRule: '当气体量低于20%时触发预警'
     },
     {
@@ -581,11 +581,11 @@ const generateMockData = () => {
       warningLevel: '重要',
       warningThreshold: 10,
       isEnabled: true,
-      warningTime: '2024-01-14 16:20:00',
+      warningTime: '2025-01-14 16:20:00',
       warningDuration: 2,
-      lastUpdateTime: '2024-01-15 09:15:00',
-      expectedRefillTime: '2024-01-17 09:00:00',
-      expectedShortageTime: '2024-01-18 12:00:00', // 3天后缺气
+      lastUpdateTime: '2025-01-15 09:15:00',
+      expectedRefillTime: '2025-01-17 09:00:00',
+      expectedShortageTime: '2025-01-18 12:00:00', // 3天后缺气
       warningRule: '当压力超过8MPa时触发预警'
     },
     {
@@ -604,11 +604,11 @@ const generateMockData = () => {
       warningLevel: '一般',
       warningThreshold: 5,
       isEnabled: true,
-      warningTime: '2024-01-13 11:45:00',
+      warningTime: '2025-01-13 11:45:00',
       warningDuration: 1,
-      lastUpdateTime: '2024-01-15 08:45:00',
-      expectedRefillTime: '2024-01-20 10:00:00',
-      expectedShortageTime: '2024-01-22 15:30:00', // 7天后缺气
+      lastUpdateTime: '2025-01-15 08:45:00',
+      expectedRefillTime: '2025-01-20 10:00:00',
+      expectedShortageTime: '2025-01-22 15:30:00', // 7天后缺气
       warningRule: '当温度超过60°C时触发预警'
     },
     {
@@ -627,11 +627,11 @@ const generateMockData = () => {
       warningLevel: '紧急',
       warningThreshold: 15,
       isEnabled: true,
-      warningTime: '2024-01-15 07:15:00',
+      warningTime: '2025-01-15 07:15:00',
       warningDuration: 4,
-      lastUpdateTime: '2024-01-15 11:30:00',
-      expectedRefillTime: '2024-01-15 16:00:00',
-      expectedShortageTime: '2024-01-15 14:00:00', // 今天下午2点缺气
+      lastUpdateTime: '2025-01-15 11:30:00',
+      expectedRefillTime: '2025-01-15 16:00:00',
+      expectedShortageTime: '2025-01-15 14:00:00', // 今天下午2点缺气
       warningRule: '当检测到气体泄漏时触发预警'
     },
     {
@@ -650,11 +650,11 @@ const generateMockData = () => {
       warningLevel: '重要',
       warningThreshold: 20,
       isEnabled: false,
-      warningTime: '2024-01-14 14:30:00',
+      warningTime: '2025-01-14 14:30:00',
       warningDuration: 2,
-      lastUpdateTime: '2024-01-15 09:00:00',
-      expectedRefillTime: '2024-01-19 08:00:00',
-      expectedShortageTime: '2024-01-21 10:00:00', // 6天后缺气
+      lastUpdateTime: '2025-01-15 09:00:00',
+      expectedRefillTime: '2025-01-19 08:00:00',
+      expectedShortageTime: '2025-01-21 10:00:00', // 6天后缺气
       warningRule: '当气体量低于20%时触发预警'
     },
     {
@@ -673,11 +673,11 @@ const generateMockData = () => {
       warningLevel: '一般',
       warningThreshold: 8,
       isEnabled: true,
-      warningTime: '2024-01-12 09:20:00',
+      warningTime: '2025-01-12 09:20:00',
       warningDuration: 1,
-      lastUpdateTime: '2024-01-15 08:30:00',
-      expectedRefillTime: '2024-01-25 14:00:00',
-      expectedShortageTime: '2024-01-28 16:00:00', // 13天后缺气
+      lastUpdateTime: '2025-01-15 08:30:00',
+      expectedRefillTime: '2025-01-25 14:00:00',
+      expectedShortageTime: '2025-01-28 16:00:00', // 13天后缺气
       warningRule: '当压力超过8MPa时触发预警'
     },
     {
@@ -696,11 +696,11 @@ const generateMockData = () => {
       warningLevel: '重要',
       warningThreshold: 6,
       isEnabled: true,
-      warningTime: '2024-01-11 16:45:00',
+      warningTime: '2025-01-11 16:45:00',
       warningDuration: 1,
-      lastUpdateTime: '2024-01-15 07:45:00',
-      expectedRefillTime: '2024-01-30 09:00:00',
-      expectedShortageTime: '2024-02-05 12:00:00', // 21天后缺气
+      lastUpdateTime: '2025-01-15 07:45:00',
+      expectedRefillTime: '2025-01-30 09:00:00',
+      expectedShortageTime: '2025-02-05 12:00:00', // 21天后缺气
       warningRule: '当温度超过60°C时触发预警'
     },
     {
@@ -719,11 +719,11 @@ const generateMockData = () => {
       warningLevel: '紧急',
       warningThreshold: 12,
       isEnabled: true,
-      warningTime: '2024-01-15 06:30:00',
+      warningTime: '2025-01-15 06:30:00',
       warningDuration: 5,
-      lastUpdateTime: '2024-01-15 12:15:00',
-      expectedRefillTime: '2024-01-15 20:00:00',
-      expectedShortageTime: '2024-01-15 17:30:00', // 今天下午5:30缺气
+      lastUpdateTime: '2025-01-15 12:15:00',
+      expectedRefillTime: '2025-01-15 20:00:00',
+      expectedShortageTime: '2025-01-15 17:30:00', // 今天下午5:30缺气
       warningRule: '当检测到气体泄漏时触发预警'
     }
   ]

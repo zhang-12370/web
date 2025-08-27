@@ -567,9 +567,9 @@ let mockData = [
     status: "published",
     content: "根据国家规定，结合公司实际情况，现将2024年春节放假安排通知如下...",
     departments: ["技术部", "销售部", "人事部", "财务部", "运营部", "市场部", "客服部"],
-    expireDate: "2024-02-15",
+    expireDate: "2025-02-15",
     syncMethods: ["wechat", "dingtalk", "email"],
-    createTime: "2024-01-15 10:30:00"
+    createTime: "2025-01-15 10:30:00"
   },
   {
     id: "2",
@@ -579,9 +579,9 @@ let mockData = [
     status: "published",
     content: "技术部定于每周五下午2点召开周例会，请各位同事准时参加...",
     departments: ["技术部"],
-    expireDate: "2024-01-20",
+    expireDate: "2025-01-20",
     syncMethods: ["wechat", "dingtalk"],
-    createTime: "2024-01-14 15:20:00"
+    createTime: "2025-01-14 15:20:00"
   },
   {
     id: "3",
@@ -591,9 +591,9 @@ let mockData = [
     status: "draft",
     content: "为维护公司正常秩序，规范员工行为，现对违反公司规定的行为进行处罚...",
     departments: ["人事部", "技术部", "销售部"],
-    expireDate: "2024-02-13",
+    expireDate: "2025-02-13",
     syncMethods: ["wechat", "email"],
-    createTime: "2024-01-13 09:15:00"
+    createTime: "2025-01-13 09:15:00"
   }
 ];
 

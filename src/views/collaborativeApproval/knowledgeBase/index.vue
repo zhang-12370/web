@@ -412,7 +412,7 @@ let mockData = [
     keyPoints: "绿色通道条件,简化流程,审批权限,时间控制",
     creator: "陈志强",
     usageCount: 15,
-    createTime: "2024-01-15 10:30:00"
+    createTime: "2025-01-15 10:30:00"
   },
   {
     id: "2",
@@ -425,7 +425,7 @@ let mockData = [
     keyPoints: "项目协调,定期会议,统一意见,负责人制度",
     creator: "李主管",
     usageCount: 8,
-    createTime: "2024-01-14 15:20:00"
+    createTime: "2025-01-14 15:20:00"
   },
   {
     id: "3",
@@ -438,7 +438,7 @@ let mockData = [
     keyPoints: "紧急分级,标准制定,流程简化,及时处理",
     creator: "王专员",
     usageCount: 12,
-    createTime: "2024-01-13 09:15:00"
+    createTime: "2025-01-13 09:15:00"
   }
 ];
 

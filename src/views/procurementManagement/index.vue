@@ -204,27 +204,27 @@ const stats = ref({
 // 最近活动
 const recentActivities = ref([
   {
-    time: '2024-12-01 18:30',
+    time: '2025-12-01 18:30',
     content: '新增采购订单 PO20241201004',
     type: 'primary'
   },
   {
-    time: '2024-12-01 17:45',
+    time: '2025-12-01 17:45',
     content: '完成质检单 QI20241201002',
     type: 'success'
   },
   {
-    time: '2024-12-01 16:20',
+    time: '2025-12-01 16:20',
     content: '到货单 AR20241201003 已收货',
     type: 'success'
   },
   {
-    time: '2024-12-01 15:15',
+    time: '2025-12-01 15:15',
     content: '价格调整：商品B 从 ¥80 调整为 ¥75',
     type: 'warning'
   },
   {
-    time: '2024-12-01 14:30',
+    time: '2025-12-01 14:30',
     content: '退货单 RT20241201003 已审核',
     type: 'info'
   }
