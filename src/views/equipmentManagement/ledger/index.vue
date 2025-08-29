@@ -270,8 +270,8 @@ const handleOut = () => {
 };
 
 const showQRCode = async (row) => {
-  // 你可以自定义二维码内容，比如 row.id 或 row.deviceName
-  const qrContent = JSON.stringify(row); // 或 `${row.id}`
+  // 直接使用URL，不要用JSON.stringify包装
+  const qrContent = proxy.javaApi + '/device-info?deviceId=' + row.id;
   qrCodeUrl.value = await QRCode.toDataURL(qrContent);
   qrRowData.value = row;
   qrDialogVisible.value = true;
