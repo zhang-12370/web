@@ -14,7 +14,7 @@
                 <span class="flash_cursor"></span>
               </template>
               <template v-else>
-                <pre>{{ item.msg }}</pre>
+                <pre style="font-family: none;">{{ item.msg }}</pre>
               </template>
             </div>
             <div class="chat-img" v-if="item.chatType == 1">
@@ -140,7 +140,7 @@ const sendText = () => {
     }
     chatList.value.push(chatMsg)
     let chatGPT = {
-      headImg: headPortrait,
+      headImg: chatGPTHeadImg,
       name: '小智',
       time: new Date().toLocaleTimeString(),
       msg: "",
@@ -185,7 +185,7 @@ onActivated(() => {
     uid: '1002'
   })
   chatList.value.push({
-    headImg: chatGPTHeadImg,
+    headImg: headPortrait,
     name: '卧龙',
     time: new Date().toLocaleTimeString(),
     msg: route.query.keyWord,
