@@ -63,6 +63,10 @@ const { proxy } = getCurrentInstance();
 const isShowSummarySon = ref(true);
 const tableColumn = ref([
   {
+    label: "采购合同号",
+    prop: "purchaseContractNumber",
+  },
+  {
     label: "付款日期",
     prop: "paymentDate",
   },

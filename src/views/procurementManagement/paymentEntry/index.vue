@@ -221,31 +221,31 @@
               </el-select>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item label="登记人：" prop="registrant">
-              <el-input
-                v-model="form.registrant"
-                placeholder="请输入"
-                clearable
-                disabled
-              />
-            </el-form-item>
-          </el-col>
+					<el-col :span="12">
+						<el-form-item label="付款日期：" prop="paymentDate">
+							<el-date-picker
+								style="width: 100%"
+								v-model="form.paymentDate"
+								value-format="YYYY-MM-DD"
+								format="YYYY-MM-DD"
+								type="date"
+								placeholder="请选择"
+								clearable
+							/>
+						</el-form-item>
+					</el-col>
         </el-row>
         <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="付款日期：" prop="paymentDate">
-              <el-date-picker
-                style="width: 100%"
-                v-model="form.paymentDate"
-                value-format="YYYY-MM-DD"
-                format="YYYY-MM-DD"
-                type="date"
-                placeholder="请选择"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
+					<el-col :span="12">
+						<el-form-item label="登记人：" prop="registrant">
+							<el-input
+								v-model="form.registrant"
+								placeholder="请输入"
+								clearable
+								disabled
+							/>
+						</el-form-item>
+					</el-col>
           <el-col :span="12">
             <el-form-item label="登记日期：" prop="registrationtDate">
               <el-input

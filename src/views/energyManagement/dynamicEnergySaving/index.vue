@@ -237,21 +237,21 @@ const modelConfigs = ref([
     version: 'v2.1.0',
     status: 'active',
     accuracy: '94.2%',
-    lastUpdate: '2024-01-15 14:30:00'
+    lastUpdate: '2025-01-15 14:30:00'
   },
   {
     modelName: '地层压力预测模型',
     version: 'v1.8.5',
     status: 'active',
     accuracy: '91.7%',
-    lastUpdate: '2024-01-14 09:15:00'
+    lastUpdate: '2025-01-14 09:15:00'
   },
   {
     modelName: '能耗分析模型',
     version: 'v2.0.3',
     status: 'standby',
     accuracy: '89.3%',
-    lastUpdate: '2024-01-13 16:45:00'
+    lastUpdate: '2025-01-13 16:45:00'
   }
 ])
 

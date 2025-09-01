@@ -233,7 +233,7 @@ const safetyDevices = ref([
 const maintenanceRecords = ref([
   {
     id: 1,
-    date: '2024-01-15',
+    date: '2025-01-15',
     type: 'inspection',
     title: '年度检验',
     description: '按照TSG 21-2016标准进行年度检验，设备状态良好',
@@ -241,7 +241,7 @@ const maintenanceRecords = ref([
   },
   {
     id: 2,
-    date: '2024-02-20',
+    date: '2025-02-20',
     type: 'maintenance',
     title: '安全阀维护',
     description: '更换安全阀密封圈，校准压力设定值',
@@ -249,7 +249,7 @@ const maintenanceRecords = ref([
   },
   {
     id: 3,
-    date: '2024-03-10',
+    date: '2025-03-10',
     type: 'inspection',
     title: '压力测试',
     description: '进行压力容器水压试验，符合设计要求',

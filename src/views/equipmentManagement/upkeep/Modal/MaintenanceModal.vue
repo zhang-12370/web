@@ -30,7 +30,7 @@ const {
   modalOptions,
   handleConfirm,
   closeModal,
-} = useModal({ title: "设备维修" });
+} = useModal({ title: "设备保养" });
 
 /**
  * @desc 保存保养
