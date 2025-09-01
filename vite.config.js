@@ -8,9 +8,8 @@ export default defineConfig(({ mode, command }) => {
   const { VITE_APP_ENV } = env;
   const baseUrl =
     VITE_APP_ENV == "development"
-      ? "http://114.132.189.42:8089" // 开发环境后端接口
-      // : "http://114.132.189.42:8068"; // 韦德实业生产环境后端接口
-      : "http://114.132.189.42:8078"; // 基智油井生产环境后端接口
+      ? "http://192.168.1.147:7003" // 开发环境后端接口
+      : "http://10.136.12.71:7003"; // 生产环境后端接口
 
   return {
     // 部署生产环境和开发环境下的URL。
