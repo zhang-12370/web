@@ -196,7 +196,7 @@ const openForm = async (row) => {
 // 提交表单
 const submitForm = () => {
   let num = Number(form.value.inboundQuantity)
-  if(num < 1 || num > currentRowNum.value){
+  if(num <= 0 || num > currentRowNum.value){
     return proxy.$modal.msgWarning("请填入有效数字")
   }
   proxy.$refs["formRef"].validate(valid => {
