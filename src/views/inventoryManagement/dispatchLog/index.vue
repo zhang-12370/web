@@ -37,12 +37,6 @@
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column
-            label="出库编号"
-            prop="code"
-            min-width="250"
-            show-overflow-tooltip
-        />
-        <el-table-column
           label="出库日期"
           prop="createTime"
           min-width="250"
