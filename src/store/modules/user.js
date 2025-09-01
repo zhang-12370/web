@@ -109,12 +109,12 @@ const useUserStore = defineStore(
           })
         })
       },
-      TideLogin({ commit }, code) {
+      TideLogin(code) {
         return new Promise((resolve, reject) => {
           tideLogin(code)
               .then((res) => {
                 setToken(res.token);
-                commit("SET_TOKEN", res.token);
+                this.token = res.token
                 Vue.prototype.uploadHeader = {
                   Authorization: "Bearer " + res.token,
                 };
