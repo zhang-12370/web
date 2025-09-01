@@ -146,6 +146,11 @@ const {
       prop: "deviceModel",
     },
     {
+      label: "设备品牌",
+      align: "center",
+      prop: "deviceBrand",
+    },
+    {
       label: "供应商",
       align: "center",
       prop: "supplierName",
@@ -154,6 +159,11 @@ const {
       label: "单位",
       align: "center",
       prop: "unit",
+    },
+    {
+      label: "存放位置",
+      align: "center",
+      prop: "storageLocation",
     },
     {
       label: "数量",
@@ -179,6 +189,12 @@ const {
       label: "不含税总价",
       align: "center",
       prop: "unTaxIncludingPriceTotal",
+    },
+    {
+      label: "启用折旧",
+      align: "center",
+      prop: "enableDepreciation",
+      formatData: (v) => (v ? "是" : "否"),
     },
     {
       label: "录入人",

@@ -410,7 +410,7 @@ let mockData = [
     problem: "大额合同审批流程复杂，审批时间长，影响业务进展",
     solution: "建立绿色通道，对符合条件的合同采用简化审批流程，由部门负责人直接审批，平均审批时间从3天缩短至1天",
     keyPoints: "绿色通道条件,简化流程,审批权限,时间控制",
-    creator: "张经理",
+    creator: "陈志强",
     usageCount: 15,
     createTime: "2025-01-15 10:30:00"
   },
@@ -488,7 +488,7 @@ const generateNewData = () => {
     problem: `在${randomScenario}过程中遇到的问题描述...`,
     solution: `针对${randomScenario}的解决方案和操作步骤...`,
     keyPoints: "关键要点1,关键要点2,关键要点3,关键要点4",
-    creator: ["张经理", "李主管", "王专员", "刘总监"][Math.floor(Math.random() * 4)],
+          creator: ["陈志强", "刘雅婷", "王建国", "赵丽华"][Math.floor(Math.random() * 4)],
     usageCount: Math.floor(Math.random() * 20) + 1,
     createTime: now.toLocaleString()
   };

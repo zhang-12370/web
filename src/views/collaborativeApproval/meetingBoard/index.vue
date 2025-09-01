@@ -164,8 +164,8 @@ const meetings = ref([
     startTime: '2025-01-15 09:00:00',
     endTime: '2025-01-15 10:30:00',
     location: '会议室A',
-    host: '张经理',
-    participants: ['张经理', '李工程师', '王设计师', '赵测试员'],
+    host: '陈志强',
+    participants: ['陈志强', '刘雅婷', '王建国', '赵丽华'],
     agenda: [
       { time: '09:00-09:15', content: '上周工作总结', status: 'completed' },
       { time: '09:15-09:45', content: '本周开发计划', status: 'active' },
@@ -180,8 +180,8 @@ const meetings = ref([
     startTime: '2025-01-15 14:00:00',
     endTime: '2025-01-15 15:00:00',
     location: '线上会议',
-    host: '陈总监',
-    participants: ['陈总监', '刘产品经理', '孙客户经理', '客户代表'],
+    host: '陈志强',
+    participants: ['陈志强', '刘雅婷', '孙明华', '客户代表'],
     agenda: [
       { time: '14:00-14:20', content: '需求背景介绍', status: 'pending' },
       { time: '14:20-14:40', content: '功能需求分析', status: 'pending' },

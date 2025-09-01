@@ -25,8 +25,8 @@
             </el-table-column>
             <el-table-column label="操作" fixed="right">
               <template #default="scope">
-                <el-button type="primary" size="small" @click="openDialog('holiday', 'edit', scope.row)">编辑</el-button>
-                <el-button type="danger" size="small" @click="deleteItem('holiday', scope.row)">删除</el-button>
+                <el-button type="primary" link @click="openDialog('holiday', 'edit', scope.row)">编辑</el-button>
+                <el-button type="danger" link @click="deleteItem('holiday', scope.row)">删除</el-button>
               </template>
             </el-table-column>
           </el-table>
@@ -52,8 +52,8 @@
             </el-table-column>
             <el-table-column label="操作" fixed="right">
               <template #default="scope">
-                <el-button type="primary" size="small" @click="openDialog('annual', 'edit', scope.row)">编辑</el-button>
-                <el-button type="danger" size="small" @click="deleteItem('annual', scope.row)">删除</el-button>
+                <el-button type="primary" link @click="openDialog('annual', 'edit', scope.row)">编辑</el-button>
+                <el-button type="danger" link @click="deleteItem('annual', scope.row)">删除</el-button>
               </template>
             </el-table-column>
           </el-table>
@@ -84,8 +84,8 @@
             </el-table-column>
             <el-table-column label="操作" fixed="right">
               <template #default="scope">
-                <el-button type="primary" size="small" @click="openDialog('overtime', 'edit', scope.row)">编辑</el-button>
-                <el-button type="danger" size="small" @click="deleteItem('overtime', scope.row)">删除</el-button>
+                <el-button type="primary" link @click="openDialog('overtime', 'edit', scope.row)">编辑</el-button>
+                <el-button type="danger" link @click="deleteItem('overtime', scope.row)">删除</el-button>
               </template>
             </el-table-column>
           </el-table>
@@ -118,8 +118,8 @@
             </el-table-column>
             <el-table-column label="操作" fixed="right">
               <template #default="scope">
-                <el-button type="primary" size="small" @click="openDialog('worktime', 'edit', scope.row)">编辑</el-button>
-                <el-button type="danger" size="small" @click="deleteItem('worktime', scope.row)">删除</el-button>
+                <el-button type="primary" link @click="openDialog('worktime', 'edit', scope.row)">编辑</el-button>
+                <el-button type="danger" link @click="deleteItem('worktime', scope.row)">删除</el-button>
               </template>
             </el-table-column>
           </el-table>
