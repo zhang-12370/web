@@ -172,11 +172,6 @@ const {
       width: 240,
     },
     {
-      label: "产品大类",
-      prop: "productCategory",
-      width: 150,
-    },
-    {
       label: "规格型号",
       prop: "specificationModel",
       width: 150,
@@ -195,17 +190,12 @@ const {
       },
     },
     {
-      label: "本次来票数",
-      prop: "ticketsNum",
-      width: 110,
-    },
-    {
-      label: "来票日期",
+      label: "开票日期",
       prop: "createdAt",
       width: 110,
     },
     {
-      label: "来票金额(元)",
+      label: "开票金额",
       prop: "ticketsAmount",
       width: 200,
       formatData: (cell) => {
