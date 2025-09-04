@@ -233,6 +233,7 @@ import { Search } from "@element-plus/icons-vue";
 import { onMounted, ref, reactive, toRefs } from "vue";
 import { ElMessage, ElMessageBox } from "element-plus";
 import PIMTable from "@/components/PIMTable/PIMTable.vue";
+import { listKnowledgeBase, delKnowledgeBaseBatch,addKnowledgeBase,updateKnowledgeBase } from "@/api/collaborativeApproval/knowledgeBase.js";
 
 // 表单验证规则
 const rules = {
@@ -259,7 +260,7 @@ const data = reactive({
   tableLoading: false,
   page: {
     current: 1,
-    size: 100,
+    size: 20,
     total: 0,
   },
   tableData: [],
@@ -268,7 +269,7 @@ const data = reactive({
     title: "",
     type: "",
     scenario: "",
-    efficiency: "medium",
+    efficiency: "",
     problem: "",
     solution: "",
     keyPoints: "",
@@ -400,47 +401,47 @@ const tableColumn = ref([
 ]);
 
 // 模拟数据
-let mockData = [
-  {
-    id: "1",
-    title: "特殊合同审批流程优化方案",
-    type: "contract",
-    scenario: "大额合同快速审批",
-    efficiency: "high",
-    problem: "大额合同审批流程复杂，审批时间长，影响业务进展",
-    solution: "建立绿色通道，对符合条件的合同采用简化审批流程，由部门负责人直接审批，平均审批时间从3天缩短至1天",
-    keyPoints: "绿色通道条件,简化流程,审批权限,时间控制",
-    creator: "张经理",
-    usageCount: 15,
-    createTime: "2024-01-15 10:30:00"
-  },
-  {
-    id: "2",
-    title: "跨部门协作审批经验总结",
-    type: "experience",
-    scenario: "多部门协作项目",
-    efficiency: "medium",
-    problem: "跨部门项目审批时，各部门意见不统一，审批进度缓慢",
-    solution: "建立项目协调机制，指定项目负责人，定期召开协调会议，统一各方意见后再进行审批",
-    keyPoints: "项目协调,定期会议,统一意见,负责人制度",
-    creator: "李主管",
-    usageCount: 8,
-    createTime: "2024-01-14 15:20:00"
-  },
-  {
-    id: "3",
-    title: "紧急采购审批操作指南",
-    type: "guide",
-    scenario: "紧急采购需求",
-    efficiency: "high",
-    problem: "紧急采购时审批流程复杂，无法满足紧急需求",
-    solution: "制定紧急采购审批标准，明确紧急程度分级，不同级别采用不同审批流程，确保紧急需求得到及时处理",
-    keyPoints: "紧急分级,标准制定,流程简化,及时处理",
-    creator: "王专员",
-    usageCount: 12,
-    createTime: "2024-01-13 09:15:00"
-  }
-];
+// let mockData = [
+//   {
+//     id: "1",
+//     title: "特殊合同审批流程优化方案",
+//     type: "contract",
+//     scenario: "大额合同快速审批",
+//     efficiency: "high",
+//     problem: "大额合同审批流程复杂，审批时间长，影响业务进展",
+//     solution: "建立绿色通道，对符合条件的合同采用简化审批流程，由部门负责人直接审批，平均审批时间从3天缩短至1天",
+//     keyPoints: "绿色通道条件,简化流程,审批权限,时间控制",
+//     creator: "张经理",
+//     usageCount: 15,
+//     createTime: "2024-01-15 10:30:00"
+//   },
+//   {
+//     id: "2",
+//     title: "跨部门协作审批经验总结",
+//     type: "experience",
+//     scenario: "多部门协作项目",
+//     efficiency: "medium",
+//     problem: "跨部门项目审批时，各部门意见不统一，审批进度缓慢",
+//     solution: "建立项目协调机制，指定项目负责人，定期召开协调会议，统一各方意见后再进行审批",
+//     keyPoints: "项目协调,定期会议,统一意见,负责人制度",
+//     creator: "李主管",
+//     usageCount: 8,
+//     createTime: "2024-01-14 15:20:00"
+//   },
+//   {
+//     id: "3",
+//     title: "紧急采购审批操作指南",
+//     type: "guide",
+//     scenario: "紧急采购需求",
+//     efficiency: "high",
+//     problem: "紧急采购时审批流程复杂，无法满足紧急需求",
+//     solution: "制定紧急采购审批标准，明确紧急程度分级，不同级别采用不同审批流程，确保紧急需求得到及时处理",
+//     keyPoints: "紧急分级,标准制定,流程简化,及时处理",
+//     creator: "王专员",
+//     usageCount: 12,
+//     createTime: "2024-01-13 09:15:00"
+//   }
+// ];
 
 // 知识标题模板
 const titleTemplates = [
@@ -526,24 +527,14 @@ const handleQuery = () => {
 
 const getList = () => {
   tableLoading.value = true;
-  
-  setTimeout(() => {
-    let filteredData = [...mockData];
-    
-    if (searchForm.value.title) {
-      filteredData = filteredData.filter(item => 
-        item.title.toLowerCase().includes(searchForm.value.title.toLowerCase())
-      );
-    }
-    
-    if (searchForm.value.type) {
-      filteredData = filteredData.filter(item => item.type === searchForm.value.type);
-    }
-    
-    tableData.value = filteredData;
-    page.value.total = filteredData.length;
+  listKnowledgeBase({...page.value, ...searchForm.value})
+  .then(res => {
     tableLoading.value = false;
-  }, 500);
+    tableData.value = res.data.records
+    page.total = res.data.total;
+  }).catch(err => {
+    tableLoading.value = false;
+  })
 };
 
 // 分页处理
@@ -568,7 +559,7 @@ const openForm = (type, row = null) => {
       title: "",
       type: "",
       scenario: "",
-      efficiency: "medium",
+      efficiency: "",
       problem: "",
       solution: "",
       keyPoints: "",
@@ -578,6 +569,7 @@ const openForm = (type, row = null) => {
   } else if (type === "edit" && row) {
     dialogTitle.value = "编辑知识";
     Object.assign(form.value, {
+      id: row.id,
       title: row.title,
       type: row.type,
       scenario: row.scenario,
@@ -697,47 +689,29 @@ const markAsFavorite = () => {
 // 提交知识表单
 const submitForm = async () => {
   try {
-    await formRef.value.validate();
-    
+    await formRef.value.validate();   
     if (dialogType.value === "add") {
       // 新增知识
-      const newKnowledge = {
-        id: (mockData.length + 1).toString(),
-        title: form.value.title,
-        type: form.value.type,
-        scenario: form.value.scenario,
-        efficiency: form.value.efficiency,
-        problem: form.value.problem,
-        solution: form.value.solution,
-        keyPoints: form.value.keyPoints,
-        creator: form.value.creator,
-        usageCount: form.value.usageCount,
-        createTime: new Date().toLocaleString()
-      };
-      
-      mockData.unshift(newKnowledge);
-      ElMessage.success("知识创建成功");
+      addKnowledgeBase({...form.value}).then(res => {
+        if(res.code == 200){
+          ElMessage.success("添加成功");
+          dialogVisible.value = false;
+          getList();
+        }
+      }).catch(err => {
+        ElMessage.error(err.msg);
+      })
     } else {
-      // 编辑知识
-      const index = mockData.findIndex(item => item.id === selectedIds.value[0]);
-      if (index !== -1) {
-        Object.assign(mockData[index], {
-          title: form.value.title,
-          type: form.value.type,
-          scenario: form.value.scenario,
-          efficiency: form.value.efficiency,
-          problem: form.value.problem,
-          solution: form.value.solution,
-          keyPoints: form.value.keyPoints,
-          creator: form.value.creator,
-          usageCount: form.value.usageCount
-        });
-        ElMessage.success("知识更新成功");
-      }
+      updateKnowledgeBase({...form.value}).then(res => {
+        if(res.code == 200){
+          ElMessage.success("更新成功");
+          dialogVisible.value = false;
+          getList();
+        }
+      }).catch(err => {
+        ElMessage.error(err.msg);
+      })
     }
-    
-    dialogVisible.value = false;
-    getList();
   } catch (error) {
     console.error("表单验证失败:", error);
   }

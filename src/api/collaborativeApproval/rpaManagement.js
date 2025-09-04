@@ -3,7 +3,7 @@ import request from "@/utils/request";
 // 查询RPA列表
 export function listRpa(query) {
   return request({
-    url: "/collaborativeApproval/rpa/list",
+    url: "/rpaProcessAutomation/getList",
     method: "get",
     params: query,
   });
@@ -20,7 +20,7 @@ export function getRpa(rpaId) {
 // 新增RPA
 export function addRpa(data) {
   return request({
-    url: "/collaborativeApproval/rpa",
+    url: "/rpaProcessAutomation/add",
     method: "post",
     data: data,
   });
@@ -29,17 +29,18 @@ export function addRpa(data) {
 // 修改RPA
 export function updateRpa(data) {
   return request({
-    url: "/collaborativeApproval/rpa",
-    method: "put",
+    url: "/rpaProcessAutomation/update",
+    method: "post",
     data: data,
   });
 }
 
 // 删除RPA
-export function delRpa(rpaId) {
+export function delRpa(query) {
   return request({
-    url: "/collaborativeApproval/rpa/" + rpaId,
+    url: "/rpaProcessAutomation/delete",
     method: "delete",
+    data: query,
   });
 }
 
