@@ -342,8 +342,12 @@ const handleDelete = () => {
 	})
 	.then(() => {
 		delRpa(ids).then((res) => {
-				proxy.$modal.msgSuccess("删除成功");
-				getList();
+				if(res.code == 200){
+					ElMessage.success("删除成功");
+					getList();
+				}
+			}).catch(err => {
+				ElMessage.error(err.msg);
 			})			
 	})
 	.catch(() => {
