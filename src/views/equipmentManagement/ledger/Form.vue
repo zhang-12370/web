@@ -12,13 +12,28 @@
         </el-form-item>
       </el-col>
       <el-col :span="12">
+        <el-form-item label="设备品牌" prop="deviceBrand">
+          <el-input v-model="form.deviceBrand" placeholder="请输入设备品牌" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
         <el-form-item label="供应商" prop="supplierName">
           <el-input v-model="form.supplierName" placeholder="请输入供应商" />
         </el-form-item>
       </el-col>
       <el-col :span="12">
+        <el-form-item label="存放位置" prop="storageLocation">
+          <el-input v-model="form.storageLocation" placeholder="请输入存放位置" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
         <el-form-item label="单位" prop="unit">
           <el-input v-model="form.unit" placeholder="请输入单位" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="启用折旧" prop="enableDepreciation">
+          <el-switch v-model="form.enableDepreciation" :active-value="true" :inactive-value="false" />
         </el-form-item>
       </el-col>
       <el-col :span="12">
@@ -133,7 +148,10 @@ const formRules = {
 const { form, resetForm } = useFormData({
   deviceName: undefined, // 设备名称
   deviceModel: undefined, // 规格型号
+  deviceBrand: undefined, // 设备品牌
   supplierName: undefined, // 供应商
+  storageLocation: undefined, // 存放位置
+  enableDepreciation: false, // 是否启用折旧
   unit: undefined, // 单位
   number: undefined, // 数量
   taxIncludingPriceUnit: undefined, // 含税单价
@@ -152,7 +170,10 @@ const loadForm = async (id) => {
   if (code == 200) {
     form.deviceName = data.deviceName;
     form.deviceModel = data.deviceModel;
+    form.deviceBrand = data.deviceBrand;
     form.supplierName = data.supplierName;
+    form.storageLocation = data.storageLocation;
+    form.enableDepreciation = data.enableDepreciation;
     form.unit = data.unit;
     form.number = data.number;
     form.taxIncludingPriceUnit = data.taxIncludingPriceUnit;

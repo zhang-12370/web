@@ -162,8 +162,8 @@ const {
       width: 150,
     },
     {
-      label: "客户名称",
-      prop: "customerName",
+      label: "项目名称",
+      prop: "projectName",
       width: 240,
     },
     {
