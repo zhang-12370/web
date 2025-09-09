@@ -124,11 +124,11 @@
                   <el-button link type="primary" @click="handleEdit(scope.row)">编辑</el-button>
                   <el-button link type="danger" @click="repealEdit(scope.row)">废弃</el-button>
                   <el-button link type="success" @click="viewVersionHistory(scope.row)">版本历史</el-button>
-                  <el-button link type="warning" @click="viewReadStatus(scope.row)">阅读状态</el-button>
+                  <!-- <el-button link type="warning" @click="viewReadStatus(scope.row)">阅读状态</el-button> -->
                 </template>
               </el-table-column>
             </el-table>
-                  <!-- 分页 -->
+                  <!-- 分页
             <pagination
               v-show="total > 0"
               :total="total"
@@ -136,7 +136,7 @@
               :page="page.current"
               :limit="page.size"
               @pagination="paginationChange"
-            />
+            /> -->
           </div>
         </el-tab-pane>
       </el-tabs>
@@ -270,8 +270,14 @@
       <el-table :data="versionHistory" style="width: 100%;margin-bottom: 10px">
         <el-table-column prop="version" label="版本号" width="100" />
         <el-table-column prop="updateTime" label="更新时间" width="180" />
-        <el-table-column prop="updater" label="更新人" width="120" />
-        <el-table-column prop="changeLog" label="变更说明" />
+        <el-table-column prop="createUserName" label="更新人" width="120" />
+        <el-table-column prop="changeLog" label="变更说明">
+          <template #default="scope">
+            <el-tag :type="scope.row.status === 'active' ? 'success' : 'info'">
+              {{ scope.row.status === 'active' ? '生效中' : '已废止' }}
+            </el-tag>
+          </template>
+        </el-table-column>
       </el-table>
     </el-dialog>
 
@@ -375,11 +381,7 @@ const sealApplications = ref([])
 
 const regulations = ref([])
 
-const versionHistory = ref([
-  { version: 'v2.1', updateTime: '2025-01-10 09:00:00', updater: '人事部', changeLog: '更新考勤时间规定' },
-  { version: 'v2.0', updateTime: '2023-12-15 10:30:00', updater: '人事部', changeLog: '新增加班管理规定' },
-  { version: 'v1.0', updateTime: '2023-11-01 14:00:00', updater: '人事部', changeLog: '首次发布' }
-])
+const versionHistory = ref([])
 
 const readStatusList = ref([
   { employee: '陈志强', department: '销售部', readTime: '2025-01-11 10:30:00', confirmTime: '2025-01-11 10:35:00', status: 'confirmed' },
@@ -603,6 +605,15 @@ const viewRegulation = (row) => {
 // 查看制度版本历史
 const viewVersionHistory = (row) => {
   showVersionHistoryDialog.value = true
+  const params = {
+
+    category: row.category
+  }
+  listRuleManagement(page,params).then(res => {
+    if(res.code == 200){
+      versionHistory.value = res.data.records
+    }
+  })
 }
 // 查看制度阅读状态
 const viewReadStatus = (row) => {
@@ -629,6 +640,8 @@ const getRegulationList = async () => {
   .then(res => {
 
     regulations.value = res.data.records
+    // 过滤掉已废弃的制度
+    // regulations.value = res.data.records.filter(item => item.status !== 'repealed')
     page.value.total = res.data.total;
     tableLoading.value = false;
 
@@ -677,6 +690,7 @@ onMounted(() => {
   border-radius: 4px;
   line-height: 1.6;
   white-space: pre-wrap;
+  height: 200px;
 }
 
 .dialog-footer {
