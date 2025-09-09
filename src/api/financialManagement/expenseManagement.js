@@ -8,6 +8,13 @@ export const listPage = (params) => {
     params,
   });
 };
+export const listPageAnalysis = (params) => {
+  return request({
+    url: "/account/accountExpense/report/analysis",
+    method: "get",
+    params,
+  });
+};
 
 // 新增
 export function add(data) {
