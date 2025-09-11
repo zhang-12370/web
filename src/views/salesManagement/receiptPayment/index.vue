@@ -224,7 +224,7 @@
     </div>
     <el-dialog
       v-model="dialogFormVisible"
-      title="新增发票号页面"
+      title="新增回款页面"
       width="70%"
       @close="closeDia"
     >
@@ -317,31 +317,31 @@
               </el-select>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item label="登记人：" prop="registrant">
-              <el-input
-                v-model="form.registrant"
-                placeholder="请输入"
-                clearable
-                disabled
-              />
-            </el-form-item>
-          </el-col>
+					<el-col :span="12">
+						<el-form-item label="回款日期：" prop="receiptPaymentDate">
+							<el-date-picker
+								style="width: 100%"
+								v-model="form.receiptPaymentDate"
+								value-format="YYYY-MM-DD"
+								format="YYYY-MM-DD"
+								type="date"
+								placeholder="请选择"
+								clearable
+							/>
+						</el-form-item>
+					</el-col>
         </el-row>
         <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="来款日期：" prop="receiptPaymentDate">
-              <el-date-picker
-                style="width: 100%"
-                v-model="form.receiptPaymentDate"
-                value-format="YYYY-MM-DD"
-                format="YYYY-MM-DD"
-                type="date"
-                placeholder="请选择"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
+					<el-col :span="12">
+						<el-form-item label="登记人：" prop="registrant">
+							<el-input
+								v-model="form.registrant"
+								placeholder="请输入"
+								clearable
+								disabled
+							/>
+						</el-form-item>
+					</el-col>
         </el-row>
       </el-form>
       <template #footer>

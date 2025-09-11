@@ -2,7 +2,7 @@
   <div>
     <el-dialog
         v-model="dialogFormVisible"
-        :title="operationType === 'add' ? '新增入职' : '编辑人员'"
+        :title="operationType === 'add' ? '新增薪资' : '编辑薪资'"
         width="50%"
         @close="closeDia"
     >
