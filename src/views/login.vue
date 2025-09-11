@@ -181,7 +181,7 @@ getUserLoginFacotryList()
 <style lang='scss' scoped>
 .login {
   height: 100%;
-  background-image: url("../assets/indexViews/JZYJView.png");
+  background-image: url("../assets/indexViews/XYHBView.png");
   background-size: cover;
   position: relative;
 }
