@@ -20,6 +20,23 @@ export function listRuleManagement(page,query) {
       ...query},
   });
 }
+// 查询阅读状态列表
+export function getReadingStatusList(page,query) {
+  return request({
+    url: "/rulesRegulationsManagement/getReadingStatusList",
+    method: "get",
+    params: {
+      ...page,
+      ...query},
+  });
+}
+// 根据规则id查询阅读状态列表
+export function getReadingStatusByRuleId(id) {
+  return request({
+    url: "/rulesRegulationsManagement/getReadingStatusByRuleId/"+id,
+    method: "get"
+  });
+}
 
 // 新增印章申请
 export function addSealApplication(data) {
@@ -37,6 +54,14 @@ export function addRuleManagement(data) {
     data: data,
   });
 }
+// 新增阅读状态
+export function addReadingStatus(data) {
+  return request({
+    url: "/rulesRegulationsManagement/addReadingStatus",
+    method: "post",
+    data: data,
+  });
+}
 
 // 修改印章申请
 export function updateSealApplication(data) {
@@ -50,6 +75,14 @@ export function updateSealApplication(data) {
 export function updateRuleManagement(data) {
   return request({
     url: "/rulesRegulationsManagement/update",
+    method: "post",
+    data: data,
+  });
+}
+// 修改阅读状态
+export function updateReadingStatus(data) {
+  return request({
+    url: "/rulesRegulationsManagement/updateReadingStatus",
     method: "post",
     data: data,
   });

@@ -124,7 +124,7 @@
                   <el-button link type="primary" @click="handleEdit(scope.row)">编辑</el-button>
                   <el-button link type="danger" @click="repealEdit(scope.row)">废弃</el-button>
                   <el-button link type="success" @click="viewVersionHistory(scope.row)">版本历史</el-button>
-                  <!-- <el-button link type="warning" @click="viewReadStatus(scope.row)">阅读状态</el-button> -->
+                  <el-button link type="warning" @click="viewReadStatus(scope.row)">阅读状态</el-button>
                 </template>
               </el-table-column>
             </el-table>
@@ -262,6 +262,10 @@
           <h4>制度内容</h4>
           <div class="regulation-content">{{ currentRegulationDetail.content }}</div>
         </div>
+        <!-- 如果tableData>0 显示 -->
+        <div style="margin: 10px 0;" v-if="tableData && tableData.length > 0" >
+          <el-button type="success" @click="resetForm(currentRegulationDetail)">确认查看</el-button>
+        </div>
       </div>
     </el-dialog>
 
@@ -286,7 +290,7 @@
       <el-table :data="readStatusList" style="width: 100%;margin-bottom: 10px">
         <el-table-column prop="employee" label="员工姓名" width="120" />
         <el-table-column prop="department" label="所属部门" width="150" />
-        <el-table-column prop="readTime" label="阅读时间" width="180" />
+        <el-table-column prop="createTime" label="阅读时间" width="180" />
         <el-table-column prop="confirmTime" label="确认时间" width="180" />
         <el-table-column prop="status" label="状态" width="100">
           <template #default="scope">
@@ -304,12 +308,16 @@
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
-import { listSealApplication, addSealApplication, updateSealApplication,listRuleManagement,addRuleManagement,updateRuleManagement,delRuleManagement  } from '@/api/collaborativeApproval/sealManagement.js'
+import { listSealApplication, addSealApplication, updateSealApplication,listRuleManagement,addRuleManagement,updateRuleManagement,delRuleManagement,getReadingStatusByRuleId,getReadingStatusList,addReadingStatus,updateReadingStatus  } from '@/api/collaborativeApproval/sealManagement.js'
 import { el } from 'element-plus/es/locales.mjs'
+import { getUserProfile } from '@/api/system/user.js'
+import {staffJoinDel, staffJoinListPage} from "@/api/personnelManagement/onboarding.js";
 
 // 响应式数据
+const currentUser = ref(null)
 const activeTab = ref('seal')
 const operationType = ref('add')
+const tableData = ref([])
 // 用印申请相关
 const showSealApplyDialog = ref(false)
 const tableLoading = ref(false)
@@ -363,6 +371,16 @@ const regulationForm = reactive({
   requireConfirm: false
 })
 
+const readStatus = ref({
+  id: '',
+  ruleId: '',
+  employee: '',
+  department: '',
+  createTime: '',
+  confirmTime: '',
+  status: 'unconfirmed'
+})
+
 const regulationRules = {
   title: [{ required: true, message: '请输入制度标题', trigger: 'blur' }],
   category: [{ required: true, message: '请选择制度分类', trigger: 'change' }],
@@ -383,11 +401,10 @@ const regulations = ref([])
 
 const versionHistory = ref([])
 
-const readStatusList = ref([
-  { employee: '陈志强', department: '销售部', readTime: '2025-01-11 10:30:00', confirmTime: '2025-01-11 10:35:00', status: 'confirmed' },
-  { employee: '刘雅婷', department: '技术部', readTime: '2025-01-11 14:20:00', confirmTime: '', status: 'unconfirmed' },
-  { employee: '王建国', department: '财务部', readTime: '2025-01-12 09:15:00', confirmTime: '2025-01-12 09:20:00', status: 'confirmed' }
-])
+const readStatusList = ref([])
+  // { employee: '陈志强', department: '销售部', readTime: '2025-01-11 10:30:00', confirmTime: '2025-01-11 10:35:00', status: 'confirmed' },
+  // { employee: '刘雅婷', department: '技术部', readTime: '2025-01-11 14:20:00', confirmTime: '', status: 'unconfirmed' },
+  // { employee: '王建国', department: '财务部', readTime: '2025-01-12 09:15:00', confirmTime: '2025-01-12 09:20:00', status: 'confirmed' }
 
 // 用印申请状态
 const getStatusType = (status) => {
@@ -596,11 +613,33 @@ const rejectSeal = (row) => {
     ElMessage.success('已拒绝申请')
   })
 }
-// 查看制度详情
-const viewRegulation = (row) => {
-  currentRegulationDetail.value = row
-  showRegulationDetailDialog.value = true
-}
+// 获取在职员工列表
+const getList = () => {
+  tableLoading.value = true;
+      //获取当前登录用户信息
+  getUserProfile().then(res => {
+    if(res.code == 200){
+      console.log(res.data.userName)
+      currentUser.value = res.data.userName
+    }
+  })
+  staffJoinListPage({staffState: 1}).then(res => {
+    tableLoading.value = false;
+    // tableData.value = res.data.records
+    // //筛选出和currentUser同名的人员
+    tableData.value = res.data.records.filter(item => item.staffName === currentUser.value)
+    console.log("tableData",tableData.value) 
+    page.total = res.data.total;
+      
+    if(tableData.value.length == 0){
+    ElMessage.error('当前用户未加入任何部门')
+    }
+  }).catch(err => {
+    tableLoading.value = false;
+  })
+
+
+};
 
 // 查看制度版本历史
 const viewVersionHistory = (row) => {
@@ -615,10 +654,81 @@ const viewVersionHistory = (row) => {
     }
   })
 }
+// 查看制度详情
+const viewRegulation = (row) => {
+  getList()
+  currentRegulationDetail.value = row
+  showRegulationDetailDialog.value = true
+  getReadingStatusByRuleId(row.id).then(res => {
+    if(res.code == 200){
+      readStatusList.value = res.data
+      if(readStatusList.value.length==0 && tableData.value.length>0){
+          const params = {
+          ruleId: row.id,
+          employee: tableData.value[0].staffName,
+          department: tableData.value[0].postJob,
+          status: 'unconfirmed'
+        }
+        addReadingStatus(params).then(res => {
+          if(res.code == 200){
+            ElMessage.success('制度阅读成功')
+          }
+        })
+      }
+    }
+  })
+  
+}
 // 查看制度阅读状态
 const viewReadStatus = (row) => {
   showReadStatusDialog.value = true
+  //查看阅读状态列表
+  getReadingStatusByRuleId(row.id).then(res => {
+    if(res.code == 200){
+      readStatusList.value = res.data
+    }
+  })
 }
+
+//确认查看
+const resetForm = (row) => {
+  console.log("row",row)
+  row.readCount = row.readCount + 1
+  
+  updateRuleManagement(row).then(res => {
+    if(res.code == 200){
+      ElMessage.success('查看数量修改成功')
+      //修改阅读状态
+      //根据制度id和当前登录的员工得到阅读状态
+      // let item = readStatusList.value.filter(item => item.employee == tableData.value[0].staffName )
+      // if(item.length>0){
+      //   item[0].status = 'confirmed',
+      //   item[0].confirmTime = new Date().toISOString().replace('T', ' ').split('.')[0];
+      // }
+      // 筛选当前员工对应该制度的阅读状态记录
+      let statusItem = readStatusList.value.find(item => item.employee === tableData.value[0].staffName && item.ruleId === row.id);
+
+      if (statusItem) {
+        // 如果找到记录，更新状态和确认时间
+        statusItem.status = 'confirmed';
+        // 格式化时间为"YYYY-MM-DD HH:mm:ss"格式
+        const now = new Date();
+        statusItem.confirmTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        // statusItem.confirmTime = new Date().toISOString().replace('T', ' ').split('.')[0];
+        
+        updateReadingStatus(statusItem).then(res => {
+          if(res.code == 200){
+            ElMessage.success('制度阅读状态修改成功')
+          }
+        })
+      }
+
+    }
+  })
+}
+
+
+
 // 获取印章申请列表数据
 const getSealApplicationList = async () => {
   tableLoading.value = true

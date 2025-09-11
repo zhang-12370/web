@@ -221,7 +221,7 @@
         <span class="dialog-footer">
           <el-button @click="viewDialogVisible = false">关闭</el-button>
           <el-button type="primary" @click="copyKnowledge">复制知识</el-button>
-          <el-button type="success" @click="markAsFavorite">收藏</el-button>
+          <!-- <el-button type="success" @click="markAsFavorite">收藏@</el-button> -->
         </span>
       </template>
     </el-dialog>
@@ -657,13 +657,13 @@ const getTimeSaved = (efficiency) => {
 // 复制知识
 const copyKnowledge = () => {
   const knowledgeText = `
-知识标题：${currentKnowledge.value.title}
-知识类型：${getTypeLabel(currentKnowledge.value.type)}
-适用场景：${currentKnowledge.value.scenario}
-问题描述：${currentKnowledge.value.problem}
-解决方案：${currentKnowledge.value.solution}
-关键要点：${currentKnowledge.value.keyPoints}
-创建人：${currentKnowledge.value.creator}
+    知识标题：${currentKnowledge.value.title}
+    知识类型：${getTypeLabel(currentKnowledge.value.type)}
+    适用场景：${currentKnowledge.value.scenario}
+    问题描述：${currentKnowledge.value.problem}
+    解决方案：${currentKnowledge.value.solution}
+    关键要点：${currentKnowledge.value.keyPoints}
+    创建人：${currentKnowledge.value.creator}
   `.trim();
 
   // 复制到剪贴板
