@@ -113,9 +113,29 @@
       "VITE_BASE_API": "http://114.132.189.42:9030",
       "VITE_JAVA_API": "http://114.132.189.42:9031"
     },
-    "screen": "screen/JYHJView.png",
+    "screen": "screen/HYSNView.png",
     "logo": "logo/JYHJLogo.png",
     "favicon": "favicon/JYHJico.ico"
+  },
+  "DHDC": {
+    "env": {
+      "VITE_APP_TITLE": "敦煌鼎诚信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9032",
+      "VITE_JAVA_API": "http://114.132.189.42:9033"
+    },
+    "screen": "screen/DHDCView.png",
+    "logo": "logo/DHDCLogo.png",
+    "favicon": "favicon/DHDCico.ico"
+  },
+  "MXSC": {
+    "env": {
+      "VITE_APP_TITLE": "闽兴石材信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9048",
+      "VITE_JAVA_API": "http://114.132.189.42:9049"
+    },
+    "screen": "screen/MXSCBack.png",
+    "logo": "logo/MXSCLogo.png",
+    "favicon": "favicon/MXSCIco.ico"
   },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
