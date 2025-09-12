@@ -17,14 +17,105 @@
     "logo": "logo/LCLogo.png",
     "favicon": "favicon/BHMY.ico"
   },
-  "BBB": {
+  "WDSY": {
     "env": {
-      "VITE_APP_TITLE": "靖边县中强恒兴环保科技有限公司",
-      "VITE_BASE_API": "http://127.0.0.1:9036"
+      "VITE_APP_TITLE": "伟德实业信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:8068",
+      "VITE_JAVA_API": "http://114.132.189.42:8085"
+    },
+    "screen": "screen/WDSYView.png",
+    "logo": "logo/WDSYLogo.png",
+    "favicon": "favicon/WDSYico.ico"
+  },
+  "JZYJ": {
+    "env": {
+      "VITE_APP_TITLE": "基智油井信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:8078",
+      "VITE_JAVA_API": "http://114.132.189.42:8086"
+    },
+    "screen": "screen/JZYJView.png",
+    "logo": "logo/JZYJLogo.png",
+    "favicon": "favicon/JZYJico.ico"
+  },
+  "ZQHX": {
+    "env": {
+      "VITE_APP_TITLE": "中强恒兴信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:1234",
+      "VITE_JAVA_API": "http://114.132.189.42:8080"
     },
     "screen": "screen/ZQHXView.png",
-    "logo": "logo/新缆（江苏）数字科技有限公司.png",
+    "logo": "logo/ZQHXLogo.png",
+    "favicon": "favicon/ZQHXico.ico"
+  },
+  "XYHB": {
+    "env": {
+      "VITE_APP_TITLE": "宣屹环保信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9052",
+      "VITE_JAVA_API": "http://114.132.189.42:9051"
+    },
+    "screen": "screen/XYHBView.png",
+    "logo": "logo/XYHBLogo.png",
+    "favicon": "favicon/XYHBico.ico"
+  },
+  "BHMY": {
+    "env": {
+      "VITE_APP_TITLE": "博宏煤业信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9070",
+      "VITE_JAVA_API": "http://114.132.189.42:9069"
+    },
+    "screen": "screen/ZQHXView.png",
+    "logo": "logo/BHMYLogo.png",
+    "favicon": "favicon/BHMY.ico"
+  },
+  "HHKJ": {
+    "env": {
+      "VITE_APP_TITLE": "恒晖科技信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9046",
+      "VITE_JAVA_API": "http://114.132.189.42:9047"
+    },
+    "screen": "screen/HHKJView.png",
+    "logo": "logo/HHKJLogo.png",
+    "favicon": "favicon/HHKJIco.ico"
+  },
+  "RZNY": {
+    "env": {
+      "VITE_APP_TITLE": "锐择能源信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9058",
+      "VITE_JAVA_API": "http://114.132.189.42:9057"
+    },
+    "screen": "screen/RZNYView.png",
+    "logo": "logo/RZNYLogo.png",
+    "favicon": "favicon/RZNY.ico"
+  },
+  "TJXM": {
+    "env": {
+      "VITE_APP_TITLE": "泰江洗煤信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9064",
+      "VITE_JAVA_API": "http://114.132.189.42:9063"
+    },
+    "screen": "screen/TJXMView.png",
+    "logo": "logo/TJXMLogo.png",
+    "favicon": "favicon/TJXM.ico"
+  },
+  "HYSN": {
+    "env": {
+      "VITE_APP_TITLE": "弘也水泥信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9034",
+      "VITE_JAVA_API": "http://114.132.189.42:9035"
+    },
+    "screen": "screen/HYSNView.png",
+    "logo": "logo/HYSNLogo.png",
     "favicon": "favicon/HYSNico.ico"
+  },
+  "JYHJ": {
+    "env": {
+      "VITE_APP_TITLE": "金鹰黄金信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9030",
+      "VITE_JAVA_API": "http://114.132.189.42:9031"
+    },
+    "screen": "screen/JYHJView.png",
+    "logo": "logo/JYHJLogo.png",
+    "favicon": "favicon/JYHJico.ico"
   },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
