@@ -1,0 +1,34 @@
+{
+  "default": {
+    "env": {
+      "VITE_APP_TITLE": "芯导云（管理信息系统）"
+    },
+    "screen": "screen/JZYJView.png",
+    "logo": "logo/HYSNLogo.png",
+    "favicon": "favicon/HYSNico.ico"
+  },
+  "AAA": {
+    "env": {
+      "VITE_APP_TITLE": "靖边县伟德实业有限公司",
+      "VITE_BASE_API": "http://127.0.0.1:9036"
+    },
+    "screen": "screen/HYSNView.png",
+    "logo": "logo/南通云从工业互联网有限公司.png",
+    "favicon": "favicon/WDSYico.ico"
+  },
+  "BBB": {
+    "env": {
+      "VITE_APP_TITLE": "靖边县中强恒兴环保科技有限公司",
+      "VITE_BASE_API": "http://127.0.0.1:9036"
+    },
+    "screen": "screen/ZQHXView.png",
+    "logo": "logo/新缆（江苏）数字科技有限公司.png",
+    "favicon": "favicon/HYSNico.ico"
+  },
+
+
+
+  "screen": "/src/assets/images/login-background.png",
+  "logo": "/src/assets/logo/logo.png",
+  "favicon": "/public/favicon.ico"
+}
