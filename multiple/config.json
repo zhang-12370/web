@@ -140,12 +140,22 @@
   "CJNY": {
     "env": {
       "VITE_APP_TITLE": "创巨能源信息管理系统",
-      "VITE_BASE_API": "http://114.132.189.42:9048",
-      "VITE_JAVA_API": "http://114.132.189.42:9049"
+      "VITE_BASE_API": "http://114.132.189.42:9038",
+      "VITE_JAVA_API": "http://114.132.189.42:9039"
     },
     "screen": "screen/MXSCBack.png",
     "logo": "logo/CJNYLogo.png",
     "favicon": "favicon/CJNYico.ico"
+  },
+  "JSMY": {
+    "env": {
+      "VITE_APP_TITLE": "金石煤业信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9042",
+      "VITE_JAVA_API": "http://114.132.189.42:9043"
+    },
+    "screen": "screen/MXSCBack.png",
+    "logo": "logo/JSMYLogo.png",
+    "favicon": "favicon/JSMYico.ico"
   },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
