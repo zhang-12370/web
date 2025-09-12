@@ -7,11 +7,17 @@ export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd());
   const { VITE_APP_ENV } = env;
   const baseUrl =
-    VITE_APP_ENV == "development"
-      ? "http://114.132.189.42:9036" // 开发环境后端接口
-      : "http://114.132.189.42:9036"; // 生产环境后端接口
-
+      env.VITE_APP_ENV === "development"
+          ? "http://114.132.189.42:9036"
+          : env.VITE_BASE_API;
+  const javaUrl =
+      env.VITE_APP_ENV === "development"
+          ? "http://114.132.189.42:9037"
+          : env.VITE_JAVA_API;
   return {
+    define:{
+      __BASE_API__: JSON.stringify(javaUrl)
+    },
     // 部署生产环境和开发环境下的URL。
     // 默认情况下，vite 会假设你的应用是被部署在一个域名的根路径上
     // 例如 https://www.ruoyi.vip/。如果应用被部署在一个子路径上，你就需要用这个选项指定这个子路径。例如，如果你的应用被部署在 https://www.ruoyi.vip/admin/，则设置 baseUrl 为 /admin/。
