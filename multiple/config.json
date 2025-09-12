@@ -7,14 +7,15 @@
     "logo": "logo/HYSNLogo.png",
     "favicon": "favicon/HYSNico.ico"
   },
-  "AAA": {
+  "TEST": {
     "env": {
-      "VITE_APP_TITLE": "靖边县伟德实业有限公司",
-      "VITE_BASE_API": "http://127.0.0.1:9036"
+      "VITE_APP_TITLE": "中小企业数字化转型二级套餐包",
+      "VITE_BASE_API": "http://114.132.189.42:9036",
+      "VITE_JAVA_API": "http://114.132.189.42:9037"
     },
     "screen": "screen/HYSNView.png",
-    "logo": "logo/南通云从工业互联网有限公司.png",
-    "favicon": "favicon/WDSYico.ico"
+    "logo": "logo/LCLogo.png",
+    "favicon": "favicon/BHMY.ico"
   },
   "BBB": {
     "env": {
@@ -25,9 +26,6 @@
     "logo": "logo/新缆（江苏）数字科技有限公司.png",
     "favicon": "favicon/HYSNico.ico"
   },
-
-
-
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"

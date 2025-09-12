@@ -8,11 +8,15 @@ export default defineConfig(({ mode, command }) => {
   const { VITE_APP_ENV } = env;
   const baseUrl =
       env.VITE_APP_ENV === "development"
-          ? "http://127.0.0.1:9036"
+          ? "http://114.132.189.42:9036"
           : env.VITE_BASE_API;
+  const javaUrl =
+      env.VITE_APP_ENV === "development"
+          ? "http://114.132.189.42:9037"
+          : env.VITE_JAVA_API;
   return {
     define:{
-      __BASE_API__: JSON.stringify(baseUrl)
+      __BASE_API__: JSON.stringify(javaUrl)
     },
     // 部署生产环境和开发环境下的URL。
     // 默认情况下，vite 会假设你的应用是被部署在一个域名的根路径上
