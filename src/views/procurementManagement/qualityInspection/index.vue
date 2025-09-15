@@ -62,7 +62,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="供应商名称">
-              <el-input v-model="formData.supplierName" placeholder="供应商名称" readonly />
+              <el-input v-model="formData.supplierName" placeholder="供应商名称" />
             </el-form-item>
           </el-col>
         </el-row>

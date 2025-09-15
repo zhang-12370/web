@@ -53,7 +53,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="供应商名称">
-          <el-input v-model="formData.supplierName" placeholder="供应商名称" readonly />
+          <el-input v-model="formData.supplierName" placeholder="供应商名称" />
         </el-form-item>
         <el-form-item label="备注">
           <el-input v-model="formData.remark" type="textarea" :rows="3" placeholder="请输入备注信息" />
