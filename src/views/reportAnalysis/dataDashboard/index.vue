@@ -12,6 +12,7 @@
 
       <!-- 顶部标题栏 -->
       <div class="dashboard-header">
+        <div class="factory-name">{{ userStore.currentFactoryName }}</div>
       </div>
 
       <!-- 主要内容区域 -->
@@ -241,6 +242,7 @@ import * as echarts from 'echarts'
 import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import autofit from 'autofit.js'
 import Echarts from "@/components/Echarts/echarts.vue";
+import useUserStore from '@/store/modules/user'
 import {
 	analysisCustomerContractAmounts, getAmountHalfYear,
 	homeTodos,
@@ -258,6 +260,9 @@ import {listPageAnalysis} from "@/api/financialManagement/expenseManagement.js";
 
 // 全屏相关状态
 const isFullscreen = ref(false);
+
+// 用户store
+const userStore = useUserStore()
 
 // 响应式数据
 const currentTime = ref('')
@@ -915,7 +920,7 @@ onMounted(() => {
   // 使用nextTick确保DOM完全渲染后再初始化图表
   nextTick(() => {
     // 初始化autofit自适应
-    autofit.init({ dh: 1440, dw: 2560, el: '.data-dashboard', resize: true }, false)
+    autofit.init({ dh: 1080, dw: 1920, el: '.data-dashboard', resize: true }, false)
     
     // 添加自动滚动动画效果 - 客户信息列表
     const contractList = refContractList.value
@@ -1044,7 +1049,6 @@ onBeforeUnmount(() => {
   position: relative;
   width: 100%;
 	height: 100%;
-  overflow: hidden;
 	background-image: url("@/assets/BI/backImage@2x.png");
 	background-size: cover;
 	background-position: center;
@@ -1090,6 +1094,17 @@ onBeforeUnmount(() => {
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.factory-name {
+  font-weight: 600;
+font-size: 52px;
+color: #FFFFFF;
+top: 32px;
+position: absolute;
 }
 
 .fullscreen-btn {

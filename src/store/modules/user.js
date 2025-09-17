@@ -2,6 +2,7 @@ import {login, logout, getInfo, loginCheck, loginCheckFactory,tideLogin} from '@
 import { getToken, setToken, removeToken } from '@/utils/auth'
 import { isHttp, isEmpty } from "@/utils/validate"
 import defAva from '@/assets/images/profile.jpg'
+import { defineStore } from 'pinia'
 
 const useUserStore = defineStore(
   'user',
