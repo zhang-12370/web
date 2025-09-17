@@ -129,6 +129,52 @@
           </el-table>
         </div>
       </el-tab-pane>
+
+      <!-- 打卡记录 -->
+      <el-tab-pane label="打卡记录" name="attendance">
+        <div class="tab-content">
+          <div style="margin-bottom: 20px;">
+            <el-date-picker
+              v-model="attendanceDate"
+              type="date"
+              placeholder="选择日期"
+              format="YYYY-MM-DD"
+              value-format="YYYY-MM-DD"
+              style="margin-right: 10px;"
+              @change="filterAttendanceData"
+            />
+            <el-select
+              v-model="attendanceStatus"
+              placeholder="选择状态"
+              style="width: 120px; margin-right: 10px;"
+              @change="filterAttendanceData"
+            >
+              <el-option label="全部" value="" />
+              <el-option label="正常" value="normal" />
+              <el-option label="迟到" value="late" />
+              <el-option label="早退" value="early" />
+              <el-option label="缺勤" value="absent" />
+            </el-select>
+            <el-button type="primary" @click="exportAttendance">导出记录</el-button>
+          </div>
+
+          <el-table :data="filteredAttendanceData" border style="width: 100%;">
+            <el-table-column prop="employeeName" label="员工姓名" width="120" />
+            <el-table-column prop="department" label="部门" width="120" />
+            <el-table-column prop="date" label="日期" width="120" />
+            <el-table-column prop="clockInTime" label="上班打卡" width="120" />
+            <el-table-column prop="clockOutTime" label="下班打卡" width="120" />
+            <el-table-column prop="workHours" label="工作时长" width="100" align="center" />
+            <el-table-column prop="status" label="状态" width="100" align="center">
+              <template #default="scope">
+                <el-tag :type="getAttendanceTagType(scope.row.status)">{{ getAttendanceStatusLabel(scope.row.status) }}</el-tag>
+              </template>
+            </el-table-column>
+            <el-table-column prop="location" label="打卡地点" width="150" />
+            <el-table-column prop="remark" label="备注" min-width="150" />
+          </el-table>
+        </div>
+      </el-tab-pane>
     </el-tabs>
 
     <!-- 通用弹窗 -->
@@ -290,6 +336,12 @@ const annualData = ref([])
 const overtimeData = ref([])
 const worktimeData = ref([])
 
+// 打卡记录相关数据
+const attendanceData = ref([])
+const filteredAttendanceData = ref([])
+const attendanceDate = ref('')
+const attendanceStatus = ref('')
+
 // 表单数据
 const form = reactive({
   name: '',
@@ -389,6 +441,27 @@ const getTypeLabel = (type) => {
     regular: '正式员工', probation: '试用期员工', intern: '实习生'
   }
   return labelMap[type] || type
+}
+
+// 打卡记录相关工具函数
+const getAttendanceTagType = (status) => {
+  const tagMap = {
+    normal: 'success',
+    late: 'warning', 
+    early: 'warning',
+    absent: 'danger'
+  }
+  return tagMap[status] || 'info'
+}
+
+const getAttendanceStatusLabel = (status) => {
+  const labelMap = {
+    normal: '正常',
+    late: '迟到',
+    early: '早退', 
+    absent: '缺勤'
+  }
+  return labelMap[status] || status
 }
 
 const getTypeOptions = () => {
@@ -773,6 +846,253 @@ const editItem = () => {
   }
 }
 
+// 打卡记录过滤功能
+const filterAttendanceData = () => {
+  let filtered = attendanceData.value
+  
+  // 按日期过滤
+  if (attendanceDate.value) {
+    filtered = filtered.filter(item => item.date === attendanceDate.value)
+  }
+  
+  // 按状态过滤
+  if (attendanceStatus.value) {
+    filtered = filtered.filter(item => item.status === attendanceStatus.value)
+  }
+  
+  filteredAttendanceData.value = filtered
+}
+
+// 导出打卡记录
+const exportAttendance = () => {
+  ElMessage.success('导出功能开发中...')
+}
+
+// 初始化打卡记录假数据
+const initAttendanceData = () => {
+  const mockData = [
+    {
+      id: 1,
+      employeeName: '陈志强',
+      department: '技术部',
+      date: '2025-08-15',
+      clockInTime: '09:00:00',
+      clockOutTime: '18:00:00',
+      workHours: '8.0h',
+      status: 'normal',
+      location: '公司总部',
+      remark: ''
+    },
+    {
+      id: 2,
+      employeeName: '李雪梅',
+      department: '市场部',
+      date: '2025-08-16',
+       clockInTime: '08:58:00',
+       clockOutTime: '18:05:00',
+       workHours: '8.12h',
+       status: 'normal',
+       location: '公司总部',
+       remark: ''
+     },
+     {
+       id: 3,
+       employeeName: '王建华',
+       department: '人事部',
+       date: '2025-08-16',
+       clockInTime: '09:02:00',
+       clockOutTime: '18:00:00',
+       workHours: '7.97h',
+       status: 'normal',
+       location: '公司总部',
+       remark: ''
+     },
+     {
+       id: 4,
+       employeeName: '赵晓丽',
+       department: '财务部',
+       date: '2025-09-02',
+       clockInTime: '08:55:00',
+       clockOutTime: '18:10:00',
+       workHours: '8.25h',
+       status: 'normal',
+       location: '公司总部',
+       remark: ''
+     },
+     {
+       id: 5,
+       employeeName: '张国庆',
+       department: '技术部',
+       date: '2025-09-02',
+       clockInTime: '09:00:00',
+       clockOutTime: '18:30:00',
+       workHours: '8.5h',
+       status: 'normal',
+       location: '公司总部',
+       remark: '加班'
+     },
+     {
+       id: 6,
+       employeeName: '刘明辉',
+       department: '运营部',
+       date: '2025-09-03',
+       clockInTime: '09:05:00',
+       clockOutTime: '18:00:00',
+       workHours: '7.92h',
+       status: 'normal',
+       location: '公司总部',
+       remark: ''
+     },
+     {
+       id: 7,
+       employeeName: '孙丽华',
+       department: '设计部',
+       date: '2025-09-03',
+       clockInTime: '08:59:00',
+       clockOutTime: '18:02:00',
+       workHours: '8.05h',
+       status: 'normal',
+       location: '公司总部',
+       remark: ''
+     },
+     {
+       id: 8,
+       employeeName: '周建军',
+       department: '销售部',
+       date: '2025-09-04',
+       clockInTime: '09:15:00',
+       clockOutTime: '18:00:00',
+       workHours: '7.75h',
+       status: 'late',
+       location: '公司总部',
+       remark: '交通堵塞'
+     },
+     {
+       id: 9,
+       employeeName: '吴小芳',
+       department: '客服部',
+       date: '2025-09-04',
+       clockInTime: '09:01:00',
+       clockOutTime: '18:00:00',
+       workHours: '7.98h',
+       status: 'normal',
+       location: '公司总部',
+       remark: ''
+     },
+     {
+       id: 10,
+       employeeName: '马文杰',
+       department: '技术部',
+       date: '2025-09-05',
+       clockInTime: '08:57:00',
+       clockOutTime: '17:30:00',
+       workHours: '7.55h',
+       status: 'early',
+       location: '公司总部',
+       remark: '有急事提前离开'
+     },
+     {
+       id: 11,
+       employeeName: '林晓东',
+       department: '行政部',
+       date: '2025-09-05',
+       clockInTime: '09:03:00',
+       clockOutTime: '18:08:00',
+       workHours: '8.08h',
+       status: 'normal',
+       location: '公司总部',
+       remark: ''
+     },
+     {
+       id: 12,
+       employeeName: '黄美玲',
+       department: '财务部',
+       date: '2025-09-06',
+       clockInTime: '',
+       clockOutTime: '',
+       workHours: '0h',
+       status: 'absent',
+       location: '',
+       remark: '请病假'
+     },
+    {
+      id: 13,
+      employeeName: '郑海涛',
+      department: '市场部',
+      date: '2025-08-14',
+      clockInTime: '09:00:00',
+      clockOutTime: '18:00:00',
+      workHours: '8.0h',
+      status: 'normal',
+      location: '公司总部',
+      remark: ''
+    },
+    {
+      id: 14,
+      employeeName: '谢丽娟',
+      department: '人事部',
+      date: '2025-08-20',
+      clockInTime: '08:58:00',
+      clockOutTime: '18:03:00',
+      workHours: '8.08h',
+      status: 'normal',
+      location: '公司总部',
+      remark: ''
+    },
+    {
+      id: 15,
+      employeeName: '何志伟',
+      department: '技术部',
+      date: '2025-08-21',
+      clockInTime: '09:10:00',
+      clockOutTime: '18:00:00',
+      workHours: '7.83h',
+      status: 'late',
+      location: '公司总部',
+      remark: ''
+    },
+    {
+      id: 16,
+      employeeName: '许雅芳',
+      department: '设计部',
+      date: '2025-08-22',
+      clockInTime: '09:01:00',
+      clockOutTime: '18:00:00',
+      workHours: '7.98h',
+      status: 'normal',
+      location: '公司总部',
+      remark: ''
+    },
+    {
+      id: 17,
+      employeeName: '邓建平',
+      department: '运营部',
+      date: '2025-09-10',
+      clockInTime: '08:59:00',
+      clockOutTime: '18:05:00',
+      workHours: '8.1h',
+      status: 'normal',
+      location: '公司总部',
+      remark: ''
+    },
+    {
+      id: 18,
+      employeeName: '曾小红',
+      department: '客服部',
+      date: '2025-09-11',
+      clockInTime: '09:02:00',
+      clockOutTime: '18:00:00',
+      workHours: '7.97h',
+      status: 'normal',
+      location: '公司总部',
+      remark: ''
+    }
+  ]
+  
+  attendanceData.value = mockData
+  filteredAttendanceData.value = mockData
+}
+
 // 删除项目
 const deleteItem = (type, row) => {
   ElMessageBox.confirm('确定要删除这个项目吗？', '提示', {
@@ -888,6 +1208,7 @@ onMounted(() => {
   getAnnualLeaveSettingList()
   getOvertimeSettingList()
   getWorkingHoursSettingList()
+  initAttendanceData()
   console.log('考勤管理页面加载完成')
 })
 
