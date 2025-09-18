@@ -76,6 +76,10 @@ const props = defineProps({
     type: Array,
     default: () => []
   },
+  visualMap: {
+    type: Object,
+    default: () => ({})
+  },
 	option: {
 		type: Object,
 		default: () => ({})
@@ -113,6 +117,7 @@ function renderChart() {
   const option = {
     color: props.color.length ? props.color : undefined,
     backgroundColor: props.options.backgroundColor || '#fff',
+    textStyle: props.options.textStyle || { color: '#333' },
     xAxis: props.xAxis,
     yAxis: props.yAxis,
     dataset: props.dataset,
@@ -120,6 +125,7 @@ function renderChart() {
     grid: props.grid,
     legend: props.legend,
     tooltip: props.tooltip,
+    visualMap: Object.keys(props.visualMap).length ? props.visualMap : undefined,
   }
   
   chartInstance.clear()
@@ -148,7 +154,7 @@ onBeforeUnmount(() => {
 
 // Watch all reactive props that affect the chart
 watch(
-    () => [props.xAxis, props.series, props.legend, props.tooltip],
+    () => [props.xAxis, props.yAxis, props.series, props.legend, props.tooltip, props.visualMap],
     () => {
       if (chartInstance) {
         renderChart()

@@ -16,7 +16,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import useUserStore from '@/store/modules/user'
-import defaultLogo from '@/assets/logo/敦煌鼎诚.png' // 导入默认logo
+import defaultLogo from '@/assets/indexViews/ZQHXLogo.png' // 导入默认logo
 
 defineProps({
   collapse: {
