@@ -1,13 +1,13 @@
 {
   "name": "ruoyi",
   "version": "3.8.9",
-  "description": "测试进销存管理系统",
+  "description": "中小企业数字化转型二级套餐包",
   "author": "若依",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build:prod": "vite build",
+    "build:prod": "node multiple/multiple-build.js",
     "build:stage": "vite build --mode staging",
     "preview": "vite preview"
   },
