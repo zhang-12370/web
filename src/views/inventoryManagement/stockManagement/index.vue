@@ -115,7 +115,6 @@
           </el-col>
         </el-row>
         <el-row :gutter="30">
-
           <el-col :span="12">
             <el-form-item label="出库人：" prop="entryPerson">
               <el-select v-model="form.createUser" placeholder="请选择" clearable>
@@ -123,6 +122,11 @@
               </el-select>
             </el-form-item>
           </el-col>
+          <el-col :span="12">
+          <el-form-item label="最低库存：" prop="minStock">
+            <el-input v-model="form.minStock" placeholder="请输入最低库存" clearable />
+          </el-form-item>
+        </el-col>
         </el-row>
       </el-form>
       <template #footer>
@@ -149,7 +153,8 @@ import {
   exportStockManage
 } from "@/api/inventoryManagement/stockManage.js";
 import {
-  updateManagement
+  updateManagement,
+  
 } from "@/api/inventoryManagement/stockIn.js";
 const userStore = useUserStore()
 const { proxy } = getCurrentInstance()
@@ -194,6 +199,7 @@ const data = reactive({
     inboundBatch: '',
     stockQuantity: '',
     boundTime: '',
+    minStock: '', // 新增最低库存字段
   },
   rules: {
     supplierName: [{ required: true, message: '请输入供应商名称', trigger: 'blur' }],
@@ -207,7 +213,8 @@ const data = reactive({
     taxExclusiveTotalPrice: [{ required: true, message: '请输入不含税总价', trigger: 'blur' }],
     boundTime: [{ required: true, message: '请选择库存时间', trigger: 'change' }],
     inboundTime: [{ required: true, message: '请选择入库时间', trigger: 'change' }],
-    inboundPerson: [{ required: true, message: '请选择出库人', trigger: 'change' }]
+    inboundPerson: [{ required: true, message: '请选择出库人', trigger: 'change' }],
+    minStock: [{ required: true, message: '请输入最低库存', trigger: 'blur' }], 
   }
 })
 const { searchForm, form, rules } = toRefs(data)
@@ -310,10 +317,21 @@ const submitForm = () => {
         proxy.$modal.msgSuccess("提交成功")
         closeDia()
         getList()
+        // 提交后检查库存并尝试创建请购单
+        checkStockAndAutoCreatePurchase();
       })
     }
   })
 }
+// 检查库存并自动创建请购单
+const checkStockAndAutoCreatePurchase = async () => {
+  try {
+    await checkStockAndCreatePurchase();
+  } catch (error) {
+    console.error('自动补货失败:', error);
+    proxy.$modal.msgError('自动补货失败，请手动处理');
+  }
+};
 // 关闭弹框
 const closeDia = () => {
   proxy.resetForm("formRef")
@@ -376,6 +394,7 @@ function getCurrentDate() {
 }
 onMounted(() => {
   getList()
+  checkStockAndAutoCreatePurchase();
 })
 </script>
 
