@@ -169,7 +169,7 @@
   },
   "CMNY": {
     "env": {
-      "VITE_APP_TITLE": "锦盛源能源信息管理系统",
+      "VITE_APP_TITLE": "创铭能源信息管理系统",
       "VITE_BASE_API": "http://114.132.189.42:9088",
       "VITE_JAVA_API": "http://114.132.189.42:9087"
     },
