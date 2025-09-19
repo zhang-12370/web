@@ -72,20 +72,6 @@ export const constantRoutes = [
     ],
   },
   {
-    path: "/main/MobileChat",
-    component: Layout,
-    redirect: "",
-    hidden: true,
-    children: [
-      {
-        path: "",
-        component: () => import("@/views/chatHome/chatHomeIndex/MobileChat"),
-        name: "MobileChat",
-        meta: { title: "AI对话", icon: "dashboard", affix: true },
-      },
-    ],
-  },
-  {
     path: "/user",
     component: Layout,
     hidden: true,
