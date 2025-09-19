@@ -2,7 +2,7 @@
 import request from "@/utils/request";
 
 // 分页查询报价单列表
-export function quotationList(query) {
+export function getQuotationList(query) {
   return request({
     url: "/sales/quotation/list",
     method: "get",
@@ -32,7 +32,7 @@ export function addQuotation(data) {
 export function updateQuotation(data) {
   return request({
     url: "/sales/quotation/update",
-    method: "put",
+    method: "post",
     data: data,
   });
 }
