@@ -15,7 +15,7 @@
     },
     "screen": "screen/HYSNView.png",
     "logo": "logo/LCLogo.png",
-    "favicon": "favicon/BHMY.ico"
+    "favicon": "favicon/favicon.ico"
   },
   "WDSY": {
     "env": {

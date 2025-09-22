@@ -233,7 +233,7 @@ import { Search } from "@element-plus/icons-vue";
 import { onMounted, ref, reactive, toRefs } from "vue";
 import { ElMessage, ElMessageBox } from "element-plus";
 import PIMTable from "@/components/PIMTable/PIMTable.vue";
-import { listKnowledgeBase, delKnowledgeBaseBatch,addKnowledgeBase,updateKnowledgeBase } from "@/api/collaborativeApproval/knowledgeBase.js";
+import { listKnowledgeBase, delKnowledgeBase,addKnowledgeBase,updateKnowledgeBase } from "@/api/collaborativeApproval/knowledgeBase.js";
 
 // 表单验证规则
 const rules = {
@@ -729,17 +729,14 @@ const handleDelete = () => {
     cancelButtonText: "取消",
     type: "warning",
   }).then(() => {
-    // 从mockData中删除选中的项
-    selectedIds.value.forEach(id => {
-      const index = mockData.findIndex(item => item.id === id);
-      if (index !== -1) {
-        mockData.splice(index, 1);
+    // console.log(selectedIds.value);
+    delKnowledgeBase(selectedIds.value).then(res => {
+      if(res.code == 200){
+        ElMessage.success("删除成功");
+        selectedIds.value = [];
+        getList();
       }
-    });
-
-    ElMessage.success("删除成功");
-    selectedIds.value = [];
-    getList();
+    })
   }).catch(() => {
     // 用户取消
   });

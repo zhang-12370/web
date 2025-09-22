@@ -3,22 +3,19 @@
     <el-card class="box-card">
       <template #header>
         <div class="card-header">
-          <span>用印管理与规章制度发布</span>
-          <el-button type="primary" @click="showSealApplyDialog = true">
-            <el-icon><Plus /></el-icon>
-            申请用印
-          </el-button>
+          <span>用印管理发布</span>
         </div>
       </template>
 
-      <el-tabs v-model="activeTab" type="border-card">
-        <!-- 用印申请管理 -->
-        <el-tab-pane label="用印申请管理" name="seal">
-          <div class="tab-content">
-            <el-row :gutter="20" class="mb-20">
+      
+   <!-- 用印申请管理 -->
+        <div class="tab-content">
+            <el-row :gutter="20" class="mb-20 ">
+              <span class="ml-10">用印标题：</span>
               <el-col :span="6">
                 <el-input v-model="sealSearchForm.title" placeholder="请输入申请标题" clearable />
               </el-col>
+              <span class="search_title">审批状态：</span>
               <el-col :span="4">
                 <el-select v-model="sealSearchForm.status" placeholder="审批状态" clearable>
                   <el-option label="待审批" value="pending" />
@@ -29,6 +26,8 @@
               <el-col :span="4">
                 <el-button type="primary" @click="searchSealApplications">搜索</el-button>
                 <el-button @click="resetSealSearch">重置</el-button>
+                <el-button type="primary" @click="showSealApplyDialog = true">申请用印
+                </el-button>
               </el-col>
             </el-row>
 
@@ -72,12 +71,16 @@
                 </template>
               </el-table-column>
             </el-table>
-          </div>
-        </el-tab-pane>
+        </div> 
+    </el-card>
+      
+        
+          
+        
 
         <!-- 规章制度管理 -->
-        <el-tab-pane label="规章制度管理" name="regulations">
-          <div class="tab-content">
+        
+          <!-- <div class="tab-content">
             <el-row :gutter="20" class="mb-20">
               <el-col :span="6">
                 <el-input v-model="regulationSearchForm.title" placeholder="请输入制度标题" clearable />
@@ -128,19 +131,9 @@
                 </template>
               </el-table-column>
             </el-table>
-                  <!-- 分页
-            <pagination
-              v-show="total > 0"
-              :total="total"
-              layout="total, sizes, prev, pager, next, jumper"
-              :page="page.current"
-              :limit="page.size"
-              @pagination="paginationChange"
-            /> -->
-          </div>
-        </el-tab-pane>
-      </el-tabs>
-    </el-card>
+                
+          </div> -->
+        
 
     <!-- 用印申请对话框 -->
     <el-dialog v-model="showSealApplyDialog" title="申请用印" width="600px">
@@ -179,7 +172,7 @@
     </el-dialog>
 
     <!-- 规章制度发布对话框 -->
-    <el-dialog v-model="showRegulationDialog" :title="operationType === 'add' ? '发布制度' : '编辑制度'" width="800px">
+    <!-- <el-dialog v-model="showRegulationDialog" :title="operationType === 'add' ? '发布制度' : '编辑制度'" width="800px">
       <el-form :model="regulationForm" :rules="regulationRules" ref="regulationFormRef" label-width="100px">
         <el-form-item label="制度编号" prop="regulationNum">
           <el-input v-model="regulationForm.regulationNum" placeholder="请输入制度编号" />
@@ -225,7 +218,7 @@
           <el-button type="primary" @click="submitRegulation">发布制度</el-button>
         </span>
       </template>
-    </el-dialog>
+    </el-dialog> -->
 
     <!-- 用印详情对话框 -->
     <el-dialog v-model="showSealDetailDialog" title="用印申请详情" width="700px">
@@ -312,6 +305,8 @@ import { listSealApplication, addSealApplication, updateSealApplication,listRule
 import { el } from 'element-plus/es/locales.mjs'
 import { getUserProfile } from '@/api/system/user.js'
 import {staffJoinDel, staffJoinListPage} from "@/api/personnelManagement/onboarding.js";
+import useUserStore from '@/store/modules/user'
+import { userLoginFacotryList } from "@/api/system/user.js"
 
 // 响应式数据
 const currentUser = ref(null)
@@ -319,6 +314,7 @@ const activeTab = ref('seal')
 const operationType = ref('add')
 const tableData = ref([])
 // 用印申请相关
+const userStore = useUserStore()
 const showSealApplyDialog = ref(false)
 const tableLoading = ref(false)
 const showSealDetailDialog = ref(false)
@@ -727,16 +723,26 @@ const resetForm = (row) => {
   })
 }
 
-
-
 // 获取印章申请列表数据
 const getSealApplicationList = async () => {
   tableLoading.value = true
   listSealApplication(page,sealSearchForm)
   .then(res => {
-
-    sealApplications.value = res.data.records
-    page.value.total = res.data.total;
+    //获取当前登录的部门信息
+// 获取当前登录的部门信息并过滤数据
+    const currentFactoryName = userStore.currentFactoryName
+    if (currentFactoryName) {
+      // 根据currentFactoryName过滤出department相同的数据
+      sealApplications.value = res.data.records.filter(item => item.department === currentFactoryName)
+      // 更新过滤后的总数
+      page.value.total = sealApplications.value.length
+    } else {
+      // 如果没有currentFactoryName，则显示所有数据
+      sealApplications.value = res.data.records
+      page.value.total = res.data.total
+    }
+    // sealApplications.value = res.data.records
+    // page.value.total = res.data.total;
     tableLoading.value = false;
 
   }).catch(err => {
