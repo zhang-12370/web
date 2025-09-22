@@ -34,7 +34,7 @@
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item label="审批事由：" prop="approveReason">
+            <el-form-item :label="props.approveType == 5 ? '采购说明：' : '审批事由：'" prop="approveReason">
               <el-input v-model="form.approveReason" placeholder="请输入" clearable type="textarea" />
             </el-form-item>
           </el-col>
