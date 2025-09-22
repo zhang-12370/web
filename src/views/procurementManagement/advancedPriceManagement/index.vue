@@ -361,7 +361,7 @@ const total = ref(0)
 // 分页
 const pagination = reactive({
   current: 1,
-  size: 20
+  size: 10
 })
 
 
