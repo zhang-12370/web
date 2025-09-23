@@ -10,7 +10,7 @@
     :row-class-name="rowClassName"
     :row-style="rowStyle"
     :row-key="rowKey"
-    style="width: 100%"
+    :style="tableStyle"
     tooltip-effect="dark"
     :expand-row-keys="expandRowKeys"
     :show-summary="isShowSummary"
@@ -312,6 +312,10 @@ const props = defineProps({
   total: {
     type: Number,
     default: 0,
+  },
+  tableStyle: {
+    type: [String, Object],
+    default: () => ({ width: "100%" }),
   },
 });
 
