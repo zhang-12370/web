@@ -114,6 +114,19 @@
           />
         </el-form-item>
       </el-col>
+			<el-col :span="12">
+				<el-form-item label="预计运行时间" prop="planRuntimeTime">
+					<el-date-picker
+						style="width: 100%"
+						v-model="form.planRuntimeTime"
+						format="YYYY-MM-DD"
+						value-format="YYYY-MM-DD"
+						type="date"
+						placeholder="请选择录入日期"
+						clearable
+					/>
+				</el-form-item>
+			</el-col>
     </el-row>
   </el-form>
 </template>
@@ -143,6 +156,7 @@ const formRules = {
 	number: [{ required: true, trigger: "blur", message: "请输入" }],
 	taxIncludingPriceUnit: [{ required: true, trigger: "blur", message: "请输入" }],
 	taxRate: [{ required: true, trigger: "change", message: "请输入" }],
+	planRuntimeTime: [{ required: true, trigger: "change", message: "请选择" }],
 }
 
 const { form, resetForm } = useFormData({
@@ -160,6 +174,7 @@ const { form, resetForm } = useFormData({
   unTaxIncludingPriceTotal: undefined, // 不含税总价
   // createUser: useUserStore().nickName, // 录入人
   createTime: dayjs().format("YYYY-MM-DD HH:mm:ss"), // 录入日期
+	planRuntimeTime: dayjs().format("YYYY-MM-DD HH:mm:ss"), // 录入日期
 });
 
 const loadForm = async (id) => {

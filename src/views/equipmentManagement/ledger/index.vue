@@ -211,7 +211,7 @@ const {
 			label: "操作",
 			align: "center",
 			fixed: 'right',
-			width: 140,
+			width: 150,
 			operation: [
 				{
 					name: "编辑",
