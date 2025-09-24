@@ -177,6 +177,16 @@
     "logo": "logo/CMNYLogo.png",
     "favicon": "favicon/CMNYico.ico"
   },
+  "HCKX": {
+    "env": {
+      "VITE_APP_TITLE": "海川开心食品信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9090",
+      "VITE_JAVA_API": "http://114.132.189.42:9089"
+    },
+    "screen": "screen/HCKXView.png",
+    "logo": "logo/HCKXLogo.png",
+    "favicon": "favicon/HCKXico.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
