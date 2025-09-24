@@ -92,6 +92,20 @@ export const constantRoutes = [
     name: "DeviceInfo",
     meta: { title: "设备信息", icon: "monitor" },
   },
+  // 添加项目详情页面路由配置
+  {
+    path: "/oaSystem/projectManagement/projectDetail",
+    component: Layout,
+    hidden: true,
+    children: [
+      {
+        path: ":projectId",
+        component: () => import("@/views/oaSystem/projectManagement/projectDetail.vue"),
+        name: "ProjectDetail",
+        meta: { title: "项目详情", activeMenu: "/oaSystem/projectManagement" },
+      },
+    ],
+  },
 ];
 
 // 动态路由，基于用户权限动态去加载
