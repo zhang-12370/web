@@ -2,20 +2,20 @@
   <div>
     <el-dialog :title="operationType === 'add' ? '新增巡检任务' : '编辑巡检任务'"
                v-model="dialogVisitable" width="800px" @close="cancel">
-      <el-form :model="form" :rules="rules" ref="formRef" label-width="120px">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row>
           <el-col :span="12">
-            <el-form-item label="任务名称" prop="taskName">
-              <el-input v-model="form.taskName" placeholder="请输入任务名称" maxlength="30" />
+            <el-form-item label="设备名称" prop="taskId">
+              <el-select v-model="form.taskId" @change="setDeviceModel">
+                <el-option
+                  v-for="(item, index) in deviceOptions"
+                  :key="index"
+                  :label="item.deviceName"
+                  :value="item.id"
+                ></el-option>
+              </el-select>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item label="地点" prop="inspectionLocation">
-              <el-input v-model="form.inspectionLocation" placeholder="请输入地点" maxlength="30" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
           <el-col :span="12">
             <el-form-item label="巡检人" prop="inspector">
               <el-select v-model="form.inspector" placeholder="请选择" multiple clearable>
@@ -23,6 +23,8 @@
               </el-select>
             </el-form-item>
           </el-col>
+        </el-row>
+        <el-row>
           <el-col :span="12">
             <el-form-item label="备注" prop="remarks">
               <el-input v-model="form.remarks" placeholder="请输入备注" type="textarea" />
@@ -36,7 +38,7 @@
                 <el-option label="每日" value="DAILY"/>
                 <el-option label="每周" value="WEEKLY"/>
                 <el-option label="每月" value="MONTHLY"/>
-                <el-option label="季度" value="QUARTERLY"/>
+                <!-- <el-option label="季度" value="QUARTERLY"/> -->
               </el-select>
             </el-form-item>
           </el-col>
@@ -101,68 +103,123 @@
 import {reactive, ref} from "vue";
 import useUserStore from '@/store/modules/user'
 import {addOrEditTimingTask} from "@/api/inspectionManagement/index.js";
-import {userListAll} from "@/api/publicApi/index.js";
+import {userListNoPageByTenantId} from "@/api/system/user.js";
+import { getDeviceLedger } from "@/api/equipmentManagement/ledger";
 
 const { proxy } = getCurrentInstance()
 const emit = defineEmits()
 const userStore = useUserStore()
 const dialogVisitable = ref(false);
 const operationType = ref('add');
+const deviceOptions = ref([]);
 const data = reactive({
   form: {
-    taskName: '',
-    inspectionLocation: '',
+    taskId: undefined,
+    taskName: undefined,
     inspector: '',
     inspectorIds: '',
     remarks: '',
     frequencyType: '',
     frequencyDetail: '',
+    week: '',
+    time: ''
   },
   rules: {
-    taskName: [{ required: true, message: "请输入任务名称", trigger: "blur" },],
-    inspectionLocation: [{ required: true, message: "请输入地点", trigger: "blur" },],
+    taskId: [{ required: true, message: "请选择设备", trigger: "change" },],
     inspector: [{ required: true, message: "请输入巡检人", trigger: "blur" },],
   }
 })
 const { form, rules } = toRefs(data)
 const userList = ref([])
 
-// 打开弹框
-const openDialog = async (type, row) => {
-  dialogVisitable.value = true
-  userListAll().then(res => {
-    userList.value = res.data
-  })
-  if (type === 'edit') {
-    form.value = {...row}
-    form.value.inspector = form.value.inspectorIds.split(',').map(Number)
+const loadDeviceName = async () => {
+  const { data } = await getDeviceLedger();
+  deviceOptions.value = data;
+};
+
+const setDeviceModel = (id) => {
+  const option = deviceOptions.value.find((item) => item.id === id);
+  if (option) {
+    form.value.taskName = option.deviceName;
   }
 }
 
-// 关闭合并表单
+// 打开弹框
+const openDialog = async (type, row) => {
+  dialogVisitable.value = true
+  operationType.value = type
+  
+  // 重置表单
+  resetForm();
+  
+  // 加载用户列表
+  userListNoPageByTenantId().then((res) => {
+    userList.value = res.data;
+  });
+  
+  // 加载设备列表
+  await loadDeviceName();
+  
+  if (type === 'edit' && row) {
+    form.value = {...row}
+    form.value.inspector = form.value.inspectorIds.split(',').map(Number)
+    
+    // 如果有设备ID，自动设置设备信息
+    if (form.value.taskId) {
+      setDeviceModel(form.value.taskId);
+    }
+  }
+}
+
+// 关闭对话框
 const cancel = () => {
-  proxy.resetForm("formRef")
+  resetForm()
   dialogVisitable.value = false
   emit('closeDia')
 }
 
-// 提交合并表单
+// 重置表单函数
+const resetForm = () => {
+  if (proxy.$refs.formRef) {
+    proxy.$refs.formRef.resetFields()
+  }
+  // 重置表单数据确保设备信息正确重置
+  form.value = {
+    taskId: undefined,
+    taskName: undefined,
+    inspector: '',
+    inspectorIds: '',
+    remarks: '',
+    frequencyType: '',
+    frequencyDetail: '',
+    week: '',
+    time: ''
+  }
+}
+
+// 提交表单
 const submitForm = () => {
   proxy.$refs["formRef"].validate(async valid => {
     if (valid) {
-      form.value.inspectorIds = form.value.inspector.join(',')
-			delete form.value.inspector
-      if (form.value.frequencyType === 'WEEKLY') {
-        let frequencyDetail = ''
-        frequencyDetail = form.value.week + ',' + form.value.time
-        form.value.frequencyDetail = frequencyDetail
-      }
-      let res = await userStore.getInfo()
-      form.value.registrantId = res.user.userId
-      addOrEditTimingTask(form.value).then(() => {
+      try {
+        form.value.inspectorIds = form.value.inspector.join(',')
+        delete form.value.inspector
+        
+        if (form.value.frequencyType === 'WEEKLY') {
+          let frequencyDetail = ''
+          frequencyDetail = form.value.week + ',' + form.value.time
+          form.value.frequencyDetail = frequencyDetail
+        }
+        
+        let res = await userStore.getInfo()
+        form.value.registrantId = res.user.userId
+        
+        await addOrEditTimingTask(form.value)
         cancel()
         proxy.$modal.msgSuccess('提交成功')
-      })
+      } catch (error) {
+        proxy.$modal.msgError('提交失败，请重试')
+      }
     }
   })
 }
