@@ -187,6 +187,16 @@
     "logo": "logo/HCKXLogo.png",
     "favicon": "favicon/HCKXico.ico"
   },
+  "JLSN": {
+    "env": {
+      "VITE_APP_TITLE": "锦龙水泥信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9094",
+      "VITE_JAVA_API": "http://114.132.189.42:9093"
+    },
+    "screen": "screen/JLSNView.png",
+    "logo": "logo/JLSNLogo.png",
+    "favicon": "favicon/JLSNico.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
