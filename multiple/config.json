@@ -224,8 +224,8 @@
       "VITE_JAVA_API": "http://114.132.189.42:9099"
     },
     "screen": "screen/ZDXMView.png",
-    "logo": "logo/logo.png",
-    "favicon": "favicon/favicon.ico"
+    "logo": "logo/ZDXMLogo.png",
+    "favicon": "favicon/ZDXMico.ico"
   },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
