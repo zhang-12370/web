@@ -211,7 +211,7 @@ const returnList = ref([]);
 const selectedRows = ref([]);
 const documentList = ref([]); // 文档列表
 const borrowInfoList = ref([]); // 借阅信息列表
-const scanContent = ref(''); // 扫码内容
+const scanContent = ref(); // 扫码内容
 
 // 分页相关
 const pagination = reactive({
