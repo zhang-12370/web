@@ -217,6 +217,16 @@
     "logo": "logo/HXGYLogo.png",
     "favicon": "favicon/HXGYico.ico"
   },
+  "ZDXM": {
+    "env": {
+      "VITE_APP_TITLE": "昭德型煤信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9100",
+      "VITE_JAVA_API": "http://114.132.189.42:9099"
+    },
+    "screen": "screen/ZDXMView.png",
+    "logo": "logo/logo.png",
+    "favicon": "favicon/favicon.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
