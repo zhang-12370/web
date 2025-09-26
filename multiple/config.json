@@ -197,6 +197,26 @@
     "logo": "logo/JLSNLogo.png",
     "favicon": "favicon/JLSNico.ico"
   },
+  "BDSM": {
+    "env": {
+      "VITE_APP_TITLE": "博达商贸信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9096",
+      "VITE_JAVA_API": "http://114.132.189.42:9095"
+    },
+    "screen": "screen/BDSMView.png",
+    "logo": "logo/BDSMLogo.png",
+    "favicon": "favicon/BDSMico.ico"
+  },
+  "HXGY": {
+    "env": {
+      "VITE_APP_TITLE": "汇星钙业信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9098",
+      "VITE_JAVA_API": "http://114.132.189.42:9097"
+    },
+    "screen": "screen/HXGYView.png",
+    "logo": "logo/HXGYLogo.png",
+    "favicon": "favicon/HXGYico.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
