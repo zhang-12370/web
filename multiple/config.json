@@ -221,7 +221,7 @@
     "env": {
       "VITE_APP_TITLE": "昭德型煤信息管理系统",
       "VITE_BASE_API": "http://114.132.189.42:9100",
-      "VITE_JAVA_API": "http://114.132.189.42:9099"
+      "VITE_JAVA_API": "http://114.132.189.42:9096"
     },
     "screen": "screen/ZDXMView.png",
     "logo": "logo/ZDXMLogo.png",
