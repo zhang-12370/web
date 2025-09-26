@@ -326,6 +326,7 @@ const searchByContractNo = async () =>
         nickName: userStore.nickName,// 使用新格式化函数
         details: selectedRows.value.map(product => ({
           id: product.id,
+          // id: product.salesLedgerProductId,
           inboundQuantity: Number(product.quantityStock)
         })),
       };
