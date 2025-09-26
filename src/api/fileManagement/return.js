@@ -26,6 +26,13 @@ export function deleteReturn(ids) {
     data: ids,
   });
 }
+//根据书籍id查询借阅记录
+export function getBorrowListByDocumentationId(id) {
+  return request({
+    url: "/documentationBorrowManagement/getByDocumentationId/"+id,
+    method: "get"
+  });
+}
 
 // 更新借阅记录
 export function updateBorrow(data) {
