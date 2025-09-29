@@ -227,6 +227,16 @@
     "logo": "logo/ZDXMLogo.png",
     "favicon": "favicon/ZDXMico.ico"
   },
+  "HSX": {
+    "env": {
+      "VITE_APP_TITLE": "湟水峡农业发展信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9101",
+      "VITE_JAVA_API": "http://114.132.189.42:9098"
+    },
+    "screen": "screen/HSXView.png",
+    "logo": "logo/HSXLogo.png",
+    "favicon": "favicon/HSXico.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
