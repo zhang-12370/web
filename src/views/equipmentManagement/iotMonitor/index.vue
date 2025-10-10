@@ -110,7 +110,7 @@ function makeSeries(fill, decimals = 2) {
 const devices = reactive([
   {
     id: 'water-pump',
-    name: '注水泵1',
+    name: '设备1',
     type: '移动装备',
     baseline: { vibration: 9 },
     initial: { temperature: 40, pressure: 0.70 },
@@ -124,7 +124,7 @@ const devices = reactive([
   },
   {
     id: 'fluid-supply-truck',
-    name: '注水泵2',
+    name: '设备2',
     type: '移动装备',
     baseline: { vibration: 7 },
     initial: { temperature: 30, pressure: 0.60 },
@@ -138,7 +138,7 @@ const devices = reactive([
   },
   {
     id: 'fracturing-truck',
-    name: '注水泵3',
+    name: '设备3',
     type: '移动装备',
     baseline: { vibration: 12 },
     initial: { temperature: 65, pressure: 1.40 },
@@ -152,7 +152,7 @@ const devices = reactive([
   },
   {
     id: 'oil-tank-truck',
-    name: '注水泵4',
+    name: '设备4',
     type: '移动装备',
     baseline: { vibration: 6 },
     initial: { temperature: 28, pressure: 0.50 },

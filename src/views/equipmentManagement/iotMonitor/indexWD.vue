@@ -110,7 +110,7 @@ function makeSeries(fill, decimals = 2) {
 const devices = reactive([
   {
     id: 'hydrocyclone-desander',
-    name: '旋流除砂器',
+    name: '设备1',
     type: '分离设备',
     baseline: { vibration: 8 },
     initial: { temperature: 35, pressure: 0.85 },
@@ -124,7 +124,7 @@ const devices = reactive([
   },
   {
     id: 'high-pressure-separator',
-    name: '高压分离器撬',
+    name: '设备2',
     type: '分离设备',
     baseline: { vibration: 6 },
     initial: { temperature: 45, pressure: 1.20 },
@@ -138,7 +138,7 @@ const devices = reactive([
   },
   {
     id: 'heating-throttle-pressure',
-    name: '组合式加热节流调压',
+    name: '设备3',
     type: '调压设备',
     baseline: { vibration: 10 },
     initial: { temperature: 75, pressure: 1.80 },
@@ -152,7 +152,7 @@ const devices = reactive([
   },
   {
     id: 'three-phase-separator',
-    name: '三相分离器',
+    name: '设备4',
     type: '分离设备',
     baseline: { vibration: 7 },
     initial: { temperature: 38, pressure: 0.95 },
