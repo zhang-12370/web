@@ -121,8 +121,8 @@ const statusStats = reactive([
 const projectList = reactive([
   {
     id: 1,
-    name: '产品需求分析',
-    manager: '张三',
+    name: '汇星钙业生产线扩建项目',
+    manager: '陈志强',
     status: 'completed',
     progress: 100,
     startDate: '2024-01-01',
@@ -130,8 +130,8 @@ const projectList = reactive([
   },
   {
     id: 2,
-    name: '系统架构设计',
-    manager: '李四',
+    name: '新型环保钙粉工艺研发',
+    manager: '林雪峰',
     status: 'in_progress',
     progress: 75,
     startDate: '2024-01-10',
@@ -139,8 +139,8 @@ const projectList = reactive([
   },
   {
     id: 3,
-    name: '前端开发',
-    manager: '王五',
+    name: '汇星钙业ERP系统升级',
+    manager: '王雅琪',
     status: 'in_progress',
     progress: 60,
     startDate: '2024-01-20',
@@ -148,8 +148,8 @@ const projectList = reactive([
   },
   {
     id: 4,
-    name: '后端开发',
-    manager: '赵六',
+    name: '矿山开采许可证续期申请',
+    manager: '赵伟东',
     status: 'in_progress',
     progress: 45,
     startDate: '2024-01-25',
@@ -157,8 +157,8 @@ const projectList = reactive([
   },
   {
     id: 5,
-    name: '数据库设计',
-    manager: '孙七',
+    name: '环保设备升级改造',
+    manager: '李佳欣',
     status: 'delayed',
     progress: 30,
     startDate: '2024-01-15',
@@ -166,8 +166,8 @@ const projectList = reactive([
   },
   {
     id: 6,
-    name: '测试用例编写',
-    manager: '周八',
+    name: '年度安全生产培训计划',
+    manager: '张建国',
     status: 'not_started',
     progress: 0,
     startDate: '2024-02-01',
