@@ -237,6 +237,16 @@
     "logo": "logo/HSXLogo.png",
     "favicon": "favicon/HSXico.ico"
   },
+  "NYDL": {
+    "env": {
+      "VITE_APP_TITLE": "南洋电缆产链通信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9036",
+      "VITE_JAVA_API": "http://114.132.189.42:9037"
+    },
+    "screen": "screen/NYDLView.png",
+    "logo": "logo/NYDLLogo.png",
+    "favicon": "favicon/NYDLico.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
