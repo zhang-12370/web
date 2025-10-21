@@ -257,6 +257,16 @@
     "logo": "logo/HXSJLogo.png",
     "favicon": "favicon/HXSJico.ico"
   },
+  "QLMC": {
+    "env": {
+      "VITE_APP_TITLE": "祁连牧场信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9036",
+      "VITE_JAVA_API": "http://114.132.189.42:9037"
+    },
+    "screen": "screen/QLMCView.png",
+    "logo": "logo/QLMCLogo.png",
+    "favicon": "favicon/QLMCico.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
