@@ -123,11 +123,11 @@
               </el-select>
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="12">
+          <el-col :span="12">
           <el-form-item label="最低库存：" prop="minStock">
             <el-input v-model="form.minStock" placeholder="请输入最低库存" clearable />
           </el-form-item>
-        </el-col> -->
+        </el-col>
         </el-row>
       </el-form>
       <template #footer>
@@ -203,6 +203,7 @@ const data = reactive({
     stockQuantity: '',
     boundTime: '',
     minStock: '', // 新增最低库存字段
+    salesLedgerProductId: null,
   },
   rules: {
     supplierName: [{ required: true, message: '请输入供应商名称', trigger: 'blur' }],
