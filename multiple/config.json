@@ -280,8 +280,8 @@
   "HGJJ": {
     "env": {
       "VITE_APP_TITLE": "汇国洁净型煤信息管理系统",
-      "VITE_BASE_API": "http://114.132.189.42:9036",
-      "VITE_JAVA_API": "http://114.132.189.42:9094"
+      "VITE_BASE_API": "http://114.132.189.42:9107",
+      "VITE_JAVA_API": "http://114.132.189.42:9090"
     },
     "screen": "screen/HGJJView.png",
     "logo": "logo/HGJJLogo.png",
@@ -290,8 +290,8 @@
   "MKZS": {
     "env": {
       "VITE_APP_TITLE": "模凯再生信息管理系统",
-      "VITE_BASE_API": "http://114.132.189.42:9036",
-      "VITE_JAVA_API": "http://114.132.189.42:9094"
+      "VITE_BASE_API": "http://114.132.189.42:9111",
+      "VITE_JAVA_API": "http://114.132.189.42:9086"
     },
     "screen": "screen/MKZSView.png",
     "logo": "logo/MKZSLogo.png",
@@ -300,12 +300,32 @@
   "HSMY": {
     "env": {
       "VITE_APP_TITLE": "华顺镁业信息管理系统",
-      "VITE_BASE_API": "http://114.132.189.42:9036",
-      "VITE_JAVA_API": "http://114.132.189.42:9094"
+      "VITE_BASE_API": "http://114.132.189.42:9115",
+      "VITE_JAVA_API": "http://114.132.189.42:9082"
     },
     "screen": "screen/HSMYView.png",
     "logo": "logo/HSMYLogo.png",
     "favicon": "favicon/HSMYico.ico"
+  },
+  "DHHB": {
+    "env": {
+      "VITE_APP_TITLE": "丹海环保信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9117",
+      "VITE_JAVA_API": "http://114.132.189.42:9080"
+    },
+    "screen": "screen/DHHBView.png",
+    "logo": "logo/DHHBLogo.png",
+    "favicon": "favicon/DHHBico.ico"
+  },
+  "PHMK": {
+    "env": {
+      "VITE_APP_TITLE": "普禾煤矿信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9119",
+      "VITE_JAVA_API": "http://114.132.189.42:9078"
+    },
+    "screen": "screen/PHMKView.png",
+    "logo": "logo/PHMKLogo.png",
+    "favicon": "favicon/PHMKico.ico"
   },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
