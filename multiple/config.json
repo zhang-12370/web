@@ -327,6 +327,26 @@
     "logo": "logo/PHMKLogo.png",
     "favicon": "favicon/PHMKico.ico"
   },
+  "TYMK": {
+    "env": {
+      "VITE_APP_TITLE": "通源煤矿信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9121",
+      "VITE_JAVA_API": "http://114.132.189.42:9076"
+    },
+    "screen": "screen/TYMKView.png",
+    "logo": "logo/TYMKLogo.png",
+    "favicon": "favicon/TYMKico.ico"
+  },
+  "LQM": {
+    "env": {
+      "VITE_APP_TITLE": "老琪麦食品信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9123",
+      "VITE_JAVA_API": "http://114.132.189.42:9074"
+    },
+    "screen": "screen/LQMView.png",
+    "logo": "logo/LQMLogo.png",
+    "favicon": "favicon/LQMico.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
