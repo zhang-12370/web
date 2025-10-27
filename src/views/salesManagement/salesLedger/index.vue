@@ -70,11 +70,12 @@
         <el-table-column label="录入人" prop="entryPersonName" width="100" show-overflow-tooltip />
         <el-table-column label="录入日期" prop="entryDate" width="120" show-overflow-tooltip />
         <el-table-column label="签订日期" prop="executionDate" width="120" show-overflow-tooltip />
-        <el-table-column fixed="right" label="操作" min-width="140" align="center">
+        <el-table-column fixed="right" label="操作" min-width="200" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" :disabled="scope.row.invoiceTotal>0 || scope.row.entryPersonName !== userStore.nickName" @click="openForm('edit', scope.row)">编辑</el-button>
 <!--            <el-button link type="primary" size="small" @click="openForm('view', scope.row)">详情</el-button>-->
             <el-button link type="primary" size="small" @click="downLoadFile(scope.row)">附件</el-button>
+            <el-button link type="primary" size="small" @click="openDeliveryForm(scope.row)">发货</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -407,6 +408,48 @@
 				</div>
 			</div>
 		</el-dialog>
+		<!-- 发货弹框 -->
+		<el-dialog
+			v-model="deliveryFormVisible"
+			title="发货信息"
+			width="40%"
+			@close="closeDeliveryDia"
+		>
+			<el-form :model="deliveryForm" label-width="120px" label-position="top" :rules="deliveryRules" ref="deliveryFormRef">
+				<el-row :gutter="30">
+					<el-col :span="24">
+						<el-form-item label="发货日期：" prop="shippingDate">
+							<el-date-picker
+								style="width: 100%"
+								v-model="deliveryForm.shippingDate"
+								value-format="YYYY-MM-DD"
+								format="YYYY-MM-DD"
+								type="date"
+								placeholder="请选择发货日期"
+								clearable
+							/>
+						</el-form-item>
+					</el-col>
+				</el-row>
+				<el-row :gutter="30">
+					<el-col :span="24">
+						<el-form-item label="发货车牌号：" prop="shippingCarNumber">
+							<el-input
+								v-model="deliveryForm.shippingCarNumber"
+								placeholder="请输入发货车牌号"
+								clearable
+							/>
+						</el-form-item>
+					</el-col>
+				</el-row>
+			</el-form>
+			<template #footer>
+				<div class="dialog-footer">
+					<el-button type="primary" @click="submitDelivery">确认发货</el-button>
+					<el-button @click="closeDeliveryDia">取消</el-button>
+				</div>
+			</template>
+		</el-dialog>
     <FileList ref="fileListRef" />
   </div>
 </template>
@@ -415,6 +458,7 @@
 import { getToken } from "@/utils/auth";
 import pagination from "@/components/PIMTable/Pagination.vue";
 import {onMounted, ref} from "vue";
+import { addShippingInfo } from "@/api/salesManagement/deliveryLedger.js";
 import { ElMessageBox } from "element-plus";
 import useUserStore from "@/store/modules/user";
 import { userListNoPage } from "@/api/system/user.js";
@@ -544,6 +588,25 @@ const upload = reactive({
 // 打印相关
 const printPreviewVisible = ref(false);
 const printData = ref([]);
+
+// 发货相关
+const deliveryFormVisible = ref(false);
+const currentDeliveryRow = ref(null);
+const deliveryFormData = reactive({
+  deliveryForm: {
+    shippingDate: "",
+    shippingCarNumber: "",
+  },
+  deliveryRules: {
+    shippingDate: [
+      { required: true, message: "请选择发货日期", trigger: "change" }
+    ],
+    shippingCarNumber: [
+      { required: true, message: "请输入发货车牌号", trigger: "blur" }
+    ],
+  },
+});
+const { deliveryForm, deliveryRules } = toRefs(deliveryFormData);
 
 const changeDaterange = (value) => {
   if (value) {
@@ -1460,8 +1523,46 @@ const downLoadFile = (row) => {
   getSalesLedgerWithProducts({ id: row.id, type: 1 }).then((res) => {
     fileListRef.value.open(res.salesLedgerFiles)
   });
-
 }
+
+// 打开发货弹框
+const openDeliveryForm = (row) => {
+  currentDeliveryRow.value = row;
+  deliveryForm.value = {
+    shippingDate: getCurrentDate(),
+    shippingCarNumber: "",
+  };
+  deliveryFormVisible.value = true;
+};
+
+// 提交发货表单
+const submitDelivery = () => {
+  proxy.$refs["deliveryFormRef"].validate((valid) => {
+    if (valid) {
+      addShippingInfo({
+        salesLedgerId: currentDeliveryRow.value.id,
+        shippingDate: deliveryForm.value.shippingDate,
+        shippingCarNumber: deliveryForm.value.shippingCarNumber,
+      })
+        .then(() => {
+          proxy.$modal.msgSuccess("发货成功");
+          closeDeliveryDia();
+          getList();
+        })
+        .catch(() => {
+          proxy.$modal.msgError("发货失败，请重试");
+        });
+    }
+  });
+};
+
+// 关闭发货弹框
+const closeDeliveryDia = () => {
+  proxy.resetForm("deliveryFormRef");
+  deliveryFormVisible.value = false;
+  currentDeliveryRow.value = null;
+};
+
 onMounted(() => {
 	getList();
 });
