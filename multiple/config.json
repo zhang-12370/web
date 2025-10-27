@@ -347,6 +347,16 @@
     "logo": "logo/LQMLogo.png",
     "favicon": "favicon/LQMico.ico"
   },
+  "ZYRQ": {
+    "env": {
+      "VITE_APP_TITLE": "众源燃气信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9123",
+      "VITE_JAVA_API": "http://114.132.189.42:9031"
+    },
+    "screen": "screen/ZYRQView.png",
+    "logo": "logo/ZYRQLogo.png",
+    "favicon": "favicon/ZYRQico.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
