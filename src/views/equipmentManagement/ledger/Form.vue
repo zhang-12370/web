@@ -174,7 +174,7 @@ const { form, resetForm } = useFormData({
   unTaxIncludingPriceTotal: undefined, // 不含税总价
   // createUser: useUserStore().nickName, // 录入人
   createTime: dayjs().format("YYYY-MM-DD HH:mm:ss"), // 录入日期
-	planRuntimeTime: dayjs().format("YYYY-MM-DD HH:mm:ss"), // 录入日期
+	planRuntimeTime: dayjs().format("YYYY-MM-DD"), // 录入日期
 });
 
 const loadForm = async (id) => {
