@@ -33,7 +33,6 @@
             <th>类型</th>
             <th>等级</th>
             <th>状态</th>
-            <th>责任人</th>
             <th>操作</th>
           </tr>
         </thead>
@@ -52,7 +51,6 @@
                 {{ warning.statusText }}
               </span>
             </td>
-            <td>{{ warning.responsible }}</td>
             <td>
               <button @click="viewDetail(warning)">查看详情</button>
             </td>
