@@ -211,7 +211,7 @@ const generateMockData = () => {
   keyMetrics.value[2].value = (Math.random() * 15 + 85).toFixed(1)
   keyMetrics.value[2].trend = (Math.random() * 3 - 1.5).toFixed(1)
   
-  keyMetrics.value[3].value = Math.floor(Math.random() * 50 + 200)
+  keyMetrics.value[3].value = 20
   keyMetrics.value[3].trend = (Math.random() * 2 - 1).toFixed(1)
 
   // 生成部门数据
