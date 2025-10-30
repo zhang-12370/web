@@ -16,14 +16,14 @@
                 <el-input v-model="sealSearchForm.title" placeholder="请输入申请标题" clearable />
               </el-col>
               <span class="search_title">审批状态：</span>
-              <el-col :span="4">
+              <el-col :span="6">
                 <el-select v-model="sealSearchForm.status" placeholder="审批状态" clearable>
                   <el-option label="待审批" value="pending" />
                   <el-option label="已通过" value="approved" />
                   <el-option label="已拒绝" value="rejected" />
                 </el-select>
               </el-col>
-              <el-col :span="4">
+              <el-col :span="8">
                 <el-button type="primary" @click="searchSealApplications">搜索</el-button>
                 <el-button @click="resetSealSearch">重置</el-button>
                 <el-button type="primary" @click="showSealApplyDialog = true">申请用印

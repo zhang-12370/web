@@ -79,12 +79,9 @@ import {userListNoPage} from "@/api/system/user.js";
 const data = reactive({
   searchForm: {
     process: "",
-    entryDate: [
-      dayjs().format("YYYY-MM-DD"),
-      dayjs().add(1, "day").format("YYYY-MM-DD"),
-    ], // 录入日期
-    entryDateStart: dayjs().format("YYYY-MM-DD"),
-    entryDateEnd: dayjs().add(1, "day").format("YYYY-MM-DD"),
+    entryDate: undefined, // 录入日期
+    entryDateStart: undefined,
+    entryDateEnd: undefined,
   },
 	rules: {
 		checkName: [{required: true, message: "请选择", trigger: "change"}],
