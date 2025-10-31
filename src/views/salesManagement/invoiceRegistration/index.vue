@@ -36,15 +36,18 @@
         <el-form-item>
           <el-button type="primary" @click="handleQuery"> 搜索 </el-button>
           <el-button @click="resetForm"> 重置 </el-button>
+          <el-button @click="handleExport" style="margin-right: 10px">导出</el-button>
         </el-form-item>
       </el-form>
     </div>
     <div class="table_list">
       <div class="flex justify-between">
         <div></div>
+        <div>
         <el-button type="primary" @click="openForm" style="margin-bottom: 8px">
           新增登记
         </el-button>
+        </div>
       </div>
       <el-table
         :data="tableData"
@@ -593,6 +596,21 @@ const handleOut = () => {
   })
     .then(() => {
       proxy.download("/invoiceRegistration/export", {}, "开票登记信息.xlsx");
+    })
+    .catch(() => {
+      proxy.$modal.msg("已取消");
+    });
+};
+
+// 导出销售台账
+const handleExport = () => {
+  ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+    confirmButtonText: "确认",
+    cancelButtonText: "取消",
+    type: "warning",
+  })
+    .then(() => {
+      proxy.download("/sales/ledger/exportOne", { ...searchForm, ...page }, "开票登记.xlsx");
     })
     .catch(() => {
       proxy.$modal.msg("已取消");
