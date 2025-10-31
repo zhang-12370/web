@@ -22,6 +22,7 @@
         </el-button>
       </div>
       <div>
+        <el-button @click="handleExport" style="margin-right: 10px">导出</el-button>
         <el-button type="primary" @click="openForm('add')">新增</el-button>
         <el-button type="danger" plain @click="handleDelete">删除</el-button>
       </div>
@@ -89,7 +90,7 @@
 
 <script setup>
 import { Search } from "@element-plus/icons-vue";
-import { onMounted, ref, reactive, toRefs } from "vue";
+import { onMounted, ref, reactive, toRefs, getCurrentInstance } from "vue";
 import { ElMessage, ElMessageBox } from "element-plus";
 import PIMTable from "@/components/PIMTable/PIMTable.vue";
 import {listRpa, addRpa, updateRpa, delRpa, delRpaBatch} from "@/api/collaborativeApproval/rpaManagement.js";
@@ -354,6 +355,12 @@ const handleDelete = () => {
 		proxy.$modal.msg("已取消");
 	});
 };
+
+// 导出功能
+const { proxy } = getCurrentInstance()
+const handleExport = () => {
+  proxy.download('/rpaProcessAutomation/export', { ...searchForm.value }, 'RPA管理.xlsx')
+}
 </script>
 
 <style scoped></style>
