@@ -568,7 +568,7 @@ const handleOut = () => {
     type: "warning",
   })
     .then(() => {
-      proxy.download("/documentationBorrowManagement/export", {}, "借阅管理.xlsx");
+      proxy.download("/documentationBorrowManagement/export", {}, "借阅登记.xlsx");
     })
     .catch(() => {
       ElMessage.info("已取消");

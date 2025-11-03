@@ -14,6 +14,7 @@
 				<el-button type="primary" @click="handleQuery" style="margin-left: 10px"
 				>搜索</el-button
 				>
+				<el-button @click="handleOut" style="margin-left: 10px">导出</el-button>
 			</div>
 		</div>
 		<div class="table_list">
@@ -34,8 +35,11 @@
 
 <script setup>
 import {Search} from "@element-plus/icons-vue";
-import {onMounted, ref} from "vue";
+import {onMounted, ref, getCurrentInstance} from "vue";
 import {listPageByTrend} from "@/api/energyManagement/index.js";
+import { ElMessageBox } from "element-plus";
+
+const { proxy } = getCurrentInstance();
 
 const data = reactive({
 	searchForm: {
@@ -76,6 +80,7 @@ const tableColumn = ref([
 	},
 ]);
 const tableData = ref([]);
+const selectedRows = ref([]);
 const tableLoading = ref(false);
 const page = reactive({
 	current: 1,
@@ -106,6 +111,22 @@ const getList = () => {
 		page.total = res.data.total;
 	});
 };
+
+// 导出
+const handleOut = () => {
+	ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+		confirmButtonText: "确认",
+		cancelButtonText: "取消",
+		type: "warning",
+	})
+		.then(() => {
+			proxy.download("/equipmentEnergyConsumption/exportTwo", {}, "能源趋势.xlsx");
+		})
+		.catch(() => {
+			proxy.$modal.msg("已取消");
+		});
+};
+
 onMounted(() => {
 	getList();
 });
