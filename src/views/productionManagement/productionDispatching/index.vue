@@ -66,11 +66,6 @@ const data = reactive({
 const { searchForm } = toRefs(data);
 const tableColumn = ref([
 	{
-		label: "录入日期",
-		prop: "entryDate",
-		width: 120,
-	},
-	{
 		label: "合同号",
 		prop: "salesContractNo",
 		width: 220,
@@ -104,6 +99,11 @@ const tableColumn = ref([
 		label: "单位",
 		prop: "unit",
 		width:90
+	},
+	{
+		label: "录入日期",
+		prop: "entryDate",
+		width: 120,
 	},
 	{
 		label: "数量",

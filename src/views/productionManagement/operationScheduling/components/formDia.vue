@@ -16,14 +16,7 @@
         </el-table-column>
         <el-table-column label="工序" prop="process">
           <template #default="scope">
-						<el-select v-model="scope.row.process" placeholder="请选择" clearable style="width: 100%">
-							<el-option
-								v-for="dict in work_step"
-								:key="dict.value"
-								:label="dict.label"
-								:value="dict.value"
-							/>
-						</el-select>
+						<el-input v-model="scope.row.process" placeholder="请输入工序" />
           </template>
         </el-table-column>
         <el-table-column label="单位" prop="unit">
