@@ -31,6 +31,7 @@
 		<div class="table_list">
 			<div style="text-align: right" class="mb10">
 				<el-button type="primary" @click="openForm('add')">生产报工</el-button>
+				<el-button @click="handleOut">导出</el-button>
 			</div>
 			<PIMTable
 				rowKey="id"
@@ -148,12 +149,9 @@ import {userListNoPageByTenantId} from "@/api/system/user.js";
 const data = reactive({
 	searchForm: {
 		staffName: "",
-		entryDate: [
-			dayjs().format("YYYY-MM-DD"),
-			dayjs().add(1, "day").format("YYYY-MM-DD"),
-		], // 录入日期
-		entryDateStart: dayjs().format("YYYY-MM-DD"),
-		entryDateEnd: dayjs().add(1, "day").format("YYYY-MM-DD"),
+		entryDate: null, // 录入日期
+		entryDateStart: undefined,
+		entryDateEnd: undefined,
 	},
 });
 const { searchForm } = toRefs(data);
@@ -416,7 +414,7 @@ const handleOut = () => {
 		type: "warning",
 	})
 		.then(() => {
-			proxy.download("/staff/staffJoinLeaveRecord/export", {staffState: 1}, "人员入职.xlsx");
+			proxy.download("/salesLedger/work/export", {}, "生产报工.xlsx");
 		})
 		.catch(() => {
 			proxy.$modal.msg("已取消");

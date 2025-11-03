@@ -32,6 +32,7 @@
 			<div style="text-align: right" class="mb10">
 				<el-button type="primary" @click="openForm">工序排产</el-button>
 				<el-button type="danger" @click="handleDelete" plain>取消排产</el-button>
+				<el-button @click="handleOut">导出</el-button>
 			</div>
 			<PIMTable
 				rowKey="id"
@@ -60,12 +61,9 @@ const data = reactive({
 	searchForm: {
 		staffName: "",
 		status: 1,
-		entryDate: [
-			dayjs().format("YYYY-MM-DD"),
-			dayjs().add(1, "day").format("YYYY-MM-DD"),
-		], // 录入日期
-		entryDateStart: dayjs().format("YYYY-MM-DD"),
-		entryDateEnd: dayjs().add(1, "day").format("YYYY-MM-DD"),
+		entryDate: null, // 录入日期
+		entryDateStart: undefined,
+		entryDateEnd: undefined,
 	},
 });
 const { searchForm } = toRefs(data);
@@ -250,6 +248,22 @@ const handleDelete = () => {
 			proxy.$modal.msg("已取消");
 		});
 };
+
+// 导出
+const handleOut = () => {
+	ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+		confirmButtonText: "确认",
+		cancelButtonText: "取消",
+		type: "warning",
+	})
+		.then(() => {
+			proxy.download("/salesLedger/scheduling/exportTwo", {}, "工序排产.xlsx");
+		})
+		.catch(() => {
+			proxy.$modal.msg("已取消");
+		});
+};
+
 onMounted(() => {
 	getList();
 });

@@ -119,9 +119,9 @@ const data = reactive({
 	searchForm: {
 		customerName: "",
 		projectName: "",
-		entryDate: [], // 录入日期
-		entryDateStart: '',
-		entryDateEnd: '',
+		entryDate: null, // 录入日期
+		entryDateStart: undefined,
+		entryDateEnd: undefined,
 	},
 });
 const { searchForm } = toRefs(data);
@@ -177,12 +177,6 @@ const handleOut = () => {
 };
 
 onMounted(() => {
-	searchForm.value.entryDate = [
-		dayjs().format("YYYY-MM-DD"),
-		dayjs().add(1, "day").format("YYYY-MM-DD"),
-	]
-	searchForm.value.entryDateStart = dayjs().format("YYYY-MM-DD")
-	searchForm.value.entryDateEnd = dayjs().add(1, "day").format("YYYY-MM-DD")
 	getList();
 });
 </script>
