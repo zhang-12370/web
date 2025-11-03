@@ -59,6 +59,9 @@
           <el-button type="success" icon="Van" @click="addPlan">
             新增计划
           </el-button>
+          <el-button @click="handleOut">
+            导出
+          </el-button>
           <el-button
             type="danger"
             icon="Delete"
@@ -122,7 +125,7 @@
 <script setup>
 import { usePaginationApi } from "@/hooks/usePaginationApi";
 import { getUpkeepPage, delUpkeep } from "@/api/equipmentManagement/upkeep";
-import { onMounted } from "vue";
+import { onMounted, getCurrentInstance } from "vue";
 import PlanModal from "./Modal/PlanModal.vue";
 import MaintenanceModal from "./Modal/MaintenanceModal.vue";
 import dayjs from "dayjs";
@@ -131,6 +134,8 @@ import { ElMessageBox, ElMessage } from "element-plus";
 defineOptions({
   name: "设备保养",
 });
+
+const { proxy } = getCurrentInstance();
 
 // 计划弹窗控制器
 const planModalRef = ref();
@@ -274,6 +279,21 @@ const delRepairByIds = async (ids) => {
       getTableData();
     }
   });
+};
+
+// 导出
+const handleOut = () => {
+  ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+    confirmButtonText: "确认",
+    cancelButtonText: "取消",
+    type: "warning",
+  })
+    .then(() => {
+      proxy.download("/device/maintenance/export", {}, "设备保养.xlsx");
+    })
+    .catch(() => {
+      ElMessage.info("已取消");
+    });
 };
 
 onMounted(() => {

@@ -26,7 +26,10 @@
         <el-space v-if="activeRadio !== 'task'">
           <el-button type="primary" :icon="Plus" @click="handleAdd(undefined)">新建</el-button>
           <el-button type="danger" :icon="Delete" @click="handleDelete">删除</el-button>
-          <!-- <el-button type="info" plain :icon="Download">导出</el-button> -->
+          <el-button @click="handleOut">导出</el-button>
+        </el-space>
+        <el-space v-else>
+          <el-button @click="handleOut">导出</el-button>
         </el-space>
       </div>
       <div>
@@ -77,6 +80,7 @@
 <script setup>
 import { Delete, Plus } from "@element-plus/icons-vue";
 import { onMounted, ref, reactive, getCurrentInstance, nextTick } from "vue";
+import { ElMessageBox } from "element-plus";
 
 // 组件引入
 import Pagination from "@/components/Pagination/index.vue";
@@ -309,6 +313,28 @@ const handleDelete = () => {
 // 多选变更
 const handleSelectionChange = (selection) => {
   selectedRows.value = selection;
+};
+
+// 导出
+const handleOut = () => {
+  ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+    confirmButtonText: "确认",
+    cancelButtonText: "取消",
+    type: "warning",
+  })
+    .then(() => {
+      // 根据当前选中的标签页调用不同的导出接口
+      if (activeRadio.value === "taskManage") {
+        // 定时任务管理
+        proxy.download("/timingTask/export", {}, "定时任务管理.xlsx");
+      } else if (activeRadio.value === "task") {
+        // 定时任务记录
+        proxy.download("/inspectionTask/export", {}, "定时任务记录.xlsx");
+      }
+    })
+    .catch(() => {
+      proxy.$modal.msg("已取消");
+    });
 };
 </script>
 
