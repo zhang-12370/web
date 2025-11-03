@@ -505,12 +505,9 @@ const data = reactive({
     customerContractNo: "", // 客户合同编号
     salesContractNo: "", // 销售合同编号
     projectName: "", // 项目名称
-    entryDate: [
-      dayjs().format("YYYY-MM-DD"),
-      dayjs().add(1, "day").format("YYYY-MM-DD"),
-    ], // 录入日期
-    entryDateStart: dayjs().format("YYYY-MM-DD"),
-    entryDateEnd: dayjs().add(1, "day").format("YYYY-MM-DD"),
+    entryDate: null, // 录入日期
+    entryDateStart: undefined,
+    entryDateEnd: undefined,
   },
   form: {
     salesContractNo: "",
