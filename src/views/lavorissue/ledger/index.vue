@@ -32,7 +32,7 @@
         <div></div>
         <div>
           <el-button type="primary" @click="add" icon="Plus"> 新增 </el-button>
-<!--          <el-button @click="handleOut" icon="download">导出</el-button>-->
+          <el-button @click="handleOut" icon="download">导出</el-button>
           <el-button
               type="danger"
               icon="Delete"
@@ -263,7 +263,7 @@ const handleOut = () => {
     type: "warning",
   })
       .then(() => {
-        proxy.download(`/lavorIssue/exportCopy`, {season: filters.season}, "劳保台账.xlsx");
+        proxy.download(`/lavorIssue/export`, {}, "劳保台账.xlsx");
       })
       .catch(() => {
         proxy.$modal.msg("已取消");

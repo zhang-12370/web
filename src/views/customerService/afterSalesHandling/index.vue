@@ -30,6 +30,7 @@
 				<el-button type="primary" @click="handleQuery" style="margin-left: 10px"
 				>搜索</el-button
 				>
+				<el-button @click="handleOut" style="margin-left: 10px">导出</el-button>
 			</div>
 		</div>
 		<div class="table_list">
@@ -50,7 +51,7 @@
 
 <script setup>
 import {Search} from "@element-plus/icons-vue";
-import {onMounted, ref} from "vue";
+import {onMounted, ref, getCurrentInstance, nextTick} from "vue";
 import FormDia from "@/views/customerService/afterSalesHandling/components/formDia.vue";
 import {ElMessageBox} from "element-plus";
 import {afterSalesServiceDelete, afterSalesServiceListPage} from "@/api/customerService/index.js";
@@ -225,6 +226,22 @@ const handleDelete = () => {
 			proxy.$modal.msg("已取消");
 		});
 };
+
+// 导出
+const handleOut = () => {
+	ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+		confirmButtonText: "确认",
+		cancelButtonText: "取消",
+		type: "warning",
+	})
+		.then(() => {
+			proxy.download("/afterSalesService/exportTwo", {}, "售后处理.xlsx");
+		})
+		.catch(() => {
+			proxy.$modal.msg("已取消");
+		});
+};
+
 onMounted(() => {
 	getList();
 });
