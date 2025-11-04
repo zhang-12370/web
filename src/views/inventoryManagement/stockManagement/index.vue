@@ -5,6 +5,16 @@
         <span class="search_title">供应商名称：</span>
         <el-input v-model="searchForm.supplierName" style="width: 240px" placeholder="请输入" @change="handleQuery"
           clearable prefix-icon="Search" />
+				<span class="search_title ml10">入库日期：</span>
+				<el-date-picker
+					v-model="searchForm.timeStr"
+					type="date"
+					placeholder="请选择日期"
+					value-format="YYYY-MM-DD"
+					format="YYYY-MM-DD"
+					clearable
+					@change="handleQuery"
+				/>
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px">搜索</el-button>
       </div>
       <div>
@@ -19,7 +29,6 @@
         :summary-method="summarizeMainTable" height="calc(100vh - 18.5em)">
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column align="center" label="序号" type="index" width="60" />
-        <el-table-column label="库存日期" prop="createTime" width="100" show-overflow-tooltip />
         <el-table-column label="入库日期" prop="createTime" width="100" show-overflow-tooltip />
         <el-table-column label="供应商名称" prop="supplierName" width="240" show-overflow-tooltip />
         <el-table-column label="产品大类" prop="productCategory" width="100" show-overflow-tooltip />
@@ -182,6 +191,7 @@ const dialogFormVisible = ref(false)
 const data = reactive({
   searchForm: {
     supplierName: '',
+		timeStr: '',
   },
   form: {
     supplierId: null,

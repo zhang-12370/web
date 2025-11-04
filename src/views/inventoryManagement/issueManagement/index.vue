@@ -5,6 +5,16 @@
         <span class="search_title">供应商名称：</span>
         <el-input v-model="searchForm.supplierName" style="width: 240px" placeholder="请输入" @change="handleQuery"
           clearable prefix-icon="Search" />
+				<span class="search_title ml10">入库日期：</span>
+				<el-date-picker
+					v-model="searchForm.timeStr"
+					type="date"
+					placeholder="请选择日期"
+					value-format="YYYY-MM-DD"
+					format="YYYY-MM-DD"
+					clearable
+					@change="handleQuery"
+				/>
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px">搜索</el-button>
       </div>
       <div>
@@ -103,6 +113,7 @@ const data = reactive({
     inboundTime:'',
     nickName: '',
     userId: '',
+		timeStr: '',
   },
   form: {
     productrecordId: '',

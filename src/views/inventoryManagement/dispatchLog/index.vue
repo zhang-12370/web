@@ -11,6 +11,16 @@
 					clearable
 					prefix-icon="Search"
 				/>
+				<span class="search_title ml10">出库日期：</span>
+				<el-date-picker
+					v-model="searchForm.timeStr"
+					type="date"
+					placeholder="请选择日期"
+					value-format="YYYY-MM-DD"
+					format="YYYY-MM-DD"
+					clearable
+					@change="handleQuery"
+				/>
 				<el-button type="primary" @click="handleQuery" style="margin-left: 10px"
 				>搜索</el-button
 				>
@@ -275,6 +285,7 @@ const printData = ref([]);
 const data = reactive({
 	searchForm: {
 		supplierName: "",
+		timeStr: "",
 	},
 	form: {
 		supplierId: null,
