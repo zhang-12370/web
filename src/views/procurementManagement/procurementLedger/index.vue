@@ -318,6 +318,7 @@
           <el-table-column label="规格型号" prop="specificationModel" />
           <el-table-column label="单位" prop="unit" width="70" />
           <el-table-column label="数量" prop="quantity" width="70" />
+					<el-table-column label="库存预警数量" prop="warnNum" width="120" show-overflow-tooltip />
           <el-table-column label="税率(%)" prop="taxRate" width="80" />
           <el-table-column
             label="含税单价(元)"
@@ -539,6 +540,17 @@
               </el-select>
             </el-form-item>
           </el-col>
+					<el-col :span="12">
+						<el-form-item label="库存预警数量：" prop="warnNum">
+							<el-input-number
+								v-model="productForm.warnNum"
+								:precision="2"
+								:step="0.1"
+								clearable
+								style="width: 100%"
+							/>
+						</el-form-item>
+					</el-col>
         </el-row>
       </el-form>
       <template #footer>
@@ -872,6 +884,7 @@ const productFormData = reactive({
     taxInclusiveTotalPrice: "",
     taxExclusiveTotalPrice: "",
     invoiceType: "",
+		warnNum: "",
   },
   productRules: {
     productId: [{ required: true, message: "请选择", trigger: "change" }],
@@ -882,6 +895,7 @@ const productFormData = reactive({
       { required: true, message: "请输入", trigger: "blur" },
     ],
     taxRate: [{ required: true, message: "请选择", trigger: "change" }],
+		warnNum: [{ required: true, message: "请选择", trigger: "change" }],
     taxInclusiveTotalPrice: [
       { required: true, message: "请输入", trigger: "blur" },
     ],
