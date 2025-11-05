@@ -58,6 +58,7 @@
 import { Search } from "@element-plus/icons-vue";
 import {onMounted, ref} from "vue";
 import FormDia from "@/views/personnelManagement/onboarding/components/formDia.vue";
+// import FormDia from "@/views/personnelManagement/onboarding/components/formDiaXJHT.vue"; // 新疆食品公司用的表单
 import {staffJoinDel, staffJoinListPage} from "@/api/personnelManagement/onboarding.js";
 import {ElMessageBox} from "element-plus";
 import dayjs from "dayjs";
@@ -105,7 +106,7 @@ const tableColumn = ref([
     prop: "sex",
   },
   {
-    label: "籍贯",
+    label: "户籍住址",
     prop: "nativePlace",
   },
   {
@@ -113,7 +114,7 @@ const tableColumn = ref([
     prop: "postJob",
   },
   {
-    label: "家庭住址",
+    label: "现住址",
     prop: "adress",
     width:200
   },
@@ -150,10 +151,10 @@ const tableColumn = ref([
     prop: "emergencyContactPhone",
     width:150
   },
-  {
-    label: "合同年限",
-    prop: "contractTerm",
-  },
+  // {
+  //   label: "合同年限",
+  //   prop: "contractTerm",
+  // },
   {
     label: "合同开始日期",
     prop: "contractStartTime",

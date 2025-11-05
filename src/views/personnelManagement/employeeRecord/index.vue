@@ -140,10 +140,10 @@ const tableColumn = ref([
     prop: "emergencyContactPhone",
     width:150
   },
-  {
-    label: "合同年限",
-    prop: "contractTerm",
-  },
+  // {
+  //   label: "合同年限",
+  //   prop: "contractTerm",
+  // },
   // {
   //   label: "合同开始日期",
   //   prop: "contractStartTime",

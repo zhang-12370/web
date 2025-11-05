@@ -81,12 +81,9 @@ import FilesDia from "./filesDia.vue";
 const data = reactive({
   searchForm: {
     staffName: "",
-    entryDate: [
-      dayjs().format("YYYY-MM-DD"),
-      dayjs().add(1, "day").format("YYYY-MM-DD"),
-    ], // 录入日期
-    entryDateStart: dayjs().format("YYYY-MM-DD"),
-    entryDateEnd: dayjs().add(1, "day").format("YYYY-MM-DD"),
+    entryDate: null, // 录入日期
+    entryDateStart: undefined,
+    entryDateEnd: undefined,
   },
 });
 const { searchForm } = toRefs(data);
@@ -172,10 +169,10 @@ const tableColumn = ref([
     prop: "emergencyContactPhone",
     width: 150
   },
-  {
-    label: "合同年限",
-    prop: "contractTerm",
-  },
+  // {
+  //   label: "合同年限",
+  //   prop: "contractTerm",
+  // },
   // {
   //   label: "合同开始日期",
   //   prop: "contractStartTime",

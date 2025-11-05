@@ -6,128 +6,149 @@
         width="70%"
         @close="closeDia"
     >
-      <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
+      <!-- 员工信息展示区域 -->
+      <div class="info-section">
+        <div class="info-title">员工信息</div>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="姓名：" prop="staffName">
-              <!-- <el-input v-model="form.staffName" placeholder="请输入" clearable/> -->
+            <div class="info-item">
+              <span class="info-label">姓名：</span>
               <el-select v-model="form.staffName" placeholder="请选择人员" style="width: 100%" @change="handleSelect">
-              <el-option
-                v-for="item in personList"
-                :key="item.id"
-                :label="item.staffName"
-                :value="item.staffName"
-              />
+                <el-option
+                  v-for="item in personList"
+                  :key="item.id"
+                  :label="item.staffName"
+                  :value="item.staffName"
+                />
               </el-select>
-            </el-form-item>
+            </div>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="员工编号：" prop="staffNo">
-              <el-input v-model="form.staffNo" placeholder="请输入" clearable disabled/>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="性别：" prop="sex">
-              <el-select v-model="form.sex" disabled>
-                <el-option label="男" value="男" />
-                <el-option label="女" value="女" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="籍贯：" prop="nativePlace">
-              <el-input v-model="form.nativePlace" placeholder="请输入" clearable disabled/>
-            </el-form-item>
+            <div class="info-item">
+              <span class="info-label">员工编号：</span>
+              <span class="info-value">{{ form.staffNo || '-' }}</span>
+            </div>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="岗位：" prop="postJob">
-              <el-input v-model="form.postJob" placeholder="请输入" clearable disabled/>
-            </el-form-item>
+            <div class="info-item">
+              <span class="info-label">性别：</span>
+              <span class="info-value">{{ form.sex || '-' }}</span>
+            </div>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="家庭住址：" prop="adress">
-              <el-input v-model="form.adress" placeholder="请输入" clearable disabled/>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="第一学历：" prop="firstStudy">
-              <el-input v-model="form.firstStudy" placeholder="请输入" clearable disabled/>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="专业：" prop="profession">
-              <el-input v-model="form.profession" placeholder="请输入" clearable disabled/>
-            </el-form-item>
+            <div class="info-item">
+              <span class="info-label">户籍住址：</span>
+              <span class="info-value">{{ form.nativePlace || '-' }}</span>
+            </div>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="身份证号：" prop="identityCard">
-              <el-input v-model="form.identityCard" placeholder="请输入" clearable disabled/>
-            </el-form-item>
+            <div class="info-item">
+              <span class="info-label">岗位：</span>
+              <span class="info-value">{{ form.postJob || '-' }}</span>
+            </div>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="年龄：" prop="age">
-              <el-input-number v-model="form.age" :precision="0" :step="1" style="width: 100%" disabled/>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="联系电话：" prop="phone">
-              <el-input v-model="form.phone" placeholder="请输入" clearable disabled/>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="紧急联系人：" prop="emergencyContact">
-              <el-input v-model="form.emergencyContact" placeholder="请输入" clearable disabled/>
-            </el-form-item>
+            <div class="info-item">
+              <span class="info-label">现住址：</span>
+              <span class="info-value">{{ form.adress || '-' }}</span>
+            </div>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="紧急联系人联系电话：" prop="emergencyContactPhone">
-              <el-input v-model="form.emergencyContactPhone" placeholder="请输入" clearable disabled/>
-            </el-form-item>
+            <div class="info-item">
+              <span class="info-label">第一学历：</span>
+              <span class="info-value">{{ form.firstStudy || '-' }}</span>
+            </div>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="合同年限：" prop="contractTerm">
-              <el-input-number v-model="form.contractTerm" :precision="0" :step="1" style="width: 100%" disabled/>
-            </el-form-item>
+            <div class="info-item">
+              <span class="info-label">专业：</span>
+              <span class="info-value">{{ form.profession || '-' }}</span>
+            </div>
           </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="合同开始日期：" prop="contractStartTime">
+            <div class="info-item">
+              <span class="info-label">身份证号：</span>
+              <span class="info-value">{{ form.identityCard || '-' }}</span>
+            </div>
+          </el-col>
+          <el-col :span="12">
+            <div class="info-item">
+              <span class="info-label">年龄：</span>
+              <span class="info-value">{{ form.age || '-' }}</span>
+            </div>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <div class="info-item">
+              <span class="info-label">联系电话：</span>
+              <span class="info-value">{{ form.phone || '-' }}</span>
+            </div>
+          </el-col>
+          <el-col :span="12">
+            <div class="info-item">
+              <span class="info-label">紧急联系人：</span>
+              <span class="info-value">{{ form.emergencyContact || '-' }}</span>
+            </div>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <div class="info-item">
+              <span class="info-label">紧急联系人联系电话：</span>
+              <span class="info-value">{{ form.emergencyContactPhone || '-' }}</span>
+            </div>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <div class="info-item">
+              <span class="info-label">合同开始日期：</span>
+              <span class="info-value">{{ form.contractStartTime || '-' }}</span>
+            </div>
+          </el-col>
+          <el-col :span="12">
+            <div class="info-item">
+              <span class="info-label">合同结束日期：</span>
+              <span class="info-value">{{ form.contractEndTime || '-' }}</span>
+            </div>
+          </el-col>
+        </el-row>
+      </div>
+
+      <!-- 离职信息填写区域 -->
+      <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef" style="margin-top: 20px">
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="离职日期：" prop="dimissionDate">
               <el-date-picker
-								disabled
-                  v-model="form.contractStartTime"
-                  type="date"
-                  placeholder="请选择日期"
-                  value-format="YYYY-MM-DD"
-                  format="YYYY-MM-DD"
-                  clearable
-                  style="width: 100%"
+                v-model="form.dimissionDate"
+                type="date"
+                placeholder="请选择离职日期"
+                value-format="YYYY-MM-DD"
+                format="YYYY-MM-DD"
+                clearable
+                style="width: 100%"
               />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="合同结束日期：" prop="contractEndTime">
-              <el-date-picker
-								disabled
-                  v-model="form.contractEndTime"
-                  type="date"
-                  placeholder="请选择日期"
-                  value-format="YYYY-MM-DD"
-                  format="YYYY-MM-DD"
-                  clearable
-                  style="width: 100%"
+            <el-form-item label="离职原因：" prop="dimissionReason">
+              <el-input
+                v-model="form.dimissionReason"
+                type="textarea"
+                :rows="3"
+                placeholder="请输入离职原因"
+                maxlength="500"
+                show-word-limit
               />
             </el-form-item>
           </el-col>
@@ -144,7 +165,7 @@
 </template>
 
 <script setup>
-import {ref} from "vue";
+import {ref, reactive, toRefs, getCurrentInstance} from "vue";
 import {getStaffJoinInfo, staffJoinAdd, staffJoinUpdate,getStaffOnJob} from "@/api/personnelManagement/onboarding.js";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
@@ -169,25 +190,14 @@ const data = reactive({
     contractTerm: 0,
     contractStartTime: "",
     contractEndTime: "",
+    dimissionDate: "",
+    dimissionReason: "",
     staffState: "",
   },
   rules: {
-    staffNo: [{ required: true, message: "请输入", trigger: "blur" },],
-    staffName: [{ required: true, message: "请输入", trigger: "blur" }],
-    sex: [{ required: true, message: "请输入", trigger: "blur" }],
-    nativePlace: [{ required: true, message: "请输入", trigger: "blur" }],
-    postJob: [{ required: true, message: "请输入", trigger: "blur" }],
-    adress: [{ required: true, message: "请输入", trigger: "blur" }],
-    firstStudy: [{ required: true, message: "请输入", trigger: "blur" }],
-    profession: [{ required: true, message: "请输入", trigger: "blur" }],
-    identityCard: [{ required: true, message: "请输入", trigger: "blur" }],
-    age: [{ required: true, message: "请输入", trigger: "blur" }],
-    phone: [{ required: true, message: "请输入", trigger: "blur" }],
-    emergencyContact: [{ required: true, message: "请输入", trigger: "blur" }],
-    emergencyContactPhone: [{ required: true, message: "请输入", trigger: "blur" }],
-    contractTerm: [{ required: true, message: "请输入", trigger: "blur" }],
-    contractStartTime: [{ required: true, message: "请输入", trigger: "blur" }],
-    contractEndTime: [{ required: true, message: "请输入", trigger: "blur" }],
+    staffName: [{ required: true, message: "请选择人员", trigger: "change" }],
+    dimissionDate: [{ required: true, message: "请选择离职日期", trigger: "change" }],
+    dimissionReason: [{ required: true, message: "请输入离职原因", trigger: "blur" }],
   },
 });
 const { form, rules } = toRefs(data);
@@ -242,43 +252,46 @@ const getList = () => {
 
 const handleSelect = (val) => {
   let obj = personList.value.find(item => item.staffName === val)
-  let {
-    sex,
-    phone,
-    staffNo,
-    nativePlace,
-    postJob,
-    adress,
-    firstStudy,
-    profession,
-    identityCard,
-    age,
-    emergencyContact,
-    emergencyContactPhone,
-    contractTerm,
-    contractStartTime,
-    contractEndTime,
-    staffName
-  } = obj
-  form.value = {
-    sex,
-    phone,
-    staffNo,
-    nativePlace,
-    postJob,
-    adress,
-    firstStudy,
-    profession,
-    identityCard,
-    age,
-    emergencyContact,
-    emergencyContactPhone,
-    contractTerm,
-    contractStartTime,
-    contractEndTime,
-    staffName
+  if (obj) {
+    let {
+      sex,
+      phone,
+      staffNo,
+      nativePlace,
+      postJob,
+      adress,
+      firstStudy,
+      profession,
+      identityCard,
+      age,
+      emergencyContact,
+      emergencyContactPhone,
+      contractTerm,
+      contractStartTime,
+      contractEndTime,
+      staffName
+    } = obj
+    // 保留离职日期和离职原因，只更新员工信息
+    form.value = {
+      ...form.value,
+      sex,
+      phone,
+      staffNo,
+      nativePlace,
+      postJob,
+      adress,
+      firstStudy,
+      profession,
+      identityCard,
+      age,
+      emergencyContact,
+      emergencyContactPhone,
+      contractTerm,
+      contractStartTime,
+      contractEndTime,
+      staffName
+    }
   }
-
 }
 defineExpose({
   openDialog,
@@ -286,5 +299,39 @@ defineExpose({
 </script>
 
 <style scoped>
+.info-section {
+  background: #f5f7fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
 
+.info-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e4e7ed;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  min-height: 32px;
+}
+
+.info-label {
+  min-width: 140px;
+  color: #606266;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.info-value {
+  flex: 1;
+  color: #303133;
+  font-size: 14px;
+}
 </style>
