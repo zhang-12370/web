@@ -169,7 +169,6 @@
                 type="date"
                 placeholder="请选择"
                 clearable
-                disabled
               />
             </el-form-item>
           </el-col>

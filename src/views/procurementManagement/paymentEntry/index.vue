@@ -253,7 +253,6 @@
                 v-model="form.registrationtDate"
                 placeholder="请输入"
                 clearable
-                disabled
               />
             </el-form-item>
           </el-col>

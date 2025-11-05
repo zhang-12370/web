@@ -142,7 +142,7 @@
           <el-col :span="12">
             <el-form-item label="录入日期：" prop="entryDate">
               <el-date-picker style="width: 100%" v-model="form.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD"
-                type="date" placeholder="请选择" clearable disabled />
+                type="date" placeholder="请选择" clearable />
             </el-form-item>
           </el-col>
         </el-row>

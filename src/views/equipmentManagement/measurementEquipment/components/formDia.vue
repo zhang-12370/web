@@ -83,7 +83,6 @@
 								value-format="YYYY-MM-DD"
 								format="YYYY-MM-DD"
 								type="date"
-								disabled
 								placeholder="请选择"
 								clearable
 							/>

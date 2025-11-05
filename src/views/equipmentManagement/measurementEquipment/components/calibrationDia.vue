@@ -88,7 +88,6 @@
 								format="YYYY-MM-DD"
 								type="date"
 								placeholder="请选择"
-								disabled
 								clearable
 							/>
 						</el-form-item>

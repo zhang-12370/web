@@ -95,7 +95,7 @@ const tableColumn = ref([
     prop: "sex",
   },
   {
-    label: "籍贯",
+    label: "户籍住址",
     prop: "nativePlace",
   },
   {
@@ -103,7 +103,7 @@ const tableColumn = ref([
     prop: "postJob",
   },
   {
-    label: "家庭住址",
+    label: "现住址",
     prop: "adress",
     width:200
   },
