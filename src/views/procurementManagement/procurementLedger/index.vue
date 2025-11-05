@@ -246,6 +246,30 @@
             </el-form-item>
           </el-col>
         </el-row>
+				<el-row :gutter="30">
+					<el-col :span="12">
+						<el-form-item label="付款方式">
+							<el-input
+								v-model="form.paymentMethod"
+								placeholder="请输入"
+								clearable
+							/>
+						</el-form-item>
+					</el-col>
+					<el-col :span="12">
+						<el-form-item label="签订日期：" prop="executionDate">
+							<el-date-picker
+								style="width: 100%"
+								v-model="form.executionDate"
+								value-format="YYYY-MM-DD"
+								format="YYYY-MM-DD"
+								type="date"
+								placeholder="请选择"
+								clearable
+							/>
+						</el-form-item>
+					</el-col>
+				</el-row>
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="录入人：" prop="recorderId">
@@ -273,17 +297,6 @@
                 format="YYYY-MM-DD"
                 type="date"
                 placeholder="请选择"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="付款方式">
-              <el-input
-                v-model="form.paymentMethod"
-                placeholder="请输入"
                 clearable
               />
             </el-form-item>
@@ -853,6 +866,7 @@ const data = reactive({
     supplierName: "",
     supplierId: "",
     paymentMethod: "",
+		executionDate: "",
   },
   rules: {
     purchaseContractNumber: [
@@ -860,6 +874,8 @@ const data = reactive({
     ],
     projectName: [{ required: true, message: "请输入", trigger: "blur" }],
     supplierId: [{ required: true, message: "请输入", trigger: "blur" }],
+		entryDate: [{ required: true, message: "请选择", trigger: "change" }],
+		executionDate: [{ required: true, message: "请选择", trigger: "change" }],
   },
 });
 const {  form, rules } = toRefs(data);

@@ -125,7 +125,7 @@
       </div>
 
       <!-- 离职信息填写区域 -->
-      <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef" style="margin-top: 20px">
+      <!-- <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef" style="margin-top: 20px">
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="离职日期：" prop="dimissionDate">
@@ -153,7 +153,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-      </el-form>
+      </el-form> -->
       <template #footer>
         <div class="dialog-footer">
           <el-button type="primary" @click="submitForm">确认</el-button>
@@ -166,7 +166,8 @@
 
 <script setup>
 import {ref, reactive, toRefs, getCurrentInstance} from "vue";
-import {getStaffJoinInfo, staffJoinAdd, staffJoinUpdate,getStaffOnJob} from "@/api/personnelManagement/onboarding.js";
+import {getStaffJoinInfo, staffJoinAdd, staffJoinUpdate} from "@/api/personnelManagement/onboarding.js";
+import { staffOnJobListPage } from "@/api/personnelManagement/employeeRecord.js";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 
@@ -215,26 +216,48 @@ const openDialog = (type, row) => {
 }
 // 提交产品表单
 const submitForm = () => {
-  proxy.$refs.formRef.validate(valid => {
-    if (valid) {
-      form.value.staffState = 0
-      if (operationType.value === "add") {
-        staffJoinAdd(form.value).then(res => {
-          proxy.$modal.msgSuccess("提交成功");
-          closeDia();
-        })
-      } else {
-        staffJoinUpdate(form.value).then(res => {
-          proxy.$modal.msgSuccess("提交成功");
-          closeDia();
-        })
-      }
-    }
-  })
+  // 表单已注释，直接提交，不进行验证
+  if (!form.value.staffName) {
+    proxy.$modal.msgError("请选择人员");
+    return;
+  }
+  form.value.staffState = 0
+  if (operationType.value === "add") {
+    staffJoinAdd(form.value).then(res => {
+      proxy.$modal.msgSuccess("提交成功");
+      closeDia();
+    })
+  } else {
+    staffJoinUpdate(form.value).then(res => {
+      proxy.$modal.msgSuccess("提交成功");
+      closeDia();
+    })
+  }
 }
 // 关闭弹框
 const closeDia = () => {
-  proxy.resetForm("formRef");
+  // 表单已注释，手动重置表单数据
+  form.value = {
+    staffNo: "",
+    staffName: "",
+    sex: "",
+    nativePlace: "",
+    postJob: "",
+    adress: "",
+    firstStudy: "",
+    profession: "",
+    identityCard: "",
+    age: 0,
+    phone: "",
+    emergencyContact: "",
+    emergencyContactPhone: "",
+    contractTerm: 0,
+    contractStartTime: "",
+    contractEndTime: "",
+    dimissionDate: "",
+    dimissionReason: "",
+    staffState: "",
+  };
   dialogFormVisible.value = false;
   emit('close')
 };
@@ -245,8 +268,12 @@ const personList = ref([]);
  * 获取当前在职人员列表
  */
 const getList = () => {
-  getStaffOnJob().then(res => {
-    personList.value = res.data
+  staffOnJobListPage({
+    current: -1,
+    size: -1,
+		staffState: 1
+  }).then(res => {
+    personList.value = res.data.records || []
   })
 };
 
