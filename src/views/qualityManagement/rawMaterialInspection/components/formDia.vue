@@ -148,7 +148,7 @@ const data = reactive({
     checkResult: "",
   },
   rules: {
-    checkTime: [{required: false, message: "请输入", trigger: "blur"},],
+    checkTime: [{required: true, message: "请输入", trigger: "blur"},],
     supplier: [{required: true, message: "请输入", trigger: "blur"}],
     checkName: [{required: false, message: "请输入", trigger: "blur"}],
     productId: [{required: true, message: "请输入", trigger: "blur"}],
