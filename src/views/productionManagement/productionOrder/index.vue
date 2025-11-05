@@ -78,6 +78,20 @@ const tableColumn = ref([
 		width:300
 	},
 	{
+		label: "付款状态",
+		prop: "status",
+		dataType: "tag",
+		formatType: (params) => {
+			if (params == '未完成') {
+				return "danger";
+			} else if (params == '已完成') {
+				return "success";
+			} else {
+				return null;
+			}
+		},
+	},
+	{
 		label: "产品大类",
 		prop: "productCategory",
 		width: 160,
