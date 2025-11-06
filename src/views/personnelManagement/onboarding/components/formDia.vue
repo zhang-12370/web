@@ -60,11 +60,6 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="身份证号：" prop="identityCard">
-              <el-input v-model="form.identityCard" placeholder="请输入" clearable/>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
             <el-form-item label="年龄：" prop="age">
               <el-input-number v-model="form.age" :precision="0" :step="1" style="width: 100%"/>
             </el-form-item>
@@ -151,7 +146,6 @@ const data = reactive({
     adress: "",
     firstStudy: "",
     profession: "",
-    identityCard: "",
     age: 0,
     phone: "",
     emergencyContact: "",
@@ -170,7 +164,6 @@ const data = reactive({
     adress: [{ required: true, message: "请输入", trigger: "blur" }],
     firstStudy: [{ required: true, message: "请输入", trigger: "blur" }],
     profession: [{ required: true, message: "请输入", trigger: "blur" }],
-    identityCard: [{ required: true, message: "请输入", trigger: "blur" }],
     age: [{ required: true, message: "请输入", trigger: "blur" }],
     phone: [{ required: true, message: "请输入", trigger: "blur" }],
     emergencyContact: [{ required: true, message: "请输入", trigger: "blur" }],

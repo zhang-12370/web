@@ -227,10 +227,6 @@
             <span class="label">住址：</span>
             <span class="value">{{ selectedContact.adress || '暂无' }}</span>
           </div>
-          <div class="info-item">
-            <span class="label">身份证号：</span>
-            <span class="value">{{ selectedContact.identityCard || '暂无' }}</span>
-          </div>
         </div>
       </div>
       <template #footer>

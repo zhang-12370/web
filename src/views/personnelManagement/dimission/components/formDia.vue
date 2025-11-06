@@ -75,12 +75,6 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <div class="info-item">
-              <span class="info-label">身份证号：</span>
-              <span class="info-value">{{ form.identityCard || '-' }}</span>
-            </div>
-          </el-col>
-          <el-col :span="12">
-            <div class="info-item">
               <span class="info-label">年龄：</span>
               <span class="info-value">{{ form.age || '-' }}</span>
             </div>
@@ -183,7 +177,6 @@ const data = reactive({
     adress: "",
     firstStudy: "",
     profession: "",
-    identityCard: "",
     age: 0,
     phone: "",
     emergencyContact: "",
@@ -246,7 +239,6 @@ const closeDia = () => {
     adress: "",
     firstStudy: "",
     profession: "",
-    identityCard: "",
     age: 0,
     phone: "",
     emergencyContact: "",
@@ -289,7 +281,6 @@ const handleSelect = (val) => {
       adress,
       firstStudy,
       profession,
-      identityCard,
       age,
       emergencyContact,
       emergencyContactPhone,
@@ -309,7 +300,6 @@ const handleSelect = (val) => {
       adress,
       firstStudy,
       profession,
-      identityCard,
       age,
       emergencyContact,
       emergencyContactPhone,

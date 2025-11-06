@@ -117,11 +117,6 @@ const tableColumn = ref([
     width:100
   },
   {
-    label: "身份证号",
-    prop: "identityCard",
-    width:200
-  },
-  {
     label: "年龄",
     prop: "age",
   },

@@ -300,7 +300,6 @@ const joinForm = reactive({
   postJob: "",
   firstStudy: "",
   profession: "",
-  identityCard: "",
   age: 0,
   phone: "",
   emergencyContact: "",
