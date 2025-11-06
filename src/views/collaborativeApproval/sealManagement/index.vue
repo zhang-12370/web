@@ -72,6 +72,8 @@
                 </template>
               </el-table-column>
             </el-table>
+					<pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
+											:page="page.current" :limit="page.size" @pagination="paginationChange" />
         </div> 
     </el-card>
 
@@ -283,7 +285,7 @@ const sealSearchForm = reactive({
 // 分页参数
 const page = reactive({
   current: 1,
-  size: 10,
+  size: 100,
   total: 0
 })
 // 规章制度相关
@@ -559,12 +561,11 @@ const getList = () => {
       currentUser.value = res.data.userName
     }
   })
-  staffJoinListPage({staffState: 1}).then(res => {
+  staffJoinListPage({staffState: 1, ...page}).then(res => {
     tableLoading.value = false;
     // tableData.value = res.data.records
     // //筛选出和currentUser同名的人员
     tableData.value = res.data.records.filter(item => item.staffName === currentUser.value)
-    console.log("tableData",tableData.value) 
     page.total = res.data.total;
       
     if(tableData.value.length == 0){
@@ -681,11 +682,11 @@ const getSealApplicationList = async () => {
       // 根据currentFactoryName过滤出department相同的数据
       sealApplications.value = res.data.records.filter(item => item.department === currentFactoryName)
       // 更新过滤后的总数
-      page.value.total = sealApplications.value.length
+      page.total = sealApplications.value.length
     } else {
       // 如果没有currentFactoryName，则显示所有数据
       sealApplications.value = res.data.records
-      page.value.total = res.data.total
+      page.total = res.data.total
     }
     // sealApplications.value = res.data.records
     // page.value.total = res.data.total;
@@ -704,7 +705,7 @@ const getRegulationList = async () => {
     regulations.value = res.data.records
     // 过滤掉已废弃的制度
     // regulations.value = res.data.records.filter(item => item.status !== 'repealed')
-    page.value.total = res.data.total;
+    page.total = res.data.total;
     tableLoading.value = false;
 
   }).catch(err => {
