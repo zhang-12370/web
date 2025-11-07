@@ -910,7 +910,7 @@ const productFormData = reactive({
       { required: true, message: "请输入", trigger: "blur" },
     ],
     taxRate: [{ required: true, message: "请选择", trigger: "change" }],
-		warnNum: [{ required: true, message: "请选择", trigger: "change" }],
+		warnNum: [{ required: false, message: "请选择", trigger: "change" }],
     taxInclusiveTotalPrice: [
       { required: true, message: "请输入", trigger: "blur" },
     ],
