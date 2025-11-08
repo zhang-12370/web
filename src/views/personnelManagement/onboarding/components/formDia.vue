@@ -83,11 +83,11 @@
               <el-input v-model="form.emergencyContactPhone" placeholder="请输入" clearable/>
             </el-form-item>
           </el-col>
-<!--          <el-col :span="12">-->
-<!--            <el-form-item label="合同年限：" prop="contractTermcontractTerm">-->
-<!--              <el-input-number v-model="form.contractTerm" :precision="0" :step="1" style="width: 100%" :disabled="true"/>-->
-<!--            </el-form-item>-->
-<!--          </el-col>-->
+          <el-col :span="12">
+            <el-form-item label="合同年限：" prop="contractTerm">
+              <el-input-number v-model="form.contractTerm" :precision="0" :step="1" style="width: 100%" :disabled="true"/>
+            </el-form-item>
+          </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
@@ -100,6 +100,7 @@
                   format="YYYY-MM-DD"
                   clearable
                   style="width: 100%"
+									@change="calculateContractTerm"
               />
             </el-form-item>
           </el-col>
@@ -113,6 +114,7 @@
                   format="YYYY-MM-DD"
                   clearable
                   style="width: 100%"
+									@change="calculateContractTerm"
               />
             </el-form-item>
           </el-col>
@@ -183,7 +185,7 @@ const openDialog = (type, row) => {
     getStaffJoinInfo(row.id).then(res => {
       form.value = {...res.data}
       // 编辑时也计算一次合同年限
-      // calculateContractTerm();
+      calculateContractTerm();
     })
   }
 }
