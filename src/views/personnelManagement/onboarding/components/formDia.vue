@@ -187,7 +187,9 @@ const openDialog = (type, row) => {
       // 编辑时也计算一次合同年限
       calculateContractTerm();
     })
-  }
+  } else {
+		form.value.id = ''
+	}
 }
 // 提交产品表单
 const submitForm = () => {
