@@ -340,8 +340,8 @@
   "RTSW": {
     "env": {
       "VITE_APP_TITLE": "润泰生物信息管理系统",
-      "VITE_BASE_API": "http://114.132.189.42:9123",
-      "VITE_JAVA_API": "http://114.132.189.42:9031"
+      "VITE_BASE_API": "http://114.132.189.42:9066",
+      "VITE_JAVA_API": "http://114.132.189.42:9064"
     },
     "screen": "screen/RTSWView.png",
     "logo": "logo/RTSWLogo.png",
