@@ -337,6 +337,16 @@
     "logo": "logo/ZYRQLogo.png",
     "favicon": "favicon/ZYRQico.ico"
   },
+  "RTSW": {
+    "env": {
+      "VITE_APP_TITLE": "润泰生物信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9123",
+      "VITE_JAVA_API": "http://114.132.189.42:9031"
+    },
+    "screen": "screen/RTSWView.png",
+    "logo": "logo/RTSWLogo.png",
+    "favicon": "favicon/RTSWico.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
