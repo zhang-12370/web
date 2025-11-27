@@ -17,6 +17,16 @@
     "logo": "logo/ZGLTLogo.png",
     "favicon": "favicon/favicon.ico"
   },
+  "LC": {
+    "env": {
+      "VITE_APP_TITLE": "中小企业数字化转型二级套餐包",
+      "VITE_BASE_API": "http://114.132.189.42:9036",
+      "VITE_JAVA_API": "http://114.132.189.42:9037"
+    },
+    "screen": "screen/HYSNView.png",
+    "logo": "logo/LCLogo.png",
+    "favicon": "favicon/favicon.ico"
+  },
   "WDSY": {
     "env": {
       "VITE_APP_TITLE": "伟德实业信息管理系统",
