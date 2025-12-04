@@ -142,9 +142,6 @@ const tableColumn = ref([
 				type: "text",
 				clickFun: (row) => {
 					openCalibrationDia("edit", row);
-				},
-				disabled: (row) => {
-					return row.userId !== userStore.id
 				}
 			},
 		],

@@ -121,7 +121,7 @@ const tableColumn = ref([
 					openForm("edit", row);
 				},
 				disabled: (row) => {
-					return row.checkUserId !== userStore.id || row.status !== 1
+					return row.status !== 1
 				}
 			},
 		],

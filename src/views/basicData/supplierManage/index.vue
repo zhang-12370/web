@@ -299,9 +299,6 @@ const tableColumn = ref([
         clickFun: (row) => {
           openForm("edit", row);
         },
-				disabled: (row) => {
-					return row.maintainUserName !== userStore.nickName
-				}
       },
     ],
   },

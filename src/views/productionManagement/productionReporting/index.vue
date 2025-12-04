@@ -112,7 +112,6 @@
 									size="small"
 									@click="changeEditType(scope.row)"
 									v-if="!scope.row.editType"
-									:disabled="scope.row.parentStatus === 3"
 								>编辑</el-button
 								>
 								<el-button

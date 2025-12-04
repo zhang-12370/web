@@ -72,7 +72,7 @@
         <el-table-column label="签订日期" prop="executionDate" width="120" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="200" align="center">
           <template #default="scope">
-            <el-button link type="primary" size="small" :disabled="scope.row.invoiceTotal>0 || scope.row.entryPersonName !== userStore.nickName" @click="openForm('edit', scope.row)">编辑</el-button>
+            <el-button link type="primary" size="small" @click="openForm('edit', scope.row)">编辑</el-button>
 <!--            <el-button link type="primary" size="small" @click="openForm('view', scope.row)">详情</el-button>-->
             <el-button link type="primary" size="small" @click="downLoadFile(scope.row)">附件</el-button>
             <el-button link type="primary" size="small" @click="openDeliveryForm(scope.row)">发货</el-button>

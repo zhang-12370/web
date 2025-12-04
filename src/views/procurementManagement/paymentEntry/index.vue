@@ -104,7 +104,6 @@
 									size="small"
 									@click="changeEditType(scope.row)"
 									v-if="!scope.row.editType"
-									:disabled="scope.row.registrant !== userStore.nickName"
 								>编辑</el-button
 								>
 								<el-button
@@ -113,7 +112,6 @@
 									size="small"
 									@click="saveReceiptPayment(scope.row)"
 									v-if="scope.row.editType"
-									:disabled="scope.row.registrant !== userStore.nickName"
 								>保存</el-button
 								>
 								<el-button
@@ -121,7 +119,6 @@
 									type="primary"
 									size="small"
 									@click="handleDelete(scope.row)"
-									:disabled="scope.row.registrant !== userStore.nickName"
 								>删除</el-button
 								>
 							</template>

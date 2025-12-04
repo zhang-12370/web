@@ -549,7 +549,6 @@ const tableColumn = ref([
         clickFun: (row) => {
           publishNotification(row);
         },
-        // disabled: (row) => row.status === "published"
       },
       {
         name: "撤回",
@@ -557,7 +556,6 @@ const tableColumn = ref([
         clickFun: (row) => {
           revokeNotification(row);
         },
-        // disabled: (row) => row.status !== "published"
       }
     ]
   }
