@@ -225,6 +225,8 @@
                 v-model="form.supplierId"
                 placeholder="请选择"
                 clearable
+                filterable
+                allow-create
               >
                 <el-option
                   v-for="item in supplierList"
