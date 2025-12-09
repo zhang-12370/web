@@ -387,6 +387,16 @@
     "logo": "logo/AYNMLogo.png",
     "favicon": "favicon/AYNMico.ico"
   },
+  "JMSL": {
+    "env": {
+      "VITE_APP_TITLE": "金茂塑料包装信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9066",
+      "VITE_JAVA_API": "http://114.132.189.42:9058"
+    },
+    "screen": "screen/JMSLView.png",
+    "logo": "logo/JMSLLogo.png",
+    "favicon": "favicon/JMSLico.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
