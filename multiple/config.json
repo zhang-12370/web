@@ -407,6 +407,16 @@
     "logo": "logo/TJKHLogo.png",
     "favicon": "favicon/TJKHico.ico"
   },
+  "DZYS": {
+    "env": {
+      "VITE_APP_TITLE": "东泽印刷信息管理系统",
+      "VITE_BASE_API": "http://114.132.189.42:9066",
+      "VITE_JAVA_API": "http://114.132.189.42:9046"
+    },
+    "screen": "screen/DZYSView.png",
+    "logo": "logo/DZYSLogo.png",
+    "favicon": "favicon/DZYSico.ico"
+  },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",
   "favicon": "/public/favicon.ico"
