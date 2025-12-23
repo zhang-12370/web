@@ -109,3 +109,11 @@ export function getProductInfoByContractNo(query) {
     params: query,
   });
 }
+// 销售台账页面发货，查询库存是否充足
+export function getProductInventory(query) {
+    return request({
+        url: "/sales/ledger/getProductInventory",
+        method: "get",
+        params: query,
+    });
+}
