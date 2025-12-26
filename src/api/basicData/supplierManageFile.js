@@ -49,4 +49,27 @@ export function delSupplier(ids) {
         data: ids
     })
 }
-
+// 查询附件列表
+export function fileListPage(query) {
+    return request({
+        url: "/basic/supplierManageFile/listPage",
+        method: "get",
+        params: query,
+    });
+}
+// 保存附件列表
+export function fileAdd(query) {
+    return request({
+        url: "/basic/supplierManageFile/add",
+        method: "post",
+        data: query,
+    });
+}
+// 删除附件列表
+export function fileDel(query) {
+    return request({
+        url: "/basic/supplierManageFile/del",
+        method: "delete",
+        data: query,
+    });
+}

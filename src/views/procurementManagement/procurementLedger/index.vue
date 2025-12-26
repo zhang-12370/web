@@ -54,6 +54,7 @@
         :summary-method="summarizeMainTable"
         @expand-change="expandChange"
         height="calc(100vh - 18.5em)"
+        :row-class-name="tableRowClassName"
       >
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column type="expand">
@@ -112,6 +113,12 @@
           prop="supplierName"
           show-overflow-tooltip
         />
+        <el-table-column label="状态" width="100" align="center">
+          <template #default="scope">
+            <el-tag v-if="scope.row.isInvalid" type="danger" size="small">失效</el-tag>
+            <el-tag v-else type="success" size="small">正常</el-tag>
+          </template>
+        </el-table-column>
         <el-table-column
           label="项目名称"
           prop="projectName"
@@ -979,7 +986,12 @@ const getList = () => {
   purchaseListPage({ ...rest, ...page })
     .then((res) => {
       tableLoading.value = false;
-      tableData.value = res.data.records;
+      // tableData.value = res.data.records;
+      // 处理数据，添加失效状态标记
+      tableData.value = res.data.records.map(record => ({
+        ...record,
+        isInvalid: record.isWhite === 1
+      }));
       tableData.value.map((item) => {
         item.children = [];
       });
@@ -1047,7 +1059,8 @@ const openForm = (type, row) => {
     salesContractList.value = res;
   });
   getOptions().then((res) => {
-    supplierList.value = res.data;
+    // 供应商过滤出isWhite=0 的数据
+    supplierList.value = res.data.filter((item) => item.isWhite == 0);
   });
   form.value.recorderId = userStore.id;
   form.value.entryDate = getCurrentDate();
@@ -1599,11 +1612,19 @@ function getCurrentDateTime() {
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 }
 
-
+// 添加行类名方法
+const tableRowClassName = ({ row }) => {
+  return row.isInvalid ? 'invalid-row' : '';
+};
 
 onMounted(() => {
   getList();
 });
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.invalid-row {
+  opacity: 0.6;
+  background-color: #f5f7fa;
+}
+</style>

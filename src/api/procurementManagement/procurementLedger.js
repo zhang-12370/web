@@ -57,7 +57,7 @@ export function getOptions(query) {
     params: query,
   });
 }
-
+// 查询采购台账列表
 export function purchaseListPage(query) {
   return request({
     url: "/purchase/ledger/listPage",
