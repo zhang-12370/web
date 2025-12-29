@@ -5,12 +5,23 @@
         <span class="search_title">客户名称：</span>
         <el-input
           v-model="searchForm.customerName"
-          style="width: 240px"
+          style="width: 240px;margin-right: 10px"
           placeholder="请输入"
           @change="handleQuery"
           clearable
           :prefix-icon="Search"
         />
+         <span class="search_title">客户分类：</span>
+         <el-select
+          v-model="searchForm.customerType"
+          placeholder="请选择"
+          style="width: 240px"
+          clearable
+           @change="handleQuery"
+        >
+           <el-option  label="零售客户" value="零售客户" />
+           <el-option  label="进销商客户" value="进销商客户" />
+        </el-select>
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px"
           >搜索</el-button
         >
@@ -120,6 +131,14 @@
                 placeholder="请输入"
                 clearable
               />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="客户分类：" prop="customerType">
+               <el-select  v-model="form.customerType" placeholder="请选择" clearable>
+                 <el-option  label="零售客户" value="零售客户" />
+                 <el-option  label="进销商客户" value="进销商客户" />
+              </el-select>
             </el-form-item>
           </el-col>
         </el-row>
@@ -247,6 +266,11 @@ const userStore = useUserStore();
 
 const tableColumn = ref([
   {
+    label: "客户分类",
+    prop: "customerType",
+    width: 120,
+  },
+  {
     label: "客户名称",
     prop: "customerName",
     width: 220,
@@ -335,6 +359,7 @@ const formYYs = ref({    // 其他字段...
 const data = reactive({
   searchForm: {
     customerName: "",
+    customerType: "",
   },
   form: {
     customerName: "",
@@ -348,6 +373,7 @@ const data = reactive({
     basicBankAccount: "",
     bankAccount: "",
     bankCode: "",
+    customerType: "",
   },
   rules: {
     customerName: [{ required: true, message: "请输入", trigger: "blur" }],
@@ -365,6 +391,7 @@ const data = reactive({
     basicBankAccount: [{ required: true, message: "请输入", trigger: "blur" }],
     bankAccount: [{ required: true, message: "请输入", trigger: "blur" }],
     bankCode: [{ required: true, message: "请输入", trigger: "blur" }],
+    customerType: [{ required: true, message: "请选择", trigger: "change" }],
   },
 });
 const upload = reactive({
