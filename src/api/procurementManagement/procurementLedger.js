@@ -72,3 +72,10 @@ export function createPurchaseNo() {
     method: "get",
   });
 }
+export function updateApprovalStatus(query) {
+    return request({
+        url: "/purchase/ledger/updateApprovalStatus",
+        method: "post",
+        data: query,
+    });
+}

@@ -113,7 +113,7 @@
           prop="supplierName"
           show-overflow-tooltip
         />
-        <el-table-column label="状态" width="100" align="center">
+        <el-table-column label="订单状态" width="100" align="center">
           <template #default="scope">
             <el-tag v-if="scope.row.isInvalid" type="danger" size="small">失效</el-tag>
             <el-tag v-else type="success" size="small">正常</el-tag>
@@ -125,6 +125,20 @@
           width="420"
           show-overflow-tooltip
         />
+        <el-table-column
+            label="审批状态"
+            prop="approvalStatus"
+            width="200"
+            show-overflow-tooltip
+        >
+          <template #default="scope">
+            <el-tag
+                size="small"
+            >
+              {{ approvalStatusText[scope.row.approvalStatus] || '未知状态' }}
+            </el-tag>
+          </template>
+        </el-table-column>
         <el-table-column
           label="付款方式"
           width="100"
@@ -850,6 +864,13 @@ const userStore = useUserStore();
 // 二维码相关变量
 const qrCodeDialogVisible = ref(false);
 const qrCodeUrl = ref("");
+
+// 订单审批状态显示文本
+const approvalStatusText = {
+  0: '审批中',
+  1: '审批通过',
+  2: '审批失败'
+};
 
 // 用户信息表单弹框数据
 const operationType = ref("");
