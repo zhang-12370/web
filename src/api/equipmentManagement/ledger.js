@@ -42,3 +42,11 @@ export const getDeviceLedger = () => {
     method: "get",
   });
 };
+// 设备台账图表
+export const getAssetInfo = (params) => {
+    return request({
+        url: "/device/ledger/report/forms",
+        method: "get",
+        params
+    });
+}
