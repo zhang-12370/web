@@ -64,5 +64,11 @@ export function selectProductRecordListByPuechaserId(query) {
 }
 
 
-//
+//查询库存图表数据
+export function getStockInChartData() {
+    return request({
+        url: '/stockin/listReport',
+        method: 'get'
+    })
+}
 
