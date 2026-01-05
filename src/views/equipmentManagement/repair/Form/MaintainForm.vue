@@ -6,6 +6,13 @@
     <el-form-item label="维修结果">
       <el-input v-model="form.maintenanceResult" placeholder="请输入维修结果" />
     </el-form-item>
+    <el-form-item label="报修状态">
+      <el-select v-model="form.status">
+        <el-option label="待报修" :value="0"></el-option>
+        <el-option label="完结" :value="1"></el-option>
+        <el-option label="失败" :value="2"></el-option>
+      </el-select>
+    </el-form-item>
     <el-form-item label="维修日期">
       <el-date-picker
         v-model="form.maintenanceTime"
@@ -34,6 +41,7 @@ const { form, resetForm } = useFormData({
   maintenanceName: undefined, // 维修名称
   maintenanceResult: undefined, // 维修结果
   maintenanceTime: undefined, // 维修日期
+  status: 0,
 });
 
 const setForm = (data) => {

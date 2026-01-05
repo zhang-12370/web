@@ -1,6 +1,6 @@
 <template>
-  <el-dialog v-model="visible" :title="modalOptions.title" @close="close">
-    <RepairForm ref="repairFormRef" />
+  <el-dialog v-model="visible" :title="modalOptions.title" @close="close" draggable>
+    <RepairForm ref="repairFormRef" :id="id" />
     <template #footer>
 			<el-button type="primary" @click="sendForm" :loading="loading">
 				{{ modalOptions.confirmText }}

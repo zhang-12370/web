@@ -148,13 +148,13 @@ const tableColumn = ref([
 					openCalibrationDia("verifying", row);
 				},
 			},
-			{
-				name: "附件",
-				type: "text",
-				clickFun: (row) => {
-          openFilesFormDia(row);
-				},
-			},
+			// {
+			// 	name: "附件",
+			// 	type: "text",
+			// 	clickFun: (row) => {
+      //     openFilesFormDia(row);
+			// 	},
+			// },
 		],
 	},
 ]);
@@ -221,12 +221,6 @@ const openCalibrationDia = (type, row) => {
 const handleDelete = () => {
 	let ids = [];
 	if (selectedRows.value.length > 0) {
-		// 检查是否有他人维护的数据
-		const unauthorizedData = selectedRows.value.filter(item => item.userId !== userStore.id);
-		if (unauthorizedData.length > 0) {
-			proxy.$modal.msgWarning("不可删除他人维护的数据");
-			return;
-		}
 		ids = selectedRows.value.map((item) => item.id);
 	} else {
 		proxy.$modal.msgWarning("请选择数据");

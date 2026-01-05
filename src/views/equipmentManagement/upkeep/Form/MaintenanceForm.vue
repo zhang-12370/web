@@ -17,11 +17,22 @@
         style="width: 100%"
       />
     </el-form-item>
+    <el-form-item label="保养状态">
+      <el-select v-model="form.status">
+        <el-option label="待保养" :value="0"></el-option>
+        <el-option label="完结" :value="1"></el-option>
+        <el-option label="失败" :value="2"></el-option>
+      </el-select>
+    </el-form-item>
     <el-form-item label="保养结果">
-      <el-select v-model="form.maintenanceResult" placeholder="请选择保养结果">
+      <!-- <el-select v-model="form.maintenanceResult" placeholder="请选择保养结果">
         <el-option label="完好" :value="1"></el-option>
         <el-option label="维修" :value="0"></el-option>
-      </el-select>
+      </el-select> -->
+      <el-input
+        v-model="form.maintenanceResult"
+        placeholder="请输入保养结果"
+        type="text" />
     </el-form-item>
   </el-form>
 </template>
@@ -40,6 +51,7 @@ const { form, resetForm } = useFormData({
   maintenanceActuallyName: undefined, // 实际保养人
   maintenanceActuallyTime: undefined, // 实际保养日期
   maintenanceResult: undefined, // 保养结果
+  status: 0, // 保养状态
 });
 
 const setForm = (data) => {

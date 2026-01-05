@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :title="modalOptions.title" v-model="visible" @close="close">
+  <el-dialog :title="modalOptions.title" v-model="visible" @close="close" draggable>
     <Form ref="formRef"></Form>
     <template #footer>
 			<el-button type="primary" @click="sendForm" :loading="loading">

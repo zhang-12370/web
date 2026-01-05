@@ -4,6 +4,7 @@
 			v-model="dialogFormVisible"
 			title="计量器具"
 			width="50%"
+			draggable
 			@close="closeDia"
 		>
 			<el-form
@@ -67,7 +68,9 @@
 							<el-select
 								v-model="form.userId"
 								placeholder="请选择"
-								disabled
+                filterable
+                default-first-option
+                :reserve-keyword="false"
 								clearable
 							>
 								<el-option
@@ -129,6 +132,7 @@ import {afterSalesServiceAdd, afterSalesServiceUpdate} from "@/api/customerServi
 import {getToken} from "@/utils/auth.js";
 import {ledgerRecordUpdate, ledgerRecordVerifying} from "@/api/equipmentManagement/calibration.js";
 import {delLedgerFile} from "@/api/salesManagement/salesLedger.js";
+import { getCurrentDate } from "@/utils/index.js";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 const dialogFormVisible = ref(false);
@@ -248,14 +252,6 @@ const closeDia = () => {
 	dialogFormVisible.value = false;
 	emit('close')
 };
-// 获取当前日期并格式化为 YYYY-MM-DD
-function getCurrentDate() {
-	const today = new Date();
-	const year = today.getFullYear();
-	const month = String(today.getMonth() + 1).padStart(2, "0"); // 月份从0开始
-	const day = String(today.getDate()).padStart(2, "0");
-	return `${year}-${month}-${day}`;
-}
 defineExpose({
 	openDialog,
 });

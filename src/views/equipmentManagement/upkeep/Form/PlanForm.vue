@@ -5,6 +5,9 @@
         v-model="form.deviceLedgerId"
         @change="setDeviceModel"
         placeholder="请选择设备"
+        filterable
+        default-first-option
+        :reserve-keyword="false"
       >
         <el-option
           v-for="(item, index) in deviceOptions"
@@ -20,6 +23,30 @@
         placeholder="请输入规格型号"
         disabled
       />
+    </el-form-item>
+    <el-form-item label="录入人">
+      <el-select
+        v-model="form.createUser"
+        placeholder="请选择"
+        filterable
+        default-first-option
+        :reserve-keyword="false"
+        clearable
+      >
+        <el-option
+          v-for="item in userList"
+          :key="item.userId"
+          :label="item.nickName"
+          :value="item.userId"
+        />
+      </el-select>
+    </el-form-item>
+    <el-form-item v-if="id" label="保修状态">
+      <el-select v-model="form.status">
+        <el-option label="待保修" :value="0"></el-option>
+        <el-option label="完结" :value="1"></el-option>
+        <el-option label="失败" :value="2"></el-option>
+      </el-select>
     </el-form-item>
     <el-form-item label="计划保养日期">
       <el-date-picker
@@ -40,6 +67,7 @@ import useFormData from "@/hooks/useFormData";
 import { getDeviceLedger } from "@/api/equipmentManagement/ledger";
 import { onMounted } from "vue";
 import dayjs from "dayjs";
+import { userListNoPage } from "@/api/system/user.js";
 
 defineOptions({
   name: "计划表单",
@@ -51,11 +79,15 @@ const loadDeviceName = async () => {
   deviceOptions.value = data;
 };
 
+const { id } = defineProps(['id']);
+
 const { form, resetForm } = useFormData({
   deviceLedgerId: undefined, // 设备Id
   deviceName: undefined, // 设备名称
   deviceModel: undefined, // 规格型号
   maintenancePlanTime: undefined, // 计划保养日期
+  createUser: undefined, // 录入人
+  status: 0, //保修状态
 });
 
 const setDeviceModel = (id) => {
@@ -75,15 +107,23 @@ const setForm = (data) => {
   form.deviceLedgerId = data.deviceLedgerId;
   form.deviceName = data.deviceName;
   form.deviceModel = data.deviceModel;
+  form.createUser = Number(data.createUser);
+  form.status = data.status;
   form.maintenancePlanTime = dayjs(data.maintenancePlanTime).format(
     "YYYY-MM-DD HH:mm:ss"
   );
 };
 
+// 用户列表
+const userList = ref([]);
+
 const loadForm = () => {};
 
 onMounted(() => {
   loadDeviceName();
+  userListNoPage().then((res) => {
+    userList.value = res.data;
+  });
 });
 
 defineExpose({

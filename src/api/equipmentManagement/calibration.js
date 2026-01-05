@@ -25,3 +25,11 @@ export function ledgerRecordUpdate(query) {
     data: query,
   });
 }
+// 删除记录
+export function ledgerRecordDelete(ids) {
+  return request({
+    url: "/measuringInstrumentLedgerRecord/delete",
+    method: "delete",
+    data: ids,
+  });
+}

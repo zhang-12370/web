@@ -32,7 +32,7 @@
         
         <!-- 生产后 -->
         <div class="form-container">
-          <div class="title">生产后</div>
+          <div class="title">生产中</div>
           
           <!-- 图片列表 -->
           <div style="display: flex; flex-wrap: wrap;">
@@ -59,7 +59,7 @@
         
         <!-- 生产问题 -->
         <div class="form-container">
-          <div class="title">生产问题</div>
+          <div class="title">生产后</div>
           
           <!-- 图片列表 -->
           <div style="display: flex; flex-wrap: wrap;">
