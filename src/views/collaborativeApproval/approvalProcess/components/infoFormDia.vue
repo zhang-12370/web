@@ -16,19 +16,20 @@
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item label="申请部门：" prop="approveDeptId">
-							<el-select
-								disabled
-								v-model="form.approveDeptId"
-								placeholder="选择部门"
-							>
-								<el-option
-									v-for="user in productOptions"
-									:key="user.deptId"
-									:label="user.deptName"
-									:value="user.deptId"
-								/>
-							</el-select>
+            <el-form-item label="申请部门：" prop="approveDeptName">
+              <el-input v-model="form.approveDeptName" placeholder="请输入" clearable/>
+<!--							<el-select-->
+<!--								disabled-->
+<!--								v-model="form.approveDeptId"-->
+<!--								placeholder="选择部门"-->
+<!--							>-->
+<!--								<el-option-->
+<!--									v-for="user in productOptions"-->
+<!--									:key="user.deptId"-->
+<!--									:label="user.deptName"-->
+<!--									:value="user.deptId"-->
+<!--								/>-->
+<!--							</el-select>-->
             </el-form-item>
           </el-col>
         </el-row>
@@ -36,6 +37,63 @@
           <el-col :span="24">
             <el-form-item :label="props.approveType == 5 ? '采购说明：' : '审批事由：'" prop="approveReason">
               <el-input v-model="form.approveReason" placeholder="请输入" clearable type="textarea" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <!-- 请假时间（仅当 approveType 为 2 时显示） -->
+        <el-row :gutter="30" v-if="props.approveType == 2">
+          <el-col :span="12">
+            <el-form-item label="请假开始时间：" prop="startDate">
+              <el-date-picker
+                  v-model="form.startDate"
+                  type="date"
+                  placeholder="请选择开始日期"
+                  value-format="YYYY-MM-DD"
+                  format="YYYY-MM-DD"
+                  clearable
+                  style="width: 100%"
+              />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="请假结束时间：" prop="endDate">
+              <el-date-picker
+                  v-model="form.endDate"
+                  type="date"
+                  placeholder="请选择结束日期"
+                  value-format="YYYY-MM-DD"
+                  format="YYYY-MM-DD"
+                  clearable
+                  style="width: 100%"
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <!-- 报销金额（仅当 approveType 为 4 时显示） -->
+        <el-row v-if="props.approveType == 4">
+          <el-col :span="24">
+            <el-form-item label="报销金额：" prop="price">
+              <el-input-number
+                  v-model="form.price"
+                  placeholder="请输入报销金额"
+                  :min="0"
+                  :precision="2"
+                  :step="0.01"
+                  style="width: 100%"
+                  clearable
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <!-- 出差地点（仅当 approveType 为 3 时显示） -->
+        <el-row v-if="props.approveType == 3">
+          <el-col :span="24">
+            <el-form-item label="出差地点：" prop="location">
+              <el-input
+                  v-model="form.location"
+                  placeholder="请输入出差地点"
+                  clearable
+              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -88,6 +146,9 @@
 							<el-select
 								v-model="form.approveUser"
 								placeholder="选择人员"
+                filterable
+                default-first-option
+                :reserve-keyword="false"
 							>
 								<el-option
 									v-for="user in userList"
@@ -173,18 +234,27 @@ const data = reactive({
     approveId: "",
     approveUser: "",
 		approveDeptId: "",
+    approveDeptName: "",
     approveReason: "",
     checkResult: "",
     tempFileIds: [],
-    approverList: [] // 新增字段，存储所有节点的审批人id
+    approverList: [], // 新增字段，存储所有节点的审批人id
+    startDate: "", // 请假开始时间
+    endDate: "", // 请假结束时间
+    price: null, // 报销金额
+    location: "" // 出差地点
   },
   rules: {
     approveTime: [{ required: false, message: "请输入", trigger: "change" },],
     approveId: [{ required: false, message: "请输入", trigger: "blur" }],
     approveUser: [{ required: false, message: "请输入", trigger: "blur" }],
-		approveDeptId: [{ required: true, message: "请输入", trigger: "blur" }],
+    approveDeptName: [{ required: true, message: "请输入", trigger: "blur" }],
     approveReason: [{ required: true, message: "请输入", trigger: "blur" }],
     checkResult: [{ required: false, message: "请输入", trigger: "blur" }],
+    startDate: [{ required: true, message: "请选择请假开始时间", trigger: "change" }],
+    endDate: [{ required: true, message: "请选择请假结束时间", trigger: "change" }],
+    price: [{ required: true, message: "请输入报销金额", trigger: "blur" }],
+    location: [{ required: true, message: "请输入出差地点", trigger: "blur" }],
   },
 });
 const { form, rules } = toRefs(data);
@@ -212,7 +282,6 @@ function removeApproverNode(index) {
 
 // 打开弹框
 const openDialog = (type, row) => {
-  console.log('openDialog', type, row)
   operationType.value = type;
   dialogFormVisible.value = true;
 	userListNoPageByTenantId().then((res) => {
@@ -279,6 +348,36 @@ const submitForm = () => {
     proxy.$modal.msgError("请为所有审批节点选择审批人！")
     return
   }
+  // 当 approveType 为 2 时，校验请假时间
+  if (props.approveType == 2) {
+    if (!form.value.startDate) {
+      proxy.$modal.msgError("请选择请假开始时间！")
+      return
+    }
+    if (!form.value.endDate) {
+      proxy.$modal.msgError("请选择请假结束时间！")
+      return
+    }
+    // 校验结束时间不能早于开始时间
+    if (new Date(form.value.endDate) < new Date(form.value.startDate)) {
+      proxy.$modal.msgError("请假结束时间不能早于开始时间！")
+      return
+    }
+  }
+  // 当 approveType 为 3 时，校验出差地点
+  if (props.approveType == 3) {
+    if (!form.value.location || form.value.location.trim() === '') {
+      proxy.$modal.msgError("请输入出差地点！")
+      return
+    }
+  }
+  // 当 approveType 为 4 时，校验报销金额
+  if (props.approveType == 4) {
+    if (!form.value.price || form.value.price <= 0) {
+      proxy.$modal.msgError("请输入有效的报销金额！")
+      return
+    }
+  }
   proxy.$refs.formRef.validate(valid => {
     if (valid) {
       if (operationType.value === "add" || currentApproveStatus.value == 3) {
@@ -302,6 +401,7 @@ const closeDia = () => {
   dialogFormVisible.value = false;
   emit('close')
 };
+
 // 上传前校检
 function handleBeforeUpload(file) {
   // 校检文件大小

@@ -1,5 +1,14 @@
 <template>
   <div class="app-container">
+    <!-- 标签页切换不同的审批类型 -->
+    <el-tabs v-model="activeTab" @tab-change="handleTabChange" class="approval-tabs">
+      <el-tab-pane label="公出管理" name="1"></el-tab-pane>
+      <el-tab-pane label="请假管理" name="2"></el-tab-pane>
+      <el-tab-pane label="出差管理" name="3"></el-tab-pane>
+      <el-tab-pane label="报销管理" name="4"></el-tab-pane>
+      <el-tab-pane label="采购审批" name="5"></el-tab-pane>
+    </el-tabs>
+    
     <div class="search_form">
       <div>
         <span class="search_title">流程编号：</span>
@@ -32,7 +41,7 @@
     <div class="table_list">
       <PIMTable
           rowKey="id"
-          :column="tableColumn"
+          :column="tableColumnCopy"
           :tableData="tableData"
           :page="page"
           :isSelection="true"
@@ -42,7 +51,7 @@
           :total="page.total"
       ></PIMTable>
     </div>
-    <info-form-dia ref="infoFormDia" @close="handleQuery" :approveType="approveType"></info-form-dia>
+    <info-form-dia ref="infoFormDia" @close="handleQuery" :approveType="currentApproveType"></info-form-dia>
     <approval-dia ref="approvalDia" @close="handleQuery"></approval-dia>
     <FileList ref="fileListRef" />
   </div>
@@ -51,22 +60,31 @@
 <script setup>
 import FileList from "./fileList.vue";
 import { Search } from "@element-plus/icons-vue";
-import {onMounted, ref} from "vue";
+import {onMounted, ref, computed, reactive, toRefs, nextTick, getCurrentInstance} from "vue";
 import {ElMessageBox} from "element-plus";
 import InfoFormDia from "@/views/collaborativeApproval/approvalProcess/components/infoFormDia.vue";
 import ApprovalDia from "@/views/collaborativeApproval/approvalProcess/components/approvalDia.vue";
 import {approveProcessDelete, approveProcessListPage} from "@/api/collaborativeApproval/approvalProcess.js";
 import useUserStore from "@/store/modules/user";
 
-// 定义组件接收的props
-const props = defineProps({
-  approveType: {
-    type: [Number, String],
-    default: 0
-  }
+const userStore = useUserStore();
+
+// 当前选中的标签页，默认为公出管理
+const activeTab = ref('1');
+
+// 当前审批类型，根据选中的标签页计算
+const currentApproveType = computed(() => {
+  return Number(activeTab.value);
 });
 
-const userStore = useUserStore();
+// 标签页切换处理
+const handleTabChange = (tabName) => {
+  // 切换标签页时重置搜索条件和分页，并重新加载数据
+  searchForm.value.approveId = '';
+  searchForm.value.approveStatus = '';
+  page.current = 1;
+  getList();
+};
 
 
 const data = reactive({
@@ -76,75 +94,100 @@ const data = reactive({
   },
 });
 const { searchForm } = toRefs(data);
-const tableColumn = ref([
-  {
-    label: "审批状态",
-    prop: "approveStatus",
-    dataType: "tag",
-		width: 100,
-    formatData: (params) => {
-      if (params == 0) {
-        return "待审核";
-      } else if (params == 1) {
-        return "审核中";
-      } else if (params == 2) {
-        return "审核完成";
-      } else if (params == 4) {
-        return "已重新提交";
-      } else {
-        return '不通过';
-      }
+
+// 动态表格列配置，根据审批类型生成列
+const tableColumnCopy = computed(() => {
+  const isLeaveType = currentApproveType.value === 2; // 请假管理
+  const isReimburseType = currentApproveType.value === 4; // 报销管理
+  
+  // 基础列配置
+  const baseColumns = [
+    {
+      label: "审批状态",
+      prop: "approveStatus",
+      dataType: "tag",
+      width: 100,
+      formatData: (params) => {
+        if (params == 0) {
+          return "待审核";
+        } else if (params == 1) {
+          return "审核中";
+        } else if (params == 2) {
+          return "审核完成";
+        } else if (params == 4) {
+          return "已重新提交";
+        } else {
+          return '不通过';
+        }
+      },
+      formatType: (params) => {
+        if (params == 0) {
+          return "warning";
+        } else if (params == 1) {
+          return "primary";
+        } else if (params == 2) {
+          return "success";
+        } else if (params == 4) {
+          return "info";
+        } else {
+          return 'danger';
+        }
+      },
     },
-    formatType: (params) => {
-      if (params == 0) {
-        return "warning";
-      } else if (params == 1) {
-        return "primary";
-      } else if (params == 2) {
-        return "success";
-      } else if (params == 4) {
-        return "";
-      } else {
-        return 'danger';
-      }
+    {
+      label: "流程编号",
+      prop: "approveId",
+      width: 170
     },
-  },
-  {
-    label: "流程编号",
-    prop: "approveId",
-    width: 170
-  },
-  {
-    label: "申请部门",
-    prop: "approveDeptName",
-		width: 220
-  },
-  {
-    label: "审批事由",
-    prop: "approveReason",
-		width: 200
-  },
-  {
-    label: "申请人",
-    prop: "approveUserName",
-    width: 120
-  },
-  {
-    label: "申请日期",
-    prop: "approveTime",
-		width: 200
-  },
-  {
-    label: "结束日期",
-    prop: "approveOverTime",
-    width: 120
-  },
-  {
+    {
+      label: "申请部门",
+      prop: "approveDeptName",
+      width: 220
+    },
+    {
+      label: "审批事由",
+      prop: "approveReason",
+      width: 200
+    },
+    {
+      label: "申请人",
+      prop: "approveUserName",
+      width: 120
+    }
+  ];
+  
+  // 金额列（仅报销管理显示）
+  if (isReimburseType) {
+    baseColumns.push({
+      label: "金额（元）",
+      prop: "price",
+      width: 120
+    });
+  }
+  
+  // 日期列（根据类型动态配置）
+  baseColumns.push(
+    {
+      label: isLeaveType ? "开始日期" : "申请日期",
+      prop: isLeaveType ? "startDate" : "approveTime",
+      width: 200
+    },
+    {
+      label: "结束日期",
+      prop: isLeaveType ? "endDate" : "approveOverTime",
+      width: 120
+    }
+  );
+  
+  // 当前审批人列
+  baseColumns.push({
     label: "当前审批人",
     prop: "approveUserCurrentName",
     width: 120
-  },
-  {
+  });
+  
+  // 操作列
+  baseColumns.push({
     dataType: "action",
     label: "操作",
     align: "center",
@@ -157,7 +200,7 @@ const tableColumn = ref([
         clickFun: (row) => {
           openForm("edit", row);
         },
-				disabled: (row) => row.approveStatus == 2 || row.approveStatus == 1 || row.approveStatus == 4
+        disabled: (row) => row.approveStatus == 2 || row.approveStatus == 1 || row.approveStatus == 4
       },
       {
         name: "审核",
@@ -165,7 +208,7 @@ const tableColumn = ref([
         clickFun: (row) => {
           openApprovalDia("approval", row);
         },
-				disabled: (row) => row.approveUserCurrentId == null || row.approveStatus == 2 || row.approveStatus == 3 || row.approveStatus == 4 || row.approveUserCurrentId !== userStore.id
+        disabled: (row) => row.approveUserCurrentId == null || row.approveStatus == 2 || row.approveStatus == 3 || row.approveStatus == 4 || row.approveUserCurrentId !== userStore.id
       },
       {
         name: "详情",
@@ -182,8 +225,10 @@ const tableColumn = ref([
         },
       },
     ],
-  },
-]);
+  });
+  
+  return baseColumns;
+});
 const tableData = ref([]);
 const selectedRows = ref([]);
 const tableLoading = ref(false);
@@ -214,7 +259,7 @@ const pagination = (obj) => {
 };
 const getList = () => {
   tableLoading.value = true;
-  approveProcessListPage({...page, ...searchForm.value,approveType:props.approveType}).then(res => {
+  approveProcessListPage({...page, ...searchForm.value, approveType: currentApproveType.value}).then(res => {
     tableLoading.value = false;
     tableData.value = res.data.records
     page.total = res.data.total;
@@ -224,7 +269,7 @@ const getList = () => {
 };
 // 导出
 const handleOut = () => {
-  const type = Number(props.approveType || 0)
+  const type = currentApproveType.value
   const urlMap = {
     0: "/approveProcess/exportZero",
     1: "/approveProcess/exportOne",
@@ -292,4 +337,8 @@ onMounted(() => {
 });
 </script>
 
-<style scoped></style>
+<style scoped>
+.approval-tabs {
+  margin-bottom: 10px;
+}
+</style>
