@@ -450,7 +450,7 @@
 				</div>
 			</template>
 		</el-dialog>
-    <FileList ref="fileListRef" />
+    <FileListDialog ref="fileListRef" v-model="fileListDialogVisible" />
   </div>
 </template>
 
@@ -462,7 +462,7 @@ import { addShippingInfo } from "@/api/salesManagement/deliveryLedger.js";
 import {ElMessage, ElMessageBox} from "element-plus";
 import useUserStore from "@/store/modules/user";
 import { userListNoPage } from "@/api/system/user.js";
-import FileList from "./fileList.vue";
+import FileListDialog from '@/components/Dialog/FileListDialog.vue';
 import {
   ledgerListPage,
   productList,
@@ -1516,9 +1516,13 @@ const calculateFromTaxRate = () => {
  * @param row 下载文件的相关信息对象
  */
 const fileListRef = ref(null)
+const fileListDialogVisible = ref(false)
 const downLoadFile = (row) => {
   getSalesLedgerWithProducts({ id: row.id, type: 1 }).then((res) => {
-    fileListRef.value.open(res.salesLedgerFiles)
+    if (fileListRef.value) {
+      fileListRef.value.open(res.salesLedgerFiles)
+      fileListDialogVisible.value = true
+    }
   });
 }
 

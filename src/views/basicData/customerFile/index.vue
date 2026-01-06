@@ -47,11 +47,14 @@
         @pagination="pagination"
       ></PIMTable>
     </div>
-    <el-dialog
+    <FormDialog
       v-model="dialogFormVisible"
-      :title="operationType === 'add' ? '新增客户信息' : '编辑客户信息'"
+      :title="(type) => type === 'add' ? '新增客户信息' : '编辑客户信息'"
+      :operation-type="operationType"
       width="70%"
       @close="closeDia"
+      @confirm="submitForm"
+      @cancel="closeDia"
     >
       <el-form
         :model="form"
@@ -193,63 +196,31 @@
           </el-col>
         </el-row>
       </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确认</el-button>
-          <el-button @click="closeDia">取消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    </FormDialog>
     <!-- 用户导入对话框 -->
-    <el-dialog
-      :title="upload.title"
+    <ImportDialog
+      ref="importDialogRef"
       v-model="upload.open"
+      :title="upload.title"
       width="400px"
-      append-to-body
-    >
-      <el-upload
-        ref="uploadRef"
-        :limit="1"
-        accept=".xlsx, .xls"
-        :headers="upload.headers"
-        :action="upload.url + '?updateSupport=' + upload.updateSupport"
-        :disabled="upload.isUploading"
-        :before-upload="upload.beforeUpload"
-        :on-progress="upload.onProgress"
-        :on-success="upload.onSuccess"
-        :on-error="upload.onError"
-        :on-change="upload.onChange"
-        :auto-upload="false"
-        drag
-      >
-        <el-icon class="el-icon--upload"><upload-filled /></el-icon>
-        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-        <template #tip>
-          <div class="el-upload__tip text-center">
-            <span>仅允许导入xls、xlsx格式文件。</span>
-            <el-link
-              type="primary"
-              :underline="false"
-              style="font-size: 12px; vertical-align: baseline"
-              @click="importTemplate"
-              >下载模板</el-link
-            >
-          </div>
-        </template>
-      </el-upload>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitFileForm">确 定</el-button>
-          <el-button @click="upload.open = false">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+      :action="upload.url"
+      :headers="upload.headers"
+      :disabled="upload.isUploading"
+      :before-upload="upload.beforeUpload"
+      :on-progress="upload.onProgress"
+      :on-success="upload.onSuccess"
+      :on-error="upload.onError"
+      :on-change="upload.onChange"
+      @confirm="submitFileForm"
+      @cancel="handleImportCancel"
+      @download-template="importTemplate"
+    />
   </div>
 </template>
 
 <script setup>
 import {onMounted, ref} from "vue";
-import { Search } from "@element-plus/icons-vue";
+import { Search, Close } from "@element-plus/icons-vue";
 import {
   addCustomer,
   delCustomer,
@@ -261,6 +232,8 @@ import { ElMessageBox } from "element-plus";
 import { userListNoPage } from "@/api/system/user.js";
 import useUserStore from "@/store/modules/user";
 import { getToken } from "@/utils/auth.js";
+import FormDialog from "@/components/Dialog/FormDialog.vue";
+import ImportDialog from "@/components/Dialog/ImportDialog.vue";
 const { proxy } = getCurrentInstance();
 const userStore = useUserStore();
 
@@ -338,6 +311,7 @@ const tableData = ref([]);
 const selectedRows = ref([]);
 const userList = ref([]);
 const tableLoading = ref(false);
+const importDialogRef = ref(null);
 const page = reactive({
   current: 1,
   size: 100,
@@ -426,7 +400,9 @@ const upload = reactive({
     if(response.code === 200){
       proxy.$modal.msgSuccess("文件上传成功");
       upload.open = false;
-      proxy.$refs["uploadRef"].clearFiles();
+      if (importDialogRef.value) {
+        importDialogRef.value.clearFiles();
+      }
       getList();
     }else if(response.code === 500){
       proxy.$modal.msgError(response.msg);
@@ -484,7 +460,13 @@ const handleSelectionChange = (selection) => {
 /** 提交上传文件 */
 function submitFileForm() {
   upload.isUploading = true;
-  proxy.$refs["uploadRef"].submit();
+  if (importDialogRef.value) {
+    importDialogRef.value.submit();
+  }
+}
+/** 取消导入 */
+function handleImportCancel() {
+  upload.open = false;
 }
 /** 导入按钮操作 */
 function handleImport() {
