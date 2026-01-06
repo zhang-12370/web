@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div>
     <!-- 页面标题 -->
     <div class="page-header">
       <h2>会议草稿</h2>

@@ -1,9 +1,5 @@
 <template>
-  <div class="app-container">
-    <!-- 页面标题 -->
-    <div class="page-header">
-      <h2>会议申请</h2>
-    </div>
+  <div>
 
     <!-- 申请类型选择 -->
     <el-card class="type-card">

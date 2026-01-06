@@ -1,13 +1,6 @@
 <template>
-  <div class="app-container">
-    <!-- 页面标题 -->
-    <div class="page-header">
-      <h2>会议室使用查询</h2>
-    </div>
-
-    <!-- 查询条件 -->
-    <el-card class="search-card">
-      <el-form :model="queryForm" label-width="80px" inline>
+  <div>
+    <el-form :model="queryForm" label-width="80px" inline>
         <el-form-item label="查询日期">
           <el-date-picker
               v-model="queryForm.meetingDate"
@@ -23,7 +16,6 @@
           <el-button @click="resetSearch">重置</el-button>
         </el-form-item>
       </el-form>
-    </el-card>
 
     <!-- 会议室使用情况 -->
     <el-card class="table-container" :loading="loading">

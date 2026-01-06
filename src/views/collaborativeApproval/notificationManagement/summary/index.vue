@@ -1,13 +1,7 @@
 <template>
-  <div class="app-container">
-    <!-- 页面标题 -->
-    <div class="page-header">
-      <h2>会议纪要</h2>
-    </div>
+  <div>
 
-    <!-- 搜索区域 -->
-    <el-card class="search-card">
-      <el-form :model="searchForm" inline>
+    <el-form :model="searchForm" inline>
         <el-form-item label="会议主题">
           <el-input v-model="searchForm.title" placeholder="请输入会议主题" clearable />
         </el-form-item>
@@ -19,11 +13,10 @@
           <el-button @click="resetSearch">重置</el-button>
         </el-form-item>
       </el-form>
-    </el-card>
 
     <!-- 会议列表 -->
     <el-card>
-      <el-table v-loading="loading" :data="meetingList" border>
+      <el-table v-loading="loading" :data="meetingList" border :height="tableHeight">
         <el-table-column prop="title" label="会议主题" align="center" min-width="200" show-overflow-tooltip />
         <el-table-column prop="applicant" label="申请人" align="center" width="120" />
         <el-table-column prop="host" label="主持人" align="center" width="120" />
@@ -175,6 +168,9 @@ const loading = ref(false)
 
 // 总条数
 const total = ref(0)
+
+// 表格高度（根据窗口高度自适应）
+const tableHeight = ref(window.innerHeight - 380)
 const roomEnum = ref([])
 const staffList = ref([])
 
