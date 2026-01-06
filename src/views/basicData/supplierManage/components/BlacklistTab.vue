@@ -240,6 +240,7 @@ import {
 import useUserStore from "@/store/modules/user";
 import { getToken } from "@/utils/auth.js";
 import FilesDia from "../filesDia.vue";
+import { getCurrentDate } from "@/utils/index.js";
 const { proxy } = getCurrentInstance();
 const userStore = useUserStore();
 
@@ -541,14 +542,6 @@ const handleDelete = () => {
       });
 };
 
-// 获取当前日期并格式化为 YYYY-MM-DD
-function getCurrentDate() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0"); // 月份从0开始
-  const day = String(today.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
 // 打开附件弹框
 const openFilesFormDia = (row) => {
   nextTick(() => {

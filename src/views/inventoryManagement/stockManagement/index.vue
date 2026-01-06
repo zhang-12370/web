@@ -156,6 +156,7 @@ import { ElMessageBox } from "element-plus";
 import useUserStore from '@/store/modules/user'
 import { userListNoPageByTenantId } from "@/api/system/user.js";
 import { productTreeList,modelList } from "@/api/basicData/product.js"
+import { getCurrentDate } from "@/utils/index.js";
 import {
   getStockManagePage,
   delStockManage,
@@ -392,14 +393,6 @@ const handleDelete = () => {
   }).catch(() => {
     proxy.$modal.msg("已取消")
   })
-}
-// 获取当前日期并格式化为 YYYY-MM-DD
-function getCurrentDate() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, '0'); // 月份从0开始
-  const day = String(today.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
 }
 onMounted(() => {
   getList()

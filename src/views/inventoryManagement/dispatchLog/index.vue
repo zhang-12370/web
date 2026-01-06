@@ -261,6 +261,7 @@ import pagination from "@/components/PIMTable/Pagination.vue";
 import { ref } from "vue";
 import { ElMessageBox } from "element-plus";
 import useUserStore from "@/store/modules/user";
+import { getCurrentDate } from "@/utils/index.js";
 import {
 	getStockOutPage,
 	delStockOut,
@@ -682,14 +683,6 @@ const formatDateTime = (date) => {
 	const seconds = String(date.getSeconds()).padStart(2, "0");
 	return `${year}/${month}/${day} ${hours}:${minutes}:${seconds}`;
 };
-// 获取当前日期并格式化为 YYYY-MM-DD
-function getCurrentDate() {
-	const today = new Date();
-	const year = today.getFullYear();
-	const month = String(today.getMonth() + 1).padStart(2, "0"); // 月份从0开始
-	const day = String(today.getDate()).padStart(2, "0");
-	return `${year}-${month}-${day}`;
-}
 onMounted(() => {
 	getList();
 });

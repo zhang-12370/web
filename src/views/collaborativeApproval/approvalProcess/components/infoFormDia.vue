@@ -155,6 +155,7 @@ import { getToken } from "@/utils/auth";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 import useUserStore from "@/store/modules/user";
+import { getCurrentDate } from "@/utils/index.js";
 const userStore = useUserStore();
 
 const dialogFormVisible = ref(false);
@@ -301,15 +302,6 @@ const closeDia = () => {
   dialogFormVisible.value = false;
   emit('close')
 };
-// 获取当前日期并格式化为 YYYY-MM-DD
-function getCurrentDate() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0"); // 月份从0开始
-  const day = String(today.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 // 上传前校检
 function handleBeforeUpload(file) {
   // 校检文件大小

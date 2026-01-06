@@ -889,6 +889,7 @@ import QRCode from "qrcode";
 import useUserStore from "@/store/modules/user";
 import {modelList, productTreeList} from "@/api/basicData/product.js";
 import dayjs from "dayjs";
+import { getCurrentDate } from "@/utils/index.js";
 
 const { proxy } = getCurrentInstance();
 const tableData = ref([]);
@@ -1672,10 +1673,6 @@ const handleDelete = async () => {
     }
   }
 };
-// 获取当前日期并格式化为 YYYY-MM-DD
-function getCurrentDate() {
-  return dayjs().format("YYYY-MM-DD");
-}
 const mathNum = () => {
   if (!productForm.value.taxRate) {
     proxy.$modal.msgWarning("请先选择税率");

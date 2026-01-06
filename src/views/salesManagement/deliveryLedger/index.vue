@@ -95,6 +95,7 @@
 import pagination from "@/components/PIMTable/Pagination.vue";
 import { onMounted, ref, reactive, toRefs, getCurrentInstance } from "vue";
 import { ElMessageBox } from "element-plus";
+import { getCurrentDate } from "@/utils/index.js";
 import {
   deliveryLedgerListPage,
   addOrUpdateDeliveryLedger,
@@ -283,15 +284,6 @@ const handleDeleteSingle = (row) => {
       proxy.$modal.msg("已取消");
     });
 };
-
-// 获取当前日期并格式化为 YYYY-MM-DD
-function getCurrentDate() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
 
 onMounted(() => {
   getList();

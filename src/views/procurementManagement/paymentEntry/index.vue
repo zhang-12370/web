@@ -284,6 +284,7 @@ import {
 	updatePaymentRegistration
 } from "@/api/procurementManagement/procurementInvoiceLedger.js";
 import useFormData from "@/hooks/useFormData";
+import { getCurrentDate } from "@/utils/index.js";
 
 const { proxy } = getCurrentInstance();
 const tableColumn = ref([
@@ -574,15 +575,6 @@ const handleDelete = (row) => {
       proxy.$modal.msg("已取消");
     });
 };
-// 获取当前日期并格式化为 YYYY-MM-DD
-function getCurrentDate() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0"); // 月份从0开始
-  const day = String(today.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 // 导出
 const handleExport = () => {
   ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {

@@ -128,6 +128,7 @@
 import {ref, reactive, nextTick} from "vue";
 import useUserStore from "@/store/modules/user.js";
 import {waterDeviceList, waterEquipmentAdd, waterEquipmentUpdate} from "@/api/energyManagement/waterManagement.js";
+import { getCurrentDate } from "@/utils/index.js";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 const dialogFormVisible = ref(false);
@@ -203,14 +204,6 @@ const closeDia = () => {
   dialogFormVisible.value = false;
   emit('close')
 };
-// 获取当前日期并格式化为 YYYY-MM-DD
-function getCurrentDate() {
-	const today = new Date();
-	const year = today.getFullYear();
-	const month = String(today.getMonth() + 1).padStart(2, "0"); // 月份从0开始
-	const day = String(today.getDate()).padStart(2, "0");
-	return `${year}-${month}-${day}`;
-}
 defineExpose({
   openDialog,
 });

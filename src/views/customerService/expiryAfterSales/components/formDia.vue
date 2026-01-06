@@ -160,6 +160,7 @@
 <script setup>
 import {ref, computed} from "vue";
 import useUserStore from "@/store/modules/user.js";
+import { getCurrentDate } from "@/utils/index.js";
 // import {userListNoPageByTenantId} from "@/api/system/user.js"; // 暂时注释掉，使用假数据
 // import {expiryAfterSalesAdd, expiryAfterSalesUpdate} from "@/api/customerService/index.js"; // 暂时注释掉，使用假数据
 const { proxy } = getCurrentInstance()
@@ -271,15 +272,6 @@ const closeDia = () => {
   dialogFormVisible.value = false;
   emit('close')
 };
-
-// 获取当前日期并格式化为 YYYY-MM-DD
-function getCurrentDate() {
-	const today = new Date();
-	const year = today.getFullYear();
-	const month = String(today.getMonth() + 1).padStart(2, "0");
-	const day = String(today.getDate()).padStart(2, "0");
-	return `${year}-${month}-${day}`;
-}
 
 defineExpose({
   openDialog,
