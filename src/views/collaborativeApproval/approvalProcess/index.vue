@@ -7,6 +7,8 @@
       <el-tab-pane label="出差管理" name="3"></el-tab-pane>
       <el-tab-pane label="报销管理" name="4"></el-tab-pane>
       <el-tab-pane label="采购审批" name="5"></el-tab-pane>
+      <el-tab-pane label="报价审批" name="6"></el-tab-pane>
+      <el-tab-pane label="出库审批" name="7"></el-tab-pane>
     </el-tabs>
     
     <div class="search_form">
@@ -62,12 +64,14 @@ import FileList from "./fileList.vue";
 import { Search } from "@element-plus/icons-vue";
 import {onMounted, ref, computed, reactive, toRefs, nextTick, getCurrentInstance} from "vue";
 import {ElMessageBox} from "element-plus";
+import { useRoute } from 'vue-router';
 import InfoFormDia from "@/views/collaborativeApproval/approvalProcess/components/infoFormDia.vue";
 import ApprovalDia from "@/views/collaborativeApproval/approvalProcess/components/approvalDia.vue";
 import {approveProcessDelete, approveProcessListPage} from "@/api/collaborativeApproval/approvalProcess.js";
 import useUserStore from "@/store/modules/user";
 
 const userStore = useUserStore();
+const route = useRoute();
 
 // 当前选中的标签页，默认为公出管理
 const activeTab = ref('1');
@@ -277,6 +281,8 @@ const handleOut = () => {
     3: "/approveProcess/exportThree",
     4: "/approveProcess/exportFour",
     5: "/approveProcess/exportFive",
+    6: "/approveProcess/exportSix",
+    7: "/approveProcess/exportSeven",
   }
   const url = urlMap[type] || urlMap[0]
   const nameMap = {
@@ -286,6 +292,8 @@ const handleOut = () => {
     3: "出差管理审批表",
     4: "报销管理审批表",
     5: "采购申请审批表",
+    6: "报价审批表",
+    7: "出库审批表",
   }
   const fileName = nameMap[type] || nameMap[0]
   proxy.download(url, {}, `${fileName}.xlsx`)
@@ -333,6 +341,21 @@ const handleDelete = () => {
       });
 };
 onMounted(() => {
+  // 根据URL参数设置标签页和查询条件
+  const approveType = route.query.approveType;
+  const approveId = route.query.approveId;
+  
+  if (approveType) {
+    // 设置标签页（approveType 对应 activeTab 的 name）
+    activeTab.value = String(approveType);
+  }
+  
+  if (approveId) {
+    // 设置流程编号查询条件
+    searchForm.value.approveId = String(approveId);
+  }
+  
+  // 查询列表
   getList();
 });
 </script>

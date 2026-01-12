@@ -344,6 +344,7 @@ onUnmounted(() => {
     }
   }
 }
+
 </style>
 
 <style lang="scss">
@@ -357,5 +358,8 @@ onUnmounted(() => {
   .el-popover__body {
     padding: 0 !important;
   }
+}
+.el-badge__content.is-fixed{
+  top: 12px;
 }
 </style>
