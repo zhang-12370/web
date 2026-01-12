@@ -137,7 +137,7 @@ const handleTabChange = (tab) => {
 // 确认消息
 const handleConfirm = async (messageId) => {
   try {
-    const res = await confirmMessage(messageId)
+    const res = await confirmMessage(messageId, 1)
     if (res.code === 200) {
       ElMessage.success('确认成功')
       // 标记为已读
