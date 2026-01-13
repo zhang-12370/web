@@ -50,3 +50,29 @@ export function getCount() {
         method: 'get',
     })
 }
+
+// 查询公告类型列表
+export function listNoticeType() {
+    return request({
+        url: '/noticeType/list',
+        method: 'get'
+    })
+}
+
+// 新增公告类型
+export function addNoticeType(data) {
+    return request({
+        url: '/noticeType/add',
+        method: 'post',
+        data: data
+    })
+}
+
+// 删除公告类型
+export function delNoticeType(id) {
+    return request({
+        url: '/noticeType/del',
+        method: 'delete',
+        data: { id }
+    })
+}
