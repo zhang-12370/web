@@ -12,11 +12,15 @@
         <div class="tab-content">
             <el-row :gutter="20" class="mb-20 ">
               <span class="ml-10">用印标题：</span>
-              <el-col :span="6">
+              <el-col :span="4">
                 <el-input v-model="sealSearchForm.title" placeholder="请输入申请标题" clearable />
               </el-col>
+              <span class="ml-10">用印编号：</span>
+              <el-col :span="4">
+                <el-input v-model="sealSearchForm.applicationNum" placeholder="请输入用印编号" clearable />
+              </el-col>
               <span class="search_title">审批状态：</span>
-              <el-col :span="6">
+              <el-col :span="4">
                 <el-select v-model="sealSearchForm.status" placeholder="审批状态" clearable>
                   <el-option label="待审批" value="pending" />
                   <el-option label="已通过" value="approved" />
@@ -96,6 +100,16 @@
         </el-form-item>
         <el-form-item label="申请原因" prop="reason">
           <el-input v-model="sealForm.reason" type="textarea" :rows="4" placeholder="请详细说明用印原因" />
+        </el-form-item>
+        <el-form-item label="审批人" prop="approveUserId">
+          <el-select v-model="sealForm.approveUserId" placeholder="请选择审批人" style="width: 100%" filterable>
+            <el-option
+                v-for="user in userList"
+                :key="user.userId"
+                :label="user.nickName"
+                :value="user.userId"
+            />
+          </el-select>
         </el-form-item>
         <el-form-item label="紧急程度" prop="urgency">
           <el-radio-group v-model="sealForm.urgency">
@@ -240,12 +254,13 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, getCurrentInstance } from 'vue'
+import { ref, reactive, onMounted, getCurrentInstance, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import { listSealApplication, addSealApplication, updateSealApplication,listRuleManagement,addRuleManagement,updateRuleManagement,delRuleManagement,getReadingStatusByRuleId,getReadingStatusList,addReadingStatus,updateReadingStatus  } from '@/api/collaborativeApproval/sealManagement.js'
 import { el } from 'element-plus/es/locales.mjs'
-import { getUserProfile } from '@/api/system/user.js'
+import { getUserProfile, userListNoPageByTenantId } from '@/api/system/user.js'
 import {staffJoinDel, staffJoinListPage} from "@/api/personnelManagement/onboarding.js";
 import useUserStore from '@/store/modules/user'
 import { userLoginFacotryList } from "@/api/system/user.js"
@@ -257,16 +272,19 @@ const operationType = ref('add')
 const tableData = ref([])
 // 用印申请相关
 const userStore = useUserStore()
+const route = useRoute()
 const showSealApplyDialog = ref(false)
 const tableLoading = ref(false)
 const showSealDetailDialog = ref(false)
 const currentSealDetail = ref(null)
 const sealFormRef = ref()
+const userList = ref([])
 const sealForm = reactive({
   applicationNum: '',
   title: '',
   sealType: '',
   reason: '',
+  approveUserId: '',
   urgency: 'normal',
   status: 'pending'
 })
@@ -275,12 +293,14 @@ const sealRules = {
   applicationNum: [{ required: true, message: '请输入申请编号', trigger: 'blur' }],
   title: [{ required: true, message: '请输入申请标题', trigger: 'blur' }],
   sealType: [{ required: true, message: '请选择用印类型', trigger: 'change' }],
-  reason: [{ required: true, message: '请输入申请原因', trigger: 'blur' }]
+  reason: [{ required: true, message: '请输入申请原因', trigger: 'blur' }],
+  approveUserId: [{ required: true, message: '请选择审批人', trigger: 'change' }]
 }
 
 const sealSearchForm = reactive({
   title: '',
-  status: ''
+  status: '',
+  applicationNum: ''
 })
 // 分页参数
 const page = reactive({
@@ -393,6 +413,7 @@ const searchSealApplications = () => {
 const resetSealSearch = () => {
   sealSearchForm.title = ''
   sealSearchForm.status = ''
+  sealSearchForm.applicationNum = ''
   searchSealApplications()
 }
 // 搜索制度
@@ -420,6 +441,7 @@ const submitSealApplication = async () => {
         title: '',
         sealType: '',
         reason: '',
+        approveUserId: '',
         urgency: 'normal',
         status: 'pending'
       })
@@ -713,9 +735,24 @@ const getRegulationList = async () => {
   })
 }
 
+// 监听对话框打开，获取用户列表
+watch(showSealApplyDialog, (newVal) => {
+  if (newVal) {
+    userListNoPageByTenantId().then((res) => {
+      userList.value = res.data;
+    });
+  }
+});
+
 onMounted(() => {
-  // 初始化
-  getSealApplicationList()
+  // 路由携带 applicationNum 时，预填并查询
+  if (route.query.applicationNum) {
+    sealSearchForm.applicationNum = String(route.query.applicationNum)
+    page.current = 1
+    getSealApplicationList()
+  } else {
+    getSealApplicationList()
+  }
   getRegulationList()
 })
 </script>
