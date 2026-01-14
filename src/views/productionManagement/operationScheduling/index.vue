@@ -7,11 +7,16 @@
 										style="width: 200px;"
 										@change="handleQuery" />
 				</el-form-item>
-				<el-form-item label="项目名称:">
-					<el-input v-model="searchForm.projectName" placeholder="请输入" clearable prefix-icon="Search"
+				<el-form-item label="合同号:">
+					<el-input v-model="searchForm.salesContractNo" placeholder="请输入" clearable prefix-icon="Search"
 										style="width: 200px;"
 										@change="handleQuery" />
 				</el-form-item>
+<!--				<el-form-item label="项目名称:">-->
+<!--					<el-input v-model="searchForm.projectName" placeholder="请输入" clearable prefix-icon="Search"-->
+<!--										style="width: 200px;"-->
+<!--										@change="handleQuery" />-->
+<!--				</el-form-item>-->
 				<el-form-item label="派工日期:">
 					<el-date-picker v-model="searchForm.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD" type="daterange"
 													placeholder="请选择" clearable @change="changeDaterange" />
@@ -60,10 +65,12 @@ import {listPageProcess, productionDispatchDelete} from "@/api/productionManagem
 const data = reactive({
 	searchForm: {
 		staffName: "",
+		customerName: "",
+		salesContractNo: "",
 		status: 1,
-		entryDate: null, // 录入日期
-		entryDateStart: undefined,
-		entryDateEnd: undefined,
+		entryDate: [dayjs().format("YYYY-MM-DD"), dayjs().format("YYYY-MM-DD")], // 录入日期，默认当天
+		entryDateStart: dayjs().format("YYYY-MM-DD"),
+		entryDateEnd: dayjs().format("YYYY-MM-DD"),
 	},
 });
 const { searchForm } = toRefs(data);
@@ -105,21 +112,21 @@ const tableColumn = ref([
 		prop: "salesContractNo",
 		width: 200,
 	},
-	{
-		label: "客户合同号",
-		prop: "customerContractNo",
-		width: 200,
-	},
+	// {
+	// 	label: "客户合同号",
+	// 	prop: "customerContractNo",
+	// 	width: 200,
+	// },
 	{
 		label: "客户名称",
 		prop: "customerName",
 		width: 200,
 	},
-	{
-		label: "项目名称",
-		prop: "projectName",
-		width:300
-	},
+	// {
+	// 	label: "项目名称",
+	// 	prop: "projectName",
+	// 	width:300
+	// },
 	{
 		label: "产品大类",
 		prop: "productCategory",
@@ -130,6 +137,16 @@ const tableColumn = ref([
 		prop: "specificationModel",
 		width: 150,
 	},
+	{
+		label: "绑定机器",
+		prop: "speculativeTradingName",
+		width: 220,
+	},
+	// {
+	// 	label: "产线",
+	// 	prop: "productionLine",
+	// 	width: 220,
+	// },
 	{
 		label: "单位",
 		prop: "unit",
