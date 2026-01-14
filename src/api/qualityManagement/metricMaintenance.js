@@ -53,6 +53,16 @@ export function qualityTestStandardCopyParam(id) {
   });
 }
 
+// 批量审核（状态：1=通过/批准，2=撤销）
+// 传参：[{ id, state }]
+export function qualityTestStandardAudit(data) {
+  return request({
+    url: "/qualityTestStandard/qualityTestStandardAudit",
+    method: "post",
+    data,
+  });
+}
+
 // 标准参数：列表（不分页）
 export function qualityTestStandardParamList(query) {
   return request({

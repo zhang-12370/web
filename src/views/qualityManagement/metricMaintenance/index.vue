@@ -6,6 +6,8 @@
         <div class="toolbar-left"></div>
         <div class="toolbar-right">
           <el-button type="primary" @click="openStandardDialog('add')">新增</el-button>
+          <el-button type="success" plain @click="handleBatchAudit(1)">批准</el-button>
+          <el-button type="warning" plain @click="handleBatchAudit(2)">撤销</el-button>
           <el-button type="danger" plain @click="handleBatchDelete">删除</el-button>
         </div>
       </div>
@@ -16,6 +18,7 @@
         :page="page"
         :isSelection="true"
         :tableLoading="tableLoading"
+        :rowClassName="rowClassNameCenter"
         @selection-change="handleSelectionChange"
         @pagination="handlePagination"
         :total="page.total"
@@ -92,10 +95,10 @@
       </div>
 
       <div class="right-toolbar">
-        <el-button type="primary" :disabled="!currentStandard" @click="openParamDialog('add')">
+        <el-button type="primary" :disabled="!currentStandard || isStandardReadonly" @click="openParamDialog('add')">
           新增
         </el-button>
-        <el-button type="danger" plain :disabled="!currentStandard" @click="handleParamBatchDelete">
+        <el-button type="danger" plain :disabled="!currentStandard || isStandardReadonly" @click="handleParamBatchDelete">
           删除
         </el-button>
       </div>
@@ -104,6 +107,8 @@
         v-loading="detailLoading"
         :data="detailTableData"
         border
+        :row-class-name="() => 'row-center'"
+        class="center-table"
         style="width: 100%"
         height="calc(100vh - 220px)"
         @selection-change="handleParamSelectionChange"
@@ -117,10 +122,10 @@
         <el-table-column prop="defaultValue" label="默认值" min-width="120" />
         <el-table-column label="操作" width="140" fixed="right" align="center">
           <template #default="{ row }">
-            <el-button link type="primary" size="small" @click="openParamDialog('edit', row)">
+            <el-button link type="primary" size="small" :disabled="isStandardReadonly" @click="openParamDialog('edit', row)">
               编辑
             </el-button>
-            <el-button link type="danger" size="small" @click="handleParamDelete(row)">
+            <el-button link type="danger" size="small" :disabled="isStandardReadonly" @click="handleParamDelete(row)">
               删除
             </el-button>
           </template>
@@ -155,7 +160,7 @@
 
 <script setup>
 import { Search } from '@element-plus/icons-vue'
-import { ref, reactive, toRefs, onMounted, getCurrentInstance } from 'vue'
+import { ref, reactive, toRefs, onMounted, getCurrentInstance, computed } from 'vue'
 import { ElMessageBox } from 'element-plus'
 import {
   qualityTestStandardListPage,
@@ -163,6 +168,7 @@ import {
   qualityTestStandardUpdate,
   qualityTestStandardDel,
   qualityTestStandardCopyParam,
+  qualityTestStandardAudit,
   qualityTestStandardParamList,
   qualityTestStandardParamAdd,
   qualityTestStandardParamUpdate,
@@ -173,6 +179,15 @@ import StandardFormDialog from './StandardFormDialog.vue'
 import ParamFormDialog from './ParamFormDialog.vue'
 
 const { proxy } = getCurrentInstance()
+
+// 左侧标准列表：整行内容居中（配合样式）
+const rowClassNameCenter = () => 'row-center'
+
+// 标准状态为“通过(1)”时，右侧参数禁止增删改
+const isStandardReadonly = computed(() => {
+  const state = currentStandard.value?.state
+  return state === 1 || state === '1'
+})
 
 // 搜索条件
 const data = reactive({
@@ -399,6 +414,32 @@ const handleSelectionChange = (selection) => {
   selectedRows.value = selection
 }
 
+// 批量审核：状态 1=批准，2=撤销
+const handleBatchAudit = async (state) => {
+  if (!selectedRows.value.length) {
+    proxy.$message.warning('请选择数据')
+    return
+  }
+  const text = state === 1 ? '批准' : '撤销'
+  const payload = selectedRows.value
+    .filter(i => i?.id)
+    .map((item) => ({ id: item.id, state }))
+
+  if (!payload.length) {
+    proxy.$message.warning('请选择有效数据')
+    return
+  }
+
+  try {
+    await ElMessageBox.confirm(`确认${text}选中的标准？`, '提示', { type: 'warning' })
+  } catch {
+    return
+  }
+  await qualityTestStandardAudit(payload)
+  proxy.$message.success(`${text}成功`)
+  getStandardList()
+}
+
 // 左侧行点击，加载右侧参数
 const handleStandardRowClick = (row) => {
   currentStandard.value = row
@@ -425,6 +466,10 @@ const handleParamSelectionChange = (selection) => {
 
 const openParamDialog = (type, row) => {
   if (!currentStandard.value?.id) return
+  if (isStandardReadonly.value) {
+    proxy.$message.warning('该标准已通过，参数不可编辑')
+    return
+  }
   paramOperationType.value = type
   if (type === 'add') {
     Object.assign(paramForm, {
@@ -449,6 +494,10 @@ const closeParamDialog = () => {
 const submitParamForm = async () => {
   const testStandardId = currentStandard.value?.id
   if (!testStandardId) return
+  if (isStandardReadonly.value) {
+    proxy.$message.warning('该标准已通过，参数不可编辑')
+    return
+  }
   const payload = { ...paramForm, testStandardId }
   if (paramOperationType.value === 'edit') {
     await qualityTestStandardParamUpdate(payload)
@@ -463,6 +512,10 @@ const submitParamForm = async () => {
 
 const handleParamDelete = async (row) => {
   if (!row?.id) return
+  if (isStandardReadonly.value) {
+    proxy.$message.warning('该标准已通过，参数不可编辑')
+    return
+  }
   try {
     await ElMessageBox.confirm('确认删除该参数？', '提示', { type: 'warning' })
   } catch {
@@ -474,6 +527,10 @@ const handleParamDelete = async (row) => {
 }
 
 const handleParamBatchDelete = async () => {
+  if (isStandardReadonly.value) {
+    proxy.$message.warning('该标准已通过，参数不可编辑')
+    return
+  }
   if (!paramSelectedRows.value.length) {
     proxy.$message.warning('请选择数据')
     return
@@ -681,5 +738,17 @@ onMounted(() => {
 
 .clickable-link:hover {
   text-decoration: underline;
+}
+
+:deep(.row-center td) {
+  text-align: center !important;
+}
+
+/* el-table 表头/内容统一居中（row-class-name 不作用于表头） */
+:deep(.center-table .el-table__header-wrapper th .cell) {
+  text-align: center !important;
+}
+:deep(.center-table .el-table__body-wrapper td .cell) {
+  text-align: center !important;
 }
 </style>
