@@ -1,45 +1,90 @@
-import request from '@/utils/request'
+import request from "@/utils/request";
 
 // 查询指标列表
 export function qualityTestStandardListPage(query) {
-    return request({
-        url: '/quality/qualityTestStandard/listPage',
-        method: 'get',
-        params: query,
-    })
+  return request({
+    url: "/qualityTestStandard/listPage",
+    method: "get",
+    params: query,
+  });
 }
 
 // 新增指标列表
 export function qualityTestStandardAdd(query) {
-    return request({
-        url: '/quality/qualityTestStandard/add',
-        method: 'post',
-        data: query,
-    })
+  return request({
+    url: "/qualityTestStandard/add",
+    method: "post",
+    data: query,
+  });
 }
 
 // 修改指标列表
 export function qualityTestStandardUpdate(query) {
-    return request({
-        url: '/quality/qualityTestStandard/update',
-        method: 'post',
-        data: query,
-    })
+  return request({
+    url: "/qualityTestStandard/update",
+    method: "post",
+    data: query,
+  });
 }
 
 // 删除指标列表
 export function qualityTestStandardDel(query) {
-    return request({
-        url: '/quality/qualityTestStandard/del',
-        method: 'delete',
-        data: query,
-    })
+  return request({
+    url: "/qualityTestStandard/del",
+    method: "delete",
+    data: query,
+  });
 }
 
 // 删除指标列表
 export function qualityInspectDetailByProductId(productId) {
-    return request({
-        url: '/quality/qualityTestStandard/product/' + productId,
-        method: 'get',
-    })
+  return request({
+    url: "/qualityTestStandard/product/" + productId,
+    method: "get",
+  });
+}
+
+// 复制标准参数
+export function qualityTestStandardCopyParam(id) {
+  return request({
+    url: "/qualityTestStandard/copyParam",
+    method: "post",
+    data: { id },
+  });
+}
+
+// 标准参数：列表（不分页）
+export function qualityTestStandardParamList(query) {
+  return request({
+    url: "/qualityTestStandardParam/list",
+    method: "get",
+    params: query,
+  });
+}
+
+// 标准参数：新增
+export function qualityTestStandardParamAdd(data) {
+  return request({
+    url: "/qualityTestStandardParam/add",
+    method: "post",
+    data,
+  });
+}
+
+// 标准参数：修改
+export function qualityTestStandardParamUpdate(data) {
+  return request({
+    url: "/qualityTestStandardParam/update",
+    method: "post",
+    data,
+  });
+}
+
+// 标准参数：删除（传 id 数组）
+export function qualityTestStandardParamDel(ids) {
+  return request({
+    url: "/qualityTestStandardParam/del",
+    method: "delete",
+    data: ids,
+  });
 }

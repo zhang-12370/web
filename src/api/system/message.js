@@ -30,7 +30,7 @@ export function markAsRead(noticeId, status) {
 // 一键标记所有消息为已读
 export function markAllAsRead() {
   return request({
-    url: "/system/notice/markAllAsRead",
+    url: "/system/notice/readAll",
     method: "post",
   });
 }
