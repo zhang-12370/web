@@ -8,6 +8,7 @@
         :tableData="standardTableData"
         :page="page"
         :isSelection="false"
+        :rowClassName="rowClassNameCenter"
         :tableLoading="tableLoading"
         @pagination="handlePagination"
         :total="page.total"
@@ -157,6 +158,9 @@ import {
 } from '@/api/qualityManagement/qualityTestStandardBinding.js'
 
 const { proxy } = getCurrentInstance()
+
+// 左侧标准列表：整行内容居中（配合样式）
+const rowClassNameCenter = () => 'row-center'
 
 const data = reactive({
   searchForm: {
