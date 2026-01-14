@@ -301,7 +301,14 @@ const standardColumns = ref([
   },
   {
     label: '工序',
-    prop: 'processId'
+    prop: 'processId',
+    dataType: 'tag',
+    formatData: (val) => {
+      const target = processOptions.value.find(
+        (item) => String(item.value) === String(val)
+      )
+      return target?.label || val
+    }
   },
   {
     label: '状态',
