@@ -61,13 +61,6 @@
             ¥{{ scope.row.totalAmount.toFixed(2) }}
           </template>
         </el-table-column>
-<!--        <el-table-column prop="status" label="报价状态" width="100">-->
-<!--          <template #default="scope">-->
-<!--            <el-tag :type="getStatusType(scope.row.status)">-->
-<!--              {{ scope.row.status }}-->
-<!--            </el-tag>-->
-<!--          </template>-->
-<!--        </el-table-column>-->
         <el-table-column label="操作" width="250" fixed="right" align="center">
           <template #default="scope">
             <el-button link type="primary" @click="handleView(scope.row)">查看</el-button>
@@ -88,7 +81,7 @@
     </el-card>
 
     <!-- 新增/编辑对话框 -->
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="1300px" :close-on-click-modal="false">
+    <FormDialog v-model="dialogVisible" :title="dialogTitle" width="80%" :close-on-click-modal="false" @close="dialogVisible = false" @confirm="handleSubmit" @cancel="dialogVisible = false">
       <el-form :model="form" :rules="rules" ref="formRef" label-width="100px">
         <!-- 基本信息 -->
         <el-card class="form-card" shadow="never">
@@ -152,18 +145,6 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :span="12">
-              <el-form-item label="交货期" prop="deliveryPeriod">
-                <el-date-picker
-                  v-model="form.deliveryPeriod"
-                  type="date"
-                  placeholder="选择交货期"
-                  style="width: 100%"
-                  format="YYYY-MM-DD"
-                  value-format="YYYY-MM-DD"
-                />
-              </el-form-item>
-            </el-col>
           </el-row>
         </el-card>
 
@@ -207,11 +188,6 @@
 								</el-select>
               </template>
             </el-table-column>
-            <el-table-column prop="quantity" label="数量">
-              <template #default="scope">
-                <el-input-number v-model="scope.row.quantity" :min="1" :precision="0" style="width: 100%" />
-              </template>
-            </el-table-column>
             <el-table-column prop="unit" label="单位">
               <template #default="scope">
                 <el-input v-model="scope.row.unit" placeholder="单位" />
@@ -219,12 +195,7 @@
             </el-table-column>
             <el-table-column prop="unitPrice" label="单价">
               <template #default="scope">
-                <el-input-number v-model="scope.row.unitPrice" :min="0" :precision="2" style="width: 100%" @change="calculateAmount(scope.row)" />
-              </template>
-            </el-table-column>
-            <el-table-column prop="amount" label="金额" width="120">
-              <template #default="scope">
-                <span>¥{{ scope.row.amount.toFixed(2) }}</span>
+                <el-input-number v-model="scope.row.unitPrice" :min="0" :precision="2" style="width: 100%" />
               </template>
             </el-table-column>
             <el-table-column label="操作" width="80" align="center">
@@ -233,47 +204,6 @@
               </template>
             </el-table-column>
           </el-table>
-        </el-card>
-
-        <!-- 费用信息 -->
-        <el-card class="form-card" shadow="never">
-          <template #header>
-            <span class="card-title">费用信息</span>
-          </template>
-          <el-row :gutter="20">
-            <el-col :span="8">
-              <el-form-item label="产品小计">
-                <el-input-number v-model="form.subtotal" :precision="2" :min="0" style="width: 100%" readonly />
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="运费">
-                <el-input-number v-model="form.freight" :precision="2" :min="0" style="width: 100%" @change="calculateTotal" />
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="其他费用">
-                <el-input-number v-model="form.otherFee" :precision="2" :min="0" style="width: 100%" @change="calculateTotal" />
-              </el-form-item>
-            </el-col>
-          </el-row>
-          <el-row :gutter="20">
-            <el-col :span="8">
-              <el-form-item label="折扣率(%)">
-                <el-input-number v-model="form.discountRate" :precision="2" :min="0" :max="100" style="width: 100%" @change="calculateTotal" />
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="折扣金额">
-                <el-input-number v-model="form.discountAmount" :precision="2" :min="0" style="width: 100%" readonly />
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
-              <el-form-item label="报价总额">
-                <el-input-number v-model="form.totalAmount" :precision="2" :min="0" style="width: 100%" readonly />
-              </el-form-item>
-            </el-col>
-          </el-row>
         </el-card>
 
         <!-- 备注信息 -->
@@ -286,13 +216,7 @@
           </el-form-item>
         </el-card>
       </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button @click="dialogVisible = false">取 消</el-button>
-          <el-button type="primary" @click="handleSubmit">确 定</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    </FormDialog>
 
     <!-- 查看详情对话框 -->
     <el-dialog v-model="viewDialogVisible" title="报价详情" width="800px">
@@ -303,7 +227,6 @@
         <el-descriptions-item label="报价日期">{{ currentQuotation.quotationDate }}</el-descriptions-item>
         <el-descriptions-item label="有效期至">{{ currentQuotation.validDate }}</el-descriptions-item>
         <el-descriptions-item label="付款方式">{{ currentQuotation.paymentMethod }}</el-descriptions-item>
-        <el-descriptions-item label="交货期">{{ currentQuotation.deliveryPeriod }}</el-descriptions-item>
 <!--        <el-descriptions-item label="报价状态">-->
 <!--          <el-tag :type="getStatusType(currentQuotation.status)">{{ currentQuotation.status }}</el-tag>-->
 <!--        </el-descriptions-item>-->
@@ -317,16 +240,10 @@
         <el-table :data="currentQuotation.products" border style="width: 100%">
           <el-table-column prop="product" label="产品名称" />
           <el-table-column prop="specification" label="规格型号" />
-          <el-table-column prop="quantity" label="数量" />
           <el-table-column prop="unit" label="单位" />
           <el-table-column prop="unitPrice" label="单价">
             <template #default="scope">
               ¥{{ scope.row.unitPrice.toFixed(2) }}
-            </template>
-          </el-table-column>
-          <el-table-column prop="amount" label="金额">
-            <template #default="scope">
-              ¥{{ scope.row.amount.toFixed(2) }}
             </template>
           </el-table-column>
         </el-table>
@@ -345,6 +262,7 @@ import { ref, reactive, computed, onMounted, markRaw, shallowRef } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Search } from '@element-plus/icons-vue'
 import Pagination from '@/components/PIMTable/Pagination.vue'
+import FormDialog from '@/components/Dialog/FormDialog.vue'
 import {getQuotationList,addQuotation,updateQuotation,deleteQuotation} from '@/api/salesManagement/salesQuotation.js'
 import {userListNoPage} from "@/api/system/user.js";
 import {customerList} from "@/api/salesManagement/salesLedger.js";
@@ -377,7 +295,6 @@ const form = reactive({
   quotationDate: '',
   validDate: '',
   paymentMethod: '',
-  deliveryPeriod: '',
   status: '草稿',
   remark: '',
   products: [],
@@ -394,8 +311,7 @@ const rules = {
   salesperson: [{ required: true, message: '请选择业务员', trigger: 'change' }],
   quotationDate: [{ required: true, message: '请选择报价日期', trigger: 'change' }],
   validDate: [{ required: true, message: '请选择有效期', trigger: 'change' }],
-  paymentMethod: [{ required: true, message: '请选择付款方式', trigger: 'change' }],
-  deliveryPeriod: [{ required: true, message: '请选择交货期', trigger: 'change' }]
+  paymentMethod: [{ required: true, message: '请选择付款方式', trigger: 'change' }]
 }
 const userList = ref([]);
 const customerOption = ref([]);
@@ -545,7 +461,6 @@ const handleView = (row) => {
     quotationDate: row.quotationDate || '',
     validDate: row.validDate || '',
     paymentMethod: row.paymentMethod || '',
-    deliveryPeriod: row.deliveryPeriod || '',
     status: row.status || '',
     remark: row.remark || '',
     products: row.products ? row.products.map(product => ({
@@ -574,7 +489,6 @@ const handleEdit = (row) => {
   form.quotationDate = row.quotationDate || ''
   form.validDate = row.validDate || ''
   form.paymentMethod = row.paymentMethod || ''
-  form.deliveryPeriod = row.deliveryPeriod || ''
   form.status = row.status || '草稿'
   form.remark = row.remark || ''
   form.products = row.products ? row.products.map(product => ({
@@ -625,7 +539,6 @@ const resetForm = () => {
   form.quotationDate = ''
   form.validDate = ''
   form.paymentMethod = ''
-  form.deliveryPeriod = ''
   form.status = '草稿'
   form.remark = ''
   form.products = []
@@ -746,7 +659,6 @@ const handleSearch = ()=>{
         quotationDate: item.quotationDate || '',
         validDate: item.validDate || '',
         paymentMethod: item.paymentMethod || '',
-        deliveryPeriod: item.deliveryPeriod || '',
         status: item.status || '草稿',
         remark: item.remark || '',
         products: item.products ? item.products.map(product => ({

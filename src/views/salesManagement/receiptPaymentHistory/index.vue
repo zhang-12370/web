@@ -10,24 +10,6 @@
           :prefix-icon="Search"
         />
       </el-form-item>
-      <el-form-item label="客户合同号">
-        <el-input
-          v-model="searchForm.customerContractNo"
-          placeholder="输入客户合同号"
-          @change="handleQuery"
-          clearable
-          :prefix-icon="Search"
-        />
-      </el-form-item>
-      <el-form-item label="项目名称">
-        <el-input
-          v-model="searchForm.projectName"
-          placeholder="输入项目名称"
-          @change="handleQuery"
-          clearable
-          :prefix-icon="Search"
-        />
-      </el-form-item>
       <el-form-item label="回款日期">
         <el-date-picker
           v-model="searchForm.receiptPaymentDate"
@@ -66,7 +48,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, getCurrentInstance } from "vue";
+import { ref, reactive, getCurrentInstance, onMounted } from "vue";
 import { Search } from "@element-plus/icons-vue";
 import { receiptPaymentHistoryListPage } from "@/api/salesManagement/receiptPayment.js";
 import useFormData from "@/hooks/useFormData";
@@ -80,11 +62,6 @@ const tableColumn = ref([
     width:240
   },
   {
-    label: "客户合同号",
-    prop: "customerContractNo",
-    width:240
-  },
-  {
     label: "回款日期",
     prop: "receiptPaymentDate",
     width:100
@@ -93,11 +70,6 @@ const tableColumn = ref([
     label: "客户名称",
     prop: "customerName",
     width:240
-  },
-  {
-    label: "项目名称",
-    prop: "projectName",
-    width:200
   },
   {
     label: "回款金额（元）",
@@ -149,8 +121,6 @@ const { form: searchForm } = useFormData({
   receiptPaymentDate: [],
   receiptPaymentDateStart: undefined,
   receiptPaymentDateEnd: undefined,
-  customerContractNo: undefined,
-  projectName: undefined,
 });
 const { receipt_payment_type } = proxy.useDict("receipt_payment_type");
 const isShowSummarySon = ref(true);

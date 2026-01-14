@@ -40,7 +40,7 @@ export function receiptPaymentDel(query) {
 // 查询已经绑定发票的开票台账
 export function bindInvoiceNoRegPage(query) {
     return request({
-        url: '/receiptPayment/bindInvoiceNoRegPage',
+        url: '/sales/product/listPageSalesLedger',
         method: 'get',
         params: query
     })

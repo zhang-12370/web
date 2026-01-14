@@ -28,13 +28,6 @@
               clearable
           />
         </el-form-item>
-        <el-form-item label="项目名称">
-          <el-input
-              v-model="filters.projectName"
-              placeholder="请输入项目名称"
-              clearable
-          />
-        </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="getTableData"> 搜索 </el-button>
           <el-button @click="resetFilters"> 重置 </el-button>
@@ -47,7 +40,7 @@
         <div>
           <el-button @click="handleExport" style="margin-right: 10px">导出</el-button>
           <el-button type="primary" @click="handleAdd('add')">
-            新增登记
+            来票登记
           </el-button>
 <!--          <el-button type="danger" plain @click="handleDelete">删除</el-button>-->
         </div>
@@ -143,11 +136,6 @@ const {
       width:300
     },
     {
-      label: "项目名称",
-      prop: "projectName",
-      width:400
-    },
-    {
       label: "录入人",
       prop: "recorderName",
     },
@@ -198,11 +186,11 @@ const handleSelectionChange = (selection) => {
 };
 
 const handleAdd = (type) => {
-  if (selectedRows.value.length !== 1) {
-    proxy.$modal.msgWarning("请先选中一条数据");
-    return;
-  }
-  modalRef.value.open(type, selectedRows.value[0].id);
+	if (selectedRows.value.length < 1) {
+		proxy.$modal.msgWarning("请至少选中一条数据");
+		return;
+	}
+	modalRef.value.open(type, selectedRows.value);
 };
 
 const handleEdit = (type, id) => {

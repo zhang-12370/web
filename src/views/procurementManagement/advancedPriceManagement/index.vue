@@ -139,7 +139,7 @@
     </el-card>
 
     <!-- 新增/编辑对话框 -->
-    <el-dialog v-model="dialogVisible" :title="dialogType === 'add' ? '新增价格' : '编辑价格'" width="800px">
+    <FormDialog v-model="dialogVisible" :title="dialogType === 'add' ? '新增价格' : '编辑价格'" :width="'800px'" :operation-type="dialogType" @close="dialogVisible = false" @confirm="handleSubmit" @cancel="dialogVisible = false">
       <el-form :model="formData" :rules="formRules" ref="formRef" label-width="120px">
         <el-row :gutter="20">
           <el-col :span="12">
@@ -266,14 +266,10 @@
           <el-input v-model="formData.remark" type="textarea" :rows="3" placeholder="请输入备注信息" />
         </el-form-item>
       </el-form>
-      <template #footer>
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="handleSubmit" :loading="submitLoading">确定</el-button>
-      </template>
-    </el-dialog>
+    </FormDialog>
 
     <!-- 批量折扣对话框 -->
-    <el-dialog v-model="batchDiscountVisible" title="批量设置折扣" width="600px">
+    <FormDialog v-model="batchDiscountVisible" title="批量设置折扣" :width="'600px'" @close="batchDiscountVisible = false" @confirm="handleBatchDiscount" @cancel="batchDiscountVisible = false">
       <el-form :model="batchDiscountForm" label-width="120px">
         <el-form-item label="折扣类型">
           <el-select v-model="batchDiscountForm.discountType" placeholder="请选择折扣类型" style="width: 100%">
@@ -303,14 +299,10 @@
           </div>
         </el-form-item>
       </el-form>
-      <template #footer>
-        <el-button @click="batchDiscountVisible = false">取消</el-button>
-        <el-button type="primary" @click="handleBatchDiscount">确定</el-button>
-      </template>
-    </el-dialog>
+    </FormDialog>
 
     <!-- 价格控制对话框 -->
-    <el-dialog v-model="priceControlVisible" title="价格控制设置" width="700px">
+    <FormDialog v-model="priceControlVisible" title="价格控制设置" :width="'700px'" @close="priceControlVisible = false" @confirm="handlePriceControl" @cancel="priceControlVisible = false">
       <el-form :model="priceControlForm" label-width="120px">
         <el-form-item label="默认最低价格">
           <el-input-number v-model="priceControlForm.defaultMinPrice" :min="0" :precision="2" style="width: 200px" />
@@ -322,16 +314,13 @@
           <el-input-number v-model="priceControlForm.changeThreshold" :min="0" :max="100" :precision="1" style="width: 200px" />
         </el-form-item>
       </el-form>
-      <template #footer>
-        <el-button @click="priceControlVisible = false">取消</el-button>
-        <el-button type="primary" @click="handlePriceControl">保存设置</el-button>
-      </template>
-    </el-dialog>
+    </FormDialog>
 
   </div>
 </template>
 
 <script setup>
+import FormDialog from '@/components/Dialog/FormDialog.vue';
 import {ref, reactive, computed, onMounted, getCurrentInstance} from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {

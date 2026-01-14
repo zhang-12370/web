@@ -61,7 +61,7 @@ export function productRecordList(query) {
 // 查询列表
 export function invoiceListPage(query) {
   return request({
-    url: "/purchase/registration/listPage",
+    url: "/sales/product/listPagePurchaseLedger",
     method: "get",
     params: query,
   });
