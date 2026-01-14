@@ -35,7 +35,7 @@
         >
       </div>
       <div>
-        <el-button type="primary" @click="openForm('add')">新增</el-button>
+        <el-button type="primary" @click="openForm('add')" v-if="currentApproveType !== 6">新增</el-button>
         <el-button @click="handleOut">导出</el-button>
         <el-button type="danger" plain @click="handleDelete">删除</el-button>
       </div>
@@ -54,7 +54,7 @@
       ></PIMTable>
     </div>
     <info-form-dia ref="infoFormDia" @close="handleQuery" :approveType="currentApproveType"></info-form-dia>
-    <approval-dia ref="approvalDia" @close="handleQuery"></approval-dia>
+    <approval-dia ref="approvalDia" @close="handleQuery" :approveType="currentApproveType"></approval-dia>
     <FileList ref="fileListRef" />
   </div>
 </template>
@@ -103,6 +103,7 @@ const { searchForm } = toRefs(data);
 const tableColumnCopy = computed(() => {
   const isLeaveType = currentApproveType.value === 2; // 请假管理
   const isReimburseType = currentApproveType.value === 4; // 报销管理
+  const isQuotationType = currentApproveType.value === 6; // 报价审批
   
   // 基础列配置
   const baseColumns = [
@@ -149,7 +150,7 @@ const tableColumnCopy = computed(() => {
       width: 220
     },
     {
-      label: "审批事由",
+      label: isQuotationType ? "报价单号" : "审批事由",
       prop: "approveReason",
       width: 200
     },
@@ -204,7 +205,7 @@ const tableColumnCopy = computed(() => {
         clickFun: (row) => {
           openForm("edit", row);
         },
-        disabled: (row) => row.approveStatus == 2 || row.approveStatus == 1 || row.approveStatus == 4
+        disabled: (row) => currentApproveType.value === 6 || row.approveStatus == 2 || row.approveStatus == 1 || row.approveStatus == 4
       },
       {
         name: "审核",
