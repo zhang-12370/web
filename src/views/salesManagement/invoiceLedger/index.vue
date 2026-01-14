@@ -31,9 +31,8 @@
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column label="销售合同号" prop="salesContractNo" show-overflow-tooltip width="180" />
-        <el-table-column label="客户合同号" prop="customerContractNo" show-overflow-tooltip width="180" />
         <el-table-column label="客户名称" prop="customerName" show-overflow-tooltip width="240" />
-        <el-table-column label="项目" prop="projectName" width="320" />
+<!--        <el-table-column label="项目" prop="projectName" width="320" />-->
         <el-table-column label="产品大类" prop="productCategory" width="200" />
         <el-table-column label="规格型号" prop="specificationModel" width="160" show-overflow-tooltip />
         <el-table-column label="发票号" prop="invoiceNo" width="200" show-overflow-tooltip />
@@ -43,7 +42,7 @@
         <el-table-column label="录入人" prop="invoicePerson" show-overflow-tooltip />
         <el-table-column label="录入日期" prop="createTime" show-overflow-tooltip :formatter="formatDate" width="180" />
         <el-table-column label="开票日期" prop="invoiceDate" show-overflow-tooltip width="120" />
-        <el-table-column label="发票" prop="invoiceFileName" width="120" align="center" show-overflow-tooltip fixed="right">
+        <!-- <el-table-column label="发票" prop="invoiceFileName" width="120" align="center" show-overflow-tooltip fixed="right">
           <template #default="scope">
             <el-button v-if="scope.row.invoiceFileName" text bg type="primary"
               @click="handleFile(scope.row.commonFiles)">
@@ -53,10 +52,11 @@
               上传
             </el-button>
           </template>
-        </el-table-column>
+        </el-table-column> -->
         <el-table-column fixed="right" label="操作" width="150" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm(scope.row)">编辑</el-button>
+            <el-button link type="primary" size="small" @click="downLoadFile(scope.row)">附件</el-button>
             <el-button link type="primary" size="small" @click="delInvoiceLedger(scope.row)">删除</el-button>
           </template>
         </el-table-column>
@@ -64,7 +64,7 @@
       <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
         :page="page.current" :limit="page.size" @pagination="paginationChange" />
     </div>
-    <el-dialog v-model="dialogFormVisible" title="开票台账页面" width="70%" @close="closeDia">
+    <FormDialog v-model="dialogFormVisible" title="开票台账页面" :width="'70%'" @close="closeDia" @confirm="submitForm" @cancel="closeDia">
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-row :gutter="30">
           <el-col :span="12">
@@ -108,7 +108,7 @@
             <el-form-item label="附件材料：" prop="remark">
               <el-upload v-model:file-list="fileList" :action="upload.url" multiple ref="fileUpload" auto-upload
                 :headers="upload.headers" accept=".pdf" :limit="10" :before-upload="handleBeforeUpload"
-                :on-error="handleUploadError" :on-success="handleUploadSuccess" :on-remove="handleRemove">
+                :on-error="handleUploadError" :on-success="handleUploadSuccess">
                 <el-button type="primary">上传</el-button>
                 <template #tip>
                   <!--                  文件格式支持 doc，docx，xls，xlsx，ppt，pptx，pdf，txt，xml，jpg，jpeg，png，gif，bmp，rar，zip，7z-->
@@ -119,13 +119,7 @@
           </el-col>
         </el-row>
       </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确认</el-button>
-          <el-button @click="closeDia">取消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    </FormDialog>
     <el-dialog title="上传弹窗" width="50%" v-model="uploadModal">
       <el-row :gutter="30">
         <el-col :span="24">
@@ -149,11 +143,13 @@
         </div>
       </template>
     </el-dialog>
+    <FileListDialog ref="fileListRef" v-model="fileListDialogVisible" />
   </div>
 </template>
 
 <script setup>
 import pagination from "@/components/PIMTable/Pagination.vue";
+import FormDialog from '@/components/Dialog/FormDialog.vue';
 import { ref } from "vue";
 import { Search } from "@element-plus/icons-vue";
 import { ElMessageBox } from "element-plus";
@@ -164,10 +160,11 @@ import {
   commitFile,
   registrationProductPage,
   delInvoiceLedgerByRegProductId,
-} from "../../../api/salesManagement/invoiceLedger.js";
+} from "@/api/salesManagement/invoiceLedger.js";
 import useUserStore from "@/store/modules/user.js";
 import useFormData from "@/hooks/useFormData";
 import dayjs from "dayjs";
+import FileListDialog from '@/components/Dialog/FileListDialog.vue';
 import { getCurrentDate } from "@/utils/index.js";
 
 const { proxy } = getCurrentInstance();
@@ -246,7 +243,11 @@ const paginationChange = (obj) => {
 const getList = () => {
   tableLoading.value = true;
   const { invoiceDate, ...rest } = searchForm;
-  registrationProductPage({ ...rest, ...page }).then((res) => {
+  // 将范围日期字段传递给后端
+  const params = { ...rest, ...page };
+  // 移除开票日期的默认值设置，只保留范围日期字段
+  delete params.invoiceDate;
+  registrationProductPage(params).then((res) => {
     tableLoading.value = false;
     tableData.value = res.data.records;
     total.value = res.data.total;
@@ -273,12 +274,12 @@ const openForm = (row) => {
   invoiceLedgerProductInfo({ id: row.id }).then((res) => {
     form.value = { ...res.data };
     fileList.value = res.data.fileList;
+    // 保存ticketRegistrationId到表单数据中
+    if (row.ticketRegistrationId) {
+      form.value.ticketRegistrationId = row.ticketRegistrationId;
+    }
     if (!form.value.invoicePerson) {
       form.value.invoicePerson = userStore.nickName;
-      form.value.entryDate = getCurrentDate();
-    }
-    if (!form.value.invoiceDate) {
-      form.value.invoiceDate = getCurrentDate();
     }
   });
   dialogFormVisible.value = true;
@@ -292,7 +293,6 @@ const handleExceed = (files) => {
 };
 // 上传前校检
 function handleBeforeUpload(file) {
-  console.log("file", file);
   // 校检文件大小
   if (file.size > 1024 * 1024 * 10) {
     proxy.$modal.msgError("上传文件大小不能超过10MB!");
@@ -316,19 +316,25 @@ function handleUploadError(err) {
 function handleUploadSuccess(res, file, uploadFiles) {
   proxy.$modal.closeLoading();
   if (res.code === 200) {
-    proxy.$refs["fileUpload"].handleRemove(file);
-    fileList.value.push(res.data);
     proxy.$modal.msgSuccess("上传成功");
+    // 将上传成功的文件信息添加到fileList中
+    const fileInfo = {
+      name: file.name,
+      url: res.data.url || file.response?.data?.url || file.url,
+      response: file.response
+    };
+    // 检查是否已存在相同文件，避免重复添加
+    const existingFileIndex = fileList.value.findIndex(f => f.name === fileInfo.name);
+    if (existingFileIndex === -1) {
+      fileList.value.push(fileInfo);
+    } else {
+      fileList.value[existingFileIndex] = fileInfo;
+    }
+    // 确保表单数据中的fileList也更新
+    form.value.fileList = fileList.value;
   } else {
     proxy.$modal.msgError(res.msg);
     proxy.$refs.fileUpload.handleRemove(file);
-  }
-}
-// 移除文件
-function handleRemove(file) {
-  let index = fileList.value.findIndex((item) => item.url === file.url);
-  if (index > -1) {
-    fileList.value.splice(index, 1);
   }
 }
 // 提交表单
@@ -362,13 +368,6 @@ const handleOut = () => {
     .catch(() => {
       proxy.$modal.msg("已取消");
     });
-};
-
-// 打开附件上传弹窗
-const handleDownload = (val) => {
-  fileList.value = [];
-  uploadModal.value = true;
-  currentId.value = val.id;
 };
 
 // 确认文件上传
@@ -426,7 +425,26 @@ const clearRange = () => {
   getList();
 };
 
+//附件相关
+const fileListRef = ref(null)
+const fileListDialogVisible = ref(false)
+//查看附件
+const downLoadFile = (row) => {
+	invoiceLedgerProductInfo({ id: row.id }).then((res) => {
+		if (fileListRef.value) {
+			fileListRef.value.open(res.data.fileList)
+			fileListDialogVisible.value = true
+		}
+	});
+}
+
 onMounted(() => {
+  // 设置开票日期范围默认值为当天
+  const today = dayjs().format('YYYY-MM-DD');
+  searchForm.invoiceDate = [today, today];
+  // 设置范围日期字段的起始和结束时间
+  searchForm.invoiceDateStart = today;
+  searchForm.invoiceDateEnd = today;
   getList();
 });
 </script>

@@ -27,10 +27,10 @@
           </el-col>
           <el-col :span="4">
             <el-form-item style="float: right; margin-right: unset">
-              <el-button @click="handleExport" style="margin-right: 10px">导出</el-button>
               <el-button type="primary" @click="openForm('add')">
                 新增付款
               </el-button>
+              <el-button @click="handleExport" style="margin-right: 10px">导出</el-button>
 <!--              <el-button type="danger" plain @click="handleDelete">-->
 <!--                删除-->
 <!--              </el-button>-->
@@ -127,145 +127,100 @@
 				</template>
 			</PIMTable>
     </div>
-    <el-dialog
+    <FormDialog
       v-model="dialogFormVisible"
-      :title="operationType === 'add' ? '新增付款登记' : '编辑付款登记'"
-      width="60%"
+      title="新增付款页面"
+      :width="'90%'"
       @close="closeDia"
+      @confirm="submitForm"
+      @cancel="closeDia"
     >
-      <el-form
-        :model="form"
-        label-width="140px"
-        label-position="top"
-        :rules="rules"
-        ref="formRef"
+      <el-table
+        v-if="forms.length"
+        :data="forms"
+        border
+        style="width: 100%"
+        size="small"
       >
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="采购合同号：" prop="purchaseContractNumber">
-              <el-input
-                v-model="form.purchaseContractNumber"
-                placeholder="自动填充"
-                clearable
-                disabled
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="销售合同号：" prop="salesContractNo">
-              <el-input
-                v-model="form.salesContractNo"
-                placeholder="自动填充"
-                clearable
-                disabled
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="供应商名称：" prop="supplierName">
-              <el-input
-                v-model="form.supplierName"
-                placeholder="自动填充"
-                clearable
-                disabled
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="发票号：" prop="invoiceNumber">
-              <el-input
-                v-model="form.invoiceNumber"
-                placeholder="自动填充"
-                clearable
-                disabled
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="发票金额(元)：" prop="invoiceAmount">
-              <el-input
-                v-model="form.invoiceAmount"
-                placeholder="自动填充"
-                clearable
-                disabled
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="本次付款金额：" prop="currentPaymentAmount">
-              <el-input-number :step="0.01" :min="0" style="width: 100%"
-															 :precision="2"
-                v-model="form.currentPaymentAmount"
-                placeholder="请输入"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="付款方式：" prop="paymentMethod">
-              <el-select
-                v-model="form.paymentMethod"
-                placeholder="请选择"
-                clearable
-              >
-                <el-option label="电汇" value="电汇" />
-                <el-option label="承兑" value="承兑" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-					<el-col :span="12">
-						<el-form-item label="付款日期：" prop="paymentDate">
-							<el-date-picker
-								style="width: 100%"
-								v-model="form.paymentDate"
-								value-format="YYYY-MM-DD"
-								format="YYYY-MM-DD"
-								type="date"
-								placeholder="请选择"
-								clearable
-							/>
-						</el-form-item>
-					</el-col>
-        </el-row>
-        <el-row :gutter="30">
-					<el-col :span="12">
-						<el-form-item label="登记人：" prop="registrant">
-							<el-input
-								v-model="form.registrant"
-								placeholder="请输入"
-								clearable
-								disabled
-							/>
-						</el-form-item>
-					</el-col>
-          <el-col :span="12">
-            <el-form-item label="登记日期：" prop="registrationtDate">
-              <el-input
-                v-model="form.registrationtDate"
-                placeholder="请输入"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确认</el-button>
-          <el-button @click="closeDia">取消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+        <el-table-column type="index" label="序号" width="50" align="center"/>
+        <el-table-column label="采购合同号" prop="purchaseContractNumber" show-overflow-tooltip />
+        <el-table-column label="销售合同号" prop="salesContractNo" show-overflow-tooltip />
+        <el-table-column label="供应商名称" prop="supplierName" show-overflow-tooltip />
+        <el-table-column
+          label="产品大类"
+          prop="productCategory"
+          show-overflow-tooltip
+          width="100"
+        />
+        <el-table-column
+          label="规格型号"
+          prop="specificationModel"
+          show-overflow-tooltip
+          width="150"
+        />
+        <el-table-column
+          label="待付款金额(元)"
+          prop="pendingTicketsTotal"
+          show-overflow-tooltip
+          width="170"
+        >
+          <template #default="{ row, column }">
+            <el-text type="danger">
+              {{ formattedNumber(row, column, row.pendingTicketsTotal) }}
+            </el-text>
+          </template>
+        </el-table-column>
+        <el-table-column label="本次付款金额(元)" width="180">
+          <template #default="{ row }">
+            <el-input-number
+              v-model="row.currentPaymentAmount"
+              :step="0.01"
+              :min="0"
+              :max="Number(row.pendingTicketsTotal || 0)"
+              :precision="2"
+              style="width: 100%"
+              placeholder="请输入"
+            />
+          </template>
+        </el-table-column>
+        <el-table-column label="付款方式" width="160">
+          <template #default="{ row }">
+            <el-select v-model="row.paymentMethod" placeholder="请选择" clearable>
+              <el-option label="电汇" value="电汇" />
+              <el-option label="承兑" value="承兑" />
+            </el-select>
+          </template>
+        </el-table-column>
+        <el-table-column label="付款日期" width="170">
+          <template #default="{ row }">
+            <el-date-picker
+              v-model="row.paymentDate"
+              value-format="YYYY-MM-DD"
+              format="YYYY-MM-DD"
+              type="date"
+              placeholder="请选择"
+              style="width: 100%"
+            />
+          </template>
+        </el-table-column>
+        <el-table-column label="登记人" width="140">
+          <template #default="{ row }">
+            <el-input v-model="row.registrant" disabled />
+          </template>
+        </el-table-column>
+        <el-table-column label="登记日期" width="170">
+          <template #default="{ row }">
+            <el-input v-model="row.registrationtDate" />
+          </template>
+        </el-table-column>
+      </el-table>
+      <div v-else class="empty-tip">请选择需要付款的记录</div>
+    </FormDialog>
   </div>
 </template>
 
 <script setup>
+import FormDialog from '@/components/Dialog/FormDialog.vue';
 import { ref, reactive, toRefs, getCurrentInstance, nextTick, onMounted } from "vue";
 import { Search } from "@element-plus/icons-vue";
 import { ElMessageBox } from "element-plus";
@@ -296,10 +251,12 @@ const tableColumn = ref([
   {
     label: "采购合同号",
     prop: "purchaseContractNumber",
+    width:160
   },
   {
     label: "销售合同号",
     prop: "salesContractNo",
+    width:160
   },
   {
     label: "供应商名称",
@@ -309,6 +266,7 @@ const tableColumn = ref([
 	{
 		label: "付款状态",
 		prop: "statusName",
+    width:110,
 		dataType: "tag",
 		formatType: (params) => {
 			if (params == '未完成付款') {
@@ -320,35 +278,33 @@ const tableColumn = ref([
 			}
 		},
 	},
-  {
-    label: "发票号",
-    prop: "invoiceNumber",
-    width:200
-  },
-  {
-    label: "发票金额(元)",
-    prop: "invoiceAmount",
-    formatData: (params) => {
-      return params ? parseFloat(params).toFixed(2) : 0;
-    },
-  },
+	{
+		label: "产品大类",
+		prop: "productCategory",
+		showOverflowTooltip: true,
+		width: 100
+	},
+	{
+		label: "规格型号",
+		prop: "specificationModel",
+		showOverflowTooltip: true,
+		width: 150
+	},
   {
     label: "已付款金额(元)",
-    prop: "paymentAmountTotal",
+    prop: "ticketsTotal",
+    width: 120,
     formatData: (params) => {
       return params ? parseFloat(params).toFixed(2) : 0;
     },
   },
   {
     label: "待付款金额(元)",
-    prop: "unPaymentAmountTotal",
+    prop: "pendingTicketsTotal",
+    width: 120,
     formatData: (params) => {
       return params ? parseFloat(params).toFixed(2) : 0;
     },
-  },
-  {
-    label: "录入人",
-    prop: "issUer",
   },
 ]);
 const tableData = ref([]);
@@ -356,6 +312,7 @@ const expandData = ref([]);
 const selectedRows = ref([]);
 const tableLoading = ref(false);
 const childrenLoading = ref(false);
+const forms = ref([]);
 const userStore = useUserStore();
 const page = reactive({
   current: 1,
@@ -376,8 +333,6 @@ const data = reactive({
     purchaseLedgerId: "",
     salesContractNo: "",
     supplierName: "",
-    invoiceNumber: "",
-    invoiceAmount: "",
     taxRate: "",
     currentPaymentAmount: "",
     paymentMethod: "",
@@ -394,9 +349,6 @@ const data = reactive({
       { required: true, message: "请输入", trigger: "blur" },
     ],
     paymentMethod: [{ required: true, message: "请选择", trigger: "change" }],
-    invoiceNumber: [
-      { required: true, message: "请选择采购合同号", trigger: "change" },
-    ],
   },
 });
 const { form, rules } = toRefs(data);
@@ -409,11 +361,16 @@ const getStatusTagType = (statusName = '') => {
 	if (!normalized) return 'info';
 	return normalized === '未完成付款' ? 'danger' : 'success';
 };
+
+const formattedNumber = (row, column, cellValue) => {
+  const val = Number(cellValue ?? 0);
+  return Number.isFinite(val) ? val.toFixed(2) : "0.00";
+};
 // 子表合计方法
 const summarizeMainTable1 = (param) => {
   return proxy.summarizeTable(
     param,
-    ["invoiceAmount", "paymentAmountTotal", "unPaymentAmountTotal"],
+    ["ticketsTotal", "pendingTicketsTotal"],
     {
       ticketsNum: { noDecimal: true }, // 不保留小数
       futureTickets: { noDecimal: true }, // 不保留小数
@@ -442,8 +399,8 @@ const getList = () => {
   tableLoading.value = true;
   invoiceListPage({ ...searchForm, ...page }).then((res) => {
     tableLoading.value = false;
-    tableData.value = res.records;
-		page.total = res.total;
+    tableData.value = res.data.records;
+		page.total = res.data.total;
 		if (expandedRowKeys.value.length > 0) {
 			const arr = []
 			const index = tableData.value.findIndex(item => item.id === expandedRowKeys.value[0]);
@@ -501,48 +458,66 @@ const handleSelectionChange = (selection) => {
 };
 // 打开弹框
 const openForm = (type, row) => {
-  if (selectedRows.value.length !== 1) {
-    proxy.$message.error("请选择一条发票数据");
+  if (selectedRows.value.length === 0) {
+    proxy.$modal.msgError("请选择至少一条数据");
     return;
   }
-	if (selectedRows.value[0].unPaymentAmountTotal == 0) {
-		proxy.$message.warning("无需再付款");
-		return;
-	}
-  operationType.value = type;
-  form.value = {};
-  form.value = { ...selectedRows.value[0] };
-  form.value.ticketRegistrationId = selectedRows.value[0].id;
-  form.value.id = null;
-  // 查询采购合同号
-  form.value.registrationtDate = getCurrentDate();
-  form.value.paymentDate = getCurrentDate();
-  form.value.registrant = userStore.name;
+  const validRows = selectedRows.value.filter((item) => Number(item.pendingTicketsTotal || 0) !== 0);
+  if (validRows.length === 0) {
+    proxy.$modal.msgWarning("所选记录均无需付款");
+    return;
+  }
+  forms.value = validRows.map((row) => ({
+    purchaseContractNumber: row.purchaseContractNumber || "",
+    salesContractNo: row.salesContractNo || "",
+    supplierName: row.supplierName || "",
+    supplierId: row.supplierId,
+    productCategory: row.productCategory || "",
+    specificationModel: row.specificationModel || "",
+    pendingTicketsTotal: Number(row.pendingTicketsTotal || 0),
+    currentPaymentAmount: "",
+    paymentMethod: "",
+    paymentDate: "",
+    registrant: userStore.nickName,
+    registrationtDate: getCurrentDate(),
+    ticketRegistrationId: row.id,
+    purchaseLedgerId: row.salesLedgerId,
+    salesLedgerProductId: row.id,
+  }));
   dialogFormVisible.value = true;
 };
 // 提交表单
 const submitForm = () => {
-  proxy.$refs["formRef"].validate((valid) => {
-    if (valid) {
-      if (operationType.value === "edit") {
-        submitEdit();
-      } else {
-        submitAdd();
-      }
+  if (forms.value.length === 0) {
+    proxy.$modal.msgError("请选择付款记录");
+    return;
+  }
+  for (let i = 0; i < forms.value.length; i++) {
+    const item = forms.value[i];
+    const pendingAmount = Number(item.pendingTicketsTotal || 0);
+    const currentAmount = Number(item.currentPaymentAmount);
+    if (!item.currentPaymentAmount && item.currentPaymentAmount !== 0) {
+      proxy.$modal.msgError(`第 ${i + 1} 条：请填写付款金额`);
+      return;
     }
-  });
-};
-// 提交新增
-const submitAdd = () => {
-  paymentRegistrationAdd(form.value).then((res) => {
-    proxy.$modal.msgSuccess("提交成功");
-    closeDia();
-    getList();
-  });
-};
-// 提交修改
-const submitEdit = () => {
-  paymentRegistrationEdit(form.value).then((res) => {
+    if (currentAmount > pendingAmount) {
+      proxy.$modal.msgError(
+        `第 ${i + 1} 条：付款金额不能超过待付款金额（待付款：${pendingAmount.toFixed(
+          2
+        )}）`
+      );
+      return;
+    }
+    if (!item.paymentMethod) {
+      proxy.$modal.msgError(`第 ${i + 1} 条：请选择付款方式`);
+      return;
+    }
+    if (!item.paymentDate) {
+      proxy.$modal.msgError(`第 ${i + 1} 条：请选择付款日期`);
+      return;
+    }
+  }
+  paymentRegistrationAdd(forms.value).then(() => {
     proxy.$modal.msgSuccess("提交成功");
     closeDia();
     getList();
@@ -550,7 +525,7 @@ const submitEdit = () => {
 };
 // 关闭弹框
 const closeDia = () => {
-  proxy.resetForm("formRef");
+  forms.value = [];
   dialogFormVisible.value = false;
 };
 // 删除
@@ -601,5 +576,10 @@ onMounted(() => {
 }
 ::v-deep(.el-checkbox__label) {
   font-weight: bold;
+}
+.empty-tip {
+  text-align: center;
+  padding: 20px 0;
+  color: #909399;
 }
 </style>

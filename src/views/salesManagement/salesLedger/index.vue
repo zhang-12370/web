@@ -6,16 +6,8 @@
           <el-input v-model="searchForm.customerName" placeholder="请输入" clearable prefix-icon="Search"
             @change="handleQuery" />
         </el-form-item>
-        <el-form-item label="客户合同号：">
-          <el-input v-model="searchForm.customerContractNo" placeholder="请输入" clearable prefix-icon="Search"
-            @change="handleQuery" />
-        </el-form-item>
         <el-form-item label="销售合同号：">
           <el-input v-model="searchForm.salesContractNo" placeholder="请输入" clearable prefix-icon="Search"
-            @change="handleQuery" />
-        </el-form-item>
-        <el-form-item label="项目名称：">
-          <el-input v-model="searchForm.projectName" placeholder="请输入" clearable prefix-icon="Search"
             @change="handleQuery" />
         </el-form-item>
         <el-form-item label="录入日期：">
@@ -41,7 +33,7 @@
       </div>
       <el-table :data="tableData" border v-loading="tableLoading" @selection-change="handleSelectionChange"
         :expand-row-keys="expandedRowKeys" :row-key="(row) => row.id" show-summary style="width: 100%"
-        :summary-method="summarizeMainTable" @expand-change="expandChange" height="calc(100vh - 18.5em)">
+        :summary-method="summarizeMainTable" @expand-change="expandChange" height="calc(100vh - 21em)">
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column type="expand">
           <template #default="props">
@@ -60,14 +52,29 @@
         </el-table-column>
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column label="销售合同号" prop="salesContractNo" width="180" show-overflow-tooltip />
-        <el-table-column label="客户合同号" prop="customerContractNo" width="180" show-overflow-tooltip />
         <el-table-column label="客户名称" prop="customerName" width="300" show-overflow-tooltip />
         <el-table-column label="业务员" prop="salesman" width="100" show-overflow-tooltip />
-        <el-table-column label="项目名称" prop="projectName" width="180" show-overflow-tooltip />
-        <el-table-column label="付款方式" prop="paymentMethod" show-overflow-tooltip />
         <el-table-column label="合同金额(元)" prop="contractAmount" width="220" show-overflow-tooltip
           :formatter="formattedNumber" />
         <el-table-column label="录入人" prop="entryPersonName" width="100" show-overflow-tooltip />
+				<el-table-column label="生产状态" prop="productionStatus" width="100" show-overflow-tooltip >
+					<template #default="scope">
+						<div>
+							<el-tag v-if="scope.row.productionStatus === '已完成'" type="success">已完成</el-tag>
+							<el-tag v-if="scope.row.productionStatus === '生产中'" type="warning">生产中</el-tag>
+							<el-tag v-if="scope.row.productionStatus === '未开始'" type="danger">未开始</el-tag>
+						</div>
+					</template>
+				</el-table-column>
+        <el-table-column label="发货车牌" prop="shippingCarNumber" width="120" show-overflow-tooltip>
+          <template #default="scope">
+            <div>
+              <div v-if="scope.row.shippingCarNumber">{{ scope.row.shippingCarNumber }}</div>
+              <el-tag v-else type="warning">未发货</el-tag>
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column label="发货日期" prop="shippingDate" width="120" show-overflow-tooltip />
         <el-table-column label="录入日期" prop="entryDate" width="120" show-overflow-tooltip />
         <el-table-column label="签订日期" prop="executionDate" width="120" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="200" align="center">
@@ -75,15 +82,21 @@
             <el-button link type="primary" size="small" @click="openForm('edit', scope.row)">编辑</el-button>
 <!--            <el-button link type="primary" size="small" @click="openForm('view', scope.row)">详情</el-button>-->
             <el-button link type="primary" size="small" @click="downLoadFile(scope.row)">附件</el-button>
-            <el-button link type="primary" size="small" @click="openDeliveryForm(scope.row)">发货</el-button>
+            <el-button v-if="!scope.row.shippingCarNumber" link type="primary" size="small" @click="openDeliveryForm(scope.row)">发货</el-button>
           </template>
         </el-table-column>
       </el-table>
       <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
         :page="page.current" :limit="page.size" @pagination="paginationChange" />
     </div>
-    <el-dialog v-model="dialogFormVisible" :title="operationType === 'add' ? '新增销售台账页面' : '编辑销售台账页面'" width="70%"
-      @close="closeDia">
+    <FormDialog 
+      v-model="dialogFormVisible" 
+      :title="operationType === 'add' ? '新增销售台账页面' : '编辑销售台账页面'" 
+      :width="'70%'"
+      :operation-type="operationType"
+      @close="closeDia"
+      @confirm="submitForm"
+      @cancel="closeDia">
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-row :gutter="30">
           <el-col :span="12">
@@ -93,7 +106,9 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="业务员：" prop="salesman">
-              <el-select v-model="form.salesman" placeholder="请选择" clearable :disabled="operationType === 'view'">
+              <el-select v-model="form.salesman"
+												 filterable
+                         :reserve-keyword="false" placeholder="请选择" clearable :disabled="operationType === 'view'">
                 <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
                   :value="item.nickName" />
               </el-select>
@@ -102,26 +117,14 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="客户合同号：" prop="customerContractNo">
-              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable :disabled="operationType === 'view'"/>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
             <el-form-item label="客户名称：" prop="customerId">
-              <el-select v-model="form.customerId" placeholder="请选择" clearable :disabled="operationType === 'view'">
+              <el-select v-model="form.customerId" placeholder="请选择" clearable :disabled="operationType === 'view'" filterable>
                 <el-option v-for="item in customerOption" :key="item.id" :label="item.customerName" :value="item.id">
                   {{
                     item.customerName + "——" + item.taxpayerIdentificationNumber
                   }}
                 </el-option>
               </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="项目名称：" prop="projectName">
-              <el-input v-model="form.projectName" placeholder="请输入" clearable :disabled="operationType === 'view'" />
             </el-form-item>
           </el-col>
 					<el-col :span="12">
@@ -134,7 +137,10 @@
         <el-row :gutter="30">
 					<el-col :span="12">
 						<el-form-item label="录入人：" prop="entryPerson">
-							<el-select v-model="form.entryPerson" placeholder="请选择" clearable @change="changs" disabled>
+							<el-select v-model="form.entryPerson"
+												 filterable
+                         default-first-option
+                         :reserve-keyword="false" placeholder="请选择" clearable @change="changs">
 								<el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId" />
 							</el-select>
 						</el-form-item>
@@ -146,13 +152,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="付款方式">
-              <el-input v-model="form.paymentMethod" placeholder="请输入" clearable :disabled="operationType === 'view'" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+
         <el-row>
           <el-form-item label="产品信息：" prop="entryDate">
             <el-button v-if="operationType !== 'view'" type="primary" @click="openProductForm('add')">添加</el-button>
@@ -202,15 +202,15 @@
           </el-col>
         </el-row>
       </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确认</el-button>
-          <el-button @click="closeDia">取消</el-button>
-        </div>
-      </template>
-    </el-dialog>
-    <el-dialog v-model="productFormVisible" :title="productOperationType === 'add' ? '新增产品' : '编辑产品'" width="40%"
-      @close="closeProductDia">
+    </FormDialog>
+    <FormDialog 
+      v-model="productFormVisible" 
+      :title="productOperationType === 'add' ? '新增产品' : '编辑产品'" 
+      :width="'40%'"
+      :operation-type="productOperationType"
+      @close="closeProductDia"
+      @confirm="submitProduct"
+      @cancel="closeProductDia">
       <el-form :model="productForm" label-width="140px" label-position="top" :rules="productRules" ref="productFormRef">
         <el-row :gutter="30">
           <el-col :span="24">
@@ -226,7 +226,7 @@
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="规格型号：" prop="productModelId">
-              <el-select v-model="productForm.productModelId" placeholder="请选择" clearable @change="getProductModel">
+              <el-select v-model="productForm.productModelId" placeholder="请选择" clearable @change="getProductModel" filterable>
                 <el-option v-for="item in modelOptions" :key="item.id" :label="item.model" :value="item.id" />
               </el-select>
             </el-form-item>
@@ -287,13 +287,7 @@
           </el-col>
         </el-row>
       </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitProduct">确认</el-button>
-          <el-button @click="closeProductDia">取消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    </FormDialog>
 		<!-- 打印预览弹窗 -->
 		<el-dialog
 			v-model="printPreviewVisible"
@@ -328,12 +322,15 @@
 										<span class="value">{{ formatDate(item.createTime) }}</span>
 									</div>
 									<div>
-										
-										<span class="label">客户名称：</span>
-										<span class="value">{{ item.customerName || '张爱有' }}</span>
+										<span class="label">发货车牌号：</span>
+										<span class="value">{{ item.shippingCarNumber }}</span>
 									</div>
 								</div>
 								<div class="info-row">
+									<div>
+										<span class="label">客户名称：</span>
+										<span class="value">{{ item.customerName || '张爱有' }}</span>
+									</div>
 									<span class="label">单号：</span>
 									<span class="value">{{ item.salesContractNo }}</span>
 								</div>
@@ -459,20 +456,21 @@ import { getToken } from "@/utils/auth";
 import pagination from "@/components/PIMTable/Pagination.vue";
 import {onMounted, ref} from "vue";
 import { addShippingInfo } from "@/api/salesManagement/deliveryLedger.js";
-import {ElMessage, ElMessageBox} from "element-plus";
+import { ElMessageBox } from "element-plus";
 import useUserStore from "@/store/modules/user";
 import { userListNoPage } from "@/api/system/user.js";
 import FileListDialog from '@/components/Dialog/FileListDialog.vue';
+import FormDialog from '@/components/Dialog/FormDialog.vue';
 import {
-  ledgerListPage,
-  productList,
-  customerList,
-  addOrUpdateSalesLedger,
-  getSalesLedgerWithProducts,
-  delLedger,
-  addOrUpdateSalesLedgerProduct,
-  delProduct,
-  delLedgerFile, getProductInventory,
+	ledgerListPage,
+	productList,
+	customerList,
+	addOrUpdateSalesLedger,
+	getSalesLedgerWithProducts,
+	delLedger,
+	addOrUpdateSalesLedgerProduct,
+	delProduct,
+	delLedgerFile, getProductInventory,
 } from "@/api/salesManagement/salesLedger.js";
 import { modelList, productTreeList } from "@/api/basicData/product.js";
 import useFormData from "@/hooks/useFormData.js";
@@ -503,9 +501,7 @@ const dialogFormVisible = ref(false);
 const data = reactive({
   searchForm: {
     customerName: "", // 客户名称
-    customerContractNo: "", // 客户合同编号
     salesContractNo: "", // 销售合同编号
-    projectName: "", // 项目名称
     entryDate: null, // 录入日期
     entryDateStart: undefined,
     entryDateEnd: undefined,
@@ -513,23 +509,16 @@ const data = reactive({
   form: {
     salesContractNo: "",
     salesman: "",
-    customerContractNo: "",
     customerId: "",
-    projectName: "",
     entryPerson: "",
     entryDate: "",
     maintenanceTime: "",
     productData: [],
     executionDate: "",
-    paymentMethod: "",
   },
   rules: {
     salesman: [{ required: true, message: "请选择", trigger: "change" }],
-    customerContractNo: [
-      { required: true, message: "请输入", trigger: "blur" },
-    ],
     customerId: [{ required: true, message: "请选择", trigger: "change" }],
-    projectName: [{ required: true, message: "请输入", trigger: "blur" }],
     entryPerson: [{ required: true, message: "请选择", trigger: "change" }],
     entryDate: [{ required: true, message: "请选择", trigger: "change" }],
     executionDate: [{ required: true, message: "请选择", trigger: "change" }],
@@ -620,7 +609,11 @@ const changeDaterange = (value) => {
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {
-  page.current = 1;
+  // 只有在点击搜索按钮时才重置页码到第一页
+  // 避免表单字段change事件干扰分页
+  if (arguments.length === 0) {
+    page.current = 1;
+  }
 	expandedRowKeys.value = [];
   getList();
 };
@@ -632,7 +625,11 @@ const paginationChange = (obj) => {
 const getList = () => {
   tableLoading.value = true;
   const { entryDate, ...rest } = searchForm;
-  ledgerListPage({ ...rest, ...page })
+  // 将范围日期字段传递给后端
+  const params = { ...rest, ...page };
+  // 移除录入日期的默认值设置，只保留范围日期字段
+  delete params.entryDate;
+  ledgerListPage(params)
     .then((res) => {
       tableLoading.value = false;
       tableData.value = res.records;
@@ -662,7 +659,6 @@ const getModels = (value) => {
   });
 };
 const getProductModel = (value) => {
-  console.log("value", value);
   const index = modelOptions.value.findIndex((item) => item.id === value);
   if (index !== -1) {
     productForm.value.specificationModel = modelOptions.value[index].model;
@@ -756,7 +752,12 @@ const openForm = async (type, row) => {
     customerOption.value = res;
   });
   form.value.entryPerson = userStore.id;
-  if (type !== "add") {
+  if (type === "add") {
+    // 新增时设置录入日期为当天
+    form.value.entryDate = getCurrentDate();
+    // 签订日期默认为当天
+    form.value.executionDate = getCurrentDate();
+  } else {
     currentId.value = row.id;
     getSalesLedgerWithProducts({ id: row.id, type: 1 }).then((res) => {
       form.value = { ...res };
