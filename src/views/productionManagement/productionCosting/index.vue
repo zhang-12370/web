@@ -14,6 +14,15 @@
 					clearable
 					prefix-icon="Search"
 				/>
+				<span class="search_title ml10">合同号：</span>
+				<el-input
+					v-model="searchForm.salesContractNo"
+					style="width: 240px"
+					placeholder="请输入"
+					@change="handleQuery"
+					clearable
+					prefix-icon="Search"
+				/>
 				<el-button type="primary" @click="handleQuery" style="margin-left: 10px"
 				>搜索</el-button
 				>
@@ -61,21 +70,21 @@ const tableColumn = ref([
 		prop: "salesContractNo",
 		width: 220,
 	},
-	{
-		label: "客户合同号",
-		prop: "customerContractNo",
-		width: 250,
-	},
+	// {
+	// 	label: "客户合同号",
+	// 	prop: "customerContractNo",
+	// 	width: 250,
+	// },
 	{
 		label: "客户名称",
 		prop: "customerName",
 		width: 250,
 	},
-	{
-		label: "项目名称",
-		prop: "projectName",
-		width:300
-	},
+	// {
+	// 	label: "项目名称",
+	// 	prop: "projectName",
+	// 	width:300
+	// },
 	{
 		label: "产品大类",
 		prop: "productCategory",
@@ -121,6 +130,7 @@ const page = reactive({
 const data = reactive({
 	searchForm: {
 		schedulingUserName: "",
+		salesContractNo: "",
 		entryDate: [
 			dayjs().format("YYYY-MM-DD"),
 			dayjs().add(1, "day").format("YYYY-MM-DD"),

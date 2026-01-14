@@ -7,7 +7,7 @@
         @close="closeDia"
     >
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
-        <el-row :gutter="30">
+        <!-- <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="项目名称：" prop="projectName">
               <el-input v-model="form.projectName" placeholder="请输入" clearable disabled/>
@@ -16,6 +16,18 @@
           <el-col :span="12">
             <el-form-item label="产品大类：" prop="productCategory">
               <el-input v-model="form.productCategory" placeholder="请输入" clearable disabled/>
+            </el-form-item>
+          </el-col>
+        </el-row> -->
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="规格型号：" prop="specificationModel">
+              <el-input v-model="form.specificationModel" placeholder="请输入" clearable disabled/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="绑定机器：" prop="speculativeTradingName">
+              <el-input v-model="form.speculativeTradingName" placeholder="自动获取" clearable disabled/>
             </el-form-item>
           </el-col>
         </el-row>
@@ -46,6 +58,11 @@
 							/>
 						</el-form-item>
           </el-col>
+          <el-col :span="12">
+            <el-form-item label="产品大类：" prop="productCategory">
+              <el-input v-model="form.productCategory" placeholder="请输入" clearable disabled/>
+            </el-form-item>
+          </el-col>
         </el-row>
         <el-row :gutter="30">
 					<el-col :span="12">
@@ -54,6 +71,9 @@
 								v-model="form.schedulingUserId"
 								placeholder="选择人员"
 								style="width: 100%;"
+                filterable
+                default-first-option
+                :reserve-keyword="false"
 							>
 								<el-option
 									v-for="user in userList"
@@ -105,11 +125,13 @@ const data = reactive({
   form: {
 		projectName: "",
 		productCategory: "",
+		specificationModel: "", // 规格型号
 		quantity: "",
 		schedulingNum: "",
 		schedulingUserId: "",
 		schedulingDate: "",
 		pendingQuantity: "",
+		speculativeTradingName: "", // 绑定机器名称
   },
   rules: {
 		schedulingNum: [{ required: true, message: "请输入", trigger: "blur" },],
@@ -120,6 +142,7 @@ const data = reactive({
 const { form, rules } = toRefs(data);
 const userList = ref([])
 const userStore = useUserStore()
+
 
 // 打开弹框
 const openDialog = (type, row) => {
