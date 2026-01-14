@@ -1,198 +1,193 @@
 <template>
-	<div class="app-container">
-		<div class="search_form">
-			<div>
-				<span class="search_title">客户名称：</span>
-				<el-input
-					v-model="searchForm.customerName"
-					style="width: 240px"
-					placeholder="请输入"
-					@change="handleQuery"
-					clearable
-					prefix-icon="Search"
-				/>
-				<span class="search_title ml10">项目名称：</span>
-				<el-input
-					v-model="searchForm.projectName"
-					style="width: 240px"
-					placeholder="请输入"
-					@change="handleQuery"
-					clearable
-					prefix-icon="Search"
-				/>
-				<span class="search_title ml10">录入日期：</span>
-				<el-date-picker v-model="searchForm.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD" type="daterange"
-												placeholder="请选择" clearable @change="changeDaterange" />
-				<el-button type="primary" @click="handleQuery" style="margin-left: 10px"
-				>搜索</el-button
-				>
-			</div>
-			<div>
-				<el-button @click="handleOut">导出</el-button>
-			</div>
-		</div>
-		<div class="table_list">
-			<PIMTable
-				rowKey="id"
-				:column="tableColumn"
-				:tableData="tableData"
-				:page="page"
-				:tableLoading="tableLoading"
-				@pagination="pagination"
-			></PIMTable>
-		</div>
-	</div>
+  <div class="app-container">
+    <div class="search_form">
+      <el-form :model="searchForm"
+               :inline="true">
+        <el-form-item label="客户名称:">
+          <el-input v-model="searchForm.customerName"
+                    placeholder="请输入"
+                    clearable
+                    prefix-icon="Search"
+                    style="width: 200px;"
+                    @change="handleQuery" />
+        </el-form-item>
+        <el-form-item label="合同号:">
+          <el-input v-model="searchForm.salesContractNo"
+                    placeholder="请输入"
+                    clearable
+                    prefix-icon="Search"
+                    style="width: 200px;"
+                    @change="handleQuery" />
+        </el-form-item>
+        <el-form-item label="产品名称:">
+          <el-input v-model="searchForm.productCategory"
+                    placeholder="请输入"
+                    clearable
+                    prefix-icon="Search"
+                    style="width: 200px;"
+                    @change="handleQuery" />
+        </el-form-item>
+        <el-form-item label="规格:">
+          <el-input v-model="searchForm.specificationModel"
+                    placeholder="请输入"
+                    clearable
+                    prefix-icon="Search"
+                    style="width: 200px;"
+                    @change="handleQuery" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary"
+                     @click="handleQuery">搜索</el-button>
+        </el-form-item>
+      </el-form>
+      <div>
+        <el-button @click="handleOut">导出</el-button>
+      </div>
+    </div>
+    <div class="table_list">
+      <PIMTable rowKey="id"
+                :column="tableColumn"
+                :tableData="tableData"
+                :page="page"
+                :tableLoading="tableLoading"
+                @pagination="pagination"></PIMTable>
+    </div>
+    <process-route-item-form v-if="isShowItemModal"
+                             v-model:visible="isShowItemModal"
+                             :record="record"
+                             @completed="getList" />
+  </div>
 </template>
 
 <script setup>
-import {onMounted, ref} from "vue";
-import { ElMessageBox } from "element-plus";
-import dayjs from "dayjs";
-import {schedulingListPage} from "@/api/productionManagement/productionOrder.js";
-const { proxy } = getCurrentInstance();
+  import { onMounted, ref } from "vue";
+  import { ElMessageBox } from "element-plus";
+  import dayjs from "dayjs";
+  import { productOrderListPage } from "@/api/productionManagement/productionOrder.js";
+  const { proxy } = getCurrentInstance();
+  import ProcessRouteItemForm from "@/views/productionManagement/productionOrder/ProcessRouteItemForm.vue";
 
-const tableColumn = ref([
-	{
-		label: "录入日期",
-		prop: "entryDate",
-		width: 120,
-	},
-	{
-		label: "合同号",
-		prop: "salesContractNo",
-		width: 220,
-	},
-	{
-		label: "客户合同号",
-		prop: "customerContractNo",
-		width: 250,
-	},
-	{
-		label: "客户名称",
-		prop: "customerName",
-		width: 250,
-	},
-	{
-		label: "项目名称",
-		prop: "projectName",
-		width:300
-	},
-	{
-		label: "付款状态",
-		prop: "status",
-		dataType: "tag",
-		formatType: (params) => {
-			if (params == '未完成') {
-				return "danger";
-			} else if (params == '已完成') {
-				return "success";
-			} else {
-				return null;
-			}
-		},
-	},
-	{
-		label: "产品大类",
-		prop: "productCategory",
-		width: 160,
-	},
-	{
-		label: "规格型号",
-		prop: "specificationModel",
-		width: 220,
-	},
-	{
-		label: "单位",
-		prop: "unit",
-		width:90
-	},
-	{
-		label: "数量",
-		prop: "quantity",
-	},
-	{
-		label: "排产数量",
-		prop: "schedulingNum",
-		width: 100,
-	},
-	{
-		label: "完工数量",
-		prop: "successNum",
-		width: 100,
-	},
-]);
-const tableData = ref([]);
-const tableLoading = ref(false);
-const page = reactive({
-	current: 1,
-	size: 100,
-	total: 0,
-});
+  const tableColumn = ref([
+    {
+      label: "生产订单号",
+      prop: "npsNo",
+    },
+    {
+      label: "销售合同号",
+      prop: "salesContractNo",
+    },
+    {
+      label: "客户名称",
+      prop: "customerName",
+    },
+    {
+      label: "产品名称",
+      prop: "productCategory",
+    },
+    {
+      label: "规格",
+      prop: "specificationModel",
+    },
+    {
+      dataType: "action",
+      label: "操作",
+      align: "center",
+      fixed: "right",
+      width: 200,
+      operation: [
+        {
+          name: "工艺路线",
+          type: "text",
+          clickFun: row => {
+            showRouteItemModal(row);
+          },
+        },
+      ],
+    },
+  ]);
+  const tableData = ref([]);
+  const tableLoading = ref(false);
+  const page = reactive({
+    current: 1,
+    size: 100,
+    total: 0,
+  });
 
-const data = reactive({
-	searchForm: {
-		customerName: "",
-		projectName: "",
-		entryDate: null, // 录入日期
-		entryDateStart: undefined,
-		entryDateEnd: undefined,
-	},
-});
-const { searchForm } = toRefs(data);
+  const data = reactive({
+    searchForm: {
+      customerName: "",
+      salesContractNo: "",
+      projectName: "",
+      productCategory: "",
+      specificationModel: "",
+    },
+  });
+  const { searchForm } = toRefs(data);
 
-// 查询列表
-/** 搜索按钮操作 */
-const handleQuery = () => {
-	page.current = 1;
-	getList();
-};
-const pagination = (obj) => {
-	page.current = obj.page;
-	page.size = obj.limit;
-	getList();
-};
-const changeDaterange = (value) => {
-	if (value) {
-		searchForm.value.entryDateStart = value[0];
-		searchForm.value.entryDateEnd = value[1];
-	} else {
-		searchForm.value.entryDateStart = undefined;
-		searchForm.value.entryDateEnd = undefined;
-	}
-	handleQuery();
-};
-const getList = () => {
-	tableLoading.value = true;
-	// 构造一个新的对象，不包含entryDate字段
-	const params = { ...searchForm.value, ...page };
-	params.entryDate = undefined
-	schedulingListPage(params).then((res) => {
-		tableLoading.value = false;
-		tableData.value = res.data.records;
-		page.total = res.data.total;
-	}).catch(() => {
-		tableLoading.value = false;
-	})
-};
+  // 查询列表
+  /** 搜索按钮操作 */
+  const handleQuery = () => {
+    page.current = 1;
+    getList();
+  };
+  const pagination = obj => {
+    page.current = obj.page;
+    page.size = obj.limit;
+    getList();
+  };
+  const changeDaterange = value => {
+    if (value) {
+      searchForm.value.entryDateStart = value[0];
+      searchForm.value.entryDateEnd = value[1];
+    } else {
+      searchForm.value.entryDateStart = undefined;
+      searchForm.value.entryDateEnd = undefined;
+    }
+    handleQuery();
+  };
+  const getList = () => {
+    tableLoading.value = true;
+    // 构造一个新的对象，不包含entryDate字段
+    const params = { ...searchForm.value, ...page };
+    params.entryDate = undefined;
+    productOrderListPage(params)
+      .then(res => {
+        tableLoading.value = false;
+        tableData.value = res.data.records;
+        page.total = res.data.total;
+      })
+      .catch(() => {
+        tableLoading.value = false;
+      });
+  };
 
-// 导出
-const handleOut = () => {
-	ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
-		confirmButtonText: "确认",
-		cancelButtonText: "取消",
-		type: "warning",
-	})
-		.then(() => {
-			proxy.download("/salesLedger/scheduling/export", {}, "生产订单.xlsx");
-		})
-		.catch(() => {
-			proxy.$modal.msg("已取消");
-		});
-};
+  const isShowItemModal = ref(false);
+  const record = ref({});
+  const showRouteItemModal = row => {
+    isShowItemModal.value = true;
+    record.value = row;
+  };
 
-onMounted(() => {
-	getList();
-});
+  // 导出
+  const handleOut = () => {
+    ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
+      confirmButtonText: "确认",
+      cancelButtonText: "取消",
+      type: "warning",
+    })
+      .then(() => {
+        proxy.download("/salesLedger/scheduling/export", {}, "生产订单.xlsx");
+      })
+      .catch(() => {
+        proxy.$modal.msg("已取消");
+      });
+  };
+
+  const handleConfirmRoute = () => {};
+
+  onMounted(() => {
+    getList();
+  });
 </script>
 
 <style scoped lang="scss"></style>
