@@ -75,8 +75,8 @@
           </template>
         </el-table-column>
         <el-table-column label="发货日期" prop="shippingDate" width="120" show-overflow-tooltip />
-        <el-table-column label="录入日期" prop="entryDate" width="120" show-overflow-tooltip />
         <el-table-column label="签订日期" prop="executionDate" width="120" show-overflow-tooltip />
+        <el-table-column label="录入日期" prop="entryDate" width="120" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="200" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm('edit', scope.row)">编辑</el-button>

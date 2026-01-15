@@ -214,6 +214,7 @@
     </el-table-column>
   </el-table>
   <pagination
+		v-if="isShowPagination"
     :total="page.total"
     :layout="page.layout"
     :page="page.current"
@@ -276,6 +277,10 @@ const props = defineProps({
   isSelection: {
     type: Boolean,
     default: false,
+  },
+	isShowPagination: {
+    type: Boolean,
+    default: true,
   },
   isShowSummary: {
     type: Boolean,
@@ -438,19 +443,6 @@ const handleSelectionChange = (newSelection) => {
   text-overflow: ellipsis;
   padding-right: 0 !important;
   padding-left: 0 !important;
-}
-
-.pim-table-header-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  text-align: center;
-}
-
-.pim-table-header-title {
-  font-weight: 500;
 }
 
 .pim-table-header-extra :deep(.el-input),
