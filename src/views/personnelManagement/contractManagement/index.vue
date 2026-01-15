@@ -191,14 +191,7 @@ const tableColumn = ref([
         clickFun: (row) => {
           openForm("edit", row);
         },
-      },
-      {
-        name: "附件",
-        type: "text",
-        clickFun: (row) => {
-          openFilesFormDia(row);
-        },
-      },
+      }
     ],
   },
 ]);
