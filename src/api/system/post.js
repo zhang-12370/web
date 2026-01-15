@@ -9,6 +9,15 @@ export function listPost(query) {
   })
 }
 
+export function findPostOptions(query) {
+  return request({
+    url: '/system/post/optionselect',
+    method: 'get',
+    params: query
+  })
+}
+
+
 // 查询岗位详细
 export function getPost(postId) {
   return request({
