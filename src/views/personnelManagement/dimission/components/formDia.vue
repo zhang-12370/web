@@ -44,7 +44,7 @@
           <el-row :gutter="30">
             <el-col :span="12">
               <el-form-item label="岗位：">
-                {{ form.postJob || '-' }}
+                {{ form.postName || '-' }}
               </el-form-item>
             </el-col>
             <el-col :span="12">
@@ -180,7 +180,8 @@ const data = reactive({
     staffName: "",
     sex: "",
     nativePlace: "",
-    postJob: "",
+    postName: "",
+    sysPostId: 0,
     adress: "",
     firstStudy: "",
     profession: "",
@@ -233,6 +234,9 @@ const submitForm = () => {
   if (form.value.dimissionReason !== 'other') {
     form.value.dimissionRemark = ''
   }
+  if (!form.value.sysPostId) {
+    form.value.sysPostId = 0;
+  }
   proxy.$refs["formRef"].validate(valid => {
     if (valid) {
       if (operationType.value === "add") {
@@ -258,7 +262,8 @@ const closeDia = () => {
     staffName: "",
     sex: "",
     nativePlace: "",
-    postJob: "",
+    postName: "",
+    sysPostId: 0,
     adress: "",
     firstStudy: "",
     profession: "",
@@ -300,7 +305,8 @@ const handleSelect = (val) => {
       phone,
       staffNo,
       nativePlace,
-      postJob,
+      postName,
+      sysPostId,
       adress,
       firstStudy,
       profession,
@@ -319,7 +325,8 @@ const handleSelect = (val) => {
       phone,
       staffNo,
       nativePlace,
-      postJob,
+      postName,
+      sysPostId,
       adress,
       firstStudy,
       profession,

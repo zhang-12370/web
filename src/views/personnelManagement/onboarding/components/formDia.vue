@@ -36,8 +36,16 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="岗位：" prop="postJob">
-              <el-input v-model="form.postJob" placeholder="请输入" clearable/>
+            <el-form-item label="岗位：" prop="sysPostId">
+              <el-select v-model="form.sysPostId" placeholder="请选择岗位" clearable>
+                <el-option
+                    v-for="item in postOptions"
+                    :key="item.postId"
+                    :label="item.postName"
+                    :value="item.postId"
+                    :disabled="item.status === '1'"
+                />
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -131,8 +139,9 @@
 </template>
 
 <script setup>
-import {ref} from "vue";
+import {ref, onMounted} from "vue";
 import {getStaffJoinInfo, staffJoinAdd, staffJoinUpdate} from "@/api/personnelManagement/onboarding.js";
+import {findPostOptions} from "@/api/system/post.js";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 
@@ -156,6 +165,7 @@ const data = reactive({
     contractStartTime: "",
     contractEndTime: "",
     staffState: "",
+    sysPostId: undefined,
   },
   rules: {
     staffNo: [{ required: true, message: "请输入", trigger: "blur" },],
@@ -174,8 +184,9 @@ const data = reactive({
     contractStartTime: [{ required: true, message: "请输入", trigger: "blur" }],
     contractEndTime: [{ required: true, message: "请输入", trigger: "blur" }],
   },
+  postOptions: [], // 岗位选项
 });
-const { form, rules } = toRefs(data);
+const { form, rules, postOptions } = toRefs(data);
 
 // 打开弹框
 const openDialog = (type, row) => {
@@ -184,15 +195,31 @@ const openDialog = (type, row) => {
   if (operationType.value === 'edit') {
     getStaffJoinInfo(row.id).then(res => {
       form.value = {...res.data}
+      if (form.value.sysPostId === 0) {
+        form.value.sysPostId = undefined
+      }
       // 编辑时也计算一次合同年限
       calculateContractTerm();
     })
   } else {
 		form.value.id = ''
 	}
+
+}
+onMounted(() => {
+  fetchPostOptions()
+})
+
+const fetchPostOptions = () => {
+  findPostOptions().then(res => {
+    postOptions.value = res.data
+  })
 }
 // 提交产品表单
 const submitForm = () => {
+  if (!form.value.sysPostId) {
+    form.value.sysPostId = 0;
+  }
   proxy.$refs.formRef.validate(valid => {
     if (valid) {
       form.value.staffState = 1
