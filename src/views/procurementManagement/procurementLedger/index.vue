@@ -52,7 +52,7 @@
           show-summary
           :summary-method="summarizeMainTable"
           @expand-change="expandChange"
-          height="calc(100vh - 18.5em)"
+          height="calc(100vh - 22em)"
           :row-class-name="tableRowClassName"
       >
         <el-table-column align="center" type="selection" width="55" />
