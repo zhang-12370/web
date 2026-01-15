@@ -33,3 +33,23 @@ export function measuringInstrumentUpdate(query) {
     data: query,
   });
 }
+
+// 计量器具台账-新增
+// /measuringInstrumentLedger/add
+export function addMeasuringInstrumentLedger(data){
+    return request({
+        url:"/measuringInstrumentLedger/add",
+        method:"post",
+        data
+    })
+}
+
+// 计量器具台账-编辑
+// /measuringInstrumentLedger/update
+export function updateMeasuringInstrumentLedger(data){
+    return request({
+        url:"/measuringInstrumentLedger/update",
+        method:"post",
+        data
+    })
+}
