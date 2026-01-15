@@ -141,7 +141,7 @@
 import { ref, computed, onMounted, reactive } from 'vue';
 import 'element-plus/dist/index.css';
 import Echarts from "@/components/Echarts/echarts.vue";
-import { getLedgerPage, getAssetInfo } from "@/api/equipmentManagement/ledger";
+import { getLedgerPage } from "@/api/equipmentManagement/ledger";
 import dayjs from "dayjs";
 
 // 筛选条件

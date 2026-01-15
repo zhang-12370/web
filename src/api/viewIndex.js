@@ -45,3 +45,21 @@ export const getAmountHalfYear = () => {
         method: 'get'
     })
 }
+
+// 各生产订单的完成进度统计
+// /home/progressStatistics
+export const getProgressStatistics = ()=>{
+    return request({
+        url: '/home/progressStatistics',
+        method: 'get'
+    })
+}
+
+//在制品周转情况
+//home/workInProcessTurnover
+export const getWorkInProcessTurnover= ()=>{
+    return request({
+        url: '/home/workInProcessTurnover',
+        method: 'get'
+    })
+}

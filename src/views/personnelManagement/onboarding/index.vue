@@ -111,7 +111,7 @@ const tableColumn = ref([
   },
   {
     label: "岗位",
-    prop: "postJob",
+    prop: "postName",
   },
   {
     label: "现住址",
