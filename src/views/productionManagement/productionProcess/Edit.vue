@@ -22,6 +22,9 @@
             ]">
           <el-input v-model="formState.name" />
         </el-form-item>
+        <el-form-item label="工序编号" prop="no">
+          <el-input v-model="formState.no"  />
+        </el-form-item>
         <el-form-item label="工资定额" prop="salaryQuota">
           <el-input v-model="formState.salaryQuota" type="number" :step="0.001" />
         </el-form-item>
@@ -40,7 +43,7 @@
 </template>
 
 <script setup>
-import { ref, computed, getCurrentInstance } from "vue";
+import { ref, computed, getCurrentInstance, watch } from "vue";
 import {update} from "@/api/productionManagement/productionProcess.js";
 
 const props = defineProps({
@@ -61,6 +64,7 @@ const emit = defineEmits(['update:visible', 'completed']);
 const formState = ref({
   id: props.record.id,
   name: props.record.name,
+  no: props.record.no,
   remark: props.record.remark,
   salaryQuota: props.record.salaryQuota,
 });
@@ -72,6 +76,32 @@ const isShow = computed({
   set(val) {
     emit('update:visible', val);
   },
+});
+
+// 监听 record 变化，更新表单数据
+watch(() => props.record, (newRecord) => {
+  if (newRecord && isShow.value) {
+    formState.value = {
+      id: newRecord.id,
+      name: newRecord.name || '',
+      no: newRecord.no || '',
+      remark: newRecord.remark || '',
+      salaryQuota: newRecord.salaryQuota || '',
+    };
+  }
+}, { immediate: true, deep: true });
+
+// 监听弹窗打开，重新初始化表单数据
+watch(() => props.visible, (visible) => {
+  if (visible && props.record) {
+    formState.value = {
+      id: props.record.id,
+      name: props.record.name || '',
+      no: props.record.no || '',
+      remark: props.record.remark || '',
+      salaryQuota: props.record.salaryQuota || '',
+    };
+  }
 });
 
 let { proxy } = getCurrentInstance()

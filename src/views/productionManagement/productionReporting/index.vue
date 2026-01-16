@@ -115,7 +115,7 @@
               </template>
             </el-table-column>
             <el-table-column label="操作"
-                             width="60">
+                             >
               <template #default="scope">
                 <el-button link
                            type="primary"
@@ -139,9 +139,6 @@
     <input-modal v-if="isShowInput"
                  v-model:visible="isShowInput"
                  :production-product-main-id="isShowingId" />
-    <output-modal v-if="isShowOutput"
-                  v-model:visible="isShowOutput"
-                  :production-product-main-id="isShowingId" />
   </div>
 </template>
 
@@ -157,7 +154,6 @@
   import { productionProductMainListPage } from "@/api/productionManagement/productionProductMain.js";
   import { userListNoPageByTenantId } from "@/api/system/user.js";
   import InputModal from "@/views/productionManagement/productionReporting/Input.vue";
-  import OutputModal from "@/views/productionManagement/productionReporting/Output.vue";
 
   const data = reactive({
     searchForm: {
@@ -187,92 +183,52 @@
       width: 120,
     },
     {
-      label: "报工状态",
-      prop: "status",
-      dataType: "tag",
-      formatData: params => {
-        if (params == 3) {
-          return "已报工";
-        } else if (params == 1) {
-          return "待生产";
-        } else {
-          return "生产中";
-        }
-      },
-      formatType: params => {
-        if (params == 3) {
-          return "success";
-        } else if (params == 1) {
-          return "primary";
-        } else {
-          return "warning";
-        }
-      },
+      label: "销售合同号",
+      prop: "salesContractNo",
+      width: 120,
     },
     {
-      label: "工单状态",
-      prop: "workOrderStatus",
-      dataType: "tag",
-      formatData: params => {
-        switch (params) {
-          case "1":
-            return "待确认";
-          case "2":
-            return "待生产";
-          case "3":
-            return "生产中";
-          case "4":
-            return "已生产";
-          default:
-            return "";
-        }
-      },
-      formatType: params => {
-        switch (params) {
-          case "1":
-            return "primary";
-          case "2":
-            return "info";
-          case "3":
-            return "warning";
-          case "4":
-            return "success";
-          default:
-            return "";
-        }
-      },
+      label: "产品名称",
+      prop: "productName",
+      width: 120,
     },
     {
-      label: "生产时间",
+      label: "产品规格型号",
+      prop: "productModelName",
+      width: 120,
+    },
+    {
+      label: "产出数量",
+      prop: "quantity",
+      width: 120,
+    },
+    // {
+    //   label: "报废数量",
+    //   prop: "scrapQuantity",
+    //   width: 120,
+    // },
+    {
+      label: "单位",
+      prop: "unit",
+      width: 120,
+    },
+    
+    {
+      label: "创建时间",
       prop: "createTime",
       width: 120,
-      formatData: params => {
-        const date = new Date(params);
-        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
-          2,
-          "0"
-        )}-${String(date.getDate()).padStart(2, "0")}`;
-      },
     },
     {
       dataType: "action",
       label: "操作",
       align: "center",
       fixed: "right",
-      width: 230,
       operation: [
         {
           name: "查看投入",
           type: "text",
           clickFun: row => {
             showInput(row);
-          },
-        },
-        {
-          name: "查看产出",
-          type: "text",
-          clickFun: row => {
-            showOutput(row);
           },
         },
         {
@@ -449,13 +405,6 @@
   const isShowingId = ref(0);
   const showInput = row => {
     isShowInput.value = true;
-    isShowingId.value = row.id;
-  };
-
-  // 打开产出模态框
-  const isShowOutput = ref(false);
-  const showOutput = row => {
-    isShowOutput.value = true;
     isShowingId.value = row.id;
   };
 

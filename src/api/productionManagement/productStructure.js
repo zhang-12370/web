@@ -4,7 +4,7 @@ import request from "@/utils/request";
 // 分页查询
 export function queryList(id) {
   return request({
-    url: "/productStructure/listByproductModelId/" + id,
+    url: "/productStructure/listBybomId/" + id,
     method: "get",
   });
 }

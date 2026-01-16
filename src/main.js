@@ -52,6 +52,8 @@ import ImagePreview from "@/components/ImagePreview";
 import DictTag from "@/components/DictTag";
 // 表格组件
 import PIMTable from "@/components/PIMTable/PIMTable.vue";
+// 页面头部组件
+import PageHeader from "@/components/PageHeader/index.vue";
 
 import { getToken } from "@/utils/auth";
 import {
@@ -93,6 +95,7 @@ app.component("ImagePreview", ImagePreview);
 app.component("RightToolbar", RightToolbar);
 app.component("Editor", Editor);
 app.component("PIMTable", PIMTable);
+app.component("PageHeader", PageHeader);
 
 app.use(router);
 app.use(store);

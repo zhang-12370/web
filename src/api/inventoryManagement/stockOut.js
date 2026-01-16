@@ -1,9 +1,18 @@
 import request from "@/utils/request";
 
-//查询出库列表
+// 出库台账-采购出库查询出库列表
 export const getStockOutPage = (params) => {
     return request({
         url: "/stockmanagement/listPage",
+        method: "get",
+        params,
+    });
+};
+
+// 出库台账-生产出库查询出库列表
+export const getStockOutSemiProductPage = (params) => {
+    return request({
+        url: "/stockmanagement/listPageBySemiProduct",
         method: "get",
         params,
     });
@@ -33,15 +42,5 @@ export const delStockOut = (ids) => {
         url: '/stockmanagement/del',
         method: 'post',
         data: ids
-    })
-}
-
-//导出出库信息
-export const exportStockOut = (query) => {
-    return request({
-        url: '/stockmanagement/export',
-        method: 'get',
-        params: query,
-        responseType: 'blob'
     })
 }
