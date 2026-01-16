@@ -23,7 +23,11 @@
                 :tableData="tableData"
                 :page="page"
                 :tableLoading="tableLoading"
-                @pagination="pagination"></PIMTable>
+                @pagination="pagination">
+                <template #completionStatus="{ row }">
+                  <el-progress :percentage="toProgressPercentage(row?.completionStatus)" :color="progressColor(toProgressPercentage(row?.completionStatus))" :status="toProgressPercentage(row?.completionStatus) >= 100 ? 'success' : ''" />
+                </template>
+              </PIMTable>
     </div>
     <el-dialog v-model="editDialogVisible"
                title="编辑时间"
@@ -90,7 +94,7 @@
               <span class="info-label">产品规格</span>
               <span class="info-value">{{ transferCardRowData.model }}</span>
             </div>
-            <div class="info-item">
+            <!-- <div class="info-item">
               <span class="info-label">工单状态</span>
               <span class="info-value">{{ 
                 transferCardRowData.status === 1 ? '待确认' : 
@@ -99,7 +103,8 @@
                 transferCardRowData.status === 4 ? '已生产' : 
                 transferCardRowData.status 
               }}</span>
-            </div>
+            </div> -->
+           
             <div class="info-item">
               <span class="info-label">计划开始时间</span>
               <span class="info-value">{{ transferCardRowData.planStartTime }}</span>
@@ -115,12 +120,12 @@
           </div>
           <div class="info-group">
             <div class="info-item">
-              <span class="info-label">&nbsp;</span>
-              <span class="info-value">&nbsp;</span>
+              <span class="info-label">需求数量</span>
+              <span class="info-value">{{ transferCardRowData.planQuantity }}</span>
             </div>
             <div class="info-item">
-              <span class="info-label">计划数量</span>
-              <span class="info-value">{{ transferCardRowData.planQuantity }}</span>
+              <span class="info-label">完成数量</span>
+              <span class="info-value">{{ transferCardRowData.completeQuantity }}</span>
             </div>
             <div class="info-item">
               <span class="info-label">良品数量</span>
@@ -176,10 +181,17 @@
                     placeholder="请输入本次生产数量" />
         </el-form-item>
         <el-form-item label="班组信息">
-          <el-input v-model="reportForm.userName"
-                    style="width: 300px"
-                    readonly
-                    placeholder="请输入班组信息" />
+          <el-select v-model="reportForm.userId"
+                     style="width: 300px"
+                     placeholder="请选择班组信息"
+                     clearable
+                     filterable
+                     @change="handleUserChange">
+            <el-option v-for="user in userOptions"
+                       :key="user.userId"
+                       :label="user.userName"
+                       :value="user.userId" />
+          </el-select>
         </el-form-item>
       </el-form>
       <template #footer>
@@ -202,7 +214,7 @@
     updateProductWorkOrder,
     addProductMain,
   } from "@/api/productionManagement/workOrder.js";
-  import { getUserProfile } from "@/api/system/user.js";
+  import { getUserProfile, userListNoPageByTenantId } from "@/api/system/user.js";
   import QRCode from "qrcode";
   import { getCurrentInstance, reactive, toRefs } from "vue";
   const { proxy } = getCurrentInstance();
@@ -236,13 +248,20 @@
       prop: "processName",
     },
     {
-      label: "待生产数量",
+      label: "需求数量",
       prop: "planQuantity",
       width: "140",
     },
     {
-      label: "计划生产数量",
-      prop: "quantity",
+      label: "完成数量",
+      prop: "completeQuantity",
+      width: "140",
+    },
+    {
+      label: "完成进度",
+      prop: "completionStatus",
+      dataType: "slot",
+      slot: "completionStatus",
       width: "140",
     },
     {
@@ -304,6 +323,7 @@
   const transferCardQrUrl = ref("");
   const transferCardRowData = ref(null);
   const reportDialogVisible = ref(false);
+  const userOptions = ref([]);
   const reportForm = reactive({
     planQuantity: 0,
     quantity: 0,
@@ -327,6 +347,20 @@
     },
   });
   const { searchForm } = toRefs(data);
+  const toProgressPercentage = val => {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return 0;
+    if (n <= 0) return 0;
+    if (n >= 100) return 100;
+    return Math.round(n);
+  };
+  const progressColor = percentage => {
+    const p = toProgressPercentage(percentage);
+    if (p < 30) return "#f56c6c";
+    if (p < 50) return "#e6a23c";
+    if (p < 80) return "#409eff";
+    return "#67c23a";
+  };
   let editrow = ref(null);
 
   // 查询列表
@@ -356,9 +390,7 @@
 
   const showTransferCard = async row => {
     transferCardRowData.value = row;
-    const qrContent =
-      proxy.javaApi + "/work-order?orderRow=" + JSON.stringify(row);
-    console.log(qrContent, "qrContent");
+    const qrContent = String(row.id);
 
     transferCardQrUrl.value = await QRCode.toDataURL(qrContent);
     transferCardVisible.value = true;
@@ -395,7 +427,17 @@
     reportForm.workOrderId = row.id;
     reportForm.reportWork = row.reportWork;
     reportForm.productMainId = row.productMainId;
-    // 获取当前登录用户信息
+    // 获取当前登录用户信息，设置为默认选中
+    getUserProfile()
+      .then(res => {
+        if (res.code === 200) {
+          reportForm.userId = res.data.userId;
+          reportForm.userName = res.data.userName;
+        }
+      })
+      .catch(err => {
+        console.error("获取用户信息失败", err);
+      });
 
     reportDialogVisible.value = true;
   };
@@ -433,18 +475,34 @@
     });
   };
 
-  onMounted(() => {
-    getList();
-    getUserProfile()
+  // 获取用户列表
+  const getUserList = () => {
+    userListNoPageByTenantId()
       .then(res => {
         if (res.code === 200) {
-          reportForm.userName = res.data.userName;
-          reportForm.userId = res.data.userId;
+          userOptions.value = res.data || [];
         }
       })
       .catch(err => {
-        console.error("获取用户信息失败", err);
+        console.error("获取用户列表失败", err);
       });
+  };
+
+  // 用户选择变化时更新 userName
+  const handleUserChange = (userId) => {
+    if (userId) {
+      const selectedUser = userOptions.value.find(user => user.userId === userId);
+      if (selectedUser) {
+        reportForm.userName = selectedUser.userName;
+      }
+    } else {
+      reportForm.userName = "";
+    }
+  };
+
+  onMounted(() => {
+    getList();
+    getUserList();
   });
 </script>
 

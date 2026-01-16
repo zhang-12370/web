@@ -93,7 +93,8 @@
                   </el-form-item>
                 </template>
               </el-table-column>
-              <el-table-column prop="demandedQuantity"
+              <el-table-column v-if="isOrderPage"
+                               prop="demandedQuantity"
                                label="需求总量">
                 <template #default="{ row, $index }">
                   <el-form-item :prop="`dataList.${$index}.demandedQuantity`"
