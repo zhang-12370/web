@@ -17,19 +17,18 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="申请部门：" prop="approveDeptName">
-              <el-input v-model="form.approveDeptName" placeholder="请输入" clearable/>
-<!--							<el-select-->
-<!--								disabled-->
-<!--								v-model="form.approveDeptId"-->
-<!--								placeholder="选择部门"-->
-<!--							>-->
-<!--								<el-option-->
-<!--									v-for="user in productOptions"-->
-<!--									:key="user.deptId"-->
-<!--									:label="user.deptName"-->
-<!--									:value="user.deptId"-->
-<!--								/>-->
-<!--							</el-select>-->
+<!--              <el-input v-model="form.approveDeptName" placeholder="请输入" clearable/>-->
+							<el-select
+								v-model="form.approveDeptId"
+								placeholder="选择部门"
+							>
+								<el-option
+									v-for="user in productOptions"
+									:key="user.deptId"
+									:label="user.deptName"
+									:value="user.deptId"
+								/>
+							</el-select>
             </el-form-item>
           </el-col>
         </el-row>
