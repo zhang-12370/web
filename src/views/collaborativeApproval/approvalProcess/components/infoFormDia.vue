@@ -21,6 +21,7 @@
 							<el-select
 								v-model="form.approveDeptId"
 								placeholder="选择部门"
+                @change="handleDeptChange"
 							>
 								<el-option
 									v-for="user in productOptions"
@@ -216,6 +217,7 @@ const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 import useUserStore from "@/store/modules/user";
 import { getCurrentDate } from "@/utils/index.js";
+import log from "@/views/monitor/job/log.vue";
 const userStore = useUserStore();
 
 const dialogFormVisible = ref(false);
@@ -278,7 +280,17 @@ function addApproverNode() {
 function removeApproverNode(index) {
   approverNodes.value.splice(index, 1)
 }
-
+// 处理部门选择变化
+const handleDeptChange = (deptId) => {
+  if (deptId) {
+    const selectedDept = productOptions.value.find(dept => dept.deptId === deptId);
+    if (selectedDept) {
+      form.value.approveDeptName = selectedDept.deptName;
+    }
+  } else {
+    form.value.approveDeptName = '';
+  }
+};
 // 打开弹框
 const openDialog = (type, row) => {
   operationType.value = type;
