@@ -19,9 +19,9 @@
         >
       </div>
       <div>
-<!--        <el-button type="primary" @click="openForm('add')">新增入职</el-button>-->
+        <el-button type="primary" @click="openFormNewOrEditFormDia('add')">新增入职</el-button>
         <el-button @click="handleOut">导出</el-button>
-<!--        <el-button type="danger" plain @click="handleDelete">删除</el-button>-->
+        <el-button type="danger" plain @click="handleDelete">删除</el-button>
       </div>
     </div>
     <div class="table_list">
@@ -37,17 +37,20 @@
           :total="page.total"
       ></PIMTable>
     </div>
-    <form-dia ref="formDia" @close="handleQuery"></form-dia>
+    <show-form-dia ref="formDia" @close="handleQuery"></show-form-dia>
+    <new-or-edit-form-dia ref="formDiaNewOrEditFormDia" @close="handleQuery"></new-or-edit-form-dia>
   </div>
 </template>
 
 <script setup>
 import { Search } from "@element-plus/icons-vue";
 import {onMounted, ref} from "vue";
-import FormDia from "@/views/personnelManagement/employeeRecord/components/formDia.vue";
 import {ElMessageBox} from "element-plus";
-import {staffOnJobListPage} from "@/api/personnelManagement/employeeRecord.js";
+import {batchDeleteStaffOnJobs, staffOnJobListPage} from "@/api/personnelManagement/staffOnJob.js";
 import dayjs from "dayjs";
+
+const NewOrEditFormDia = defineAsyncComponent(() => import("@/views/personnelManagement/employeeRecord/components/NewOrEditFormDia.vue"));
+const ShowFormDia = defineAsyncComponent(() => import( "@/views/personnelManagement/employeeRecord/components/Show.vue"));
 
 const data = reactive({
   searchForm: {
@@ -154,14 +157,22 @@ const tableColumn = ref([
     label: "操作",
     align: "center",
     fixed: 'right',
+    width: 180,
     operation: [
       {
-        name: "详情",
+        name: "编辑",
         type: "text",
         clickFun: (row) => {
-          openForm("edit", row);
+          openFormNewOrEditFormDia("edit", row);
         },
       },
+      // {
+      //   name: "详情",
+      //   type: "text",
+      //   clickFun: (row) => {
+      //     openForm("edit", row);
+      //   },
+      // },
     ],
   },
 ]);
@@ -174,6 +185,7 @@ const page = reactive({
   total: 0
 });
 const formDia = ref()
+const formDiaNewOrEditFormDia = ref()
 const { proxy } = getCurrentInstance()
 
 const changeDaterange = (value) => {
@@ -219,6 +231,37 @@ const openForm = (type, row) => {
     formDia.value?.openDialog(type, row)
   })
 };
+const openFormNewOrEditFormDia = (type, row) => {
+  nextTick(() => {
+    formDiaNewOrEditFormDia.value?.openDialog(type, row)
+  })
+};
+
+// 删除
+const handleDelete = () => {
+  let ids = [];
+  if (selectedRows.value.length > 0) {
+    ids = selectedRows.value.map((item) => item.id);
+  } else {
+    proxy.$modal.msgWarning("请选择数据");
+    return;
+  }
+  ElMessageBox.confirm("选中的内容将被删除，是否确认删除？", "导出", {
+    confirmButtonText: "确认",
+    cancelButtonText: "取消",
+    type: "warning",
+  })
+      .then(() => {
+        batchDeleteStaffOnJobs(ids).then((res) => {
+          proxy.$modal.msgSuccess("删除成功");
+          getList();
+        });
+      })
+      .catch(() => {
+        proxy.$modal.msg("已取消");
+      });
+};
+
 // 导出
 const handleOut = () => {
   ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
@@ -227,7 +270,7 @@ const handleOut = () => {
     type: "warning",
   })
       .then(() => {
-        proxy.download("/staff/staffOnJob/export", {staffState: 1}, "在职员工台账.xlsx");
+        proxy.download("/staff/staffOnJob/export", {staffState: 1}, "员工台账.xlsx");
       })
       .catch(() => {
         proxy.$modal.msg("已取消");
