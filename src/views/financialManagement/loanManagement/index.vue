@@ -72,7 +72,7 @@
             编辑
           </el-button>
           <el-button
-            v-if="row.status == 1"
+            :disabled="row.status !== 1"
             type="primary"
             link
             @click="repay(row)"
@@ -122,12 +122,10 @@ const {
     {
       label: "借款人姓名",
       prop: "borrowerName",
-      width: 150,
     },
     {
       label: "借款金额（元）",
       prop: "borrowAmount",
-      width: 150,
       formatData: (val) => {
         return val ? `¥${parseFloat(val).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '¥0.00';
       },
@@ -135,7 +133,6 @@ const {
     {
       label: "借款利率（%）",
       prop: "interestRate",
-      width: 130,
       formatData: (val) => {
         return val ? `${parseFloat(val).toFixed(2)}%` : '-';
       },
@@ -143,18 +140,16 @@ const {
     {
       label: "借款日期",
       prop: "borrowDate",
-      width: 120,
     },
     {
       label: "实际还款日期",
       prop: "repayDate",
-      width: 130,
     },
     {
       label: "借款状态",
       prop: "status",
-      width: 100,
       dataType: "tag",
+			align: 'center',
       formatData: (params) => {
         if (params == 1) {
           return "待还款";
