@@ -59,12 +59,20 @@ const tableColumn = [
     prop: 'productNo',
   },
   {
-    label: '产品型号',
+    label: '投入产品名称',
+    prop: 'productName',
+  },
+  {
+    label: '投入产品型号',
     prop: 'model',
   },
   {
     label: '投入数量',
     prop: 'quantity',
+  },
+  {
+    label: '单位',
+    prop: 'unit',
   },
 ]
 

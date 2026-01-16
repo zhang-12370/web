@@ -8,7 +8,7 @@
                     placeholder="请输入"
                     clearable
                     prefix-icon="Search"
-                    style="width: 200px;"
+                    style="width: 160px;"
                     @change="handleQuery" />
         </el-form-item>
         <el-form-item label="合同号:">
@@ -16,7 +16,7 @@
                     placeholder="请输入"
                     clearable
                     prefix-icon="Search"
-                    style="width: 200px;"
+                    style="width: 160px;"
                     @change="handleQuery" />
         </el-form-item>
         <el-form-item label="产品名称:">
@@ -24,7 +24,7 @@
                     placeholder="请输入"
                     clearable
                     prefix-icon="Search"
-                    style="width: 200px;"
+                    style="width: 160px;"
                     @change="handleQuery" />
         </el-form-item>
         <el-form-item label="规格:">
@@ -32,7 +32,7 @@
                     placeholder="请输入"
                     clearable
                     prefix-icon="Search"
-                    style="width: 200px;"
+                    style="width: 160px;"
                     @change="handleQuery" />
         </el-form-item>
         <el-form-item>
@@ -50,12 +50,41 @@
                 :tableData="tableData"
                 :page="page"
                 :tableLoading="tableLoading"
-                @pagination="pagination"></PIMTable>
+                @pagination="pagination">
+        <template #completionStatus="{ row }">
+          <el-progress
+            :percentage="toProgressPercentage(row?.completionStatus)"
+            :color="progressColor(toProgressPercentage(row?.completionStatus))"
+            :status="toProgressPercentage(row?.completionStatus) >= 100 ? 'success' : ''"
+          />
+        </template>
+      </PIMTable>
     </div>
-    <process-route-item-form v-if="isShowItemModal"
-                             v-model:visible="isShowItemModal"
-                             :record="record"
-                             @completed="getList" />
+    <el-dialog v-model="bindRouteDialogVisible"
+               title="绑定工艺路线"
+               width="500px">
+      <el-form label-width="90px">
+        <el-form-item label="工艺路线">
+          <el-select v-model="bindForm.routeId"
+                     placeholder="请选择工艺路线"
+                     style="width: 100%;"
+                     :loading="bindRouteLoading">
+            <el-option v-for="item in routeOptions"
+                       :key="item.id"
+                       :label="`${item.processRouteCode || ''}`"
+                       :value="item.id" />
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="bindRouteDialogVisible = false">取 消</el-button>
+          <el-button type="primary"
+                     :loading="bindRouteSaving"
+                     @click="handleBindRouteConfirm">确 认</el-button>
+        </span>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -63,30 +92,75 @@
   import { onMounted, ref } from "vue";
   import { ElMessageBox } from "element-plus";
   import dayjs from "dayjs";
-  import { productOrderListPage } from "@/api/productionManagement/productionOrder.js";
+  import { useRouter } from "vue-router";
+  import {
+    productOrderListPage,
+    listProcessRoute,
+    bindingRoute,
+    listProcessBom,
+  } from "@/api/productionManagement/productionOrder.js";
+  import { listMain as getOrderProcessRouteMain } from "@/api/productionManagement/productProcessRoute.js";
   const { proxy } = getCurrentInstance();
-  import ProcessRouteItemForm from "@/views/productionManagement/productionOrder/ProcessRouteItemForm.vue";
+
+  const router = useRouter();
 
   const tableColumn = ref([
     {
       label: "生产订单号",
       prop: "npsNo",
+      width: '120px',
     },
     {
       label: "销售合同号",
       prop: "salesContractNo",
+      width: '150px',
     },
     {
       label: "客户名称",
       prop: "customerName",
+      width: '200px',
     },
     {
       label: "产品名称",
       prop: "productCategory",
+      width: '120px',
     },
     {
       label: "规格",
       prop: "specificationModel",
+      width: '120px',
+    },
+    {
+      label: "工艺路线编号",
+      prop: "processRouteCode",
+      width: '140px',
+    },
+    {
+      label: "需求数量",
+      prop: "quantity",
+    },
+    {
+      label: "完成数量",
+      prop: "completeQuantity",
+    },
+    {
+      dataType: "slot",
+      label: "完成进度",
+      prop: "completionStatus",
+      slot: "completionStatus",
+      width: 180,
+    },
+    {
+      label: "开始日期",
+      prop: "startTime",
+      formatData: val => (val ? dayjs(val).format("YYYY-MM-DD") : ""),
+      width: 120,
+    },
+    {
+      label: "结束日期",
+      prop: "endTime",
+      formatData: val => (val ? dayjs(val).format("YYYY-MM-DD") : ""),
+      width: 120,
     },
     {
       dataType: "action",
@@ -100,6 +174,21 @@
           type: "text",
           clickFun: row => {
             showRouteItemModal(row);
+          },
+        },
+        {
+          name: "绑定工艺路线",
+          type: "text",
+          showHide: row => !row.processRouteCode,
+          clickFun: row => {
+            openBindRouteDialog(row);
+          },
+        },
+        {
+          name: "产品结构",
+          type: "text",
+          clickFun: row => {
+            showProductStructure(row);
           },
         },
       ],
@@ -123,6 +212,77 @@
     },
   });
   const { searchForm } = toRefs(data);
+
+  const toProgressPercentage = val => {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return 0;
+    if (n <= 0) return 0;
+    if (n >= 100) return 100;
+    return Math.round(n);
+  };
+
+  // 30/50/80/100 分段颜色：红/橙/蓝/绿
+  const progressColor = percentage => {
+    const p = toProgressPercentage(percentage);
+    if (p < 30) return "#f56c6c";
+    if (p < 50) return "#e6a23c";
+    if (p < 80) return "#409eff";
+    return "#67c23a";
+  };
+
+  // 绑定工艺路线弹框
+  const bindRouteDialogVisible = ref(false);
+  const bindRouteLoading = ref(false);
+  const bindRouteSaving = ref(false);
+  const routeOptions = ref([]);
+  const bindForm = reactive({
+    orderId: null,
+    routeId: null,
+  });
+
+  const openBindRouteDialog = async row => {
+    bindForm.orderId = row.id;
+    bindForm.routeId = null;
+    bindRouteDialogVisible.value = true;
+    routeOptions.value = [];
+    if (!row.productModelId) {
+      proxy.$modal.msgWarning("当前订单缺少产品型号，无法查询工艺路线");
+      bindRouteDialogVisible.value = false;
+      return;
+    }
+    bindRouteLoading.value = true;
+    try {
+      const res = await listProcessRoute({ productModelId: row.productModelId });
+      routeOptions.value = res.data || [];
+    } catch (e) {
+      console.error("获取工艺路线列表失败：", e);
+      proxy.$modal.msgError("获取工艺路线列表失败");
+    } finally {
+      bindRouteLoading.value = false;
+    }
+  };
+
+  const handleBindRouteConfirm = async () => {
+    if (!bindForm.routeId) {
+      proxy.$modal.msgWarning("请选择工艺路线");
+      return;
+    }
+    bindRouteSaving.value = true;
+    try {
+      await bindingRoute({
+        id: bindForm.orderId,
+        routeId: bindForm.routeId,
+      });
+      proxy.$modal.msgSuccess("绑定成功");
+      bindRouteDialogVisible.value = false;
+      getList();
+    } catch (e) {
+      console.error("绑定工艺路线失败：", e);
+      proxy.$modal.msgError("绑定工艺路线失败");
+    } finally {
+      bindRouteSaving.value = false;
+    }
+  };
 
   // 查询列表
   /** 搜索按钮操作 */
@@ -161,11 +321,46 @@
       });
   };
 
-  const isShowItemModal = ref(false);
-  const record = ref({});
-  const showRouteItemModal = row => {
-    isShowItemModal.value = true;
-    record.value = row;
+  const showRouteItemModal = async row => {
+    const orderId = row.id;
+    try {
+      const res = await getOrderProcessRouteMain(orderId);
+      const data = res.data || {};
+      if (!data || !data.id) {
+        proxy.$modal.msgWarning("未找到关联的工艺路线");
+        return;
+      }
+      router.push({
+        path: "/productionManagement/processRouteItem",
+        query: {
+          id: data.id,
+          processRouteCode: data.processRouteCode || "",
+          productName: data.productName || "",
+          model: data.model || "",
+          bomNo: data.bomNo || "",
+          description: data.description || "",
+          orderId,
+          type: "order",
+        },
+      });
+    } catch (e) {
+      console.error("获取工艺路线主信息失败：", e);
+      proxy.$modal.msgError("获取工艺路线信息失败");
+    }
+  };
+
+  const showProductStructure = row => {
+    router.push({
+      path: "/productionManagement/productStructureDetail",
+      query: {
+        id: row.id,
+        bomNo: row.bomNo || "",
+        productName: row.productCategory || "",
+        productModelName: row.specificationModel || "",
+        orderId: row.id,
+        type: "order",
+      },
+    });
   };
 
   // 导出
@@ -176,7 +371,7 @@
       type: "warning",
     })
       .then(() => {
-        proxy.download("/salesLedger/scheduling/export", {}, "生产订单.xlsx");
+        proxy.download("/productOrder/export", {...searchForm.value}, "生产订单.xlsx");
       })
       .catch(() => {
         proxy.$modal.msg("已取消");
@@ -190,4 +385,7 @@
   });
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.search_form{
+  align-items: start;
+}</style>

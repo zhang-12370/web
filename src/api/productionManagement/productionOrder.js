@@ -10,10 +10,36 @@ export function schedulingListPage(query) {
   });
 }
 
-
 export function productOrderListPage(query) {
   return request({
     url: "/productOrder/page",
+    method: "get",
+    params: query,
+  });
+}
+
+// 生产订单-按产品型号查询可用工艺路线列表
+export function listProcessRoute(query) {
+  return request({
+    url: "/productOrder/listProcessRoute",
+    method: "get",
+    params: query,
+  });
+}
+
+// 生产订单-绑定工艺路线
+export function bindingRoute(data) {
+  return request({
+    url: "/productOrder/bindingRoute",
+    method: "post",
+    data,
+  });
+}
+
+// 生产订单-查询产品结构列表
+export function listProcessBom(query) {
+  return request({
+    url: "/productOrder/listProcessBom",
     method: "get",
     params: query,
   });
