@@ -110,7 +110,7 @@ import {
   ArrowDown
 } from '@element-plus/icons-vue'
 import * as echarts from 'echarts'
-import { staffOnJobListPage } from '@/api/personnelManagement/employeeRecord.js'
+import { staffOnJobListPage } from '@/api/personnelManagement/staffOnJob.js'
 
 // 响应式数据
 const loading = ref(false)

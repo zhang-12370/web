@@ -46,7 +46,6 @@
 			</el-col>
 			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
 		</el-row>
-		
 		<el-table
 			v-if="refreshTable"
 			v-loading="loading"
