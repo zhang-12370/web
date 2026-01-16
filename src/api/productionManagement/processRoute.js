@@ -32,3 +32,11 @@ export function update(data) {
     data: data,
   })
 }
+
+// 获取详情
+export function getById(id) {
+  return request({
+    url: `/processRoute/${id}`,
+    method: 'get',
+  })
+}

@@ -80,6 +80,10 @@ const tableColumn = ref([
     prop: "model",
   },
   {
+    label: "BOM编号",
+    prop: "bomNo",
+  },
+  {
     label: "描述",
     prop: "description",
   },
@@ -166,7 +170,13 @@ const showItemModal = (row) => {
   router.push({
     path: '/productionManagement/processRouteItem',
     query: {
-      id: row.id
+      id: row.id,
+      processRouteCode: row.processRouteCode || '',
+      productName: row.productName || '',
+      model: row.model || '',
+      bomNo: row.bomNo || '',
+      description: row.description || '',
+      type: 'route',
     }
   })
 };

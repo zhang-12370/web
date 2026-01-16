@@ -8,46 +8,45 @@
     >
       <el-form label-width="140px" :model="formState" label-position="top" ref="formRef">
         <el-form-item
-            label="产品大类："
-            prop="productId"
-            :rules="[
-                {
-                required: true,
-                message: '请选择产品大类',
-              }
-            ]"
-        >
-          <el-tree-select
-              v-model="formState.productId"
-              placeholder="请选择"
-              clearable
-              check-strictly
-              @change="getModels"
-              :data="productOptions"
-              :render-after-expand="false"
-              style="width: 100%"
-          />
-        </el-form-item>
-
-        <el-form-item
-            label="规格型号："
+            label="产品名称"
             prop="productModelId"
             :rules="[
                 {
                 required: true,
-                message: '请选择规格型号',
+                message: '请选择产品',
+                trigger: 'change',
+              }
+            ]"
+        >
+          <el-button type="primary" @click="showProductSelectDialog = true">
+            {{ formState.productName && formState.productModelName 
+              ? `${formState.productName} - ${formState.productModelName}` 
+              : '选择产品' }}
+          </el-button>
+        </el-form-item>
+
+        <el-form-item
+            label="BOM"
+            prop="bomId"
+            :rules="[
+                {
+                required: true,
+                message: '请选择BOM',
+                trigger: 'change',
               }
             ]"
         >
           <el-select
-              v-model="formState.productModelId"
-              placeholder="请选择"
+              v-model="formState.bomId"
+              placeholder="请选择BOM"
               clearable
+              :disabled="!formState.productModelId || bomOptions.length === 0"
+              style="width: 100%"
           >
             <el-option
-                v-for="item in productModelsOptions"
+                v-for="item in bomOptions"
                 :key="item.id"
-                :label="item.model"
+                :label="item.bomNo || `BOM-${item.id}`"
                 :value="item.id"
             />
           </el-select>
@@ -57,6 +56,13 @@
           <el-input v-model="formState.description" type="textarea" />
         </el-form-item>
       </el-form>
+      
+      <!-- 产品选择弹窗 -->
+      <ProductSelectDialog
+          v-model="showProductSelectDialog"
+          @confirm="handleProductSelect"
+          single
+      />
       <template #footer>
         <div class="dialog-footer">
           <el-button type="primary" @click="handleSubmit">确认</el-button>
@@ -68,9 +74,10 @@
 </template>
 
 <script setup>
-import {ref, computed, getCurrentInstance, onMounted} from "vue";
+import {ref, computed, getCurrentInstance} from "vue";
 import {add} from "@/api/productionManagement/processRoute.js";
-import {modelList, productTreeList} from "@/api/basicData/product.js";
+import {getByModel} from "@/api/productionManagement/productBom.js";
+import ProductSelectDialog from "@/views/basicData/product/ProductSelectDialog.vue";
 
 const props = defineProps({
   visible: {
@@ -85,6 +92,9 @@ const emit = defineEmits(['update:visible', 'completed']);
 const formState = ref({
   productId: undefined,
   productModelId: undefined,
+  productName: "",
+  productModelName: "",
+  bomId: undefined,
   description: '',
 });
 
@@ -97,66 +107,73 @@ const isShow = computed({
   },
 });
 
-const productModelsOptions = ref([])
-const productOptions = ref([])
+const showProductSelectDialog = ref(false);
+const bomOptions = ref([]);
 
 let { proxy } = getCurrentInstance()
 
 const closeModal = () => {
+  // 重置表单数据
+  formState.value = {
+    productId: undefined,
+    productModelId: undefined,
+    productName: "",
+    productModelName: "",
+    bomId: undefined,
+    description: '',
+  };
+  bomOptions.value = [];
   isShow.value = false;
 };
 
-const getProductOptions = () => {
-  productTreeList().then((res) => {
-    productOptions.value = convertIdToValue(res);
-  });
-};
-const getModels = (value) => {
-  formState.value.productId = undefined;
-  formState.value.productModelId = undefined;
-  productModelsOptions.value = [];
-
-  if (value) {
-    formState.value.productId = findNodeById(productOptions.value, value) || undefined;
-    modelList({ id: value }).then((res) => {
-      productModelsOptions.value = res;
-    });
-  }
-};
-
-const findNodeById = (nodes, productId) => {
-  for (let i = 0; i < nodes.length; i++) {
-    if (nodes[i].value === productId) {
-      return nodes[i].label; // 找到节点，返回该节点的label
-    }
-    if (nodes[i].children && nodes[i].children.length > 0) {
-      const foundNode = findNodeById(nodes[i].children, productId);
-      if (foundNode) {
-        return foundNode; // 在子节点中找到，直接返回（已经是label字符串）
+// 产品选择处理
+const handleProductSelect = async (products) => {
+  if (products && products.length > 0) {
+    const product = products[0];
+    // 先查询BOM列表（必选）
+    try {
+      const res = await getByModel(product.id);
+      // 处理返回的BOM数据：可能是数组、对象或包含data字段
+      let bomList = [];
+      if (Array.isArray(res)) {
+        bomList = res;
+      } else if (res && res.data) {
+        bomList = Array.isArray(res.data) ? res.data : [res.data];
+      } else if (res && typeof res === 'object') {
+        bomList = [res];
       }
+      
+      if (bomList.length > 0) {
+        formState.value.productModelId = product.id;
+        formState.value.productName = product.productName;
+        formState.value.productModelName = product.model;
+        formState.value.bomId = undefined; // 重置BOM选择
+        bomOptions.value = bomList;
+        showProductSelectDialog.value = false;
+        // 触发表单验证更新
+        proxy.$refs["formRef"]?.validateField('productModelId');
+      } else {
+        proxy.$modal.msgError("该产品没有BOM，请先创建BOM");
+      }
+    } catch (error) {
+      // 如果接口返回404或其他错误，说明没有BOM
+      proxy.$modal.msgError("该产品没有BOM，请先创建BOM");
     }
   }
-  return null; // 没有找到节点，返回null
 };
-
-function convertIdToValue(data) {
-  return data.map((item) => {
-    const { id, children, ...rest } = item;
-    const newItem = {
-      ...rest,
-      value: id, // 将 id 改为 value
-    };
-    if (children && children.length > 0) {
-      newItem.children = convertIdToValue(children);
-    }
-
-    return newItem;
-  });
-}
 
 const handleSubmit = () => {
   proxy.$refs["formRef"].validate(valid => {
     if (valid) {
+      // 验证是否选择了产品和BOM
+      if (!formState.value.productModelId) {
+        proxy.$modal.msgError("请选择产品");
+        return;
+      }
+      if (!formState.value.bomId) {
+        proxy.$modal.msgError("请选择BOM");
+        return;
+      }
       add(formState.value).then(res => {
         // 关闭模态框
         isShow.value = false;
@@ -174,8 +191,4 @@ defineExpose({
   handleSubmit,
   isShow,
 });
-
-onMounted(() => {
-  getProductOptions()
-})
 </script>

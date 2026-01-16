@@ -22,6 +22,9 @@
             ]">
           <el-input v-model="formState.name" />
         </el-form-item>
+        <el-form-item label="工序编号" prop="no">
+          <el-input v-model="formState.no"  />
+        </el-form-item>
         <el-form-item label="工资定额" prop="salaryQuota">
           <el-input v-model="formState.salaryQuota" type="number" :step="0.001" />
         </el-form-item>

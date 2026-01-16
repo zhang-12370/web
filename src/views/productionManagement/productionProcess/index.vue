@@ -30,6 +30,7 @@
            class="mb10">
         <el-button type="primary"
                    @click="showNewModal">新增工序</el-button>
+        <el-button type="info" plain @click="handleImport">导入</el-button>
         <el-button type="danger"
                    @click="handleDelete"
                    :disabled="selectedRows.length === 0"
@@ -52,14 +53,29 @@
                   v-model:visible="isShowEditModal"
                   :record="record"
                   @completed="getList" />
+    <ImportDialog
+      ref="importDialogRef"
+      v-model="importDialogVisible"
+      title="导入工序"
+      :action="importAction"
+      :headers="importHeaders"
+      :auto-upload="false"
+      :on-success="handleImportSuccess"
+      :on-error="handleImportError"
+      @confirm="handleImportConfirm"
+      @download-template="handleDownloadTemplate"
+      @close="handleImportClose"
+    />
   </div>
 </template>
 
 <script setup>
-  import { onMounted, ref } from "vue";
+  import { onMounted, ref, reactive, toRefs, getCurrentInstance } from "vue";
   import NewProcess from "@/views/productionManagement/productionProcess/New.vue";
   import EditProcess from "@/views/productionManagement/productionProcess/Edit.vue";
-  import { listPage, del } from "@/api/productionManagement/productionProcess.js";
+  import ImportDialog from "@/components/Dialog/ImportDialog.vue";
+  import { listPage, del, importData, downloadTemplate } from "@/api/productionManagement/productionProcess.js";
+  import { getToken } from "@/utils/auth";
 
   const data = reactive({
     searchForm: {
@@ -70,13 +86,14 @@
   const { searchForm } = toRefs(data);
   const tableColumn = ref([
     {
-      label: "工序名称",
-      prop: "name",
-    },
-    {
       label: "工序编号",
       prop: "no",
     },
+    {
+      label: "工序名称",
+      prop: "name",
+    },
+   
     {
       label: "工资定额",
       prop: "salaryQuota",
@@ -84,6 +101,10 @@
     {
       label: "备注",
       prop: "remark",
+    },
+     {
+      label: "更新时间",
+      prop: "updateTime",
     },
     {
       dataType: "action",
@@ -108,12 +129,18 @@
   const isShowNewModal = ref(false);
   const isShowEditModal = ref(false);
   const record = ref({});
+  const importDialogVisible = ref(false);
+  const importDialogRef = ref(null);
   const page = reactive({
     current: 1,
     size: 100,
     total: 0,
   });
   const { proxy } = getCurrentInstance();
+  
+  // 导入相关配置
+  const importAction = import.meta.env.VITE_APP_BASE_API + "/productProcess/importData";
+  const importHeaders = { Authorization: "Bearer " + getToken() };
 
   // 查询列表
   /** 搜索按钮操作 */
@@ -194,6 +221,63 @@
         .catch(() => {});
     }
   }
+
+  // 导入
+  const handleImport = () => {
+    importDialogVisible.value = true;
+  };
+
+  // 确认导入
+  const handleImportConfirm = () => {
+    if (importDialogRef.value) {
+      importDialogRef.value.submit();
+    }
+  };
+
+  // 导入成功
+  const handleImportSuccess = (response) => {
+    if (response.code === 200) {
+      proxy.$modal.msgSuccess("导入成功");
+      importDialogVisible.value = false;
+      if (importDialogRef.value) {
+        importDialogRef.value.clearFiles();
+      }
+      getList();
+    } else {
+      proxy.$modal.msgError(response.msg || "导入失败");
+    }
+  };
+
+  // 导入失败
+  const handleImportError = (error) => {
+    proxy.$modal.msgError("导入失败：" + (error.message || "未知错误"));
+  };
+
+  // 关闭导入弹窗
+  const handleImportClose = () => {
+    if (importDialogRef.value) {
+      importDialogRef.value.clearFiles();
+    }
+  };
+
+  // 下载模板
+  const handleDownloadTemplate = async () => {
+    try {
+      const res = await downloadTemplate();
+      const blob = new Blob([res], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "工序导入模板.xlsx";
+      link.click();
+      window.URL.revokeObjectURL(url);
+      proxy.$modal.msgSuccess("模板下载成功");
+    } catch (error) {
+      proxy.$modal.msgError("模板下载失败");
+    }
+  };
 
   // 导出
   // const handleOut = () => {
