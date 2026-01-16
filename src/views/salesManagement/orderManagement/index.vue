@@ -166,7 +166,7 @@
           <el-button type="primary" @click="handleSubmit">确 定</el-button>
         </div>
       </template>
-    </el-dialog>
+    </FormDialog>
 
     <!-- 订单审核对话框 -->
     <FormDialog v-model="reviewDialogVisible" title="订单审核" :width="'500px'" @close="reviewDialogVisible = false" @confirm="saveReview" @cancel="reviewDialogVisible = false">
@@ -196,7 +196,7 @@
           <el-button type="primary" @click="saveReview">确 定</el-button>
         </div>
       </template>
-    </el-dialog>
+    </FormDialog>
 
     <!-- 订单转单对话框 -->
     <FormDialog v-model="transferDialogVisible" title="订单转单" :width="'500px'" @close="transferDialogVisible = false" @confirm="saveTransfer" @cancel="transferDialogVisible = false">
