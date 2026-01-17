@@ -7,7 +7,6 @@
           style="width: 240px"
           placeholder="请输入设备名称"
           clearable
-          :prefix-icon="Search"
           @change="getTableData"
         />
       </el-form-item>
@@ -17,7 +16,6 @@
             style="width: 240px"
             placeholder="请输入规格型号"
             clearable
-            :prefix-icon="Search"
             @change="getTableData"
         />
       </el-form-item>
@@ -27,17 +25,6 @@
             style="width: 240px"
             placeholder="请输入供应商"
             clearable
-            :prefix-icon="Search"
-            @change="getTableData"
-        />
-      </el-form-item>
-      <el-form-item label="单位">
-        <el-input
-            v-model="filters.unit"
-            style="width: 240px"
-            placeholder="请输入单位"
-            clearable
-            :prefix-icon="Search"
             @change="getTableData"
         />
       </el-form-item>
@@ -130,81 +117,53 @@ const {
     deviceName: undefined,
     deviceModel: undefined,
     supplierName: undefined,
-    unit: undefined,
     entryDateStart: undefined,
     entryDateEnd: undefined,
   },
   [
     {
       label: "设备名称",
-      align: "center",
       prop: "deviceName",
     },
     {
       label: "规格型号",
-      align: "center",
       prop: "deviceModel",
     },
     {
       label: "设备品牌",
-      align: "center",
       prop: "deviceBrand",
     },
     {
+      label: "设备类型",
+      prop: "type",
+    },
+    {
       label: "供应商",
-      align: "center",
       prop: "supplierName",
     },
     {
-      label: "单位",
-      align: "center",
-      prop: "unit",
-    },
-    {
       label: "存放位置",
-      align: "center",
       prop: "storageLocation",
     },
     {
       label: "数量",
-      align: "center",
       prop: "number",
     },
     {
-      label: "含税单价",
-      align: "center",
-      prop: "taxIncludingPriceUnit",
-    },
-    {
-      label: "含税总价",
-      align: "center",
-      prop: "taxIncludingPriceTotal",
-    },
-    {
-      label: "税率",
-      align: "center",
-      prop: "taxRate",
-    },
-    {
-      label: "不含税总价",
-      align: "center",
-      prop: "unTaxIncludingPriceTotal",
-    },
-    {
-      label: "启用折旧",
-      align: "center",
-      prop: "enableDepreciation",
-      formatData: (v) => (v ? "是" : "否"),
-    },
-    {
       label: "录入人",
-      align: "center",
       prop: "createUser",
     },
     {
       label: "录入日期",
-      align: "center",
       prop: "createTime",
+      formatData: (v) => {
+        if (!v) return '';
+        // 如果包含时分秒，只取日期部分
+        if (v.includes(' ')) {
+          return v.split(' ')[0];
+        }
+        return v;
+      },
     },
 		{
 			dataType: "action",
@@ -215,14 +174,12 @@ const {
 			operation: [
 				{
 					name: "编辑",
-					type: "text",
 					clickFun: (row) => {
 						edit(row.id)
 					},
 				},
 				{
 					name: "生成二维码",
-					type: "text",
 					clickFun: (row) => {
 						showQRCode(row)
 					},
