@@ -19,21 +19,6 @@
                     style="width: 200px;"
                     @change="handleQuery" />
         </el-form-item>
-        <el-form-item label="工单状态:">
-          <el-select v-model="searchForm.workOrderStatus"
-                     placeholder="请选择工单状态"
-                     style="width: 140px"
-                     clearable>
-            <el-option label="待确认"
-                       :value="1"></el-option>
-            <el-option label="待生产"
-                       :value="2"></el-option>
-            <el-option label="生产中"
-                       :value="3"></el-option>
-            <el-option label="已生产"
-                       :value="4"></el-option>
-          </el-select>
-        </el-form-item>
         <el-form-item>
           <el-button type="primary"
                      @click="handleQuery">搜索</el-button>
@@ -416,7 +401,7 @@
       type: "warning",
     })
       .then(() => {
-        proxy.download("/salesLedger/work/export", {}, "生产报工.xlsx");
+        proxy.download("/productionProductMain/export", {}, "生产报工.xlsx");
       })
       .catch(() => {
         proxy.$modal.msg("已取消");
