@@ -11,22 +11,6 @@
             clearable
             :prefix-icon="Search"
         />
-        <span style="margin-left: 10px;"  class="search_title">合同开始日期：</span>
-        <el-date-picker
-            v-model="searchForm.entryDateStart"
-            type="date"
-            placeholder="请选择合同开始日期"
-            size="default"
-            @change="(date) => handleDateChange(date,1)"
-        />
-        <span style="margin-left: 10px;" class="search_title">合同结束日期：</span>
-        <el-date-picker
-            v-model="searchForm.entryDateEnd"
-            type="date"
-            placeholder="请选择合同结束日期"
-            size="default"
-            @change="(date) => handleDateChange(date,2)"
-        />
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px"
         >搜索</el-button
         >
@@ -58,7 +42,7 @@
 import { Search } from "@element-plus/icons-vue";
 import {onMounted, ref} from "vue";
 import FormDia from "@/views/personnelManagement/dimission/components/formDia.vue";
-import {staffJoinDel, staffJoinListPage} from "@/api/personnelManagement/onboarding.js";
+import {findStaffLeaveListPage, batchDeleteStaffLeaves} from "@/api/personnelManagement/staffLeave.js";
 import {ElMessageBox} from "element-plus";
 import dayjs from "dayjs";
 
@@ -145,24 +129,11 @@ const tableColumn = ref([
     prop: "emergencyContactPhone",
     width:150
   },
-  // {
-  //   label: "合同年限",
-  //   prop: "contractTerm",
-  // },
-  {
-    label: "合同开始日期",
-    prop: "contractStartTime",
-    width: 120
-  },
-  {
-    label: "合同结束日期",
-    prop: "contractEndTime",
-    width: 120
-  },
   {
     dataType: "action",
     label: "操作",
     align: "center",
+    fixed: 'right',
     operation: [
       {
         name: "编辑",
@@ -213,7 +184,7 @@ const pagination = (obj) => {
 };
 const getList = () => {
   tableLoading.value = true;
-  staffJoinListPage({...page, ...searchForm.value, staffState: 0}).then(res => {
+  findStaffLeaveListPage({...page, ...searchForm.value}).then(res => {
     tableLoading.value = false;
     tableData.value = res.data.records
     page.total = res.data.total;
@@ -248,7 +219,7 @@ const handleDelete = () => {
     type: "warning",
   })
       .then(() => {
-        staffJoinDel(ids).then((res) => {
+        batchDeleteStaffLeaves(ids).then((res) => {
           proxy.$modal.msgSuccess("删除成功");
           getList();
         });
@@ -265,7 +236,7 @@ const handleOut = () => {
     type: "warning",
   })
       .then(() => {
-        proxy.download("/staff/staffJoinLeaveRecord/export", {staffState: 0}, "人员离职.xlsx");
+        proxy.download("/staff/staffLeave/export", {}, "人员离职.xlsx");
       })
       .catch(() => {
         proxy.$modal.msg("已取消");
