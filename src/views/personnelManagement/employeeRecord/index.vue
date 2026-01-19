@@ -102,6 +102,10 @@ const tableColumn = ref([
     prop: "nativePlace",
   },
   {
+    label: "部门",
+    prop: "deptName",
+  },
+  {
     label: "岗位",
     prop: "postJob",
   },

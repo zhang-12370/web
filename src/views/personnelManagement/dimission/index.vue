@@ -93,6 +93,10 @@ const tableColumn = ref([
     prop: "nativePlace",
   },
   {
+    label: "部门",
+    prop: "deptName",
+  },
+  {
     label: "岗位",
     prop: "postName",
   },
@@ -157,20 +161,6 @@ const formDia = ref()
 const { proxy } = getCurrentInstance()
 
 
-const handleDateChange = (value,type) => {
-  searchForm.value.entryDateEnd = null
-  searchForm.value.entryDateStart = null
-  if(type === 1){
-    if (value) {
-      searchForm.value.entryDateStart = dayjs(value).format("YYYY-MM-DD");
-    }
-  }else{
-    if (value) {
-      searchForm.value.entryDateEnd = dayjs(value).format("YYYY-MM-DD");
-    }
-  }
-  getList();
-};
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {
