@@ -266,7 +266,7 @@ const handleOut = () => {
     type: "warning",
   })
     .then(() => {
-      proxy.download("/staff/staffOnJob/export", {}, "合同管理.xlsx");
+      proxy.download("/staff/staffOnJob/export", {staffState: 1}, "合同管理.xlsx");
     })
     .catch(() => {
       proxy.$modal.msg("已取消");
