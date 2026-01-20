@@ -37,10 +37,11 @@ export function qualityTestStandardDel(query) {
 }
 
 // 删除指标列表
-export function qualityInspectDetailByProductId(productId) {
+export function qualityInspectDetailByProductId(params) {
   return request({
-    url: "/qualityTestStandard/product/" + productId,
+    url: "/qualityTestStandard/getQualityTestStandardByProductId",
     method: "get",
+    params: params,
   });
 }
 
@@ -96,5 +97,14 @@ export function qualityTestStandardParamDel(ids) {
     url: "/qualityTestStandardParam/del",
     method: "delete",
     data: ids,
+  });
+}
+
+// 根据标准ID获取标准参数
+export function getQualityTestStandardParamByTestStandardId(testStandardId) {
+  return request({
+    url: "/qualityTestStandard/getQualityTestStandardParamByTestStandardId",
+    method: "get",
+    params: { testStandardId },
   });
 }
