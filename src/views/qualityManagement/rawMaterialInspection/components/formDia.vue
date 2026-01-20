@@ -45,6 +45,24 @@
               <el-input v-model="form.model" placeholder="请输入" clearable/>
             </el-form-item>
           </el-col>
+          <el-col :span="12">
+            <el-form-item label="指标选择：" prop="testStandardId">
+              <el-select
+                v-model="form.testStandardId"
+                placeholder="请选择指标"
+                clearable
+                @change="handleTestStandardChange"
+                style="width: 100%"
+              >
+                <el-option
+                  v-for="item in testStandardOptions"
+                  :key="item.id"
+                  :label="item.standardName || item.standardNo"
+                  :value="item.id"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
@@ -121,13 +139,13 @@
 </template>
 
 <script setup>
-import {ref} from "vue";
+import {ref, reactive, toRefs, getCurrentInstance, nextTick} from "vue";
 import {getOptions} from "@/api/procurementManagement/procurementLedger.js";
 import {productTreeList} from "@/api/basicData/product.js";
 import {qualityInspectAdd, qualityInspectUpdate} from "@/api/qualityManagement/rawMaterialInspection.js";
 import {ElMessageBox} from "element-plus";
 import {qualityInspectParamDel, qualityInspectParamInfo} from "@/api/qualityManagement/qualityInspectParam.js";
-import {qualityInspectDetailByProductId} from "@/api/qualityManagement/metricMaintenance.js";
+import {qualityInspectDetailByProductId, getQualityTestStandardParamByTestStandardId} from "@/api/qualityManagement/metricMaintenance.js";
 
 const {proxy} = getCurrentInstance()
 const emit = defineEmits(['close'])
@@ -142,6 +160,7 @@ const data = reactive({
     productName: "",
     productId: "",
     model: "",
+    testStandardId: "",
     unit: "",
     quantity: "",
     checkCompany: "",
@@ -153,6 +172,7 @@ const data = reactive({
     checkName: [{required: false, message: "请输入", trigger: "blur"}],
     productId: [{required: true, message: "请输入", trigger: "blur"}],
     model: [{required: false, message: "请输入", trigger: "blur"}],
+    testStandardId: [{required: true, message: "请选择指标", trigger: "change"}],
     unit: [{required: false, message: "请输入", trigger: "blur"}],
     quantity: [{required: true, message: "请输入", trigger: "blur"}],
     checkCompany: [{required: false, message: "请输入", trigger: "blur"}],
@@ -190,6 +210,7 @@ const {form, rules} = toRefs(data);
 const supplierList = ref([]);
 const productOptions = ref([]);
 const currentProductId = ref(0);
+const testStandardOptions = ref([]); // 指标选择下拉框数据
 
 // 打开弹框
 const openDialog = (type, row) => {
@@ -199,11 +220,52 @@ const openDialog = (type, row) => {
     supplierList.value = res.data;
   });
 	form.value = {}
+  testStandardOptions.value = [];
+  tableData.value = [];
   getProductOptions();
   if (operationType.value === 'edit') {
+    // 先保存 testStandardId，避免被清空
+    const savedTestStandardId = row.testStandardId;
     form.value = {...row}
     currentProductId.value = row.productId || 0
-    getQualityInspectParamList(row.id)
+    // 编辑模式下，先加载指标选项，然后加载参数列表
+    if (currentProductId.value) {
+      // 先加载指标选项
+      let params = {
+        productId: currentProductId.value,
+        inspectType: 0
+      }
+      qualityInspectDetailByProductId(params).then(res => {
+        testStandardOptions.value = res.data || [];
+        // 使用 nextTick 和 setTimeout 确保选项已经渲染到 DOM
+        nextTick(() => {
+          setTimeout(() => {
+            // 如果编辑数据中有 testStandardId，则设置并加载对应的参数
+            if (savedTestStandardId) {
+              // 确保类型匹配（item.id 可能是数字或字符串）
+              const matchedOption = testStandardOptions.value.find(item => 
+                item.id == savedTestStandardId || String(item.id) === String(savedTestStandardId)
+              );
+              if (matchedOption) {
+                // 确保使用匹配项的 id（保持类型一致）
+                form.value.testStandardId = matchedOption.id;
+                handleTestStandardChange(matchedOption.id);
+              } else {
+                // 如果找不到匹配项，尝试直接使用原值
+                console.warn('未找到匹配的指标选项，testStandardId:', savedTestStandardId, '可用选项:', testStandardOptions.value);
+                form.value.testStandardId = savedTestStandardId;
+                handleTestStandardChange(savedTestStandardId);
+              }
+            } else {
+              // 否则使用旧的逻辑
+              getQualityInspectParamList(row.id);
+            }
+          }, 100);
+        });
+      });
+    } else {
+      getQualityInspectParamList(row.id);
+    }
   }
 }
 const getProductOptions = () => {
@@ -214,7 +276,7 @@ const getProductOptions = () => {
 const getModels = (value) => {
   currentProductId.value = value
   form.value.productName = findNodeById(productOptions.value, value);
-  if (currentProductId) {
+  if (currentProductId.value) {
     getList();
   }
 };
@@ -275,8 +337,39 @@ const submitForm = () => {
 }
 
 const getList = () => {
-  qualityInspectDetailByProductId(currentProductId.value).then(res => {
-    tableData.value = res.data;
+  if (!currentProductId.value) {
+    testStandardOptions.value = [];
+    tableData.value = [];
+    return;
+  }
+  let params = {
+    productId: currentProductId.value,
+    inspectType: 0
+  }
+  qualityInspectDetailByProductId(params).then(res => {
+    // 保存下拉框选项数据
+    testStandardOptions.value = res.data || [];
+    // 清空表格数据，等待用户选择指标
+    tableData.value = [];
+    // 清空指标选择
+    form.value.testStandardId = '';
+  })
+}
+
+// 指标选择变化处理
+const handleTestStandardChange = (testStandardId) => {
+  if (!testStandardId) {
+    tableData.value = [];
+    return;
+  }
+  tableLoading.value = true;
+  getQualityTestStandardParamByTestStandardId(testStandardId).then(res => {
+    tableData.value = res.data || [];
+  }).catch(error => {
+    console.error('获取标准参数失败:', error);
+    tableData.value = [];
+  }).finally(() => {
+    tableLoading.value = false;
   })
 }
 
@@ -288,7 +381,9 @@ const getQualityInspectParamList = (id) => {
 // 关闭弹框
 const closeDia = () => {
   proxy.resetForm("formRef");
-  tableData.value = []
+  tableData.value = [];
+  testStandardOptions.value = [];
+  form.value.testStandardId = '';
   dialogFormVisible.value = false;
   emit('close')
 };
