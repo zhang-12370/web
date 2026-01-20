@@ -151,7 +151,7 @@ const data = reactive({
     checkName: [{ required: false, message: "请输入", trigger: "blur" }],
     productId: [{ required: true, message: "请输入", trigger: "blur" }],
     model: [{ required: false, message: "请输入", trigger: "blur" }],
-    testStandardId: [{required: true, message: "请选择指标", trigger: "change"}],
+    testStandardId: [{required: false, message: "请选择指标", trigger: "change"}],
     unit: [{ required: false, message: "请输入", trigger: "blur" }],
     quantity: [{ required: true, message: "请输入", trigger: "blur" }],
     checkCompany: [{ required: false, message: "请输入", trigger: "blur" }],
@@ -231,13 +231,13 @@ const openDialog = async (type, row) => {
 							if (matchedOption) {
 								// 确保使用匹配项的 id（保持类型一致）
 								form.value.testStandardId = matchedOption.id;
-                console.log(22222,form.value.testStandardId);
-								handleTestStandardChange(matchedOption.id);
+								// 编辑场景保留已有检验值，直接拉取原参数数据
+								getQualityInspectParamList(row.id);
 							} else {
 								// 如果找不到匹配项，尝试直接使用原值
 								console.warn('未找到匹配的指标选项，testStandardId:', savedTestStandardId, '可用选项:', testStandardOptions.value);
 								form.value.testStandardId = savedTestStandardId;
-								handleTestStandardChange(savedTestStandardId);
+								getQualityInspectParamList(row.id);
 							}
 						} else {
 							// 否则使用旧的逻辑
