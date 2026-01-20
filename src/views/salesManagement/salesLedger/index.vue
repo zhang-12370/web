@@ -240,8 +240,7 @@
         </div>
       </template>
     </el-dialog>
-    <el-dialog v-model="productFormVisible" :title="productOperationType === 'add' ? '新增产品' : '编辑产品'" width="40%"
-      @close="closeProductDia">
+    <el-dialog v-model="productFormVisible" :title="productOperationType === 'add' ? '新增产品' : '编辑产品'" width="40%" @close="closeProductDia">
       <el-form :model="productForm" label-width="140px" label-position="top" :rules="productRules" ref="productFormRef">
         <el-row :gutter="30">
           <el-col :span="24">
@@ -536,7 +535,6 @@ import { getToken } from "@/utils/auth";
 import pagination from "@/components/PIMTable/Pagination.vue";
 import {onMounted, ref, getCurrentInstance} from "vue";
 import { addShippingInfo } from "@/api/salesManagement/deliveryLedger.js";
-import {ElMessage, ElMessageBox} from "element-plus";
 import { ElMessageBox, ElMessage } from "element-plus";
 import { UploadFilled } from "@element-plus/icons-vue";
 import useUserStore from "@/store/modules/user";
@@ -985,7 +983,7 @@ const closeDia = () => {
 
 const productIndex = ref(0);
 // 打开产品弹框
-const openProductForm = (type, row,index) => {
+const openProductForm =async (type, row,index) => {
   productOperationType.value = type;
   productForm.value = {};
   proxy.resetForm("productFormRef");
