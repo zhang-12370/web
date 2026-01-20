@@ -212,7 +212,7 @@ const data = reactive({
     standardNo: [{ required: true, message: '请输入标准编号', trigger: 'blur' }],
     standardName: [{ required: true, message: '请输入标准名称', trigger: 'blur' }],
     inspectType: [{ required: true, message: '请选择检测类型', trigger: 'change' }],
-    processId: [{ required: true, message: '请选择工序', trigger: 'change' }]
+    processId: [{ required: false, message: '请选择工序', trigger: 'change' }]
   }
 })
 
