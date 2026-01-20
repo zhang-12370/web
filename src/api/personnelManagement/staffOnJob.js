@@ -43,3 +43,12 @@ export function batchDeleteStaffOnJobs(query) {
         data: query,
     });
 }
+
+// 续签合同
+export function renewContract(id, params) {
+    return request({
+        url: "/staff/staffOnJob/renewContract/" + id,
+        method: "post",
+        data: params,
+    });
+}

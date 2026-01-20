@@ -133,7 +133,7 @@
     {
       label: "工艺路线编号",
       prop: "processRouteCode",
-      width: '140px',
+      width: '200px',
     },
     {
       label: "需求数量",

@@ -73,12 +73,12 @@
 import useFormData from "@/hooks/useFormData";
 import {ref,onMounted} from "vue";
 import useUserStore from "@/store/modules/user";
-import {getStaffOnJob} from "@/api/personnelManagement/onboarding.js";
 import {deepCopySameProperties} from '@/utils/util'
 const userStore = useUserStore();
 import {
   getDept
 } from "@/api/collaborativeApproval/approvalProcess.js";
+import {staffOnJobListPage} from "@/api/personnelManagement/staffOnJob.js";
 const { proxy } = getCurrentInstance();
 
 
@@ -112,8 +112,12 @@ const { form, resetForm } = useFormData({
   issueDate: undefined,
 });
 const getPersonList = () => {
-  getStaffOnJob().then(res => {
-    personList.value = res.data
+  staffOnJobListPage({
+    current: -1,
+    size: -1,
+    staffState: 1
+  }).then(res => {
+    personList.value = res.data.records
   })
 };
 const loadForm = (data) => {

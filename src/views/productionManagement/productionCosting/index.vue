@@ -181,7 +181,7 @@ const handleOut = () => {
 		type: "warning",
 	})
 		.then(() => {
-			proxy.download("/basic/customer/export", {}, "生产核算.xlsx");
+			proxy.download("/salesLedger/productionAccounting/export", {}, "生产核算.xlsx");
 		})
 		.catch(() => {
 			proxy.$modal.msg("已取消");

@@ -1,5 +1,5 @@
 <template>
-  <el-form :model="form" label-width="100px" :rules="formRules" ref="formRef">
+  <el-form :model="form" label-width="120px" :rules="formRules" ref="formRef">
     <el-row :gutter="20">
       <el-col :span="12">
         <el-form-item label="设备名称" prop="deviceName">
@@ -14,6 +14,27 @@
       <el-col :span="12">
         <el-form-item label="设备品牌" prop="deviceBrand">
           <el-input v-model="form.deviceBrand" placeholder="请输入设备品牌" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="设备类型" prop="type">
+          <el-select
+            v-model="form.type"
+            placeholder="请选择或输入设备类型"
+            clearable
+            filterable
+            allow-create
+            default-first-option
+            style="width: 100%"
+            @change="handleDeviceTypeChange"
+          >
+            <el-option
+              v-for="item in deviceTypeOptions"
+              :key="item"
+              :label="item"
+              :value="item"
+            />
+          </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="12">
@@ -32,8 +53,19 @@
         </el-form-item>
       </el-col>
       <el-col :span="12">
-        <el-form-item label="启用折旧" prop="enableDepreciation">
-          <el-switch v-model="form.enableDepreciation" :active-value="true" :inactive-value="false" />
+        <el-form-item label="启用折旧" prop="isDepr">
+          <el-switch v-model="form.isDepr" :active-value="1" :inactive-value="2" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12" v-if="form.isDepr === 1">
+        <el-form-item label="每年折旧金额" prop="annualDepreciationAmount">
+          <el-input-number 
+            :step="0.01" 
+            :min="0" 
+            style="width: 100%"
+            v-model="form.annualDepreciationAmount"
+            placeholder="请输入每年折旧金额"
+          />
         </el-form-item>
       </el-col>
       <el-col :span="12">
@@ -149,24 +181,47 @@ defineOptions({
 });
 const formRef = ref(null);
 const operationType = ref('');
+// 设备类型固定选项
+const deviceTypeOptions = ref([
+  '生产设备',
+  '办公设备',
+  '检测设备',
+  '运输设备',
+  '其他设备'
+]);
 const formRules = {
 	deviceName: [{ required: true, trigger: "blur", message: "请输入" }],
 	deviceModel: [{ required: true, trigger: "blur", message: "请输入" }],
+	type: [{ required: true, trigger: "change", message: "请选择或输入设备类型" }],
 	supplierName: [{ required: true, trigger: "blur", message: "请输入" }],
 	unit: [{ required: true, trigger: "blur", message: "请输入" }],
 	number: [{ required: true, trigger: "blur", message: "请输入" }],
 	taxIncludingPriceUnit: [{ required: true, trigger: "blur", message: "请输入" }],
 	taxRate: [{ required: true, trigger: "change", message: "请输入" }],
 	planRuntimeTime: [{ required: true, trigger: "change", message: "请选择" }],
+	annualDepreciationAmount: [
+		{ 
+			validator: (rule, value, callback) => {
+				if (form.isDepr === 1 && (value === undefined || value === null || value === '')) {
+					callback(new Error('启用折旧时，请输入每年折旧金额'));
+				} else {
+					callback();
+				}
+			}, 
+			trigger: "blur" 
+		}
+	],
 }
 
 const { form, resetForm } = useFormData({
   deviceName: undefined, // 设备名称
   deviceModel: undefined, // 规格型号
   deviceBrand: undefined, // 设备品牌
+  type: undefined, // 设备类型
   supplierName: undefined, // 供应商
   storageLocation: undefined, // 存放位置
-  enableDepreciation: false, // 是否启用折旧
+  isDepr: 2, // 是否启用折旧 1-是 2-否
+  annualDepreciationAmount: undefined, // 每年折旧金额
   unit: undefined, // 单位
   number: 1, // 数量
   taxIncludingPriceUnit: undefined, // 含税单价
@@ -187,9 +242,11 @@ const loadForm = async (id) => {
     form.deviceName = data.deviceName;
     form.deviceModel = data.deviceModel;
     form.deviceBrand = data.deviceBrand;
+    form.type = data.type;
     form.supplierName = data.supplierName;
     form.storageLocation = data.storageLocation;
-    form.enableDepreciation = data.enableDepreciation;
+    form.isDepr = data.isDepr;
+    form.annualDepreciationAmount = data.annualDepreciationAmount;
     form.unit = data.unit;
     form.number = 1;
     form.taxIncludingPriceUnit = data.taxIncludingPriceUnit;
@@ -197,6 +254,13 @@ const loadForm = async (id) => {
     form.taxRate = data.taxRate;
     form.unTaxIncludingPriceTotal = data.unTaxIncludingPriceTotal;
     form.createTime = data.createTime;
+  }
+};
+
+const handleDeviceTypeChange = (value) => {
+  // 如果输入的新值不在固定选项中，则添加到选项列表
+  if (value && !deviceTypeOptions.value.includes(value)) {
+    deviceTypeOptions.value.push(value);
   }
 };
 

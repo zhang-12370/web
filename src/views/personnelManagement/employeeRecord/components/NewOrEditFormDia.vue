@@ -56,6 +56,25 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
+            <el-form-item label="部门：" prop="sysDeptId">
+              <el-tree-select
+                  v-model="form.sysDeptId"
+                  :data="deptOptions"
+                  :props="{ value: 'id', label: 'label', children: 'children' }"
+                  value-key="id"
+                  placeholder="请选择部门"
+                  check-strictly
+              />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="年龄：" prop="age">
+              <el-input-number v-model="form.age" :precision="0" :step="1" style="width: 100%"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
             <el-form-item label="第一学历：" prop="firstStudy">
               <el-input v-model="form.firstStudy" placeholder="请输入" clearable/>
             </el-form-item>
@@ -63,13 +82,6 @@
           <el-col :span="12">
             <el-form-item label="专业：" prop="profession">
               <el-input v-model="form.profession" placeholder="请输入" clearable/>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="年龄：" prop="age">
-              <el-input-number v-model="form.age" :precision="0" :step="1" style="width: 100%"/>
             </el-form-item>
           </el-col>
         </el-row>
@@ -140,9 +152,10 @@
 
 <script setup>
 import {ref, onMounted} from "vue";
-import {getStaffJoinInfo, staffJoinAdd, staffJoinUpdate} from "@/api/personnelManagement/onboarding.js";
 import {findPostOptions} from "@/api/system/post.js";
+import {listDept} from "@/api/system/dept.js";
 import {staffOnJobInfo, createStaffOnJob, updateStaffOnJob} from "@/api/personnelManagement/staffOnJob.js";
+import {deptTreeSelect} from "@/api/system/user.js";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 
@@ -168,6 +181,7 @@ const data = reactive({
     contractEndTime: "",
     staffState: "",
     sysPostId: undefined,
+    sysDeptId: undefined,
   },
   rules: {
     staffNo: [{ required: true, message: "请输入", trigger: "blur" },],
@@ -187,8 +201,9 @@ const data = reactive({
     contractEndTime: [{ required: true, message: "请输入", trigger: "blur" }],
   },
   postOptions: [], // 岗位选项
+  deptOptions: [], // 部门选项
 });
-const { form, rules, postOptions } = toRefs(data);
+const { form, rules, postOptions, deptOptions } = toRefs(data);
 
 // 打开弹框
 const openDialog = (type, row) => {
@@ -211,6 +226,7 @@ const openDialog = (type, row) => {
 }
 onMounted(() => {
   fetchPostOptions()
+  fetchDeptOptions()
 })
 
 const fetchPostOptions = () => {
@@ -218,6 +234,27 @@ const fetchPostOptions = () => {
     postOptions.value = res.data
   })
 }
+
+// 查询部门列表
+const fetchDeptOptions = () => {
+  deptTreeSelect().then(response => {
+    deptOptions.value = filterDisabledDept(JSON.parse(JSON.stringify(response.data)))
+  })
+}
+
+/** 过滤禁用的部门 */
+function filterDisabledDept(deptList) {
+  return deptList.filter(dept => {
+    if (dept.disabled) {
+      return false
+    }
+    if (dept.children && dept.children.length) {
+      dept.children = filterDisabledDept(dept.children)
+    }
+    return true
+  })
+}
+
 // 提交产品表单
 const submitForm = () => {
   if (!form.value.sysPostId) {
