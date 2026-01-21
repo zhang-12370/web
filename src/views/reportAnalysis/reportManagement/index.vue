@@ -520,10 +520,10 @@
         title: {
           show: false,
         },
-        // tooltip: {
-        //   trigger: "item",
-        //   formatter: "{a} <br/>{b}: {c} ({d}%)",
-        // },
+        tooltip: {
+          trigger: "item",
+          formatter: "{b}: ({d}%)",
+        },
         series: [
           {
             name: "",
@@ -999,7 +999,7 @@
     background-color: #f5f5f5;
     min-height: 100vh;
     /* height: 87vh;
-                                                                                                                            overflow: hidden; */
+                                                                                                                                              overflow: hidden; */
   }
 
   .page-header {
@@ -1471,8 +1471,8 @@
   }
 
   /* .flex-center {
-                                                                                                                          justify-content: space-evenly;
-                                                                                                                          } */
+                                                                                                                                            justify-content: space-evenly;
+                                                                                                                                            } */
 
   .blue-chart {
     /* background-color: rgba(24, 144, 255, 0.1); */
