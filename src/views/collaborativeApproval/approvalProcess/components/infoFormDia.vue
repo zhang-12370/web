@@ -298,7 +298,6 @@ const openDialog = (type, row) => {
 	userListNoPageByTenantId().then((res) => {
     userList.value = res.data;
   });
-  getProductOptions();
 	form.value = {}
 	approverNodes.value = [
 		{ id: 1, userId: null }
@@ -308,6 +307,9 @@ const openDialog = (type, row) => {
   
   // 获取当前用户信息并设置部门ID
   form.value.approveDeptId = userStore.currentDeptId
+  
+  // 加载部门选项，并在加载完成后设置部门名称
+  getProductOptions();
   if (operationType.value === 'edit') {
     fileList.value = row.commonFileList
     form.value.tempFileIds = fileList.value.map(file => file.id)
@@ -330,8 +332,18 @@ const openDialog = (type, row) => {
   }
 }
 const getProductOptions = () => {
-  getDept().then((res) => {
+  return getDept().then((res) => {
     productOptions.value = res.data;
+    // 如果已有部门ID，自动设置部门名称（用于验证）
+    if (form.value.approveDeptId && productOptions.value.length > 0) {
+      const matchedDept = productOptions.value.find(dept => 
+        dept.deptId == form.value.approveDeptId || 
+        String(dept.deptId) === String(form.value.approveDeptId)
+      );
+      if (matchedDept) {
+        form.value.approveDeptName = matchedDept.deptName;
+      }
+    }
   });
 };
 function convertIdToValue(data) {
