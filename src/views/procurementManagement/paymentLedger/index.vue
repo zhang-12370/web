@@ -238,7 +238,7 @@ const getList = () => {
 
 const getPaymenRecordtList = (supplierId) => {
   tableLoadingSon.value = true;
-  paymentRecordList({supplierId: supplierId})
+  paymentRecordList(supplierId)
     .then((res) => {
       tableLoadingSon.value = false;
       tableDataSon.value = res.data;
