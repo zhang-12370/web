@@ -180,6 +180,13 @@
                     style="width: 300px"
                     placeholder="请输入本次生产数量" />
         </el-form-item>
+        <el-form-item label="报废数量">
+          <el-input v-model.number="reportForm.scrapQty"
+                    type="number"
+                    min="1"
+                    style="width: 300px"
+                    placeholder="请输入报废数量" />
+        </el-form-item>
         <el-form-item label="班组信息">
           <el-select v-model="reportForm.userId"
                      style="width: 300px"
@@ -427,6 +434,7 @@
     reportForm.workOrderId = row.id;
     reportForm.reportWork = row.reportWork;
     reportForm.productMainId = row.productMainId;
+    reportForm.scrapQty = row.scrapQty;
     // 获取当前登录用户信息，设置为默认选中
     getUserProfile()
       .then(res => {
