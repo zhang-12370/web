@@ -187,11 +187,11 @@
       prop: "quantity",
       width: 120,
     },
-    // {
-    //   label: "报废数量",
-    //   prop: "scrapQuantity",
-    //   width: 120,
-    // },
+    {
+      label: "报废数量",
+      prop: "scrapQty",
+      width: 120,
+    },
     {
       label: "单位",
       prop: "unit",
