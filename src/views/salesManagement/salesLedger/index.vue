@@ -554,6 +554,7 @@ import {
 import { modelList, productTreeList } from "@/api/basicData/product.js";
 import useFormData from "@/hooks/useFormData.js";
 import dayjs from "dayjs";
+import FileListDialog from "@/components/Dialog/FileListDialog.vue";
 
 const userStore = useUserStore();
 const { proxy } = getCurrentInstance();
@@ -1675,6 +1676,7 @@ const calculateFromTaxRate = () => {
  * @param row 下载文件的相关信息对象
  */
 const fileListRef = ref(null)
+const fileListDialogVisible = ref(false);
 const downLoadFile = (row) => {
   getSalesLedgerWithProducts({ id: row.id, type: 1 }).then((res) => {
     fileListRef.value.open(res.salesLedgerFiles)

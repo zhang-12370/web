@@ -85,17 +85,17 @@
         </div>
       </div>
       <PIMTable
-        rowKey="id"
-        isSelection
-        :column="columns"
-        :tableData="dataList"
-        :page="{
+          rowKey="id"
+          isSelection
+          :column="columns"
+          :tableData="dataList"
+          :page="{
           current: pagination.currentPage,
           size: pagination.pageSize,
           total: pagination.total,
         }"
-        @selection-change="handleSelectionChange"
-        @pagination="changePage"
+          @selection-change="handleSelectionChange"
+          @pagination="changePage"
       >
         <template #statusRef="{ row }">
           <el-tag v-if="row.status === 2" type="danger">失败</el-tag>
@@ -130,17 +130,18 @@
         </template>
       </PIMTable>
     </div>
-    <RepairModal ref="repairModalRef" @ok="getTableData" />
-    <MaintainModal ref="maintainModalRef" @ok="getTableData" />
+    <RepairModal ref="repairModalRef" @ok="getTableData"/>
+    <MaintainModal ref="maintainModalRef" @ok="getTableData"/>
   </div>
 </template>
 
 <script setup>
 import { usePaginationApi } from "@/hooks/usePaginationApi";
-import { getRepairPage, delRepair } from "@/api/equipmentManagement/repair";
 import { onMounted, getCurrentInstance, computed } from "vue";
+import {usePaginationApi} from "@/hooks/usePaginationApi";
+import {getRepairPage, delRepair} from "@/api/equipmentManagement/repair";
 import RepairModal from "./Modal/RepairModal.vue";
-import { ElMessageBox, ElMessage } from "element-plus";
+import {ElMessageBox, ElMessage} from "element-plus";
 import dayjs from "dayjs";
 import MaintainModal from "./Modal/MaintainModal.vue";
 
@@ -148,7 +149,7 @@ defineOptions({
   name: "设备报修",
 });
 
-const { proxy } = getCurrentInstance();
+const {proxy} = getCurrentInstance();
 
 // 模态框实例
 const repairModalRef = ref();
@@ -167,85 +168,85 @@ const {
   resetFilters,
   onCurrentChange,
 } = usePaginationApi(
-  getRepairPage,
-  {
-    deviceName: undefined,
-    deviceModel: undefined,
-    remark: undefined,
-    maintenanceName: undefined,
-    repairTimeStr: undefined,
-    maintenanceTimeStr: undefined,
-  },
-  [
+    getRepairPage,
     {
-      label: "设备名称",
-      align: "center",
-      prop: "deviceName",
+      deviceName: undefined,
+      deviceModel: undefined,
+      remark: undefined,
+      maintenanceName: undefined,
+      repairTimeStr: undefined,
+      maintenanceTimeStr: undefined,
     },
-    {
-      label: "规格型号",
-      align: "center",
-      prop: "deviceModel",
-    },
-    {
-      label: "报修日期",
-      align: "center",
-      prop: "repairTime",
-      formatData: (cell) => dayjs(cell).format("YYYY-MM-DD"),
-    },
-    {
-      label: "报修人",
-      align: "center",
-      prop: "repairName",
-    },
-    {
-      label: "故障现象",
-      align: "center",
-      prop: "remark",
-    },
-    {
-      label: "维修人",
-      align: "center",
-      prop: "maintenanceName",
-    },
-    {
-      label: "维修结果",
-      align: "center",
-      prop: "maintenanceResult",
-    },
-    {
-      label: "维修日期",
-      align: "center",
-      prop: "maintenanceTime",
-      formatData: (cell) => (cell ? dayjs(cell).format("YYYY-MM-DD") : ""),
-    },
-    {
-      label: "状态",
-      align: "center",
-      prop: "status",
-      dataType: "slot",
-      slot: "statusRef",
-    },
-    {
-      fixed: "right",
-      label: "操作",
-      dataType: "slot",
-      slot: "operation",
-      align: "center",
-      width: "200px",
-    },
-  ]
+    [
+      {
+        label: "设备名称",
+        align: "center",
+        prop: "deviceName",
+      },
+      {
+        label: "规格型号",
+        align: "center",
+        prop: "deviceModel",
+      },
+      {
+        label: "报修日期",
+        align: "center",
+        prop: "repairTime",
+        formatData: (cell) => dayjs(cell).format("YYYY-MM-DD"),
+      },
+      {
+        label: "报修人",
+        align: "center",
+        prop: "repairName",
+      },
+      {
+        label: "故障现象",
+        align: "center",
+        prop: "remark",
+      },
+      {
+        label: "维修人",
+        align: "center",
+        prop: "maintenanceName",
+      },
+      {
+        label: "维修结果",
+        align: "center",
+        prop: "maintenanceResult",
+      },
+      {
+        label: "维修日期",
+        align: "center",
+        prop: "maintenanceTime",
+        formatData: (cell) => (cell ? dayjs(cell).format("YYYY-MM-DD") : ""),
+      },
+      {
+        label: "状态",
+        align: "center",
+        prop: "status",
+        dataType: "slot",
+        slot: "statusRef",
+      },
+      {
+        fixed: "right",
+        label: "操作",
+        dataType: "slot",
+        slot: "operation",
+        align: "center",
+        width: "300px",
+      },
+    ]
 );
 
 // type === 1 维修 2报修间
-const handleDateChange = (value,type) => {
+const handleDateChange = (value, type) => {
   filters.maintenanceTimeStr = null
   filters.c = null
-  if(type === 1){
+  if (type === 1) {
     if (value) {
       filters.maintenanceTimeStr = dayjs(value).format("YYYY-MM-DD");
     }
-  }else{
+  } else {
     if (value) {
       filters.repairTimeStr = dayjs(value).format("YYYY-MM-DD");
     }
@@ -278,10 +279,10 @@ const addMaintain = (row) => {
   maintainModalRef.value.open(row.id, row);
 };
 
-const changePage = ({ page, limit }) => {
-	pagination.currentPage = page;
-	pagination.pageSize = limit;
-	onCurrentChange(page);
+const changePage = ({page, limit}) => {
+  pagination.currentPage = page;
+  pagination.pageSize = limit;
+  onCurrentChange(page);
 };
 
 // 单行删除
@@ -292,18 +293,18 @@ const delRepairByIds = async (ids) => {
     const record = dataList.value.find(item => item.id === id);
     return record && record.status === 1;
   });
-  
+
   if (hasFinished) {
     ElMessage.warning('不能删除状态为完结的记录');
     return;
   }
-  
+
   ElMessageBox.confirm("确认删除报修数据, 此操作不可逆?", "警告", {
     confirmButtonText: "确定",
     cancelButtonText: "取消",
     type: "warning",
   }).then(async () => {
-    const { code } = await delRepair(ids);
+    const {code} = await delRepair(ids);
     if (code === 200) {
       ElMessage.success("删除成功");
       getTableData();
@@ -318,12 +319,12 @@ const handleOut = () => {
     cancelButtonText: "取消",
     type: "warning",
   })
-    .then(() => {
-      proxy.download("/device/repair/export", {}, "设备报修.xlsx");
-    })
-    .catch(() => {
-      ElMessage.info("已取消");
-    });
+      .then(() => {
+        proxy.download("/device/repair/export", {}, "设备报修.xlsx");
+      })
+      .catch(() => {
+        ElMessage.info("已取消");
+      });
 };
 
 onMounted(() => {
@@ -335,6 +336,7 @@ onMounted(() => {
 .table_list {
   margin-top: unset;
 }
+
 .actions {
   display: flex;
   justify-content: space-between;
