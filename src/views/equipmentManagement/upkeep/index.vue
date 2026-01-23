@@ -135,14 +135,6 @@
           <div class="actions">
             <el-text class="mx-1" size="large">任务记录</el-text>
             <div>
-              <el-button
-                type="primary"
-                icon="Plus"
-                :disabled="multipleList.length !== 1"
-                @click="addMaintain"
-              >
-                新增保养
-              </el-button>
               <el-button type="success" icon="Van" @click="addPlan">
                 新增计划
               </el-button>
@@ -181,6 +173,13 @@
           <el-tag v-if="row.status === 0" type="warning">待保养</el-tag>
         </template>
         <template #operation="{ row }">
+          <el-button
+              type="primary"
+              text
+              @click="addMaintain(row)"
+          >
+            新增保养
+          </el-button>
           <el-button
             type="primary"
             text
@@ -379,7 +378,7 @@ const columns = ref([
 		dataType: "slot",
 		slot: "operation",
 		align: "center",
-		width: "200px",
+		width: "300px",
 	},
 ])
 
@@ -500,8 +499,7 @@ const changePage = (page) => {
   getTableData()
 }
 
-const addMaintain = () => {
-  const row = multipleList.value[0]
+const addMaintain = (row) => {
   maintainModalRef.value.open(row.id, row)
 }
 
