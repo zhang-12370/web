@@ -69,11 +69,18 @@
 import {ref, computed, getCurrentInstance} from "vue";
 import ProductSelectDialog from "@/views/basicData/product/ProductSelectDialog.vue";
 import {createStockInventory} from "@/api/inventoryManagement/stockInventory.js";
+import {createStockUnInventory} from "@/api/inventoryManagement/stockUninventory.js";
 
 const props = defineProps({
   visible: {
     type: Boolean,
     required: true,
+  },
+
+  type: {
+    type: String,
+    required: true,
+    default: 'qualified',
   },
 });
 
@@ -119,7 +126,6 @@ const closeModal = () => {
 const handleProductSelect = async (products) => {
   if (products && products.length > 0) {
     const product = products[0];
-    console.log(product)
     formState.value.productId = product.productId;
     formState.value.productName = product.productName;
     formState.value.productModelName = product.model;
@@ -143,13 +149,24 @@ const handleSubmit = () => {
         proxy.$modal.msgError("请选择规格");
         return;
       }
-      createStockInventory(formState.value).then(res => {
-        // 关闭模态框
-        isShow.value = false;
-        // 告知父组件已完成
-        emit('completed');
-        proxy.$modal.msgSuccess("提交成功");
-      })
+      if (props.type === 'qualified') {
+        createStockInventory(formState.value).then(res => {
+          // 关闭模态框
+          isShow.value = false;
+          // 告知父组件已完成
+          emit('completed');
+          proxy.$modal.msgSuccess("提交成功");
+        })
+      } else {
+        createStockUnInventory(formState.value).then(res => {
+          // 关闭模态框
+          isShow.value = false;
+          // 告知父组件已完成
+          emit('completed');
+          proxy.$modal.msgSuccess("提交成功");
+        })
+      }
+
     }
   })
 };
