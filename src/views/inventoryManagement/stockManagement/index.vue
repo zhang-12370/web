@@ -16,7 +16,6 @@ import QualifiedRecord from "@/views/inventoryManagement/stockManagement/Qualifi
 import UnqualifiedRecord from "@/views/inventoryManagement/stockManagement/Unqualified.vue";
 
 const activeTab = ref('qualified')
-const type = ref(0)
 const tabs = ref([
   {
     label: '合格库存',

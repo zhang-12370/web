@@ -20,12 +20,12 @@
         :row-class-name="tableRowClassName" height="calc(100vh - 18.5em)">
         <el-table-column align="center" type="selection" width="55" />
         <el-table-column align="center" label="序号" type="index" width="60" />
-        <el-table-column label="入库日期" prop="createTime" show-overflow-tooltip />
         <el-table-column label="产品大类" prop="productName" show-overflow-tooltip />
         <el-table-column label="规格型号" prop="model" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" show-overflow-tooltip />
         <el-table-column label="库存数量" prop="qualitity" show-overflow-tooltip />
         <el-table-column label="库存预警数量" prop="warnNum"  show-overflow-tooltip />
+        <el-table-column label="备注" prop="remark"  show-overflow-tooltip />
         <el-table-column label="最近更新时间" prop="updateTime" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">

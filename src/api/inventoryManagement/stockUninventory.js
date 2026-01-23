@@ -13,7 +13,7 @@ export const createStockUnInventory = (params) => {
     return request({
         url: "/stockUninventory/addstockUninventory",
         method: "post",
-        params,
+        data: params,
     });
 };
 
@@ -22,6 +22,6 @@ export const subtractStockUnInventory = (params) => {
     return request({
         url: "/stockUninventory/subtractstockUninventory",
         method: "post",
-        params,
+        data: params,
     });
 };
