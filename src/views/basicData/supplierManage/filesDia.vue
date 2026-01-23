@@ -30,6 +30,10 @@
           :isSelection="true"
           @selection-change="handleSelectionChange"
           height="500"
+          @pagination-change="paginationSearch"
+          :total="total"
+          :page="page.current"
+          :limit="page.size"
       >
       </PIMTable>
 			<pagination
