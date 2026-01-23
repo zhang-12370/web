@@ -74,7 +74,7 @@ import { Search } from "@element-plus/icons-vue";
 import { onMounted, ref } from "vue";
 import FormDia from "@/views/personnelManagement/contractManagement/components/formDia.vue";
 import { ElMessageBox } from "element-plus";
-import { staffOnJobListPage } from "@/api/personnelManagement/employeeRecord.js";
+import { staffOnJobListPage } from "@/api/personnelManagement/staffOnJob.js";
 import dayjs from "dayjs";
 import { getToken } from "@/utils/auth.js";
 import FilesDia from "./filesDia.vue";
@@ -191,14 +191,7 @@ const tableColumn = ref([
         clickFun: (row) => {
           openForm("edit", row);
         },
-      },
-      {
-        name: "附件",
-        type: "text",
-        clickFun: (row) => {
-          openFilesFormDia(row);
-        },
-      },
+      }
     ],
   },
 ]);
@@ -245,6 +238,7 @@ const getList = () => {
   tableLoading.value = true;
   const params = { ...searchForm.value, ...page };
   params.entryDate = undefined
+  params.staffState = 1
   staffOnJobListPage(params).then(res => {
     tableLoading.value = false;
     tableData.value = res.data.records
@@ -272,7 +266,7 @@ const handleOut = () => {
     type: "warning",
   })
     .then(() => {
-      proxy.download("/staff/staffOnJob/export", {}, "合同管理.xlsx");
+      proxy.download("/staff/staffOnJob/export", {staffState: 1}, "合同管理.xlsx");
     })
     .catch(() => {
       proxy.$modal.msg("已取消");

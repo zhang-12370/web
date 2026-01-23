@@ -9,6 +9,31 @@ export const getStockManagePage = (params) => {
     });
 };
 
+// 查询生产入库库存信息列表
+export const getStockManagePageByProduction = (params) => {
+    return request({
+        url: "/stockin/listPageCopyByProduction",
+        method: "get",
+        params,
+    });
+};
+// 查询成品库存信息列表
+export const getStockManageProduction = (params) => {
+    return request({
+        url: "/stockin/listPageProductionStock",
+        method: "get",
+        params,
+    });
+};
+// 查询自定义入库库存信息列表
+export const getStockManagePageByCustom = (params) => {
+    return request({
+        url: "/stockin/listPageCopyByCustom",
+        method: "get",
+        params,
+    });
+};
+
 
 // 修改库存信息
 export const updateStockManage = (data) => {
@@ -38,7 +63,7 @@ export function exportStockManage(query) {
     })
 }
 
-//出库接口
+// 出库管理-领用接口
 export const stockOut = (data) => {
     return request({
         url: '/stockmanagement/stockout',

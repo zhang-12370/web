@@ -43,7 +43,7 @@
             />
             <el-table-column label="供应商名称" prop="supplierName" />
             <el-table-column
-              label="发票金额(元)"
+              label="合同金额(元)"
               prop="invoiceAmount"
               show-overflow-tooltip
               :formatter="formattedNumber"
@@ -83,6 +83,7 @@
             :column="tableColumnSon"
             :tableData="originalTableDataSon"
             :isSelection="false"
+            :isShowPagination="false"
             :tableLoading="tableLoadingSon"
             :isShowSummary="isShowSummarySon"
             :summaryMethod="summarizeMainTable1"
@@ -94,14 +95,6 @@
               </el-text>
             </template>
           </PIMTable>
-          <pagination
-            v-show="sonTotal > 0"
-            :total="sonTotal"
-            @pagination="sonPaginationSearch"
-            :layout="page.layout"
-            :page="sonPage.current"
-            :limit="sonPage.size"
-          />
         </div>
       </el-col>
     </el-row>
@@ -117,25 +110,6 @@ import {
 } from "@/api/procurementManagement/paymentLedger.js";
 import Pagination from "../../../components/PIMTable/Pagination.vue";
 
-const tableColumn = ref([
-  {
-    label: "供应商名称",
-    prop: "supplierName",
-    width:240
-  },
-  {
-    label: "发票金额(元)",
-    prop: "invoiceAmount",
-  },
-  {
-    label: "付款金额(元)",
-    prop: "paymentAmount",
-  },
-  {
-    label: "应付金额(元)",
-    prop: "payableAmount",
-  },
-]);
 const tableData = ref([]);
 const tableLoading = ref(false);
 const data = reactive({
@@ -164,11 +138,16 @@ const rowClick = (row) => {
 const tableColumnSon = ref([
   {
     label: "发生日期",
-    prop: "happenTime",
+    prop: "paymentDate",
 		width: 110,
   },
   {
-    label: "发票金额(元)",
+    label: "采购合同号",
+    prop: "purchaseContractNumber",
+		width: 150,
+  },
+  {
+    label: "合同金额(元)",
     prop: "invoiceAmount",
 		width: 200,
     formatData: (params) => {
@@ -177,7 +156,7 @@ const tableColumnSon = ref([
   },
   {
     label: "付款金额(元)",
-    prop: "currentPaymentAmount",
+    prop: "paymentAmount",
 		width: 200,
     formatData: (params) => {
       return params ? parseFloat(params).toFixed(2) : 0;
@@ -214,7 +193,7 @@ const summarizeMainTable = (param) => {
 const summarizeMainTable1 = (param) => {
   let summarizeTable = proxy.summarizeTable(
     param,
-    ["invoiceAmount", "currentPaymentAmount"],
+    ["invoiceAmount", "paymentAmount"],
     {
       ticketsNum: { noDecimal: true }, // 不保留小数
       futureTickets: { noDecimal: true }, // 不保留小数
@@ -245,8 +224,6 @@ const getList = () => {
   paymentLedgerList({
     ...searchForm.value,
     ...page,
-    detailPageNum: detailPageNum.value, // 新增
-    detailPageSize: detailPageSize.value, // 新增
   }).then((res) => {
     let result = res.data;
     tableLoading.value = false;

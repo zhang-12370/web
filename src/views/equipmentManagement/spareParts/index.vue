@@ -37,6 +37,7 @@
           </template>
         </el-table-column>
         <el-table-column prop="price" label="价格" width="140"></el-table-column>
+        <el-table-column prop="quantity" label="数量" width="140"></el-table-column>
         <el-table-column prop="description" label="描述" width="150"></el-table-column>
         <el-table-column label="操作" width="150" fixed="right" align="center">
           <template #default="{ row }">
@@ -85,6 +86,9 @@
         </el-form-item>
         <el-form-item label="备件编号" prop="sparePartsNo">
           <el-input v-model="form.sparePartsNo"></el-input>
+        </el-form-item>
+        <el-form-item label="数量" prop="quantity">
+          <el-input type="number" v-model="form.quantity"></el-input>
         </el-form-item>
         <el-form-item label="状态" prop="status">
           <el-select v-model="form.status" placeholder="请选择状态">
@@ -161,6 +165,9 @@ const rules = reactive({
   ],
   sparePartsNo: [
     { required: true, message: '请输入备件编号', trigger: 'blur' }
+  ],
+  quantity:[
+    { required: true, message: '请输入数量', trigger: 'blur' }
   ],
   status: [
     { required: true, message: '请选择状态', trigger: 'change' }

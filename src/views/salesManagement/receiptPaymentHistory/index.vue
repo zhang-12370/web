@@ -10,24 +10,6 @@
           :prefix-icon="Search"
         />
       </el-form-item>
-      <el-form-item label="客户合同号">
-        <el-input
-          v-model="searchForm.customerContractNo"
-          placeholder="输入客户合同号"
-          @change="handleQuery"
-          clearable
-          :prefix-icon="Search"
-        />
-      </el-form-item>
-      <el-form-item label="项目名称">
-        <el-input
-          v-model="searchForm.projectName"
-          placeholder="输入项目名称"
-          @change="handleQuery"
-          clearable
-          :prefix-icon="Search"
-        />
-      </el-form-item>
       <el-form-item label="回款日期">
         <el-date-picker
           v-model="searchForm.receiptPaymentDate"
@@ -45,6 +27,13 @@
       <el-form-item>
         <el-button type="primary" @click="handleQuery"> 搜索 </el-button>
         <el-button @click="handleExport">导出</el-button>
+        <el-button
+          type="danger"
+          :disabled="selectedRows.length === 0"
+          @click="handleBatchDelete"
+        >
+          批量删除 ({{ selectedRows.length }})
+        </el-button>
       </el-form-item>
     </el-form>
     <div class="table_list">
@@ -60,15 +49,27 @@
         :total="page.total"
         @pagination="pagination"
         @selection-change="handleSelectionChange"
-      ></PIMTable>
+      >
+        <template #operation="{ row }">
+          <el-button
+            type="primary"
+            link
+            size="small"
+            @click="handleDelete(row)"
+          >
+            删除
+          </el-button>
+        </template>
+      </PIMTable>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, getCurrentInstance } from "vue";
+import { ref, reactive, getCurrentInstance, onMounted } from "vue";
 import { Search } from "@element-plus/icons-vue";
-import { receiptPaymentHistoryListPage } from "@/api/salesManagement/receiptPayment.js";
+import { ElMessageBox } from "element-plus";
+import { receiptPaymentHistoryListPage, receiptPaymentDel } from "@/api/salesManagement/receiptPayment.js";
 import useFormData from "@/hooks/useFormData";
 import dayjs from "dayjs";
 
@@ -80,11 +81,6 @@ const tableColumn = ref([
     width:240
   },
   {
-    label: "客户合同号",
-    prop: "customerContractNo",
-    width:240
-  },
-  {
     label: "回款日期",
     prop: "receiptPaymentDate",
     width:100
@@ -93,11 +89,6 @@ const tableColumn = ref([
     label: "客户名称",
     prop: "customerName",
     width:240
-  },
-  {
-    label: "项目名称",
-    prop: "projectName",
-    width:200
   },
   {
     label: "回款金额（元）",
@@ -133,6 +124,14 @@ const tableColumn = ref([
     prop: "createTime",
     width:100
   },
+  {
+    label: "操作",
+    dataType: "slot",
+    fixed: "right",
+    slot: "operation",
+    width: 100,
+    align: "center",
+  },
 ]);
 const tableData = ref([]);
 const selectedRows = ref([]);
@@ -149,8 +148,6 @@ const { form: searchForm } = useFormData({
   receiptPaymentDate: [],
   receiptPaymentDateStart: undefined,
   receiptPaymentDateEnd: undefined,
-  customerContractNo: undefined,
-  projectName: undefined,
 });
 const { receipt_payment_type } = proxy.useDict("receipt_payment_type");
 const isShowSummarySon = ref(true);
@@ -203,6 +200,66 @@ const clearRange = () => {
   searchForm.receiptPaymentDateStart = undefined;
   searchForm.receiptPaymentDateEnd = undefined;
   getList();
+};
+
+// 删除
+const handleDelete = (row) => {
+  ElMessageBox.confirm("确认删除该记录吗？", "提示", {
+    confirmButtonText: "确定",
+    cancelButtonText: "取消",
+    type: "warning",
+  })
+    .then(async () => {
+      try {
+        tableLoading.value = true;
+        await receiptPaymentDel([row.id]);
+        proxy.$modal.msgSuccess("删除成功");
+        getList();
+      } catch (error) {
+        console.error("删除失败:", error);
+        proxy.$modal.msgError("删除失败");
+      } finally {
+        tableLoading.value = false;
+      }
+    })
+    .catch(() => {
+      proxy.$modal.msg("已取消删除");
+    });
+};
+
+// 批量删除
+const handleBatchDelete = () => {
+  if (selectedRows.value.length === 0) {
+    proxy.$modal.msgWarning("请选择要删除的数据");
+    return;
+  }
+  ElMessageBox.confirm(
+    `确定要删除选中的 ${selectedRows.value.length} 条数据吗？`,
+    "删除提示",
+    {
+      confirmButtonText: "确认",
+      cancelButtonText: "取消",
+      type: "warning",
+    }
+  )
+    .then(async () => {
+      try {
+        tableLoading.value = true;
+        const ids = selectedRows.value.map((item) => item.id);
+        await receiptPaymentDel(ids);
+        proxy.$modal.msgSuccess("删除成功");
+        selectedRows.value = [];
+        getList();
+      } catch (error) {
+        console.error("删除失败:", error);
+        proxy.$modal.msgError("删除失败");
+      } finally {
+        tableLoading.value = false;
+      }
+    })
+    .catch(() => {
+      proxy.$modal.msg("已取消");
+    });
 };
 
 // 导出

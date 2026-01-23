@@ -107,8 +107,8 @@ const loadMessages = async () => {
     }
     const params = {
       consigneeId: consigneeId,
-      pageNum: pageNum.value,
-      pageSize: pageSize.value,
+      current: pageNum.value,
+      size: pageSize.value,
       status: activeTab.value === 'read' ? 1 : 0
     }
     const res = await listMessage(params)

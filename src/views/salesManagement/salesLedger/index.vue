@@ -50,11 +50,42 @@
               <el-table-column label="产品大类" prop="productCategory" />
               <el-table-column label="规格型号" prop="specificationModel" />
               <el-table-column label="单位" prop="unit" />
+              <el-table-column label="产品状态" width="100px" align="center">
+                <template #default="scope">
+                  <el-tag v-if="scope.row.approveStatus === 0" type="info">未出库</el-tag>
+                  <el-tag v-if="scope.row.approveStatus === 1" type="success">已出库</el-tag>
+                  <el-tag v-if="scope.row.approveStatus === 2" type="warning">审核中</el-tag>
+                  <el-tag v-if="scope.row.approveStatus === 3" type="success">审核成功</el-tag>
+                  <el-tag v-if="scope.row.approveStatus === 4" type="danger">审核失败</el-tag>
+                </template>
+              </el-table-column>
+              <el-table-column label="发货车牌" minWidth="100px" align="center">
+                <template #default="scope">
+                  <div>
+                    <el-tag type="success" v-if="scope.row.shippingCarNumber">{{ scope.row.shippingCarNumber }}</el-tag>
+                    <el-tag v-else type="info">未发货</el-tag>
+                  </div>
+                </template>
+              </el-table-column>
+              <el-table-column label="发货日期" minWidth="100px" align="center">
+                <template #default="scope">
+                  <div>
+                    <div v-if="scope.row.shippingDate">{{ scope.row.shippingDate }}</div>
+                    <el-tag v-else type="info">未发货</el-tag>
+                  </div>
+                </template>
+              </el-table-column>
               <el-table-column label="数量" prop="quantity" />
               <el-table-column label="税率(%)" prop="taxRate" />
               <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
               <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" />
               <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
+            <!--操作-->
+              <el-table-column Width="60px" label="操作" align="center">
+                <template #default="scope">
+                  <el-button :disabled="scope.row.approveStatus!==2 || scope.row.approveStatus!==5" link type="primary" size="small" @click="openDeliveryForm(scope.row)">发货</el-button>
+                </template>
+              </el-table-column>
             </el-table>
           </template>
         </el-table-column>
@@ -70,12 +101,12 @@
         <el-table-column label="录入人" prop="entryPersonName" width="100" show-overflow-tooltip />
         <el-table-column label="录入日期" prop="entryDate" width="120" show-overflow-tooltip />
         <el-table-column label="签订日期" prop="executionDate" width="120" show-overflow-tooltip />
-        <el-table-column fixed="right" label="操作" min-width="200" align="center">
+        <el-table-column fixed="right" label="操作" min-width="100" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm('edit', scope.row)">编辑</el-button>
 <!--            <el-button link type="primary" size="small" @click="openForm('view', scope.row)">详情</el-button>-->
             <el-button link type="primary" size="small" @click="downLoadFile(scope.row)">附件</el-button>
-            <el-button link type="primary" size="small" @click="openDeliveryForm(scope.row)">发货</el-button>
+<!--            <el-button link type="primary" size="small" @click="openDeliveryForm(scope.row)">发货</el-button>-->
           </template>
         </el-table-column>
       </el-table>
@@ -209,8 +240,7 @@
         </div>
       </template>
     </el-dialog>
-    <el-dialog v-model="productFormVisible" :title="productOperationType === 'add' ? '新增产品' : '编辑产品'" width="40%"
-      @close="closeProductDia">
+    <el-dialog v-model="productFormVisible" :title="productOperationType === 'add' ? '新增产品' : '编辑产品'" width="40%" @close="closeProductDia">
       <el-form :model="productForm" label-width="140px" label-position="top" :rules="productRules" ref="productFormRef">
         <el-row :gutter="30">
           <el-col :span="24">
@@ -328,7 +358,7 @@
 										<span class="value">{{ formatDate(item.createTime) }}</span>
 									</div>
 									<div>
-										
+
 										<span class="label">客户名称：</span>
 										<span class="value">{{ item.customerName || '张爱有' }}</span>
 									</div>
@@ -442,6 +472,15 @@
 						</el-form-item>
 					</el-col>
 				</el-row>
+        <el-row :gutter="30">
+          <el-col :span="24">
+            <el-form-item label="审批人：" prop="approverId">
+              <el-select v-model="deliveryForm.approverId" placeholder="请选择审批人" clearable :disabled="operationType === 'view'">
+                <el-option v-for="item in userList" :key="item.userId" :label="item.nickName" :value="item.userId" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
 			</el-form>
 			<template #footer>
 				<div class="dialog-footer">
@@ -451,18 +490,56 @@
 			</template>
 		</el-dialog>
     <FileListDialog ref="fileListRef" v-model="fileListDialogVisible" />
+    <!-- 导入对话框 -->
+    <el-dialog
+      :title="importUpload.title"
+      v-model="importUpload.open"
+      width="400px"
+      append-to-body
+    >
+      <el-upload
+        ref="importUploadRef"
+        :limit="1"
+        accept=".xlsx, .xls"
+        :headers="importUpload.headers"
+        :action="importUpload.url"
+        :disabled="importUpload.isUploading"
+        :before-upload="importUpload.beforeUpload"
+        :on-progress="importUpload.onProgress"
+        :on-success="importUpload.onSuccess"
+        :on-error="importUpload.onError"
+        :on-change="importUpload.onChange"
+        :auto-upload="false"
+        drag
+      >
+        <el-icon class="el-icon--upload"><UploadFilled /></el-icon>
+        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+        <template #tip>
+          <div class="el-upload__tip text-center">
+            <span>仅允许导入xls、xlsx格式文件。</span>
+          </div>
+        </template>
+      </el-upload>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submitImportFile" :loading="importUpload.isUploading">确 定</el-button>
+          <el-button @click="importUpload.open = false">取 消</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
 import { getToken } from "@/utils/auth";
 import pagination from "@/components/PIMTable/Pagination.vue";
-import {onMounted, ref} from "vue";
+import {onMounted, ref, getCurrentInstance} from "vue";
 import { addShippingInfo } from "@/api/salesManagement/deliveryLedger.js";
-import {ElMessage, ElMessageBox} from "element-plus";
+import { ElMessageBox, ElMessage } from "element-plus";
+import { UploadFilled } from "@element-plus/icons-vue";
 import useUserStore from "@/store/modules/user";
 import { userListNoPage } from "@/api/system/user.js";
-import FileListDialog from '@/components/Dialog/FileListDialog.vue';
+import FileList from "./fileList.vue";
 import {
   ledgerListPage,
   productList,
@@ -477,7 +554,6 @@ import {
 import { modelList, productTreeList } from "@/api/basicData/product.js";
 import useFormData from "@/hooks/useFormData.js";
 import dayjs from "dayjs";
-import { getCurrentDate } from "@/utils/index.js";
 
 const userStore = useUserStore();
 const { proxy } = getCurrentInstance();
@@ -602,9 +678,62 @@ const deliveryFormData = reactive({
     shippingCarNumber: [
       { required: true, message: "请输入发货车牌号", trigger: "blur" }
     ],
+    approverId:[
+      {
+        required: true,message: "",
+      }
+    ]
   },
 });
 const { deliveryForm, deliveryRules } = toRefs(deliveryFormData);
+
+// 导入相关
+const importUploadRef = ref(null);
+const importUpload = reactive({
+  title: "导入销售台账",
+  open: false,
+  url: import.meta.env.VITE_APP_BASE_API + "/sales/ledger/import",
+  headers: { Authorization: "Bearer " + getToken() },
+  isUploading: false,
+  beforeUpload: (file) => {
+    const isExcel = file.name.endsWith('.xlsx') || file.name.endsWith('.xls');
+    const isLt10M = file.size / 1024 / 1024 < 10;
+    if (!isExcel) {
+      proxy.$modal.msgError("上传文件只能是 xlsx/xls 格式!");
+      return false;
+    }
+    if (!isLt10M) {
+      proxy.$modal.msgError("上传文件大小不能超过 10MB!");
+      return false;
+    }
+    return true;
+  },
+  onChange: (file, fileList) => {
+    console.log('文件状态改变', file, fileList);
+  },
+  onProgress: (event, file, fileList) => {
+    console.log('上传中...', event.percent);
+  },
+  onSuccess: (response, file, fileList) => {
+    console.log('上传成功', response, file, fileList);
+    importUpload.isUploading = false;
+    if (response.code === 200) {
+      proxy.$modal.msgSuccess("导入成功");
+      importUpload.open = false;
+      if (importUploadRef.value) {
+        importUploadRef.value.clearFiles();
+      }
+      getList();
+    } else {
+      proxy.$modal.msgError(response.msg || "导入失败");
+    }
+  },
+  onError: (error, file, fileList) => {
+    console.error('上传失败', error, file, fileList);
+    importUpload.isUploading = false;
+    proxy.$modal.msgError("导入失败，请重试");
+  },
+});
 
 const changeDaterange = (value) => {
   if (value) {
@@ -629,7 +758,9 @@ const paginationChange = (obj) => {
   page.size = obj.limit;
   getList();
 };
-const getList = () => {
+const getList =async () => {
+  let userLists = await userListNoPage();
+  userList.value = userLists.data;
   tableLoading.value = true;
   const { entryDate, ...rest } = searchForm;
   ledgerListPage({ ...rest, ...page })
@@ -662,7 +793,6 @@ const getModels = (value) => {
   });
 };
 const getProductModel = (value) => {
-  console.log("value", value);
   const index = modelOptions.value.findIndex((item) => item.id === value);
   if (index !== -1) {
     productForm.value.specificationModel = modelOptions.value[index].model;
@@ -687,6 +817,7 @@ const findNodeById = (nodes, productId) => {
   return null; // 没有找到节点，返回null
 };
 function convertIdToValue(data) {
+  if (!data || !Array.isArray(data)) return [];
   return data.map((item) => {
     const { id, children, ...rest } = item;
     const newItem = {
@@ -710,23 +841,31 @@ const productSelected = (selectedRows) => {
   productSelectedRows.value = selectedRows;
 };
 const expandedRowKeys = ref([]);
-// 展开行
-const expandChange = (row, expandedRows) => {
-  if (expandedRows.length > 0) {
+// 展开行（始终只展开一行）
+const expandChange = (row) => {
+  const rowKey = row.id;
+  const isExpanded = expandedRowKeys.value.includes(rowKey);
+
+  if (isExpanded) {
+    // 当前行已展开 -> 收起
     expandedRowKeys.value = [];
-    try {
-      productList({ salesLedgerId: row.id, type: 1 }).then((res) => {
-        const index = tableData.value.findIndex((item) => item.id === row.id);
-        if (index > -1) {
-          tableData.value[index].children = res.data;
-        }
-        expandedRowKeys.value.push(row.id);
-      });
-    } catch (error) {
-      console.log(error);
-    }
-  } else {
-    expandedRowKeys.value = [];
+    return;
+  }
+
+  // 展开当前行前，先收起其它行
+  expandedRowKeys.value = [];
+
+  try {
+    productList({ salesLedgerId: row.id, type: 1 }).then((res) => {
+      const index = tableData.value.findIndex((item) => item.id === row.id);
+      if (index > -1) {
+        tableData.value[index].children = res.data;
+      }
+      // 只保留当前这一行处于展开状态
+      expandedRowKeys.value = [rowKey];
+    });
+  } catch (error) {
+    console.log(error);
   }
 };
 // 主表合计方法
@@ -750,8 +889,6 @@ const openForm = async (type, row) => {
   operationType.value = type;
   form.value = {};
   productData.value = [];
-  let userLists = await userListNoPage();
-  userList.value = userLists.data;
   customerList().then((res) => {
     customerOption.value = res;
   });
@@ -846,10 +983,16 @@ const closeDia = () => {
 
 const productIndex = ref(0);
 // 打开产品弹框
-const openProductForm = (type, row,index) => {
+const openProductForm =async (type, row,index) => {
   productOperationType.value = type;
   productForm.value = {};
   proxy.resetForm("productFormRef");
+  // 新增、编辑都需先加载产品树，否则 el-tree-select 无数据
+  try {
+    await getProductOptions();
+  } catch (e) {
+    console.error("加载产品树失败", e);
+  }
   if (type === "edit") {
     productForm.value = { ...row };
     productIndex.value = index;
@@ -931,6 +1074,21 @@ const closeProductDia = () => {
   proxy.resetForm("productFormRef");
   productFormVisible.value = false;
 };
+// 导入
+const handleImport = () => {
+  importUpload.title = "导入销售台账";
+  importUpload.open = true;
+  if (importUploadRef.value) {
+    importUploadRef.value.clearFiles();
+  }
+};
+
+// 提交导入文件
+const submitImportFile = () => {
+  importUpload.isUploading = true;
+  proxy.$refs["importUploadRef"].submit();
+};
+
 // 导出
 const handleOut = () => {
   ElMessageBox.confirm("选中的内容将被导出，是否确认导出？", "导出", {
@@ -1296,6 +1454,15 @@ const formatDateTime = (date) => {
 	const seconds = String(date.getSeconds()).padStart(2, "0");
 	return `${year}/${month}/${day} ${hours}:${minutes}:${seconds}`;
 };
+// 获取当前日期并格式化为 YYYY-MM-DD
+function getCurrentDate() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0"); // 月份从0开始
+  const day = String(today.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 // 计算产品总数量
 const getTotalQuantity = (products) => {
   if (!products || products.length === 0) return '0';
@@ -1508,28 +1675,20 @@ const calculateFromTaxRate = () => {
  * @param row 下载文件的相关信息对象
  */
 const fileListRef = ref(null)
-const fileListDialogVisible = ref(false)
 const downLoadFile = (row) => {
   getSalesLedgerWithProducts({ id: row.id, type: 1 }).then((res) => {
-    if (fileListRef.value) {
-      fileListRef.value.open(res.salesLedgerFiles)
-      fileListDialogVisible.value = true
-    }
+    fileListRef.value.open(res.salesLedgerFiles)
   });
 }
 
 // 打开发货弹框
 const openDeliveryForm = (row) => {
-  getProductInventory({ salesLedgerId: row.id, type:1 }).then((res) => {
-    currentDeliveryRow.value = row;
-    deliveryForm.value = {
-      shippingDate: getCurrentDate(),
-      shippingCarNumber: "",
-    };
-    deliveryFormVisible.value = true;
-  }).catch(err => {
-    ElMessage.error(err.msg);
-  });
+  currentDeliveryRow.value = row;
+  deliveryForm.value = {
+    shippingDate: "", // 移除默认值设置
+    shippingCarNumber: "",
+  };
+  deliveryFormVisible.value = true;
 };
 
 // 提交发货表单
@@ -1537,7 +1696,9 @@ const submitDelivery = () => {
   proxy.$refs["deliveryFormRef"].validate((valid) => {
     if (valid) {
       addShippingInfo({
-        salesLedgerId: currentDeliveryRow.value.id,
+        approverId:deliveryForm.value.approverId,
+        salesLedgerId: currentDeliveryRow.value.salesLedgerId,
+        salesLedgerProductId: currentDeliveryRow.value.id,
         shippingDate: deliveryForm.value.shippingDate,
         shippingCarNumber: deliveryForm.value.shippingCarNumber,
       })
@@ -1545,6 +1706,7 @@ const submitDelivery = () => {
           proxy.$modal.msgSuccess("发货成功");
           closeDeliveryDia();
           getList();
+          expandedRowKeys.value = [];
         })
         .catch(() => {
           proxy.$modal.msgError("发货失败，请重试");

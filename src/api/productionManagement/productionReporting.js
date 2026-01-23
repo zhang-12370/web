@@ -33,3 +33,11 @@ export function productionReportUpdate(query) {
     data: query,
   });
 }
+// 生产报工-删除
+export function productionReportDelete(query) {
+  return request({
+    url: "/productionProductMain/delete",
+    method: "delete",
+    data: query,
+  });
+}

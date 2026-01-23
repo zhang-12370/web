@@ -34,7 +34,6 @@
 
 <script setup>
 import {ref} from "vue";
-import {getStaffJoinInfo, staffJoinAdd, staffJoinUpdate} from "@/api/personnelManagement/onboarding.js";
 import {Search} from "@element-plus/icons-vue";
 import {
   qualityInspectParamDel,

@@ -89,7 +89,9 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="处理结果：" prop="dealResult">
-              <el-input v-model="form.dealResult" placeholder="请输入" clearable/>
+              <el-select v-model="form.dealResult" placeholder="请选择" clearable>
+                <el-option :label="item.label" :value="item.value" v-for="item in rejection_handling" :key="item.value" />
+              </el-select>
             </el-form-item>
           </el-col>
         </el-row>
@@ -135,6 +137,7 @@ import {
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 
+const { rejection_handling } = proxy.useDict("rejection_handling")
 const dialogFormVisible = ref(false);
 const operationType = ref('')
 const data = reactive({
