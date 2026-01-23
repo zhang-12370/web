@@ -214,7 +214,7 @@ const handleOut = () => {
 		type: "warning",
 	})
 		.then(() => {
-			proxy.download("/stockmanagement/export", {}, "出库台账.xlsx");
+			proxy.download("/stockOutRecord/exportStockOutRecord", {type: props.type}, props.type === '0' ? "合格出库台账.xlsx" : "不合格出库台账.xlsx");
 		})
 		.catch(() => {
 			proxy.$modal.msg("已取消");
