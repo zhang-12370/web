@@ -27,7 +27,7 @@
                   <el-option label="已拒绝" value="rejected" />
                 </el-select>
               </el-col>
-              <el-col :span="8">
+              <el-col :span="6">
                 <el-button type="primary" @click="searchSealApplications">搜索</el-button>
                 <el-button @click="resetSealSearch">重置</el-button>
                 <el-button @click="handleExport">导出</el-button>
