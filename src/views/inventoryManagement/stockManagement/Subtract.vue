@@ -41,7 +41,7 @@
             label="数量"
             prop="qualitity"
         >
-          <el-input-number v-model="formState.qualitity" :step="1" :min="0" style="width: 100%" />
+          <el-input-number v-model="formState.qualitity" :step="1" :min="1" :max="maxQuality" style="width: 100%" />
         </el-form-item>
 
         <el-form-item label="备注" prop="remark">
@@ -87,10 +87,13 @@ onMounted(() => {
   initFormData()
 })
 
+const maxQuality = computed(() => {
+  return props.record.qualitity ? props.record.qualitity :  0;
+})
+
 const initFormData = () => {
   if (props.record) {
     formState.value = {
-      ...formState.value,
       ...props.record,
     }
   }
