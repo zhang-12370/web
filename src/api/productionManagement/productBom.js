@@ -45,3 +45,13 @@ export function getByModel(productModelId) {
     params: { productModelId },
   });
 }
+
+// 导出BOM
+export function exportBom(bomId) {
+  return request({
+    url: "/productBom/exportBom",
+    method: "post",
+    params: { bomId },
+    responseType: "blob",
+  });
+}
