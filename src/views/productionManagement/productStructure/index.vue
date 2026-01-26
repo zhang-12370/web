@@ -1,42 +1,25 @@
 <template>
   <div class="app-container">
     <div style="text-align: right; margin-bottom: 10px;">
+      <el-button type="info" plain icon="Upload" @click="handleImport">导入</el-button>
+      <el-button type="warning" plain icon="Download" @click="handleExport"
+        :disabled="selectedRows.length !== 1">导出</el-button>
       <el-button type="primary" @click="handleAdd">新增</el-button>
       <el-button type="danger" plain @click="handleBatchDelete" :disabled="selectedRows.length === 0">删除</el-button>
     </div>
-    <PIMTable
-        rowKey="id"
-        :column="tableColumn"
-        :tableData="tableData"
-        :page="page"
-        :isSelection="true"
-        @selection-change="handleSelectionChange"
-        :tableLoading="tableLoading"
-        @pagination="pagination"
-    >
-      <template #detail="{row}">
-        <el-button
-            type="primary"
-            text
-            @click="showDetail(row)">{{ row.bomNo }}
+    <PIMTable rowKey="id" :column="tableColumn" :tableData="tableData" :page="page" :isSelection="true"
+      @selection-change="handleSelectionChange" :tableLoading="tableLoading" @pagination="pagination">
+      <template #detail="{ row }">
+        <el-button type="primary" text @click="showDetail(row)">{{ row.bomNo }}
         </el-button>
       </template>
     </PIMTable>
-    <StructureEdit v-if="showEdit" v-model:show-model="showEdit" :record="currentRow"/>
-    
+    <StructureEdit v-if="showEdit" v-model:show-model="showEdit" :record="currentRow" />
+
     <!-- 新增/编辑弹窗 -->
-    <el-dialog
-        v-model="dialogVisible"
-        :title="operationType === 'add' ? '新增BOM' : '编辑BOM'"
-        width="600px"
-        @close="closeDialog"
-    >
-      <el-form
-          ref="formRef"
-          :model="form"
-          :rules="rules"
-          label-width="120px"
-      >
+    <el-dialog v-model="dialogVisible" :title="operationType === 'add' ? '新增BOM' : '编辑BOM'" width="600px"
+      @close="closeDialog">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-form-item label="产品名称" prop="productModelId">
           <el-button type="primary" @click="showProductSelectDialog = true">
             {{ form.productName || '选择产品' }}
@@ -46,13 +29,7 @@
           <el-input v-model="form.version" placeholder="请输入版本号" clearable />
         </el-form-item>
         <el-form-item label="备注" prop="remark">
-          <el-input
-              v-model="form.remark"
-              type="textarea"
-              :rows="3"
-              placeholder="请输入备注"
-              clearable
-          />
+          <el-input v-model="form.remark" type="textarea" :rows="3" placeholder="请输入备注" clearable />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -60,19 +37,37 @@
         <el-button type="primary" @click="handleSubmit">确定</el-button>
       </template>
     </el-dialog>
-    
+
     <!-- 产品选择弹窗 -->
-    <ProductSelectDialog
-        v-model="showProductSelectDialog"
-        @confirm="handleProductSelect"
-        single
-    />
+    <ProductSelectDialog v-model="showProductSelectDialog" @confirm="handleProductSelect" single />
+
+    <!-- BOM导入对话框 -->
+    <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
+      <el-upload ref="uploadRef" :limit="1" accept=".xlsx, .xls" :headers="upload.headers" :action="upload.url"
+        :disabled="upload.isUploading" :on-progress="handleFileUploadProgress" :on-success="handleFileSuccess"
+        :auto-upload="false" drag>
+        <el-icon class="el-icon--upload"><upload-filled /></el-icon>
+        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+        <template #tip>
+          <div class="el-upload__tip text-center">
+            <span>仅允许导入xls、xlsx格式文件。</span>
+          </div>
+        </template>
+      </el-upload>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submitFileForm">确 定</el-button>
+          <el-button @click="upload.open = false">取 消</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
 import { ref, reactive, toRefs, onMounted, getCurrentInstance, defineAsyncComponent } from "vue";
-import { listPage, add, update, batchDelete } from "@/api/productionManagement/productBom.js";
+import { getToken } from "@/utils/auth";
+import { listPage, add, update, batchDelete, exportBom } from "@/api/productionManagement/productBom.js";
 import { useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import ProductSelectDialog from "@/views/basicData/product/ProductSelectDialog.vue";
@@ -92,7 +87,7 @@ const tableColumn = ref([
   {
     label: "产品名称",
     prop: "productName",
-    
+
     minWidth: 160
   },
   {
@@ -145,6 +140,20 @@ const dialogVisible = ref(false);
 const operationType = ref('add'); // add | edit
 const formRef = ref(null);
 const showProductSelectDialog = ref(false);
+
+//  BOM导入参数
+const upload = reactive({
+  // 是否显示弹出层（BOM导入）
+  open: false,
+  // 弹出层标题（BOM导入）
+  title: "",
+  // 是否禁用上传
+  isUploading: false,
+  // 设置上传的请求头部
+  headers: { Authorization: "Bearer " + getToken() },
+  // 上传的地址
+  url: import.meta.env.VITE_APP_BASE_API + "/productBom/uploadBom"
+});
 
 const page = reactive({
   current: 1,
@@ -246,7 +255,7 @@ const handleDelete = (row) => {
           proxy.$modal.msgError('删除失败');
         });
     })
-    .catch(() => {});
+    .catch(() => { });
 };
 
 // 批量删除
@@ -271,7 +280,7 @@ const handleBatchDelete = () => {
           proxy.$modal.msgError('删除失败');
         });
     })
-    .catch(() => {});
+    .catch(() => { });
 };
 
 // 产品选择
@@ -319,6 +328,73 @@ const handleSubmit = () => {
 const closeDialog = () => {
   dialogVisible.value = false;
   formRef.value?.resetFields();
+};
+
+//  导入按钮操作
+const handleImport = () => {
+  upload.title = "BOM导入";
+  upload.open = true;
+};
+
+//  文件上传中处理
+const handleFileUploadProgress = (event, file, fileList) => {
+  upload.isUploading = true;
+};
+
+//  文件上传成功处理
+const handleFileSuccess = (response, file, fileList) => {
+  upload.open = false;
+  upload.isUploading = false;
+  proxy.$refs["uploadRef"].handleRemove(file);
+  if (response.code === 200) {
+    proxy.$modal.msgSuccess(response.msg || "导入成功");
+    getList();
+  } else {
+    proxy.$alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + "</div>", "导入结果", { dangerouslyUseHTMLString: true });
+  }
+};
+
+// 提交上传文件
+const submitFileForm = () => {
+  proxy.$refs["uploadRef"].submit();
+};
+
+//  导出按钮操作
+const handleExport = () => {
+  if (selectedRows.value.length !== 1) {
+    proxy.$modal.msgWarning("请选择一条数据进行导出");
+    return;
+  }
+
+  const bomId = selectedRows.value[0].id;
+  const fileName = `BOM_${selectedRows.value[0].bomNo || bomId}.xlsx`;
+
+  exportBom(bomId).then(res => {
+    // 返回的数据是否为空
+    if (!res) {
+      proxy.$modal.msgError("导出失败，返回数据为空");
+      return;
+    }
+
+    const blob = new Blob([res], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const downloadElement = document.createElement('a');
+    const href = window.URL.createObjectURL(blob);
+
+    downloadElement.style.display = 'none';
+    downloadElement.href = href;
+    downloadElement.download = fileName;
+
+    document.body.appendChild(downloadElement);
+    downloadElement.click();
+
+    document.body.removeChild(downloadElement);
+    window.URL.revokeObjectURL(href);
+
+    proxy.$modal.msgSuccess("导出成功");
+  }).catch(err => {
+    console.error("导出异常：", err);
+    proxy.$modal.msgError("系统异常，导出失败");
+  });
 };
 
 // 查看详情

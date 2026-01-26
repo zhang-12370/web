@@ -1,151 +1,160 @@
 <template>
-	<div class="app-container">
-		<div class="search_form">
-			<el-form :model="searchForm" :inline="true">
-				<el-form-item label="客户名称：">
-					<el-input v-model="searchForm.customerName" placeholder="请输入" clearable prefix-icon="Search"
-										@change="handleQuery" />
-				</el-form-item>
-				<el-form-item label="销售合同号：">
-					<el-input v-model="searchForm.salesContractNo" placeholder="请输入" clearable prefix-icon="Search"
-										@change="handleQuery" />
-				</el-form-item>
-				<el-form-item label="录入日期：">
-					<el-date-picker v-model="searchForm.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD" type="daterange"
-													placeholder="请选择" clearable @change="changeDaterange" />
-				</el-form-item>
-				<el-form-item>
-					<el-button type="primary" @click="handleQuery"> 搜索 </el-button>
-				</el-form-item>
-			</el-form>
-		</div>
-		<div class="table_list">
-			<div class="actions">
-				<div></div>
-				<div>
-					<el-button type="primary" @click="openForm('add')">
-						新增台账
-					</el-button>
-					<el-button @click="handleImport">导入</el-button>
-					<el-button @click="handleOut">导出</el-button>
-					<el-button type="danger" plain @click="handleDelete">删除</el-button>
-					<el-button type="primary" plain @click="handlePrint">打印</el-button>
-				</div>
-			</div>
-			<el-table :data="tableData" border v-loading="tableLoading" @selection-change="handleSelectionChange"
-								:expand-row-keys="expandedRowKeys" :row-key="(row) => row.id" show-summary style="width: 100%"
-								:summary-method="summarizeMainTable" @expand-change="expandChange" height="calc(100vh - 21em)">
-				<el-table-column align="center" type="selection" width="55" />
-				<el-table-column type="expand">
-					<template #default="props">
-						<el-table :data="props.row.children" border show-summary :summary-method="summarizeChildrenTable">
-							<el-table-column align="center" label="序号" type="index" width="60" />
-							<el-table-column label="产品大类" prop="productCategory" />
-							<el-table-column label="规格型号" prop="specificationModel" />
-							<el-table-column label="单位" prop="unit" />
-							<el-table-column label="数量" prop="quantity" />
-							<el-table-column label="税率(%)" prop="taxRate" />
-							<el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
-							<el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" />
-							<el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
-							<el-table-column label="产品状态"
-															 width="100px"
-															 align="center">
-								<template #default="scope">
-									<el-tag v-if="scope.row.approveStatus === 1"
-													type="success">充足</el-tag>
-									<el-tag v-else
-													type="danger">不足</el-tag>
-								</template>
-							</el-table-column>
-							<el-table-column label="发货状态" prop="shippingStatus" width="140" align="center" show-overflow-tooltip />
-							<el-table-column label="发货日期"
-															 minWidth="100px"
-															 align="center">
-								<template #default="scope">
-									<div>
-										<div v-if="scope.row.shippingDate">{{ scope.row.shippingDate }}</div>
-										<el-tag v-else
-														type="info">-</el-tag>
-									</div>
-								</template>
-							</el-table-column>
-							<el-table-column Width="60px"
-															 label="操作"
-															 align="center">
-								<template #default="scope">
-									<el-button
-														 link
-														 type="primary"
-														 size="small"
-														 @click="openDeliveryForm(scope.row)">发货</el-button>
-								</template>
-							</el-table-column>
-						</el-table>
-					</template>
-				</el-table-column>
-				<el-table-column align="center" label="序号" type="index" width="60" />
-				<el-table-column label="销售合同号" prop="salesContractNo" show-overflow-tooltip />
-				<el-table-column label="客户名称" prop="customerName" show-overflow-tooltip />
-				<el-table-column label="业务员" prop="salesman" width="100" show-overflow-tooltip />
-				<el-table-column label="合同金额(元)" prop="contractAmount" width="220" show-overflow-tooltip
-												 :formatter="formattedNumber" />
-				<el-table-column label="录入人" prop="entryPersonName" width="100" show-overflow-tooltip />
-				<el-table-column label="签订日期" prop="executionDate" width="120" show-overflow-tooltip />
-				<el-table-column label="录入日期" prop="entryDate" width="120" show-overflow-tooltip />
-				<el-table-column fixed="right" label="操作" width="120" align="center">
-					<template #default="scope">
-						<el-button link type="primary" size="small" @click="openForm('edit', scope.row)">编辑</el-button>
-						<el-button link type="primary" size="small" @click="downLoadFile(scope.row)">附件</el-button>
-					</template>
-				</el-table-column>
-			</el-table>
-			<pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
-									:page="page.current" :limit="page.size" @pagination="paginationChange" />
-		</div>
-		<FormDialog
-			v-model="dialogFormVisible"
-			:title="operationType === 'add' ? '新增销售台账页面' : '编辑销售台账页面'"
-			:width="'70%'"
-			:operation-type="operationType"
-			@close="closeDia"
-			@confirm="submitForm"
-			@cancel="closeDia">
-			<el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
-				<el-row v-if="operationType !== 'view'">
-					<el-col :span="24" style="display:flex; justify-content:flex-end; gap:10px; margin-bottom: 6px;">
-						<el-button type="primary" plain @click="openQuotationDialog">从审批通过的报价单导入</el-button>
-					</el-col>
-				</el-row>
-				<el-row :gutter="30">
-					<el-col :span="12">
-						<el-form-item label="销售合同号：" prop="salesContractNo">
-							<el-input v-model="form.salesContractNo" placeholder="自动生成" clearable disabled />
-						</el-form-item>
-					</el-col>
-					<el-col :span="12">
-						<el-form-item label="业务员：" prop="salesman">
-							<el-select v-model="form.salesman"
-												 filterable
-												 :reserve-keyword="false" placeholder="请选择" clearable :disabled="operationType === 'view'">
-								<el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
-													 :value="item.nickName" />
-							</el-select>
-						</el-form-item>
-					</el-col>
-				</el-row>
-				<el-row :gutter="30">
-					<el-col :span="12">
-						<el-form-item label="客户名称：" prop="customerId">
-							<el-select v-model="form.customerId" placeholder="请选择" clearable :disabled="operationType === 'view'" filterable>
-								<el-option v-for="item in customerOption" :key="item.id" :label="item.customerName" :value="item.id">
-									{{
-										item.customerName + "——" + item.taxpayerIdentificationNumber
-									}}
-								</el-option>
-							</el-select>
-						</el-form-item>
-					</el-col>
+  <div class="app-container">
+    <div class="search_form">
+      <el-form :model="searchForm" :inline="true">
+        <el-form-item label="客户名称：">
+          <el-input v-model="searchForm.customerName" placeholder="请输入" clearable prefix-icon="Search"
+            @change="handleQuery" />
+        </el-form-item>
+        <el-form-item label="客户合同号：">
+          <el-input v-model="searchForm.customerContractNo" placeholder="请输入" clearable prefix-icon="Search"
+            @change="handleQuery" />
+        </el-form-item>
+        <el-form-item label="销售合同号：">
+          <el-input v-model="searchForm.salesContractNo" placeholder="请输入" clearable prefix-icon="Search"
+            @change="handleQuery" />
+        </el-form-item>
+        <el-form-item label="项目名称：">
+          <el-input v-model="searchForm.projectName" placeholder="请输入" clearable prefix-icon="Search"
+            @change="handleQuery" />
+        </el-form-item>
+        <el-form-item label="录入日期：">
+          <el-date-picker v-model="searchForm.entryDate" value-format="YYYY-MM-DD" format="YYYY-MM-DD" type="daterange"
+            placeholder="请选择" clearable @change="changeDaterange" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="handleQuery"> 搜索 </el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+    <div class="table_list">
+      <div class="actions">
+        <div></div>
+        <div>
+          <el-button type="primary" @click="openForm('add')">
+            新增台账
+          </el-button>
+          <el-button @click="handleOut">导出</el-button>
+          <el-button type="danger" plain @click="handleDelete">删除</el-button>
+          <el-button type="primary" plain @click="handlePrint">打印</el-button>
+        </div>
+      </div>
+      <el-table :data="tableData" border v-loading="tableLoading" @selection-change="handleSelectionChange"
+        :expand-row-keys="expandedRowKeys" :row-key="(row) => row.id" show-summary style="width: 100%"
+        :summary-method="summarizeMainTable" @expand-change="expandChange" height="calc(100vh - 18.5em)">
+        <el-table-column align="center" type="selection" width="55" />
+        <el-table-column type="expand">
+          <template #default="props">
+            <el-table :data="props.row.children" border show-summary :summary-method="summarizeChildrenTable">
+              <el-table-column align="center" label="序号" type="index" width="60" />
+              <el-table-column label="产品大类" prop="productCategory" />
+              <el-table-column label="规格型号" prop="specificationModel" />
+              <el-table-column label="单位" prop="unit" />
+              <el-table-column label="产品状态" width="100px" align="center">
+                <template #default="scope">
+                  <el-tag v-if="scope.row.approveStatus === 0" type="info">未出库</el-tag>
+                  <el-tag v-if="scope.row.approveStatus === 1" type="success">已出库</el-tag>
+                  <el-tag v-if="scope.row.approveStatus === 2" type="warning">审核中</el-tag>
+                  <el-tag v-if="scope.row.approveStatus === 3" type="success">审核成功</el-tag>
+                  <el-tag v-if="scope.row.approveStatus === 4" type="danger">审核失败</el-tag>
+                </template>
+              </el-table-column>
+              <el-table-column label="发货车牌" minWidth="100px" align="center">
+                <template #default="scope">
+                  <div>
+                    <el-tag type="success" v-if="scope.row.shippingCarNumber">{{ scope.row.shippingCarNumber }}</el-tag>
+                    <el-tag v-else type="info">未发货</el-tag>
+                  </div>
+                </template>
+              </el-table-column>
+              <el-table-column label="发货日期" minWidth="100px" align="center">
+                <template #default="scope">
+                  <div>
+                    <div v-if="scope.row.shippingDate">{{ scope.row.shippingDate }}</div>
+                    <el-tag v-else type="info">未发货</el-tag>
+                  </div>
+                </template>
+              </el-table-column>
+              <el-table-column label="数量" prop="quantity" />
+              <el-table-column label="税率(%)" prop="taxRate" />
+              <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
+              <el-table-column label="含税总价(元)" prop="taxInclusiveTotalPrice" :formatter="formattedNumber" />
+              <el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
+            <!--操作-->
+              <el-table-column Width="60px" label="操作" align="center">
+                <template #default="scope">
+                  <el-button :disabled="scope.row.approveStatus!==2 || scope.row.approveStatus!==5" link type="primary" size="small" @click="openDeliveryForm(scope.row)">发货</el-button>
+                </template>
+              </el-table-column>
+            </el-table>
+          </template>
+        </el-table-column>
+        <el-table-column align="center" label="序号" type="index" width="60" />
+        <el-table-column label="销售合同号" prop="salesContractNo" width="180" show-overflow-tooltip />
+        <el-table-column label="客户合同号" prop="customerContractNo" width="180" show-overflow-tooltip />
+        <el-table-column label="客户名称" prop="customerName" width="300" show-overflow-tooltip />
+        <el-table-column label="业务员" prop="salesman" width="100" show-overflow-tooltip />
+        <el-table-column label="项目名称" prop="projectName" width="180" show-overflow-tooltip />
+        <el-table-column label="付款方式" prop="paymentMethod" show-overflow-tooltip />
+        <el-table-column label="合同金额(元)" prop="contractAmount" width="220" show-overflow-tooltip
+          :formatter="formattedNumber" />
+        <el-table-column label="录入人" prop="entryPersonName" width="100" show-overflow-tooltip />
+        <el-table-column label="录入日期" prop="entryDate" width="120" show-overflow-tooltip />
+        <el-table-column label="签订日期" prop="executionDate" width="120" show-overflow-tooltip />
+        <el-table-column fixed="right" label="操作" min-width="100" align="center">
+          <template #default="scope">
+            <el-button link type="primary" size="small" @click="openForm('edit', scope.row)">编辑</el-button>
+<!--            <el-button link type="primary" size="small" @click="openForm('view', scope.row)">详情</el-button>-->
+            <el-button link type="primary" size="small" @click="downLoadFile(scope.row)">附件</el-button>
+<!--            <el-button link type="primary" size="small" @click="openDeliveryForm(scope.row)">发货</el-button>-->
+          </template>
+        </el-table-column>
+      </el-table>
+      <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
+        :page="page.current" :limit="page.size" @pagination="paginationChange" />
+    </div>
+    <el-dialog v-model="dialogFormVisible" :title="operationType === 'add' ? '新增销售台账页面' : '编辑销售台账页面'" width="70%"
+      @close="closeDia">
+      <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="销售合同号：" prop="salesContractNo">
+              <el-input v-model="form.salesContractNo" placeholder="自动生成" clearable disabled />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="业务员：" prop="salesman">
+              <el-select v-model="form.salesman" placeholder="请选择" clearable :disabled="operationType === 'view'">
+                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
+                  :value="item.nickName" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="客户合同号：" prop="customerContractNo">
+              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable :disabled="operationType === 'view'"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="客户名称：" prop="customerId">
+              <el-select v-model="form.customerId" placeholder="请选择" clearable :disabled="operationType === 'view'">
+                <el-option v-for="item in customerOption" :key="item.id" :label="item.customerName" :value="item.id">
+                  {{
+                    item.customerName + "——" + item.taxpayerIdentificationNumber
+                  }}
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="项目名称：" prop="projectName">
+              <el-input v-model="form.projectName" placeholder="请输入" clearable :disabled="operationType === 'view'" />
+            </el-form-item>
+          </el-col>
 					<el-col :span="12">
 						<el-form-item label="签订日期：" prop="executionDate">
 							<el-date-picker style="width: 100%" v-model="form.executionDate" value-format="YYYY-MM-DD"

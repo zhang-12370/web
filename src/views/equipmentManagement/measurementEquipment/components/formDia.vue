@@ -27,7 +27,7 @@
 				</el-row>
 				<el-row :gutter="30">
 					<el-col :span="12">
-						<el-form-item label="安装位置：" prop="installationLocation">
+						<el-form-item label="安装位置：" prop="instationLocation">
 							<el-input
 								v-model="form.installationLocation"
 								placeholder="请输入"

@@ -135,7 +135,7 @@ const handleOut = () => {
     type: 'warning',
   }
   ).then(() => {
-    proxy.download("/stockin/exportCopy", {}, '库存信息.xlsx')
+    proxy.download("/stockInventory/exportStockInventory", {}, '合格库存信息.xlsx')
   }).catch(() => {
     proxy.$modal.msg("已取消")
   })

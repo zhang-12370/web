@@ -82,14 +82,8 @@ const tableColumn = ref([
     align:"center"
 	},
 	{
-		label: "部门",
-		prop: "deptName",
-		width: 130,
-    align:"center"
-	},
-	{
 		label: "安装位置",
-		prop: "installationLocation",
+		prop: "instationLocation",
 		width: 150,
     align:"center"
 	},
