@@ -34,6 +34,7 @@
 				<el-button type="primary" @click="handleQuery" style="margin-left: 10px"
 				>搜索</el-button
 				>
+				<el-button @click="handleReset" style="margin-left: 10px">重置</el-button>
 			</div>
 			<div>
 				<el-button @click="handleOut">导出</el-button>
@@ -56,7 +57,7 @@
 </template>
 
 <script setup>
-import {onMounted, ref} from "vue";
+import {onMounted, ref, reactive, toRefs, getCurrentInstance, nextTick} from "vue";
 import {ElMessageBox, ElMessage} from "element-plus";
 import useUserStore from "@/store/modules/user.js";
 import CalibrationDia from "@/views/equipmentManagement/measurementEquipment/components/calibrationDia.vue";
@@ -176,6 +177,15 @@ const calibrationDia = ref()
 // 查询列表
 /** 搜索按钮操作 */
 const handleQuery = () => {
+	page.current = 1;
+	getList();
+};
+
+// 重置搜索条件
+const handleReset = () => {
+	searchForm.value.recordDate = "";
+	searchForm.value.entryDate = "";
+	searchForm.value.code = "";
 	page.current = 1;
 	getList();
 };
