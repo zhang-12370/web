@@ -114,7 +114,7 @@
 </template>
 
 <script setup>
-import {reactive, ref} from "vue";
+import {reactive, ref, getCurrentInstance, toRefs} from "vue";
 import useUserStore from '@/store/modules/user'
 import {addOrEditTimingTask} from "@/api/inspectionManagement/index.js";
 import {userListNoPageByTenantId} from "@/api/system/user.js";
@@ -142,7 +142,62 @@ const data = reactive({
 	rules: {
 		taskId: [{ required: true, message: "请选择设备", trigger: "change" },],
 		inspector: [{ required: true, message: "请输入巡检人", trigger: "blur" },],
-		dateStr: [{ required: true, message: "请选择登记时间", trigger: "change" }]
+		dateStr: [{ required: true, message: "请选择登记时间", trigger: "change" }],
+		frequencyType: [{ required: true, message: "请选择任务频率", trigger: "change" }],
+		frequencyDetail: [
+			{ 
+				required: true, 
+				message: "请选择日期", 
+				trigger: "change",
+				validator: (rule, value, callback) => {
+					if (!form.value.frequencyType) {
+						callback()
+						return
+					}
+					if (form.value.frequencyType === 'WEEKLY') {
+						if (!form.value.week || !form.value.time) {
+							callback(new Error("请选择日期和时间"))
+						} else {
+							callback()
+						}
+					} else {
+						if (!value) {
+							callback(new Error("请选择日期"))
+						} else {
+							callback()
+						}
+					}
+				}
+			}
+		],
+		week: [
+			{ 
+				required: true, 
+				message: "请选择星期", 
+				trigger: "change",
+				validator: (rule, value, callback) => {
+					if (form.value.frequencyType === 'WEEKLY' && !value) {
+						callback(new Error("请选择星期"))
+					} else {
+						callback()
+					}
+				}
+			}
+		],
+		time: [
+			{ 
+				required: true, 
+				message: "请选择时间", 
+				trigger: "change",
+				validator: (rule, value, callback) => {
+					if (form.value.frequencyType === 'WEEKLY' && !value) {
+						callback(new Error("请选择时间"))
+					} else {
+						callback()
+					}
+				}
+			}
+		]
 	}
 })
 const { form, rules } = toRefs(data)
