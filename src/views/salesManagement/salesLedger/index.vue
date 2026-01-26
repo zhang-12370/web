@@ -34,6 +34,7 @@
           <el-button type="primary" @click="openForm('add')">
             新增台账
           </el-button>
+          <el-button type="primary" plain @click="handleImport">导入</el-button>
           <el-button @click="handleOut">导出</el-button>
           <el-button type="danger" plain @click="handleDelete">删除</el-button>
           <el-button type="primary" plain @click="handlePrint">打印</el-button>
@@ -385,6 +386,41 @@
 					</el-col>
 				</el-row>
 			</el-form>
+		</FormDialog>
+		<!-- 导入弹窗 -->
+		<FormDialog
+			v-model="importUpload.open"
+			:title="importUpload.title"
+			:width="'600px'"
+			@close="importUpload.open = false"
+			@confirm="submitImportFile"
+			@cancel="importUpload.open = false"
+		>
+			<el-upload
+				ref="importUploadRef"
+				:limit="1"
+				accept=".xlsx,.xls"
+				:action="importUpload.url"
+				:headers="importUpload.headers"
+				:before-upload="importUpload.beforeUpload"
+				:on-success="importUpload.onSuccess"
+				:on-error="importUpload.onError"
+				:on-progress="importUpload.onProgress"
+				:on-change="importUpload.onChange"
+				:auto-upload="false"
+				drag
+			>
+				<i class="el-icon-upload"></i>
+				<div class="el-upload__text">
+					将文件拖到此处，或<em>点击上传</em>
+				</div>
+				<template #tip>
+					<div class="el-upload__tip">
+						仅支持 xls/xlsx，大小不超过 10MB。
+						<el-button link type="primary" @click="downloadTemplate">下载导入模板</el-button>
+					</div>
+				</template>
+			</el-upload>
 		</FormDialog>
 		<!-- 附件列表弹窗 -->
 		<FileListDialog
