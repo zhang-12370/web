@@ -136,7 +136,6 @@
 </template>
 
 <script setup>
-import { usePaginationApi } from "@/hooks/usePaginationApi";
 import { onMounted, getCurrentInstance, computed } from "vue";
 import {usePaginationApi} from "@/hooks/usePaginationApi";
 import {getRepairPage, delRepair} from "@/api/equipmentManagement/repair";
