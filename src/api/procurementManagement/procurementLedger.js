@@ -81,21 +81,37 @@ export function updateApprovalStatus(query) {
 }
 
 // 保存采购模板
-// /purchase/ledger/addPurchaseTemplate
 export function addPurchaseTemplate(data) {
     return request({
-        url: "/purchase/ledger/addPurchaseTemplate",
+        url: "/purchaseLedgerTemplate/add",
+        method: "post",
+        data: data,
+    });
+}
+
+// 修改采购模板
+export function updatePurchaseTemplate(data) {
+    return request({
+        url: "/purchaseLedgerTemplate/update",
         method: "post",
         data: data,
     });
 }
 
 // 查询采购模板
-// /purchase/ledger/getPurchaseTemplateList
 export function getPurchaseTemplateList(query) {
     return request({
         url: "/purchase/ledger/getPurchaseTemplateList",
         method: "get",
         params: query,
+    });
+}
+
+// 删除采购模板
+export function delPurchaseTemplate(id) {
+    return request({
+        url: "/purchaseLedgerTemplate/delete",
+        method: "delete",
+        data: id,
     });
 }

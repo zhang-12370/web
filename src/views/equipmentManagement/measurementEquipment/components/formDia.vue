@@ -29,7 +29,7 @@
 					<el-col :span="12">
 						<el-form-item label="安装位置：" prop="instationLocation">
 							<el-input
-								v-model="form.installationLocation"
+								v-model="form.instationLocation"
 								placeholder="请输入"
 								clearable
 							/>
@@ -171,7 +171,7 @@ const userStore = useUserStore();
 const data = reactive({
 	form: {
 		code: "",
-    installationLocation: "",
+    instationLocation: "",
     mostDate:"",
 		model: "",
     cycle:"",
@@ -179,6 +179,7 @@ const data = reactive({
 		nextDate: "",
 		userId: "",
 		recordDate: "",
+    unit:"",
     tempFileIds: []
 	},
 	rules: {
@@ -188,7 +189,7 @@ const data = reactive({
 		nextDate: [{required: true, message: "请选择", trigger: "change"}],
 		userId: [{required: true, message: "请选择", trigger: "change"}],
 		recordDate: [{required: true, message: "请选择", trigger: "change"}],
-    installationLocation: [{required: true, message: "请输入", trigger: "blur"}],
+    instationLocation: [{required: true, message: "请输入", trigger: "blur"}],
     mostDate: [{required: true, message: "请选择", trigger: "change"}],
     cycle: [{required: true, message: "请选择", trigger: "blur"}],
     valid: [{required: true, message: "请输入", trigger: "blur"}],

@@ -1,10 +1,10 @@
 <template>
 	<div class="app-container">
 		<el-form :inline="true" :model="queryParams" class="search-form">
-			<el-form-item label="搜索">
+			<el-form-item label="巡检任务名称">
 				<el-input
-					v-model="queryParams.searchAll"
-					placeholder="请输入关键字"
+					v-model="queryParams.taskName"
+					placeholder="请输入巡检任务名称"
 					clearable
 					:style="{ width: '100%' }"
 				/>
@@ -100,7 +100,7 @@ const viewFiles = ref();
 
 // 查询参数
 const queryParams = reactive({
-	searchAll: "",
+	taskName: "",
 });
 
 // 单选框配置

@@ -38,7 +38,7 @@
         <el-button
           type="primary"
           @click="openForm('add')"
-          v-if="currentApproveType !== 6 && currentApproveType !== 7"
+          v-if="currentApproveType !== 5 && currentApproveType !== 6 && currentApproveType !== 7"
         >新增</el-button>
         <el-button @click="handleOut">导出</el-button>
         <el-button
@@ -215,6 +215,7 @@ const tableColumnCopy = computed(() => {
           openForm("edit", row);
         },
         disabled: (row) =>
+          currentApproveType.value === 5 ||
           currentApproveType.value === 6 ||
           currentApproveType.value === 7 ||
           row.approveStatus == 2 ||
