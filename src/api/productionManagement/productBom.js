@@ -55,3 +55,12 @@ export function exportBom(bomId) {
     responseType: "blob",
   });
 }
+
+//  下载模板
+export function downloadTemplate() {
+  return request({
+    url: "/productBom/downloadTemplate",
+    method: "get",
+    responseType: "blob",
+  });
+}
