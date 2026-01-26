@@ -42,23 +42,27 @@
       <el-table :data="tableData" border v-loading="tableLoading" @selection-change="handleSelectionChange"
         :expand-row-keys="expandedRowKeys" :row-key="(row) => row.id" show-summary style="width: 100%"
         :summary-method="summarizeMainTable" @expand-change="expandChange" height="calc(100vh - 18.5em)">
-        <el-table-column align="center" type="selection" width="55" />
-        <el-table-column type="expand">
+        <el-table-column align="center" type="selection" width="55" fixed="left"/>
+        <el-table-column type="expand" width="60" fixed="left">
           <template #default="props">
             <el-table :data="props.row.children" border show-summary :summary-method="summarizeChildrenTable">
-              <el-table-column align="center" label="序号" type="index" width="60" />
+              <el-table-column align="center" label="序号" type="index"/>
               <el-table-column label="产品大类" prop="productCategory" />
               <el-table-column label="规格型号" prop="specificationModel" />
               <el-table-column label="单位" prop="unit" />
-              <el-table-column label="产品状态" width="100px" align="center">
-                <template #default="scope">
-                  <el-tag v-if="scope.row.approveStatus === 0" type="info">未出库</el-tag>
-                  <el-tag v-if="scope.row.approveStatus === 1" type="success">已出库</el-tag>
-                  <el-tag v-if="scope.row.approveStatus === 2" type="warning">审核中</el-tag>
-                  <el-tag v-if="scope.row.approveStatus === 3" type="success">审核成功</el-tag>
-                  <el-tag v-if="scope.row.approveStatus === 4" type="danger">审核失败</el-tag>
-                </template>
-              </el-table-column>
+							<el-table-column label="产品状态"
+															 width="100px"
+															 align="center">
+								<template #default="scope">
+									<el-tag v-if="scope.row.approveStatus === 1"
+													type="success">充足</el-tag>
+									<el-tag v-else
+													type="danger">不足</el-tag>
+								</template>
+							</el-table-column>
+							<el-table-column label="发货状态" prop="shippingStatus" width="140" align="center" show-overflow-tooltip />
+							<el-table-column label="快递公司" prop="expressCompany" show-overflow-tooltip />
+							<el-table-column label="快递单号" prop="expressNumber" show-overflow-tooltip />
               <el-table-column label="发货车牌" minWidth="100px" align="center">
                 <template #default="scope">
                   <div>
@@ -67,14 +71,17 @@
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column label="发货日期" minWidth="100px" align="center">
-                <template #default="scope">
-                  <div>
-                    <div v-if="scope.row.shippingDate">{{ scope.row.shippingDate }}</div>
-                    <el-tag v-else type="info">未发货</el-tag>
-                  </div>
-                </template>
-              </el-table-column>
+							<el-table-column label="发货日期"
+															 minWidth="100px"
+															 align="center">
+								<template #default="scope">
+									<div>
+										<div v-if="scope.row.shippingDate">{{ scope.row.shippingDate }}</div>
+										<el-tag v-else
+														type="info">-</el-tag>
+									</div>
+								</template>
+							</el-table-column>
               <el-table-column label="数量" prop="quantity" />
               <el-table-column label="税率(%)" prop="taxRate" />
               <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
@@ -83,7 +90,14 @@
             <!--操作-->
               <el-table-column Width="60px" label="操作" align="center">
                 <template #default="scope">
-                  <el-button :disabled="scope.row.approveStatus!==2 || scope.row.approveStatus!==5" link type="primary" size="small" @click="openDeliveryForm(scope.row)">发货</el-button>
+                  <el-button 
+                    link 
+                    type="primary" 
+                    size="small" 
+                    :disabled="scope.row.approveStatus !== 1 || !!scope.row.shippingDate || !!scope.row.shippingCarNumber"
+                    @click="openDeliveryForm(scope.row)">
+                    发货
+                  </el-button>
                 </template>
               </el-table-column>
             </el-table>
@@ -113,8 +127,8 @@
       <pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
         :page="page.current" :limit="page.size" @pagination="paginationChange" />
     </div>
-    <el-dialog v-model="dialogFormVisible" :title="operationType === 'add' ? '新增销售台账页面' : '编辑销售台账页面'" width="70%"
-      @close="closeDia">
+    <FormDialog v-model="dialogFormVisible" :title="operationType === 'add' ? '新增销售台账页面' : '编辑销售台账页面'" :width="'70%'"
+      :operation-type="operationType" @close="closeDia" @confirm="submitForm" @cancel="closeDia">
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-row :gutter="30">
           <el-col :span="12">
@@ -231,7 +245,7 @@
 				</el-row>
 			</el-form>
 		</FormDialog>
-		
+
 		<!-- 从报价单导入（仅审批通过） -->
 		<el-dialog
 			v-model="quotationDialogVisible"
@@ -372,6 +386,12 @@
 				</el-row>
 			</el-form>
 		</FormDialog>
+		<!-- 附件列表弹窗 -->
+		<FileListDialog
+			ref="fileListRef"
+			v-model="fileListDialogVisible"
+			title="附件列表"
+		/>
 		<!-- 打印预览弹窗 -->
 		<el-dialog
 			v-model="printPreviewVisible"
@@ -811,7 +831,7 @@ const getList = () => {
 	const params = { ...rest, ...page };
 	// 移除录入日期的默认值设置，只保留范围日期字段
 	delete params.entryDate;
-	ledgerListPage(params)
+	return ledgerListPage(params)
 		.then((res) => {
 			tableLoading.value = false;
 			tableData.value = res.records;
@@ -819,6 +839,7 @@ const getList = () => {
 				item.children = [];
 			});
 			total.value = res.total;
+			return res;
 		})
 		.catch(() => {
 			tableLoading.value = false;
@@ -1833,13 +1854,21 @@ const downLoadFile = (row) => {
 	getSalesLedgerWithProducts({ id: row.id, type: 1 }).then((res) => {
 		if (fileListRef.value) {
 			fileListRef.value.open(res.salesLedgerFiles)
-			fileListDialogVisible.value = true
 		}
 	});
 }
 
 // 打开发货弹框
 const openDeliveryForm = (row) => {
+	// 校验：只有产品状态为充足且未发货时才能发货
+	if (row.approveStatus !== 1) {
+		proxy.$modal.msgWarning("产品状态不足，无法发货");
+		return;
+	}
+	if (row.shippingDate || row.shippingCarNumber) {
+		proxy.$modal.msgWarning("该产品已发货，无法重复发货");
+		return;
+	}
 	currentDeliveryRow.value = row;
   deliveryForm.value = {
     type: "货车",
@@ -1861,8 +1890,11 @@ const submitDelivery = () => {
         return;
       }
       const approveUserIds = approverNodes.value.map(node => node.userId).join(",");
+      // 保存当前展开的行ID，以便发货后重新加载子表格数据
+      const currentExpandedKeys = [...expandedRowKeys.value];
+      const salesLedgerId = currentDeliveryRow.value.salesLedgerId;
       addShippingInfo({
-        salesLedgerId: currentDeliveryRow.value.salesLedgerId,
+        salesLedgerId: salesLedgerId,
         salesLedgerProductId: currentDeliveryRow.value.id,
         type: deliveryForm.value.type,
 				approveUserIds,
@@ -1870,7 +1902,25 @@ const submitDelivery = () => {
         .then(() => {
           proxy.$modal.msgSuccess("发货成功");
           closeDeliveryDia();
-          getList();
+          // 刷新主表数据
+          getList().then(() => {
+            // 如果之前有展开的行，重新加载这些行的子表格数据
+            if (currentExpandedKeys.length > 0) {
+              // 使用 Promise.all 并行加载所有展开行的子表格数据
+              const loadPromises = currentExpandedKeys.map(ledgerId => {
+                return productList({ salesLedgerId: ledgerId, type: 1 }).then((res) => {
+                  const index = tableData.value.findIndex((item) => item.id === ledgerId);
+                  if (index > -1) {
+                    tableData.value[index].children = res.data;
+                  }
+                });
+              });
+              Promise.all(loadPromises).then(() => {
+                // 恢复展开状态
+                expandedRowKeys.value = currentExpandedKeys;
+              });
+            }
+          });
         })
     }
   });
