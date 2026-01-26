@@ -53,13 +53,13 @@
 							<el-table-column label="产品状态"
 															 width="100px"
 															 align="center">
-								<template #default="scope">
+                <template #default="scope">
 									<el-tag v-if="scope.row.approveStatus === 1"
 													type="success">充足</el-tag>
 									<el-tag v-else
 													type="danger">不足</el-tag>
-								</template>
-							</el-table-column>
+                </template>
+              </el-table-column>
 							<el-table-column label="发货状态" prop="shippingStatus" width="140" align="center" show-overflow-tooltip />
 							<el-table-column label="快递公司" prop="expressCompany" show-overflow-tooltip />
 							<el-table-column label="快递单号" prop="expressNumber" show-overflow-tooltip />
@@ -74,14 +74,14 @@
 							<el-table-column label="发货日期"
 															 minWidth="100px"
 															 align="center">
-								<template #default="scope">
-									<div>
-										<div v-if="scope.row.shippingDate">{{ scope.row.shippingDate }}</div>
+                <template #default="scope">
+                  <div>
+                    <div v-if="scope.row.shippingDate">{{ scope.row.shippingDate }}</div>
 										<el-tag v-else
 														type="info">-</el-tag>
-									</div>
-								</template>
-							</el-table-column>
+                  </div>
+                </template>
+              </el-table-column>
               <el-table-column label="数量" prop="quantity" />
               <el-table-column label="税率(%)" prop="taxRate" />
               <el-table-column label="含税单价(元)" prop="taxInclusiveUnitPrice" :formatter="formattedNumber" />
