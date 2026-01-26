@@ -32,7 +32,6 @@
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column label="销售合同号" prop="salesContractNo" show-overflow-tooltip width="180" />
         <el-table-column label="客户名称" prop="customerName" show-overflow-tooltip width="240" />
-<!--        <el-table-column label="项目" prop="projectName" width="320" />-->
         <el-table-column label="产品大类" prop="productCategory" width="200" />
         <el-table-column label="规格型号" prop="specificationModel" width="160" show-overflow-tooltip />
         <el-table-column label="发票号" prop="invoiceNo" width="200" show-overflow-tooltip />
@@ -42,17 +41,6 @@
         <el-table-column label="录入人" prop="invoicePerson" show-overflow-tooltip />
         <el-table-column label="录入日期" prop="createTime" show-overflow-tooltip :formatter="formatDate" width="180" />
         <el-table-column label="开票日期" prop="invoiceDate" show-overflow-tooltip width="120" />
-        <!-- <el-table-column label="发票" prop="invoiceFileName" width="120" align="center" show-overflow-tooltip fixed="right">
-          <template #default="scope">
-            <el-button v-if="scope.row.invoiceFileName" text bg type="primary"
-              @click="handleFile(scope.row.commonFiles)">
-              查看附件
-            </el-button>
-            <el-button v-else link type="primary" @click="handleDownload(scope.row)">
-              上传
-            </el-button>
-          </template>
-        </el-table-column> -->
         <el-table-column fixed="right" label="操作" width="150" align="center">
           <template #default="scope">
             <el-button link type="primary" size="small" @click="openForm(scope.row)">编辑</el-button>
@@ -439,12 +427,6 @@ const downLoadFile = (row) => {
 }
 
 onMounted(() => {
-  // 设置开票日期范围默认值为当天
-  const today = dayjs().format('YYYY-MM-DD');
-  searchForm.invoiceDate = [today, today];
-  // 设置范围日期字段的起始和结束时间
-  searchForm.invoiceDateStart = today;
-  searchForm.invoiceDateEnd = today;
   getList();
 });
 </script>
