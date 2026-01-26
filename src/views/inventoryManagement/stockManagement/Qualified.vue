@@ -11,6 +11,10 @@
       </div>
       <div>
          <el-button type="primary" @click="isShowNewModal = true">新增库存</el-button>
+        <el-button @click="importTemplate">下载导入模板</el-button>
+        <el-button type="info" plain icon="Upload" @click="isShowImportModal = true">
+          导入库存
+        </el-button>
         <el-button @click="handleOut">导出</el-button>
       </div>
     </div>
@@ -45,17 +49,22 @@
                  v-model:visible="isShowSubtractModal"
                  :record="record"
                  @completed="handleQuery" />
+    <!-- 导入库存-->
+    <import-stock-inventory v-if="isShowImportModal"
+                 v-model:visible="isShowImportModal"
+                 type="qualified"
+                 @uploadSuccess="handleQuery" />
   </div>
 </template>
 
 <script setup>
 import pagination from '@/components/PIMTable/Pagination.vue'
 import { ref, reactive, toRefs, onMounted, getCurrentInstance } from 'vue'
-import { ElMessageBox } from "element-plus";
+import {ElMessage, ElMessageBox} from "element-plus";
 import { getStockInventoryListPage } from "@/api/inventoryManagement/stockInventory.js";
 const NewStockInventory = defineAsyncComponent(() => import("@/views/inventoryManagement/stockManagement/New.vue"));
 const SubtractStockInventory = defineAsyncComponent(() => import("@/views/inventoryManagement/stockManagement/Subtract.vue"));
-
+const ImportStockInventory = defineAsyncComponent(() => import("@/views/inventoryManagement/stockManagement/Import.vue"));
 const { proxy } = getCurrentInstance()
 const tableData = ref([])
 const selectedRows = ref([])
@@ -70,6 +79,8 @@ const total = ref(0)
 const isShowNewModal = ref(false)
 // 是否显示领用弹框
 const isShowSubtractModal = ref(false)
+// 是否显示导入弹框
+const isShowImportModal = ref(false)
 const data = reactive({
   searchForm: {
     productName: '',
@@ -100,6 +111,17 @@ const getList = () => {
     tableLoading.value = false
   })
 }
+
+const handleFileSuccess = (response) => {
+  const { code, msg } = response;
+  if (code == 200) {
+    ElMessage({ message: "导入成功", type: "success" });
+    upload.open = false;
+    emits("uploadSuccess");
+  } else {
+    ElMessage({ message: msg, type: "error" });
+  }
+};
 
 // 点击领用
 const showSubtractModal = (row) => {
@@ -139,6 +161,10 @@ const handleOut = () => {
   }).catch(() => {
     proxy.$modal.msg("已取消")
   })
+}
+
+const importTemplate =() =>{
+  proxy.download("/stockInventory/downloadStockInventory", {}, "库存导入模板.xlsx");
 }
 
 onMounted(() => {
