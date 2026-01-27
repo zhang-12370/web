@@ -94,7 +94,7 @@ onMounted(() => {
 })
 
 const maxQuality = computed(() => {
-  return props.record.qualitity ? props.record.qualitity :  0;
+  return props.record.unLockedQuantity ? props.record.unLockedQuantity :  0;
 })
 
 const initFormData = () => {

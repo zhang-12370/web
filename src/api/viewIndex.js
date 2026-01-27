@@ -114,3 +114,12 @@ export const productCategoryDistribution = () => {
         method: 'get'
     })
 }
+
+// 产品大类分布
+// /home/productCategoryDistribution
+export const productCategoryDistribution = () => {
+    return request({
+        url: '/home/productCategoryDistribution',
+        method: 'get'
+    })
+}
