@@ -13,7 +13,7 @@
 
     <!-- 顶部标题栏 -->
     <div class="dashboard-header">
-      <div class="factory-name">{{ userStore.currentFactoryName }}</div>
+      <div class="factory-name">基础数据</div>
     </div>
 
     <!-- 主要内容区域 -->
