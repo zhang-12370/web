@@ -38,10 +38,18 @@
         </el-form-item>
 
         <el-form-item
-            label="数量"
+            label="库存数量"
             prop="qualitity"
         >
-          <el-input-number v-model="formState.qualitity" :step="1" :min="0" style="width: 100%" />
+          <el-input-number v-model="formState.qualitity" :step="1" :min="1" style="width: 100%" />
+        </el-form-item>
+
+        <el-form-item
+            v-if="type === 'qualified'"
+            label="库存预警数量"
+            prop="warnNum"
+        >
+          <el-input-number v-model="formState.warnNum" :step="1" :min="0" :max="formState.qualitity" style="width: 100%" />
         </el-form-item>
 
         <el-form-item label="备注" prop="remark">
@@ -94,6 +102,7 @@ const formState = ref({
   productModelName: "",
   unit: "",
   qualitity: 0,
+  warnNum: 0,
   remark: '',
 });
 
