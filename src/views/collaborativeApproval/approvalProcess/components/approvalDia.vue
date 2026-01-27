@@ -104,7 +104,7 @@
                 <h4>产品明细</h4>
                 <el-table :data="currentQuotation.products || []" border style="width: 100%">
                   <el-table-column prop="product" label="产品名称" />
-                  <el-table-column prop="specificationModel" label="规格型号" />
+                  <el-table-column prop="specification" label="规格型号" />
                   <el-table-column prop="unit" label="单位" />
                   <el-table-column prop="unitPrice" label="单价">
                     <template #default="scope">¥{{ Number(scope.row.unitPrice ?? 0).toFixed(2) }}</template>
