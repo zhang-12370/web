@@ -1211,6 +1211,8 @@ const openProductForm = async (type, row, index) => {
 			// 加载失败时保持可编辑，不中断弹窗
 			console.error("加载产品规格型号失败", e);
 		}
+	} else {
+		getProductOptions()
 	}
 	productFormVisible.value = true;
 };
