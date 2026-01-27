@@ -115,3 +115,11 @@ export function delPurchaseTemplate(id) {
         data: id,
     });
 }
+// 查询采购详情
+export function getPurchaseByCode(id) {
+    return request({
+        url: "/purchase/ledger/getPurchaseByCode",
+        method: "get",
+        params: id,
+    });
+}

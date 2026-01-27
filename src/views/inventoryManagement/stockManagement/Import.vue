@@ -8,6 +8,7 @@
       :disabled="upload.isUploading"
       :showTip="true"
       @success="handleFileSuccess"
+      :downloadTemplate="downloadTemplate"
     />
     <template #footer>
       <div class="dialog-footer">
@@ -19,7 +20,7 @@
 </template>
 
 <script setup>
-import {computed, reactive} from "vue";
+import {computed, getCurrentInstance, reactive} from "vue";
 import { getToken } from "@/utils/auth.js";
 import { FileUpload } from "@/components/Upload";
 import { ElMessage } from "element-plus";
@@ -27,6 +28,8 @@ import { ElMessage } from "element-plus";
 defineOptions({
   name: "导入库存",
 });
+
+const { proxy } = getCurrentInstance()
 
 const props = defineProps({
   visible: {
@@ -79,6 +82,10 @@ const handleFileSuccess = (response) => {
     ElMessage({ message: msg, type: "error" });
   }
 };
+
+const downloadTemplate = () => {
+  proxy.download("/stockInventory/downloadStockInventory", {}, "库存导入模板.xlsx");
+}
 
 const closeModal = () => {
   isShow.value = false;

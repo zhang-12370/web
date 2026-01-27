@@ -113,6 +113,7 @@ const tableColumnCopy = computed(() => {
   const isLeaveType = currentApproveType.value === 2; // 请假管理
   const isReimburseType = currentApproveType.value === 4; // 报销管理
   const isQuotationType = currentApproveType.value === 6; // 报价审批
+  const isPurchaseType = currentApproveType.value === 5; // 采购审批
   
   // 基础列配置
   const baseColumns = [
@@ -159,7 +160,7 @@ const tableColumnCopy = computed(() => {
       width: 220
     },
     {
-      label: isQuotationType ? "报价单号" : "审批事由",
+      label: isQuotationType ? "报价单号" : isPurchaseType ? "采购合同号" : "审批事由",
       prop: "approveReason",
       width: 200
     },
