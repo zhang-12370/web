@@ -11,7 +11,6 @@
       </div>
       <div>
          <el-button type="primary" @click="isShowNewModal = true">新增库存</el-button>
-        <el-button @click="importTemplate">下载导入模板</el-button>
         <el-button type="info" plain icon="Upload" @click="isShowImportModal = true">
           导入库存
         </el-button>
@@ -161,10 +160,6 @@ const handleOut = () => {
   }).catch(() => {
     proxy.$modal.msg("已取消")
   })
-}
-
-const importTemplate =() =>{
-  proxy.download("/stockInventory/downloadStockInventory", {}, "库存导入模板.xlsx");
 }
 
 onMounted(() => {
