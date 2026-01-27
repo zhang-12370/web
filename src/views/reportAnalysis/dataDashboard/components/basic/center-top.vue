@@ -7,6 +7,11 @@
         <div class="card-content">
           <span class="card-label">员工总数</span>
           <span class="card-value">{{ totalStaff }}</span>
+          <div class="card-compare" :class="compareClass(staffYoY)">
+            <span>同比</span>
+            <span class="compare-value">{{ formatPercent(staffYoY) }}</span>
+            <span class="compare-icon">{{ staffYoY >= 0 ? '↑' : '↓' }}</span>
+          </div>
         </div>
       </div>
       <div class="stat-card">
@@ -14,6 +19,11 @@
         <div class="card-content">
           <span class="card-label">客户总数</span>
           <span class="card-value">{{ totalCustomers }}</span>
+          <div class="card-compare" :class="compareClass(customersYoY)">
+            <span>同比</span>
+            <span class="compare-value">{{ formatPercent(customersYoY) }}</span>
+            <span class="compare-icon">{{ customersYoY >= 0 ? '↑' : '↓' }}</span>
+          </div>
         </div>
       </div>
       <div class="stat-card">
@@ -21,6 +31,11 @@
         <div class="card-content">
           <span class="card-label">供应商总数</span>
           <span class="card-value">{{ totalSuppliers }}</span>
+          <div class="card-compare" :class="compareClass(suppliersYoY)">
+            <span>同比</span>
+            <span class="compare-value">{{ formatPercent(suppliersYoY) }}</span>
+            <span class="compare-icon">{{ suppliersYoY >= 0 ? '↑' : '↓' }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -109,6 +124,10 @@ import { measuringInstrumentListPage } from '@/api/equipmentManagement/measureme
 const totalStaff = ref(0)
 const totalCustomers = ref(0)
 const totalSuppliers = ref(0)
+// 同比（占位值，可接入真实接口）
+const staffYoY = ref(-0.52) // 示例：-0.52%
+const customersYoY = ref(0.82) // 示例：0.82%
+const suppliersYoY = ref(0.1) // 示例：0.10%
 const equipmentNum = ref(0)
 const equipmentRepair = ref(0)
 const equipmentMaintain = ref(0)
@@ -117,6 +136,13 @@ const totalMeasuring = ref(0)
 // 待办事项
 const todoList = ref([])
 const refTodoList = ref(null)
+
+const formatPercent = (val) => {
+  const num = Number(val) || 0
+  return `${Math.abs(num).toFixed(2)}%`
+}
+
+const compareClass = (val) => (val >= 0 ? 'compare-up' : 'compare-down')
 
 // 获取员工、客户、供应商数量
 const getNum = () => {
@@ -312,6 +338,34 @@ onBeforeUnmount(() => {
   font-weight: 400;
   font-size: 19px;
   color: rgba(208, 231, 255, 0.7);
+}
+
+.card-compare {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #d0e7ff;
+}
+
+.compare-value {
+  font-weight: 600;
+}
+
+.compare-icon {
+  font-size: 14px;
+  position: relative;
+  top: -1px; /* 轻微上移，让箭头与文字垂直居中对齐 */
+}
+
+.compare-up .compare-value,
+.compare-up .compare-icon {
+  color: #00c853;
+}
+
+.compare-down .compare-value,
+.compare-down .compare-icon {
+  color: #ff5252;
 }
 
 .equipment-stats {
