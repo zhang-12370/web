@@ -27,12 +27,15 @@
         <el-table-column label="规格型号" prop="model" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" show-overflow-tooltip />
         <el-table-column label="库存数量" prop="qualitity" show-overflow-tooltip />
+        <el-table-column label="冻结数量" prop="lockedQuantity" show-overflow-tooltip />
         <el-table-column label="库存预警数量" prop="warnNum"  show-overflow-tooltip />
         <el-table-column label="备注" prop="remark"  show-overflow-tooltip />
         <el-table-column label="最近更新时间" prop="updateTime" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="60" align="center">
           <template #default="scope">
-            <el-button link type="primary" size="small" @click="showSubtractModal(scope.row)" :disabled="scope.row.qualitity === 0">领用</el-button>
+            <el-button link type="primary" size="small" @click="showSubtractModal(scope.row)" :disabled="scope.row.unLockedQuantity === 0">领用</el-button>
+            <el-button link type="primary" size="small" v-if="scope.row.unLockedQuantity > 0" @click="showFrozenModal(scope.row)">冻结</el-button>
+            <el-button link type="primary" size="small" v-if="scope.row.lockedQuantity > 0" @click="showThawModal(scope.row)">解冻</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -47,12 +50,20 @@
     <subtract-stock-inventory v-if="isShowSubtractModal"
                  v-model:visible="isShowSubtractModal"
                  :record="record"
+                 type="qualified"
                  @completed="handleQuery" />
     <!-- 导入库存-->
     <import-stock-inventory v-if="isShowImportModal"
                  v-model:visible="isShowImportModal"
                  type="qualified"
                  @uploadSuccess="handleQuery" />
+    <!-- 冻结/解冻库存-->
+    <frozen-and-thaw-stock-inventory v-if="isShowFrozenAndThawModal"
+                 v-model:visible="isShowFrozenAndThawModal"
+                 :record="record"
+                 :operation-type="operationType"
+                 type="qualified"
+                 @completed="handleQuery" />
   </div>
 </template>
 
@@ -64,6 +75,7 @@ import { getStockInventoryListPage } from "@/api/inventoryManagement/stockInvent
 const NewStockInventory = defineAsyncComponent(() => import("@/views/inventoryManagement/stockManagement/New.vue"));
 const SubtractStockInventory = defineAsyncComponent(() => import("@/views/inventoryManagement/stockManagement/Subtract.vue"));
 const ImportStockInventory = defineAsyncComponent(() => import("@/views/inventoryManagement/stockManagement/Import.vue"));
+const FrozenAndThawStockInventory = defineAsyncComponent(() => import("@/views/inventoryManagement/stockManagement/FrozenAndThaw.vue"));
 const { proxy } = getCurrentInstance()
 const tableData = ref([])
 const selectedRows = ref([])
@@ -78,6 +90,10 @@ const total = ref(0)
 const isShowNewModal = ref(false)
 // 是否显示领用弹框
 const isShowSubtractModal = ref(false)
+// 是否显示冻结/解冻弹框
+const isShowFrozenAndThawModal = ref(false)
+// 操作类型
+const operationType = ref('frozen')
 // 是否显示导入弹框
 const isShowImportModal = ref(false)
 const data = reactive({
@@ -128,6 +144,20 @@ const showSubtractModal = (row) => {
   isShowSubtractModal.value = true
 }
 
+// 点击冻结
+const showFrozenModal = (row) => {
+  record.value = row
+  isShowFrozenAndThawModal.value = true
+  operationType.value = 'frozen'
+}
+
+// 点击解冻
+const showThawModal = (row) => {
+  record.value = row
+  isShowFrozenAndThawModal.value = true
+  operationType.value = 'thaw'
+}
+
 // 表格选择数据
 const handleSelectionChange = (selection) => {
   // 过滤掉子数据
@@ -138,7 +168,7 @@ const expandedRowKeys = ref([])
 
 // 表格行类名
 const tableRowClassName = ({ row }) => {
-  const stock = Number(row?.inboundNum0 ?? 0);
+  const stock = Number(row?.unLockedQuantity ?? 0);
   const warn = Number(row?.warnNum ?? 0);
   if (!Number.isFinite(stock) || !Number.isFinite(warn)) {
     return '';
