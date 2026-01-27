@@ -151,12 +151,21 @@ const yAxis = computed(() => {
       inverse: false,
       data: xdataName.value,
       axisLabel: {
-        formatter: (params) => {
-          return `{a|${params}}`
+        formatter: (value) => {
+          if (!value) return ''
+          const maxLen = 6 // 每行最多字符数，可按需调整
+          if (value.length <= maxLen) return `{a|${value}}`
+
+          const lines = []
+          for (let i = 0; i < value.length; i += maxLen) {
+            lines.push(value.slice(i, i + maxLen))
+          }
+          // 多行文本，每行都套同一个 rich 样式
+          return lines.map((line) => `{a|${line}}`).join('\n')
         },
         rich: {
           a: {
-            width: 160,
+            width: 120,
             fontSize: 14,
             color: '#fff',
             padding: [5, 4, 5, 0],
