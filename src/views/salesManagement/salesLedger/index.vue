@@ -106,7 +106,7 @@
         </el-table-column>
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column label="销售合同号" prop="salesContractNo" width="180" show-overflow-tooltip />
-        <el-table-column label="客户合同号" prop="customerContractNo" width="180" show-overflow-tooltip />
+<!--        <el-table-column label="客户合同号" prop="customerContractNo" width="180" show-overflow-tooltip />-->
         <el-table-column label="客户名称" prop="customerName" width="300" show-overflow-tooltip />
         <el-table-column label="业务员" prop="salesman" width="100" show-overflow-tooltip />
         <el-table-column label="项目名称" prop="projectName" width="180" show-overflow-tooltip />
@@ -147,11 +147,11 @@
           </el-col>
         </el-row>
         <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="客户合同号：" prop="customerContractNo">
-              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable :disabled="operationType === 'view'"/>
-            </el-form-item>
-          </el-col>
+<!--          <el-col :span="12">-->
+<!--            <el-form-item label="客户合同号：" prop="customerContractNo">-->
+<!--              <el-input v-model="form.customerContractNo" placeholder="请输入" clearable :disabled="operationType === 'view'"/>-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
           <el-col :span="12">
             <el-form-item label="客户名称：" prop="customerId">
               <el-select v-model="form.customerId" placeholder="请选择" clearable :disabled="operationType === 'view'">
