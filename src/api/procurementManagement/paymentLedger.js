@@ -4,7 +4,7 @@ import request from "@/utils/request";
 // 分页查询
 export function paymentLedgerList(query) {
   return request({
-    url: "/purchase/paymentRegistration/paymentLedgerList",
+    url: "/purchase/paymentRegistration/supplierNameListPage",
     method: "get",
     params: query,
   });
@@ -13,7 +13,8 @@ export function paymentLedgerList(query) {
 // 分页查询
 export function paymentRecordList(supplierId) {
   return request({
-    url: "/purchase/paymentRegistration/getPaymentRecordList/" + supplierId,
+    url: "/purchase/paymentRegistration/supplierNameListPageDetails",
     method: "get",
+    params: supplierId,
   });
 }
