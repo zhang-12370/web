@@ -26,12 +26,18 @@ export const subtractStockInventory = (params) => {
     });
 };
 
-export const exportStockInventory = (params) => {
+export const getStockInventoryReportList = (params) => {
     return request({
-        url: "/stockInventory/exportStockInventory",
-        method: "post",
-        data: params,
+        url: "/stockInventory/stockInventoryPage",
+        method: "get",
+        params,
     });
 };
 
-
+export const getStockInventoryInAndOutReportList = (params) => {
+    return request({
+        url: "/stockInventory/stockInAndOutRecord",
+        method: "get",
+        params,
+    });
+};

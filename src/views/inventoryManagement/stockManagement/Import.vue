@@ -6,7 +6,7 @@
       :headers="upload.headers"
       :action="upload.url"
       :disabled="upload.isUploading"
-      :showTip="false"
+      :showTip="true"
       @success="handleFileSuccess"
     />
     <template #footer>
