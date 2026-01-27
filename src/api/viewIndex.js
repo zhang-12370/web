@@ -57,9 +57,60 @@ export const getProgressStatistics = ()=>{
 
 //在制品周转情况
 //home/workInProcessTurnover
-export const getWorkInProcessTurnover= ()=>{
+export const getWorkInProcessTurnover = () => {
     return request({
         url: '/home/workInProcessTurnover',
+        method: 'get'
+    })
+}
+
+// 客户营收贡献数值分析
+export const customerRevenueAnalysis = (params) => {
+    return request({
+        url: '/home/customerRevenueAnalysis',
+        method: 'get',
+        params
+    })
+}
+
+// 员工-客户-供应商总数
+export const summaryStatistics = () => {
+    return request({
+        url: '/home/summaryStatistics',
+        method: 'get'
+    })
+}
+
+// 各部门人员分布
+export const deptStaffDistribution = () => {
+    return request({
+        url: '/home/deptStaffDistribution',
+        method: 'get'
+    })
+}
+
+// 供应商采购排名
+export const supplierPurchaseRanking = (query) => {
+    return request({
+        url: '/home/supplierPurchaseRanking',
+        method: 'get',
+        params: query
+    })
+}
+
+// 客户金额贡献排名
+export const customerContributionRanking = (query) => {
+    return request({
+        url: '/home/customerContributionRanking',
+        method: 'get',
+        params: query
+    })
+}
+
+// 各产品大类分布
+export const productCategoryDistribution = () => {
+    return request({
+        url: '/home/productCategoryDistribution',
         method: 'get'
     })
 }
