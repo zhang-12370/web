@@ -58,36 +58,24 @@
         @selection-change="handleSelectionChange"
         @pagination="changePage"
       >
-        <template #commonFilesRef="{ row }">
-          <el-dropdown @command="(command) => handleCommand(command, row)">
-            <el-button link :icon="Files" type="danger"> 附件 </el-button>
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item
-                  v-if="row.commonFiles.length !== 0"
-                  :icon="Download"
-                  command="download"
-                >
-                  下载
-                </el-dropdown-item>
-                <el-dropdown-item :icon="Upload" command="upload">
-                  上传
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
-        </template>
         <template #operation="{ row }">
           <el-button
             type="primary"
-            text
+            link
+            @click="downLoadFile(row)"
+          >
+            附件
+          </el-button>
+          <el-button
+            type="primary"
+            link
             @click="openEdit(row)"
           >
             编辑
           </el-button>
           <el-button
             type="primary"
-            text
+            link
             @click="handleDelete(row)"
           >
             删除
@@ -95,7 +83,16 @@
         </template>
       </PIMTable>
     </div>
-    <UploadModal ref="modalRef" @uploadSuccess="uploadSuccess"></UploadModal>
+    <FileListDialog 
+      ref="fileListRef" 
+      v-model="fileListDialogVisible"
+      title="附件列表"
+      :showUploadButton="true"
+      :showDeleteButton="true"
+      :deleteMethod="handleDeleteFile"
+      :uploadMethod="handleFileUpload"
+      :rulesRegulationsManagementId="currentRowId"
+    />
     <EditModal ref="editmodalRef" @success="getTableData"></EditModal>
   </div>
 </template>
@@ -104,31 +101,30 @@
 import { ref, getCurrentInstance } from "vue";
 import { usePaginationApi } from "@/hooks/usePaginationApi";
 import {
-  Files,
-  Download,
-  Search,
-  Upload,
-  EditPen,
+	Search,
 } from "@element-plus/icons-vue";
 import {
 	delRegistration,
 	productRecordPage,
-	productUploadFile,
+	delCommonFile,
 } from "@/api/procurementManagement/procurementInvoiceLedger.js";
+import request from "@/utils/request";
+import { getToken } from "@/utils/auth";
 import { onMounted } from "vue";
 import { ElMessageBox } from "element-plus";
-import UploadModal from "./Modal/UploadModal.vue";
 import EditModal from "./Modal/EditModal.vue";
+import FileListDialog from '@/components/Dialog/FileListDialog.vue';
 import useUserStore from "@/store/modules/user.js";
-import {delInvoiceLedgerByRegProductId} from "@/api/salesManagement/invoiceLedger.js";
 const userStore = useUserStore();
 
 defineOptions({
   name: "来票台账",
 });
 
-const modalRef = ref();
 const editmodalRef = ref();
+const fileListRef = ref(null);
+const fileListDialogVisible = ref(false);
+const currentRowId = ref(null); // 当前查看附件的行ID
 
 const { proxy } = getCurrentInstance();
 const multipleVal = ref([]);
@@ -219,17 +215,8 @@ const {
       width: 200,
     },
     {
-      label: "附件",
-      align: "center",
-      prop: "commonFiles",
-      dataType: "slot",
-			fixed: "right",
-      slot: "commonFilesRef",
-      width: 120,
-    },
-    {
       fixed: "right",
-      width: 150,
+      width: 200,
       label: "操作",
       dataType: "slot",
       slot: "operation",
@@ -281,48 +268,152 @@ const handleOut = () => {
     });
 };
 
-const handleFiles = (fileList) => {
-  fileList.forEach((e) => {
-    proxy.$download.name(e.url);
-  });
-};
-
 const changePage = ({ page, limit }) => {
   pagination.currentPage = page;
 	pagination.pageSize = limit;
   onCurrentChange(page);
 };
 
-const handleCommand = (command, row) => {
-  switch (command) {
-    case "download":
-      handleFiles(row.commonFiles);
-      break;
-    case "upload":
-      console.log(row.commonFiles);
-      openUoload(row.ticketRegistrationId);
-      break;
+const downLoadFile = row => {
+  currentRowId.value = row.id;
+  if (fileListRef.value) {
+    fileListRef.value.open(row.commonFiles || []);
   }
 };
 
-const openUoload = (id) => {
-  modalRef.value.handleImport(id);
+// 上传附件（自定义上传方法）
+const handleFileUpload = async () => {
+  if (!currentRowId.value) {
+    proxy.$modal.msgWarning("缺少登记ID，无法保存附件");
+    return;
+  }
+  
+  return new Promise((resolve) => {
+    // 创建一个隐藏的文件输入元素
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.style.display = 'none';
+    input.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        resolve(null);
+        return;
+      }
+      
+      try {
+        // 使用 FormData 上传文件
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('type', '4'); // type 参数，用户未指定具体值，先传空字符串
+        formData.append('id', currentRowId.value); // 当前行的 id
+        
+        const uploadRes = await request({
+          url: '/file/uploadByCommon',
+          method: 'post',
+          data: formData,
+          headers: {
+            'Content-Type': 'multipart/form-data',
+            Authorization: `Bearer ${getToken()}`
+          }
+        });
+        
+        if (uploadRes.code === 200) {
+          proxy.$modal.msgSuccess("附件上传成功");
+          
+          // 刷新列表获取最新数据
+          await new Promise((resolveRefresh) => {
+            // 调用 API 获取最新列表数据
+            productRecordPage({
+              ...filters,
+              current: pagination.currentPage,
+              size: pagination.pageSize
+            }).then(({ code, data }) => {
+              if (code === 200) {
+                // 更新数据列表
+                dataList.value = data.records;
+                pagination.total = data.total;
+                
+                // 从外部数据获取 commonFiles
+                const currentRow = dataList.value.find(row => row.id === currentRowId.value);
+                if (currentRow && fileListRef.value) {
+                  // 刷新附件列表，使用从外部获取的最新 commonFiles
+                  fileListRef.value.open(currentRow.commonFiles || []);
+                }
+                resolveRefresh();
+              } else {
+                resolveRefresh();
+              }
+            }).catch(() => {
+              resolveRefresh();
+            });
+          });
+          
+          resolve({
+            name: uploadRes.data?.originalName || file.name,
+            url: uploadRes.data?.tempPath || uploadRes.data?.url,
+            id: uploadRes.data?.id
+          });
+        } else {
+          proxy.$modal.msgError(uploadRes.msg || "文件上传失败");
+          resolve(null);
+        }
+      } catch (error) {
+        console.error("附件上传失败:", error);
+        proxy.$modal.msgError("附件上传失败");
+        resolve(null);
+      } finally {
+        document.body.removeChild(input);
+      }
+    };
+    
+    document.body.appendChild(input);
+    input.click();
+  });
+};
+
+// 删除附件
+const handleDeleteFile = async (file) => {
+  try {
+    await delCommonFile([file.id]);
+    proxy.$modal.msgSuccess("删除成功");
+    
+    // 刷新列表获取最新数据
+    await new Promise((resolveRefresh) => {
+      // 调用 API 获取最新列表数据
+      productRecordPage({
+        ...filters,
+        current: pagination.currentPage,
+        size: pagination.pageSize
+      }).then(({ code, data }) => {
+        if (code === 200) {
+          // 更新数据列表
+          dataList.value = data.records;
+          pagination.total = data.total;
+          
+          // 从外部数据获取 commonFiles
+          const currentRow = dataList.value.find(row => row.id === currentRowId.value);
+          if (currentRow && fileListRef.value) {
+            // 刷新附件列表，使用从外部获取的最新 commonFiles
+            fileListRef.value.open(currentRow.commonFiles || []);
+          }
+          resolveRefresh();
+        } else {
+          resolveRefresh();
+        }
+      }).catch(() => {
+        resolveRefresh();
+      });
+    });
+    
+    return true;
+  } catch (error) {
+    proxy.$modal.msgError("删除失败");
+    return false;
+  }
 };
 
 const openEdit = (row) => {
   editmodalRef.value.open(row);
-};
-
-// 上传成功后做什么
-const uploadSuccess = async (data) => {
-  const { code } = await productUploadFile({
-    ticketRegistrationId: data.id,
-    tempFileIds: data.tempFileIds,
-  });
-  if (code === 200) {
-    proxy.$modal.msgSuccess("提交成功");
-    getTableData();
-  }
 };
 // 删除
 const handleDelete = (row) => {
