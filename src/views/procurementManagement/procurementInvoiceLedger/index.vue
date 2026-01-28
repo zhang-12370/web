@@ -62,16 +62,16 @@
           <el-button
             type="primary"
             link
-            @click="downLoadFile(row)"
+            @click="openEdit(row)"
           >
-            附件
+            编辑
           </el-button>
           <el-button
             type="primary"
             link
-            @click="openEdit(row)"
+            @click="downLoadFile(row)"
           >
-            编辑
+            附件
           </el-button>
           <el-button
             type="primary"
@@ -164,6 +164,11 @@ const {
       label: "供应商名称",
       prop: "supplierName",
       width: 240,
+    },
+    {
+      label: "产品大类",
+      prop: "productCategory",
+      width: 150,
     },
     {
       label: "规格型号",
