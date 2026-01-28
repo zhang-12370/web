@@ -18,13 +18,17 @@
                   @change="getModels"
                   :data="productOptions"
                   :render-after-expand="false"
+                  :disabled="operationType === 'edit'"
                   style="width: 100%"
               />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="规格型号：" prop="model">
-              <el-input v-model="form.model" placeholder="请输入" clearable/>
+            <el-form-item label="规格型号：" prop="productModelId">
+              <el-select v-model="form.productModelId" placeholder="请选择" clearable :disabled="operationType === 'edit'"
+                         filterable readonly @change="handleChangeModel">
+                <el-option v-for="item in modelOptions" :key="item.id" :label="item.model" :value="item.id" />
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -49,7 +53,7 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="单位：" prop="unit">
-              <el-input v-model="form.unit" placeholder="请输入" clearable/>
+              <el-input v-model="form.unit" placeholder="请输入" disabled/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -121,7 +125,7 @@
 <script setup>
 import {ref, reactive, toRefs, getCurrentInstance, nextTick} from "vue";
 import {getOptions} from "@/api/procurementManagement/procurementLedger.js";
-import {productTreeList} from "@/api/basicData/product.js";
+import {modelList, productTreeList} from "@/api/basicData/product.js";
 import {qualityInspectAdd, qualityInspectUpdate} from "@/api/qualityManagement/rawMaterialInspection.js";
 import {userListNoPage} from "@/api/system/user.js";
 import {qualityInspectDetailByProductId, getQualityTestStandardParamByTestStandardId} from "@/api/qualityManagement/metricMaintenance.js";
@@ -138,6 +142,7 @@ const data = reactive({
     checkName: "",
     productName: "",
     productId: "",
+    productModelId: "",
     model: "",
     testStandardId: "",
     unit: "",
@@ -150,7 +155,7 @@ const data = reactive({
     process: [{ required: true, message: "请输入", trigger: "blur" }],
     checkName: [{ required: false, message: "请输入", trigger: "blur" }],
     productId: [{ required: true, message: "请输入", trigger: "blur" }],
-    model: [{ required: false, message: "请输入", trigger: "blur" }],
+    productModelId: [{ required: false, message: "请选择", trigger: "change" }],
     testStandardId: [{required: false, message: "请选择指标", trigger: "change"}],
     unit: [{ required: false, message: "请输入", trigger: "blur" }],
     quantity: [{ required: true, message: "请输入", trigger: "blur" }],
@@ -190,6 +195,7 @@ const tableLoading = ref(false);
 const userList = ref([]);
 const currentProductId = ref(0);
 const testStandardOptions = ref([]); // 指标选择下拉框数据
+const modelOptions = ref([]);
 
 // 打开弹框
 const openDialog = async (type, row) => {
@@ -257,12 +263,24 @@ const getProductOptions = () => {
   });
 };
 const getModels = (value) => {
-	currentProductId.value = value
+  form.value.productModelId = undefined;
+  form.value.unit = undefined;
+  modelOptions.value = [];
+  currentProductId.value = value
   form.value.productName = findNodeById(productOptions.value, value);
-	if (currentProductId.value) {
-		getList();
-	}
+  modelList({ id: value }).then((res) => {
+    modelOptions.value = res;
+  })
+  if (currentProductId.value) {
+    getList();
+  }
 };
+
+const handleChangeModel = (value) => {
+  form.value.model = modelOptions.value.find(item => item.id == value)?.model || '';
+  form.value.unit = modelOptions.value.find(item => item.id == value)?.unit || '';
+}
+
 const findNodeById = (nodes, productId) => {
   for (let i = 0; i < nodes.length; i++) {
     if (nodes[i].value === productId) {
