@@ -123,7 +123,7 @@ const landTooltip = {
 // 双层环形饼图
 const landSeries = ref([
   {
-    name: '产品大类',
+    name: '产品采购金额分析',
     type: 'pie',
     radius: ['40%', '60%'],
     center: ['25%', '50%'],

@@ -109,7 +109,7 @@ const pieTooltip = {
 
 const pieSeries = computed(() => [
   {
-    name: '各产品销售金额分析',
+    name: '产品销售金额分析',
     type: 'pie',
     radius: '60%',
     center: ['25%', '50%'],
