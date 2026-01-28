@@ -2,16 +2,19 @@
   <div>
     <PanelHeader title="人员分布" />
     <div class="main-panel panel-item-customers">
-      <Echarts
-        ref="echartsRef"
-        :chartStyle="chartStyle"
-        :legend="pieLegend"
-        :series="pieSeries"
-        :tooltip="pieTooltip"
-        :color="pieColors"
-        :options="pieOptions"
-        style="height: 320px"
-      />
+      <div class="pie-chart-wrapper">
+        <div class="pie-background" :style="{ backgroundImage: `url(${roseBorderImg})` }"></div>
+        <Echarts
+          ref="echartsRef"
+          :chartStyle="chartStyle"
+          :legend="pieLegend"
+          :series="pieSeries"
+          :tooltip="pieTooltip"
+          :color="pieColors"
+          :options="pieOptions"
+          style="height: 320px"
+        />
+      </div>
     </div>
   </div>
 </template>
@@ -21,6 +24,7 @@ import { ref, onMounted, computed } from 'vue'
 import { deptStaffDistribution } from '@/api/viewIndex.js'
 import PanelHeader from '../PanelHeader.vue'
 import Echarts from '@/components/Echarts/echarts.vue'
+import roseBorderImg from '@/assets/BI/玫瑰图边框.png'
 
 /**
  * @introduction 把数组中key值相同的那一项提取出来，组成一个对象
@@ -110,7 +114,7 @@ const pieSeries = computed(() => [
     center: ['20%', '50%'],
     itemStyle: {
       borderColor: '#0a1c3a',
-      borderWidth: 2,
+      borderWidth:5,
     },
     label: {
       show: false
@@ -161,5 +165,27 @@ onMounted(() => {
   padding: 18px;
   width: 100%;
   height: 370px;
+}
+
+.pie-chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  background: transparent;
+}
+
+
+.pie-background {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-113%, -50%);
+  width: 360px;
+  height: 360px;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+  pointer-events: none;
 }
 </style>
