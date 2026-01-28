@@ -23,3 +23,13 @@ export function addProductMain(data) {
     data: data,
   });
 }
+
+// 下载工单流转卡（返回文件流）
+export function downProductWorkOrder(id) {
+  return request({
+    url: "/productWorkOrder/down",
+    method: "post",
+    data: { id },
+    responseType: "blob",
+  });
+}
