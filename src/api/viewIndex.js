@@ -114,3 +114,44 @@ export const productCategoryDistribution = () => {
         method: 'get'
     })
 }
+
+// 产品销售金额分析
+export const productSalesAnalysis = () => {
+    return request({
+        url: '/home/productSalesAnalysis',
+        method: 'get'
+    })
+}
+
+// 原材料采购金额占比
+export const rawMaterialPurchaseAmountRatio = () => {
+    return request({
+        url: '/home/rawMaterialPurchaseAmountRatio',
+        method: 'get'
+    })
+}
+
+// 销售/采购/储存产品数
+export const salesPurchaseStorageProductCount = () => {
+    return request({
+        url: '/home/salesPurchaseStorageProductCount',
+        method: 'get'
+    })
+}
+
+// 产品出入库分析（可传 productType: 1 原材料 2 半成品 3 成品）
+export const productInOutAnalysis = (params) => {
+    return request({
+        url: '/home/productInOutAnalysis',
+        method: 'get',
+        params
+    })
+}
+
+// 产品周转天数
+export const productTurnoverDays = () => {
+    return request({
+        url: '/home/productTurnoverDays',
+        method: 'get'
+    })
+}
