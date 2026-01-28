@@ -371,6 +371,7 @@ onBeforeUnmount(() => {
   border: 1px solid #1a58b0;
   padding: 18px;
   height: 240px;
+  padding-top: 0px;
 }
 
 .equipment-header {
