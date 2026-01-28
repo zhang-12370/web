@@ -5,8 +5,8 @@
     @change="handleChange"
   >
     <el-radio-button :label="1">原材料</el-radio-button>
-    <el-radio-button :label="2">半成品</el-radio-button>
-    <el-radio-button :label="3">成品</el-radio-button>
+    <el-radio-button :label="3">半成品</el-radio-button>
+    <el-radio-button :label="2">成品</el-radio-button>
   </el-radio-group>
 </template>
 
