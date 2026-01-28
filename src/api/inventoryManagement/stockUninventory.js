@@ -25,3 +25,21 @@ export const subtractStockUnInventory = (params) => {
         data: params,
     });
 };
+
+// 冻结库存记录
+export const frozenStockUninventory = (params) => {
+    return request({
+        url: "/stockUninventory/frozenStock",
+        method: "post",
+        data: params,
+    });
+};
+
+// 解冻库存记录
+export const thawStockUninventory = (params) => {
+    return request({
+        url: "/stockUninventory/thawStock",
+        method: "post",
+        data: params,
+    });
+};

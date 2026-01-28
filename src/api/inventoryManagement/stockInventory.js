@@ -41,3 +41,22 @@ export const getStockInventoryInAndOutReportList = (params) => {
         params,
     });
 };
+
+// 冻结库存记录
+export const frozenStockInventory = (params) => {
+    return request({
+        url: "/stockInventory/frozenStock",
+        method: "post",
+        data: params,
+    });
+};
+
+// 解冻库存记录
+export const thawStockInventory = (params) => {
+    return request({
+        url: "/stockInventory/thawStock",
+        method: "post",
+        data: params,
+    });
+};
+

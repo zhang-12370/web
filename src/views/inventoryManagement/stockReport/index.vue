@@ -14,17 +14,17 @@
           <el-option label="月报" value="monthly" />
           <el-option label="进出存报表" value="inout" />
         </el-select>
-
+        
         <span class="search_title ml10">时间范围：</span>
-        <el-date-picker
-          v-if="searchForm.reportType === 'daily'"
-          v-model="searchForm.singleDate"
-          type="date"
-          placeholder="请选择日期"
-          format="YYYY-MM-DD"
-          value-format="YYYY-MM-DD"
-          style="width: 200px;"
-        />
+         <el-date-picker
+           v-if="searchForm.reportType === 'daily'"
+           v-model="searchForm.singleDate"
+           type="date"
+           placeholder="请选择日期"
+           format="YYYY-MM-DD"
+           value-format="YYYY-MM-DD"
+           style="width: 200px;"
+         />
         <el-date-picker
           v-else-if="searchForm.reportType === 'monthly'"
           v-model="searchForm.monthRange"
@@ -47,7 +47,7 @@
           value-format="YYYY-MM-DD"
           style="width: 240px;"
         />
-
+        
         <el-button type="primary" @click="handleQuery" style="margin-left: 10px">
           查询
         </el-button>
@@ -55,91 +55,91 @@
       </div>
 
       <div class="search_right">
-        <!--        <el-button type="success" @click="handleExport" icon="Download">-->
-        <!--          导出报表-->
-        <!--        </el-button>-->
+<!--        <el-button type="success" @click="handleExport" icon="Download">-->
+<!--          导出报表-->
+<!--        </el-button>-->
       </div>
     </div>
 
-    <!--    &lt;!&ndash; 统计卡片 &ndash;&gt;-->
-    <!--    <div class="stats_cards" v-if="reportData.summary">-->
-    <!--      <el-row :gutter="20">-->
-    <!--        <el-col :span="6">-->
-    <!--          <el-card class="stats_card">-->
-    <!--            <div class="stats_content">-->
-    <!--              <div class="stats_icon in">-->
-    <!--                <el-icon><TrendCharts /></el-icon>-->
-    <!--              </div>-->
-    <!--              <div class="stats_info">-->
-    <!--                <div class="stats_value">{{ reportData.summary.totalIn || 0 }}</div>-->
-    <!--                <div class="stats_label">总入库量</div>-->
-    <!--              </div>-->
-    <!--            </div>-->
-    <!--          </el-card>-->
-    <!--        </el-col>-->
-    <!--        <el-col :span="6">-->
-    <!--          <el-card class="stats_card">-->
-    <!--            <div class="stats_content">-->
-    <!--              <div class="stats_icon out">-->
-    <!--                <el-icon><TrendCharts /></el-icon>-->
-    <!--              </div>-->
-    <!--              <div class="stats_info">-->
-    <!--                <div class="stats_value">{{ reportData.summary.totalOut || 0 }}</div>-->
-    <!--                <div class="stats_label">总出库量</div>-->
-    <!--              </div>-->
-    <!--            </div>-->
-    <!--          </el-card>-->
-    <!--        </el-col>-->
-    <!--        <el-col :span="6">-->
-    <!--          <el-card class="stats_card">-->
-    <!--            <div class="stats_content">-->
-    <!--              <div class="stats_icon stock">-->
-    <!--                <el-icon><Box /></el-icon>-->
-    <!--              </div>-->
-    <!--              <div class="stats_info">-->
-    <!--                <div class="stats_value">{{ reportData.summary.currentStock || 0 }}</div>-->
-    <!--                <div class="stats_label">当前库存</div>-->
-    <!--              </div>-->
-    <!--            </div>-->
-    <!--          </el-card>-->
-    <!--        </el-col>-->
-    <!--        <el-col :span="6">-->
-    <!--          <el-card class="stats_card">-->
-    <!--            <div class="stats_content">-->
-    <!--              <div class="stats_icon turnover">-->
-    <!--                <el-icon><Refresh /></el-icon>-->
-    <!--              </div>-->
-    <!--              <div class="stats_info">-->
-    <!--                <div class="stats_value">{{ reportData.summary.turnoverRate || 0 }}%</div>-->
-    <!--                <div class="stats_label">周转率</div>-->
-    <!--              </div>-->
-    <!--            </div>-->
-    <!--          </el-card>-->
-    <!--        </el-col>-->
-    <!--      </el-row>-->
-    <!--    </div>-->
+<!--    &lt;!&ndash; 统计卡片 &ndash;&gt;-->
+<!--    <div class="stats_cards" v-if="reportData.summary">-->
+<!--      <el-row :gutter="20">-->
+<!--        <el-col :span="6">-->
+<!--          <el-card class="stats_card">-->
+<!--            <div class="stats_content">-->
+<!--              <div class="stats_icon in">-->
+<!--                <el-icon><TrendCharts /></el-icon>-->
+<!--              </div>-->
+<!--              <div class="stats_info">-->
+<!--                <div class="stats_value">{{ reportData.summary.totalIn || 0 }}</div>-->
+<!--                <div class="stats_label">总入库量</div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </el-card>-->
+<!--        </el-col>-->
+<!--        <el-col :span="6">-->
+<!--          <el-card class="stats_card">-->
+<!--            <div class="stats_content">-->
+<!--              <div class="stats_icon out">-->
+<!--                <el-icon><TrendCharts /></el-icon>-->
+<!--              </div>-->
+<!--              <div class="stats_info">-->
+<!--                <div class="stats_value">{{ reportData.summary.totalOut || 0 }}</div>-->
+<!--                <div class="stats_label">总出库量</div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </el-card>-->
+<!--        </el-col>-->
+<!--        <el-col :span="6">-->
+<!--          <el-card class="stats_card">-->
+<!--            <div class="stats_content">-->
+<!--              <div class="stats_icon stock">-->
+<!--                <el-icon><Box /></el-icon>-->
+<!--              </div>-->
+<!--              <div class="stats_info">-->
+<!--                <div class="stats_value">{{ reportData.summary.currentStock || 0 }}</div>-->
+<!--                <div class="stats_label">当前库存</div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </el-card>-->
+<!--        </el-col>-->
+<!--        <el-col :span="6">-->
+<!--          <el-card class="stats_card">-->
+<!--            <div class="stats_content">-->
+<!--              <div class="stats_icon turnover">-->
+<!--                <el-icon><Refresh /></el-icon>-->
+<!--              </div>-->
+<!--              <div class="stats_info">-->
+<!--                <div class="stats_value">{{ reportData.summary.turnoverRate || 0 }}%</div>-->
+<!--                <div class="stats_label">周转率</div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </el-card>-->
+<!--        </el-col>-->
+<!--      </el-row>-->
+<!--    </div>-->
 
-    <!--    &lt;!&ndash; 图表区域 &ndash;&gt;-->
-    <!--    <div class="chart_section" v-if="reportData.chartData">-->
-    <!--      <el-row :gutter="20">-->
-    <!--        <el-col :span="12">-->
-    <!--          <el-card>-->
-    <!--            <template #header>-->
-    <!--              <span>库存趋势图</span>-->
-    <!--            </template>-->
-    <!--            <div ref="trendChart" style="height: 300px;"></div>-->
-    <!--          </el-card>-->
-    <!--        </el-col>-->
-    <!--        <el-col :span="12">-->
-    <!--          <el-card>-->
-    <!--            <template #header>-->
-    <!--              <span>进出库对比</span>-->
-    <!--            </template>-->
-    <!--            <div ref="comparisonChart" style="height: 300px;"></div>-->
-    <!--          </el-card>-->
-    <!--        </el-col>-->
-    <!--      </el-row>-->
-    <!--    </div>-->
+<!--    &lt;!&ndash; 图表区域 &ndash;&gt;-->
+<!--    <div class="chart_section" v-if="reportData.chartData">-->
+<!--      <el-row :gutter="20">-->
+<!--        <el-col :span="12">-->
+<!--          <el-card>-->
+<!--            <template #header>-->
+<!--              <span>库存趋势图</span>-->
+<!--            </template>-->
+<!--            <div ref="trendChart" style="height: 300px;"></div>-->
+<!--          </el-card>-->
+<!--        </el-col>-->
+<!--        <el-col :span="12">-->
+<!--          <el-card>-->
+<!--            <template #header>-->
+<!--              <span>进出库对比</span>-->
+<!--            </template>-->
+<!--            <div ref="comparisonChart" style="height: 300px;"></div>-->
+<!--          </el-card>-->
+<!--        </el-col>-->
+<!--      </el-row>-->
+<!--    </div>-->
 
     <!-- 详细数据表格 -->
     <div class="table_section">
@@ -147,88 +147,88 @@
         <template #header>
           <span>{{ getTableTitle() }}</span>
         </template>
-        <el-table
-            v-loading="tableLoading"
-            :data="reportData.tableData"
-            border
-            height="400"
-            style="width: 100%"
-            :header-cell-style="{ background: '#F0F1F5', color: '#333333' }"
-        >
+         <el-table
+           v-loading="tableLoading"
+           :data="reportData.tableData"
+           border
+           height="400"
+           style="width: 100%"
+           :header-cell-style="{ background: '#F0F1F5', color: '#333333' }"
+         >
           <el-table-column
-              align="center"
-              label="序号"
-              type="index"
-              width="60"
+            align="center"
+            label="序号"
+            type="index"
+            width="60"
           />
-          <el-table-column
-              label="入库时间"
-              prop="createTime"
-              width="200"
-              show-overflow-tooltip
-              v-if="searchForm.reportType !== 'inout'"
-          />
-          <el-table-column
-              label="入库批次"
-              prop="inboundBatches"
-              width="240"
-              show-overflow-tooltip
-              v-if="searchForm.reportType !== 'inout'"
-          />
-          <el-table-column
-              label="产品大类"
-              prop="productName"
-              show-overflow-tooltip
-          />
-          <el-table-column
-              label="规格型号"
-              prop="model"
-              show-overflow-tooltip
-          />
-          <el-table-column
-              label="单位"
-              prop="unit"
-              show-overflow-tooltip
-          />
-          <el-table-column
-              label="入库数量"
-              prop="totalStockIn"
-              align="center"
-              v-if="searchForm.reportType === 'inout'"
-          />
-          <el-table-column
-              label="入库数量"
-              prop="stockInNum"
-              align="center"
-              v-else
-          />
-          <el-table-column
-              label="出库数量"
-              prop="totalStockOut"
-              width="100"
-              align="center"
-              v-if="searchForm.reportType === 'inout'"
-          />
-          <el-table-column
-              label="现在库存"
-              prop="currentStock"
-              align="center"
-          />
-          <el-table-column label="来源"
-                           prop="recordType"
-                           v-if="searchForm.reportType !== 'inout'"
-                           show-overflow-tooltip>
-            <template #default="scope">
-              {{ getRecordType(scope.row.recordType) }}
-            </template>
-          </el-table-column>
-          <el-table-column
-              label="入库人"
-              prop="createBy"
-              width="80"
-              v-if="searchForm.reportType !== 'inout'"
-              show-overflow-tooltip
-          />
+           <el-table-column
+             label="入库时间"
+             prop="createTime"
+             width="200"
+             show-overflow-tooltip
+             v-if="searchForm.reportType !== 'inout'"
+           />
+           <el-table-column
+             label="入库批次"
+             prop="inboundBatches"
+             width="240"
+             show-overflow-tooltip
+             v-if="searchForm.reportType !== 'inout'"
+           />
+           <el-table-column
+             label="产品大类"
+             prop="productName"
+             show-overflow-tooltip
+           />
+           <el-table-column
+             label="规格型号"
+             prop="model"
+             show-overflow-tooltip
+           />
+           <el-table-column
+             label="单位"
+             prop="unit"
+             show-overflow-tooltip
+           />
+           <el-table-column
+             label="入库数量"
+             prop="totalStockIn"
+             align="center"
+             v-if="searchForm.reportType === 'inout'"
+           />
+           <el-table-column
+               label="入库数量"
+               prop="stockInNum"
+               align="center"
+               v-else
+           />
+           <el-table-column
+             label="出库数量"
+             prop="totalStockOut"
+             width="100"
+             align="center"
+             v-if="searchForm.reportType === 'inout'"
+           />
+           <el-table-column
+             label="现在库存"
+             prop="currentStock"
+             align="center"
+           />
+           <el-table-column label="来源"
+                            prop="recordType"
+                            v-if="searchForm.reportType !== 'inout'"
+                            show-overflow-tooltip>
+             <template #default="scope">
+               {{ getRecordType(scope.row.recordType) }}
+             </template>
+           </el-table-column>
+           <el-table-column
+             label="入库人"
+             prop="createBy"
+             width="80"
+             v-if="searchForm.reportType !== 'inout'"
+             show-overflow-tooltip
+           />
         </el-table>
       </el-card>
     </div>
@@ -307,7 +307,7 @@ const handleQuery = async () => {
   if (!validateSearchForm()) {
     return
   }
-
+  
   tableLoading.value = true
   try {
     const params = getQueryParams()
@@ -325,7 +325,7 @@ const handleQuery = async () => {
       // nextTick(() => {
       //   initCharts()
       // })
-
+      
     }
   } catch (error) {
     ElMessage.error('查询失败：' + error.message)
@@ -395,7 +395,7 @@ const getQueryParams = () => {
     startDate: "",
     endDate: ""
   }
-
+  
   if (searchForm.reportType === 'daily') {
     params.reportDate = searchForm.singleDate
   } else if (searchForm.reportType === 'monthly') {
@@ -405,7 +405,7 @@ const getQueryParams = () => {
     params.startDate = searchForm.dateRange[0]
     params.endDate = searchForm.dateRange[1]
   }
-
+  
   return params
 }
 
@@ -427,7 +427,7 @@ const handleExport = async () => {
   if (!validateSearchForm()) {
     return
   }
-
+  
   try {
     const params = getQueryParams()
     // const response = await exportStockReport(params)
@@ -442,7 +442,7 @@ const handleExport = async () => {
     // link.click()
     // document.body.removeChild(link)
     // window.URL.revokeObjectURL(url)
-
+    
     // ElMessage.success('导出成功')
   } catch (error) {
     ElMessage.error('导出失败：' + error.message)
@@ -452,7 +452,7 @@ const handleExport = async () => {
 // 初始化图表
 const initCharts = () => {
   if (!reportData.value.chartData) return
-
+  
   initTrendChart()
   initComparisonChart()
 }
@@ -460,7 +460,7 @@ const initCharts = () => {
 // 初始化趋势图
 const initTrendChart = () => {
   if (!trendChart.value) return
-
+  
   const chart = echarts.init(trendChart.value)
   const option = {
     title: {
@@ -497,7 +497,7 @@ const initTrendChart = () => {
 // 初始化对比图
 const initComparisonChart = () => {
   if (!comparisonChart.value) return
-
+  
   const chart = echarts.init(comparisonChart.value)
   const option = {
     title: {
@@ -544,7 +544,7 @@ const initComparisonChart = () => {
 onMounted(() => {
   const today = new Date()
   searchForm.singleDate = today.toISOString().split('T')[0]
-
+  
   const yesterday = new Date(today.getTime() - 24 * 60 * 60 * 1000)
   searchForm.dateRange = [
     yesterday.toISOString().split('T')[0],

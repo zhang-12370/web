@@ -499,7 +499,7 @@ const handleOut = () => {
     type: "warning",
   })
       .then(() => {
-        proxy.download("/system/supplier/export", {}, "供应商档案.xlsx");
+        proxy.download("/system/supplier/export", { isWhite: 1 }, "供应商档案.xlsx");
       })
       .catch(() => {
         proxy.$modal.msg("已取消");
@@ -558,6 +558,10 @@ const openFilesFormDia = (row) => {
 
 onMounted(() => {
   getList();
+});
+
+defineExpose({
+  getList,
 });
 </script>
 
