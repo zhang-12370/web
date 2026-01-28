@@ -9,6 +9,8 @@
           placeholder="请选择客户"
           clearable
           filterable
+          popper-class="customer-select-dropdown"
+          :teleported="false"
           @change="handleFilterChange"
         >
           <el-option
@@ -240,5 +242,19 @@ onMounted(() => {
   padding: 18px;
   width: 100%;
   height: 478px;
+}
+</style>
+
+<style>
+/* 全屏模式下下拉框层级修复 */
+.customer-select-dropdown {
+  z-index: 10001 !important;
+}
+
+/* 确保在全屏容器内的下拉框也能正常显示 */
+.scale-container:fullscreen .customer-select-dropdown,
+.scale-container:-webkit-full-screen .customer-select-dropdown,
+.scale-container:-ms-fullscreen .customer-select-dropdown {
+  z-index: 10001 !important;
 }
 </style>
