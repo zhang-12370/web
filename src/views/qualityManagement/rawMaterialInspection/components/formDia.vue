@@ -281,6 +281,7 @@ const getProductOptions = () => {
 };
 const getModels = (value) => {
   form.value.productModelId = undefined;
+  form.value.unit = undefined;
   modelOptions.value = [];
   currentProductId.value = value
   form.value.productName = findNodeById(productOptions.value, value);
