@@ -58,6 +58,7 @@
 														 v-model="form.invoiceAmount"
 														 placeholder="请输入发票金额"
 														 clearable
+                             disabled
 						/>
 					</el-form-item>
 				</el-col>
