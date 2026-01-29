@@ -9,14 +9,6 @@
       <el-form :model="form" label-width="140px" label-position="top" :rules="rules" ref="formRef">
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="状态：" prop="inspectState">
-              <el-select v-model="form.inspectState">
-                <el-option label="待处理" :value="0" />
-                <el-option label="已处理" :value="1" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
             <el-form-item label="类别：" prop="inspectType">
               <el-select v-model="form.inspectType" disabled>
                 <el-option label="原材料检验" :value="0" />
@@ -131,8 +123,7 @@ import {ref} from "vue";
 import {productTreeList} from "@/api/basicData/product.js";
 import {
   getQualityUnqualifiedInfo,
-  qualityUnqualifiedAdd,
-  qualityUnqualifiedUpdate
+  qualityUnqualifiedDeal
 } from "@/api/qualityManagement/nonconformingManagement.js";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
@@ -152,7 +143,6 @@ const data = reactive({
     quantity: "",
     checkCompany: "",
     checkResult: "",
-    inspectState: '',
     inspectType: '',
     defectivePhenomena: '',
     dealResult: '',
@@ -186,7 +176,8 @@ const openDialog = (type, row) => {
   getProductOptions();
   if (operationType.value === 'edit') {
     getQualityUnqualifiedInfo(row.id).then(res => {
-      form.value = {...res.data}
+      const { inspectState, ...rest } = (res.data || {})
+      form.value = { ...rest }
     })
   }
 }
@@ -230,17 +221,12 @@ function convertIdToValue(data) {
 const submitForm = () => {
   proxy.$refs.formRef.validate(valid => {
     if (valid) {
-      if (operationType.value === "add") {
-        qualityUnqualifiedAdd(form.value).then(res => {
-          proxy.$modal.msgSuccess("提交成功");
-          closeDia();
-        })
-      } else {
-        qualityUnqualifiedUpdate(form.value).then(res => {
-          proxy.$modal.msgSuccess("提交成功");
-          closeDia();
-        })
-      }
+      // 状态字段不在表单填写，也不传给后端；处理统一走 /deal 接口
+      const { inspectState, ...payload } = (form.value || {})
+      qualityUnqualifiedDeal(payload).then(() => {
+        proxy.$modal.msgSuccess("提交成功");
+        closeDia();
+      })
     }
   })
 }
