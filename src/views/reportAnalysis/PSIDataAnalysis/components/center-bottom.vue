@@ -51,8 +51,8 @@ const lineLegend = {
   itemHeight: 12,
   textStyle: { color: '#B8C8E0', fontSize: 14 },
   data: [
-    { name: '出库', itemStyle: { color: '#4EE4FF' } },
-    { name: '入库', itemStyle: { color: '#00D68F' } },
+    { name: '出库', itemStyle: { color: 'rgba(11, 137, 254, 1)' } },
+    { name: '入库', itemStyle: { color: 'rgba(11, 249, 254, 1)' } },
   ],
 }
 

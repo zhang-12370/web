@@ -215,7 +215,7 @@
                           prop="createUser">
               <el-select v-model="form.createUser"
                          placeholder="请选择"
-                         @change="handleChange"
+                         disabled
                          clearable>
                 <el-option v-for="item in userList"
                            :key="item.userId"
@@ -228,14 +228,13 @@
             <el-form-item label="上报时间："
                           prop="createTime">
               <el-date-picker style="width: 100%"
-                              readonly
+                              disabled
                               v-model="form.createTime"
                               value-format="YYYY-MM-DD"
                               format="YYYY-MM-DD"
                               type="date"
                               placeholder="请选择"
-                              clearable
-                              :disabled="operationType === 'view'" />
+                              clearable />
             </el-form-item>
           </el-col>
         </el-row>
@@ -263,8 +262,7 @@
                               format="YYYY-MM-DD"
                               type="date"
                               placeholder="请选择"
-                              clearable
-                              :disabled="operationType === 'view'" />
+                              clearable />
             </el-form-item>
           </el-col>
         </el-row>
@@ -345,8 +343,7 @@
                               format="YYYY-MM-DD"
                               type="date"
                               placeholder="请选择"
-                              clearable
-                              :disabled="operationType === 'view'" />
+                              clearable />
             </el-form-item>
           </el-col>
         </el-row>
@@ -586,12 +583,6 @@
     customer: "",
   });
 
-  const handleChange = userId => {
-    const selectedUser = userList.value.find(user => user.userId === userId);
-    if (selectedUser) {
-      form.value.createUserName = selectedUser.nickName;
-    }
-  };
   const handleChange2 = userId => {
     const selectedUser = userList.value.find(user => user.userId === userId);
     if (selectedUser) {
@@ -722,8 +713,8 @@
         hiddenCode: "", // 隐患编号
         location: "", // 隐患位置
         hiddenDesc: "", // 隐患描述
-        createUser: "", // 上报人
-        createUserName: "",
+        createUser: Number(currentUserId.value), // 上报人
+        createUserName: currentUserName.value,
         createTime: dayjs().format("YYYY-MM-DD HH:mm:ss"), // 上报时间
         rectifyUserId: "", // 整改责任人
         rectifyUserName: "",
@@ -952,9 +943,11 @@
     });
   };
   const currentUserId = ref("");
+  const currentUserName = ref("");
   const getCurrentFactoryName = async () => {
     let res = await userStore.getInfo();
     currentUserId.value = res.user.userId;
+    currentUserName.value = res.user.nickName;
   };
 
   /**
