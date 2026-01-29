@@ -185,6 +185,7 @@ const tableColumn = ref([
         clickFun: (row) => {
           openForm("edit", row);
         },
+        disabled: (row) => row.inspectState === 1,
       },
       {
         name: "处理",
@@ -192,6 +193,7 @@ const tableColumn = ref([
         clickFun: (row) => {
           openInspectionForm("edit", row);
         },
+        disabled: (row) => row.inspectState === 1,
       },
     ],
   },
@@ -247,12 +249,20 @@ const handleSelectionChange = (selection) => {
 
 // 打开弹框
 const openForm = (type, row) => {
+  if (type !== 'add' && row?.inspectState === 1) {
+    proxy.$modal.msgWarning("已处理的数据不能再编辑");
+    return;
+  }
   nextTick(() => {
     formDia.value?.openDialog(type, row)
   })
 };
 // 打开处理弹框
 const openInspectionForm = (type, row) => {
+  if (row?.inspectState === 1) {
+    proxy.$modal.msgWarning("已处理的数据不能再处理");
+    return;
+  }
   nextTick(() => {
     inspectionFormDia.value?.openDialog(type, row)
   })
