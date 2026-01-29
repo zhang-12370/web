@@ -215,6 +215,9 @@ const openDialog = (type, row) => {
       if (form.value.sysPostId === 0) {
         form.value.sysPostId = undefined
       }
+      if (form.value.sysDeptId === 0) {
+        form.value.sysDeptId = undefined
+      }
       // 编辑时也计算一次合同年限
       calculateContractTerm();
     })
@@ -258,6 +261,9 @@ function filterDisabledDept(deptList) {
 const submitForm = () => {
   if (!form.value.sysPostId) {
     form.value.sysPostId = 0;
+  }
+  if (!form.value.sysDeptId) {
+    form.value.sysDeptId = 0;
   }
   proxy.$refs.formRef.validate(valid => {
     if (valid) {

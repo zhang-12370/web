@@ -288,7 +288,9 @@
           <span class="detail-title">{{ form.type }}</span>
         </el-descriptions-item>
         <el-descriptions-item label="隐患风险等级">
-          <span class="detail-title">{{ form.riskLevel }}</span>
+          <el-tag :type="getTypeTagType(form.riskLevel)">
+            {{ form.riskLevel }}
+          </el-tag>
         </el-descriptions-item>
         <el-descriptions-item label="上报人">
           <span class="detail-title">{{ form.createUserName }}</span>
@@ -465,6 +467,16 @@
     } else if (type === "edit3") {
       return "验收页面";
     }
+  };
+  // 获取类型标签类型
+  const getTypeTagType = type => {
+    const typeMap = {
+      较大风险: "warning",
+      低风险: "info",
+      一般风险: "info",
+      重大风险: "danger",
+    };
+    return typeMap[type] || "info";
   };
   // 用户信息表单弹框数据
   const operationType = ref("");
