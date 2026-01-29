@@ -261,7 +261,6 @@ const tableColumn = ref([
   {
     label: "供应商名称",
     prop: "supplierName",
-    width:240
   },
 	{
 		label: "付款状态",
@@ -282,7 +281,6 @@ const tableColumn = ref([
 		label: "产品大类",
 		prop: "productCategory",
 		showOverflowTooltip: true,
-		width: 100
 	},
 	{
 		label: "规格型号",
@@ -293,7 +291,6 @@ const tableColumn = ref([
   {
     label: "已付款金额(元)",
     prop: "ticketsTotal",
-    width: 120,
     formatData: (params) => {
       return params ? parseFloat(params).toFixed(2) : 0;
     },
@@ -301,7 +298,6 @@ const tableColumn = ref([
   {
     label: "待付款金额(元)",
     prop: "pendingTicketsTotal",
-    width: 120,
     formatData: (params) => {
       return params ? parseFloat(params).toFixed(2) : 0;
     },
@@ -327,6 +323,8 @@ const data = reactive({
   searchForm: {
     supplierNameOrContractNo: "",
     status: false,
+    // 只查询审批状态为 3 的记录
+    approvalStatus: 3,
   },
   form: {
     purchaseContractNumber: "",

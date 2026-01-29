@@ -197,10 +197,6 @@
               <div v-if="!activity.isShen" class="node-reason">
                 <span>审批意见：</span>{{ activity.approveNodeReason }}
               </div>
-              <div v-if="!activity.isShen" class="node-reason">
-                <span>签名：</span>
-								<img :src="activity.urlTem" class="signImg" alt="" v-if="activity.urlTem"/>
-              </div>
               <div v-else-if="activity.isShen">
                 <el-form-item
                   :prop="'activities.' + index + '.approveNodeReason'"
