@@ -47,7 +47,7 @@
           </div>
           <div class="card-right">
             <div class="metric-row">
-              <span class="metric-label">净利润</span>
+              <span class="metric-label">付款率</span>
               <span class="metric-value metric-down">{{ expense.netProfit }}</span>
             </div>
             <div class="metric-row">

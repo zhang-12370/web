@@ -1,6 +1,6 @@
 <template>
   <div>
-    <PanelHeader title="客户金额贡献排名" />
+    <PanelHeader title="客户贡献排名" />
     <div class="panel-item-customers">
       <div class="switch-container">
         <DateTypeSwitch v-model="dateType" @change="handleDateTypeChange" />
