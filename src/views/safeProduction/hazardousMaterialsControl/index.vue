@@ -162,7 +162,9 @@
           <span>{{ form.name }}</span>
         </el-descriptions-item>
         <el-descriptions-item label="危险源类型">
-          <span>{{ getTypeLabel(form.type) }}</span>
+          <el-tag type="info">
+            {{ getTypeLabel(form.type) }}
+          </el-tag>
         </el-descriptions-item>
         <el-descriptions-item label="所在位置">
           <span>{{ form.location }}</span>
