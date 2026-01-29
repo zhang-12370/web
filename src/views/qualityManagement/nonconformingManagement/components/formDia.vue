@@ -34,7 +34,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="规格型号：" prop="productModelId">
+            <el-form-item label="规格型号：" prop="model">
               <el-select v-model="form.model" placeholder="请选择" clearable :disabled="operationType === 'edit'"
                           filterable readonly @change="handleChangeModel">
               <el-option v-for="item in modelOptions" :key="item.id" :label="item.model" :value="item.id" />
@@ -154,7 +154,7 @@ const data = reactive({
     process: [{ required: true, message: "请输入", trigger: "blur" }],
     checkName: [{ required: false, message: "请输入", trigger: "blur" }],
     productId: [{ required: true, message: "请输入", trigger: "blur" }],
-    model: [{ required: false, message: "请输入", trigger: "blur" }],
+    model: [{ required: true, message: "请输入", trigger: "blur" }],
     unit: [{ required: false, message: "请输入", trigger: "blur" }],
     quantity: [{ required: true, message: "请输入", trigger: "blur" }],
     checkCompany: [{ required: false, message: "请输入", trigger: "blur" }],
