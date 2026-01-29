@@ -53,7 +53,8 @@
                v-if="dialogType === 'add'"
                :model="form"
                :rules="rules"
-               label-width="120px">
+               label-width="140px"
+               label-position="top">
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="危险源"
@@ -200,7 +201,8 @@
                v-if="dialogType === 'edit'"
                :model="form"
                :rules="rules1"
-               label-width="120px">
+               label-width="140px"
+               label-position="top">
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="归还人"
