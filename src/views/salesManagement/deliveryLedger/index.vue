@@ -52,7 +52,7 @@
               type="primary" 
               size="small" 
               :disabled="isApproving(scope.row.status)"
-              @click="openForm('edit', scope.row)">编辑</el-button>
+              @click="openForm('edit', scope.row)">补充发货信息</el-button>
             <el-button 
               link 
               type="danger" 
@@ -177,9 +177,9 @@ import { Plus } from "@element-plus/icons-vue";
 import { getToken } from "@/utils/auth";
 import { getCurrentDate } from "@/utils/index.js";
 import {
-  deliveryLedgerListPage,
-  addOrUpdateDeliveryLedger,
-  delDeliveryLedger,
+	deliveryLedgerListPage,
+	addOrUpdateDeliveryLedger,
+	delDeliveryLedger, deductStock,
 } from "@/api/salesManagement/deliveryLedger.js";
 import { delLedgerFile } from "@/api/salesManagement/salesLedger.js";
  
@@ -392,7 +392,7 @@ const submitForm = () => {
         expressNumber: form.value.type === "快递" ? form.value.expressNumber : "",
         tempFileIds: tempFileIds,
       };
-      addOrUpdateDeliveryLedger(payload).then((res) => {
+			deductStock(payload).then((res) => {
         proxy.$modal.msgSuccess("操作成功");
         closeDia();
         getList();
