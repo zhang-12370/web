@@ -112,6 +112,8 @@ const {
   gePurchaseListPage,
   {
     purchaseContractNumber: undefined,
+    // 只查询已审批通过（或指定状态为 3）的记录
+    approvalStatus: 3,
   },
   [
     {

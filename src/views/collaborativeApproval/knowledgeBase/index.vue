@@ -46,11 +46,13 @@
     </div>
 
     <!-- 新增/编辑知识弹窗 -->
-    <el-dialog
+    <FormDialog
       v-model="dialogVisible"
       :title="dialogTitle"
-      width="800px"
-      :close-on-click-modal="false"
+      :width="'800px'"
+      @close="closeKnowledgeDialog"
+      @confirm="submitForm"
+      @cancel="closeKnowledgeDialog"
     >
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="20">
@@ -115,7 +117,14 @@
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="创建人" prop="creator">
-              <el-input v-model="form.creator" placeholder="请输入创建人" />
+              <el-select v-model="form.creator" placeholder="请选择创建人" style="width: 100%" filterable>
+                <el-option
+                  v-for="user in userList"
+                  :key="user.userId"
+                  :label="user.nickName"
+                  :value="user.nickName"
+                />
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -125,20 +134,16 @@
           </el-col>
         </el-row>
       </el-form>
-      <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="submitForm">确定</el-button>
-        </span>
-      </template>
-    </el-dialog>
+    </FormDialog>
 
     <!-- 查看知识详情弹窗 -->
-    <el-dialog
+    <FormDialog
       v-model="viewDialogVisible"
       title="知识详情"
-      width="900px"
-      :close-on-click-modal="false"
+      :width="'900px'"
+      @close="closeViewDialog"
+      @confirm="handleViewDialogConfirm"
+      @cancel="closeViewDialog"
     >
       <div class="knowledge-detail">
         <el-descriptions :column="2" border>
@@ -183,7 +188,7 @@
           <h4>关键要点</h4>
           <div class="key-points">
             <el-tag
-              v-for="(point, index) in currentKnowledge.keyPoints.split(',')"
+              v-for="(point, index) in currentKnowledge.keyPoints?.split(',') || []"
               :key="index"
               type="success"
               style="margin-right: 8px; margin-bottom: 8px;"
@@ -219,24 +224,19 @@
           </div>
         </div>
       </div>
-
-      <template #footer>
-        <span class="dialog-footer">
-          <el-button @click="viewDialogVisible = false">关闭</el-button>
-          <el-button type="primary" @click="copyKnowledge">复制知识</el-button>
-          <!-- <el-button type="success" @click="markAsFavorite">收藏@</el-button> -->
-        </span>
-      </template>
-    </el-dialog>
+    </FormDialog>
   </div>
 </template>
 
 <script setup>
 import { Search } from "@element-plus/icons-vue";
-import { onMounted, ref, reactive, toRefs, getCurrentInstance, computed } from "vue";
+import { onMounted, ref, reactive, toRefs, getCurrentInstance, computed, watch } from "vue";
 import { ElMessage, ElMessageBox } from "element-plus";
 import PIMTable from "@/components/PIMTable/PIMTable.vue";
+import FormDialog from '@/components/Dialog/FormDialog.vue';
 import { listKnowledgeBase, delKnowledgeBase,addKnowledgeBase,updateKnowledgeBase } from "@/api/collaborativeApproval/knowledgeBase.js";
+import useUserStore from '@/store/modules/user';
+import { userListNoPageByTenantId } from '@/api/system/user.js';
 
 // 表单验证规则
 const rules = {
@@ -302,6 +302,9 @@ const {
 
 // 表单引用
 const formRef = ref();
+// 用户相关
+const userStore = useUserStore();
+const userList = ref([]);
 
 // 表格列配置
 const tableColumn = ref([
@@ -389,6 +392,15 @@ const tableColumn = ref([
   }
 ]);
 
+// 监听对话框打开，获取用户列表
+watch(dialogVisible, (newVal) => {
+  if (newVal) {
+    userListNoPageByTenantId().then((res) => {
+      userList.value = res.data || [];
+    });
+  }
+});
+
 // 生命周期
 onMounted(() => {
   getList();
@@ -414,7 +426,7 @@ const getList = () => {
   .then(res => {
     tableLoading.value = false;
     tableData.value = res.data.records
-    page.total = res.data.total;
+    page.value.total = res.data.total;
   }).catch(err => {
     tableLoading.value = false;
   })
@@ -437,7 +449,7 @@ const openForm = (type, row = null) => {
   dialogType.value = type;
   if (type === "add") {
     dialogTitle.value = "新增知识";
-    // 重置表单
+    // 重置表单，默认创建人为当前用户
     Object.assign(form.value, {
       title: "",
       type: "",
@@ -446,7 +458,7 @@ const openForm = (type, row = null) => {
       problem: "",
       solution: "",
       keyPoints: "",
-      creator: "",
+      creator: userStore.nickName || "",
       usageCount: 0
     });
   } else if (type === "edit" && row) {
@@ -550,6 +562,39 @@ const copyKnowledge = () => {
   });
 };
 
+// 关闭知识表单对话框
+const closeKnowledgeDialog = () => {
+  // 清空表单数据，默认创建人为当前用户
+  Object.assign(form.value, {
+    id: undefined,
+    title: "",
+    type: "",
+    scenario: "",
+    efficiency: "",
+    problem: "",
+    solution: "",
+    keyPoints: "",
+    creator: userStore.nickName || "",
+    usageCount: 0
+  });
+  // 清除表单验证状态
+  if (formRef.value) {
+    formRef.value.clearValidate();
+  }
+  dialogVisible.value = false;
+};
+
+// 关闭查看详情对话框
+const closeViewDialog = () => {
+  viewDialogVisible.value = false;
+};
+
+// 处理查看详情对话框确认（执行复制操作）
+const handleViewDialogConfirm = () => {
+  copyKnowledge();
+  closeViewDialog();
+};
+
 // 提交知识表单
 const submitForm = async () => {
   try {
@@ -559,7 +604,7 @@ const submitForm = async () => {
       addKnowledgeBase({...form.value}).then(res => {
         if(res.code == 200){
           ElMessage.success("添加成功");
-          dialogVisible.value = false;
+          closeKnowledgeDialog();
           getList();
         }
       }).catch(err => {
@@ -569,7 +614,7 @@ const submitForm = async () => {
       updateKnowledgeBase({...form.value}).then(res => {
         if(res.code == 200){
           ElMessage.success("更新成功");
-          dialogVisible.value = false;
+          closeKnowledgeDialog();
           getList();
         }
       }).catch(err => {
