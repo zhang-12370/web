@@ -127,7 +127,7 @@
             <el-option
                 v-for="person in employees"
                 :key="person.id"
-                :label="`${person.staffName} (${person.postName})`"
+                :label="`${person.staffName}${person.postName ? ` (${person.postName})` : ''}`"
                 :value="person.id"
             />
           </el-select>
@@ -307,7 +307,7 @@ onMounted(() => {
     size: -1,
     staffState: 1
   }).then(res => {
-    employees.value = res.data.records.sort((a, b) => a.postName.localeCompare(b.postName))
+    employees.value = res.data.records.sort((a, b) => (a.postName || '').localeCompare(b.postName || ''))
   })
 })
 </script>
