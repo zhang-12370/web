@@ -175,7 +175,7 @@ const data = reactive({
     supplier: [{required: true, message: "请输入", trigger: "blur"}],
     checkName: [{required: false, message: "请输入", trigger: "blur"}],
     productId: [{required: true, message: "请输入", trigger: "blur"}],
-    productModelId: [{required: false, message: "请选择产品型号", trigger: "change"}],
+    productModelId: [{required: true, message: "请选择产品型号", trigger: "change"}],
     testStandardId: [{required: false, message: "请选择指标", trigger: "change"}],
     unit: [{required: false, message: "请输入", trigger: "blur"}],
     quantity: [{required: true, message: "请输入", trigger: "blur"}],
