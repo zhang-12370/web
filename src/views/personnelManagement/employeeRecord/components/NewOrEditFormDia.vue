@@ -179,7 +179,6 @@ const data = reactive({
     contractTerm: 0,
     contractStartTime: "",
     contractEndTime: "",
-    staffState: "",
     sysPostId: undefined,
     sysDeptId: undefined,
   },
@@ -268,7 +267,6 @@ const submitForm = () => {
   }
   proxy.$refs.formRef.validate(valid => {
     if (valid) {
-      form.value.staffState = 1
       if (operationType.value === "add") {
         createStaffOnJob(form.value).then(res => {
           proxy.$modal.msgSuccess("提交成功");
