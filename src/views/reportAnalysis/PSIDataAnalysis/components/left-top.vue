@@ -1,6 +1,6 @@
 <template>
   <div>
-    <PanelHeader title="产品销售金额分析" />
+    <PanelHeader title="销售品分布" />
     <div class="main-panel panel-item-customers">
       <CarouselCards :items="cardItems" :visible-count="3" />
       <div class="pie-chart-wrapper">

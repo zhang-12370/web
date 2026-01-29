@@ -18,6 +18,14 @@ export function addOrUpdateDeliveryLedger(query) {
     data: query,
   });
 }
+// 修改发货台账
+export function deductStock(query) {
+  return request({
+    url: "/shippingInfo/deductStock",
+    method: "post",
+    data: query,
+  });
+}
 
 // 删除发货台账
 export function delDeliveryLedger(query) {
