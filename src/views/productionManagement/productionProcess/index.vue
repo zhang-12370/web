@@ -30,7 +30,9 @@
            class="mb10">
         <el-button type="primary"
                    @click="showNewModal">新增工序</el-button>
-        <el-button type="info" plain @click="handleImport">导入</el-button>
+        <el-button type="info"
+                   plain
+                   @click="handleImport">导入</el-button>
         <el-button type="danger"
                    @click="handleDelete"
                    :disabled="selectedRows.length === 0"
@@ -53,19 +55,17 @@
                   v-model:visible="isShowEditModal"
                   :record="record"
                   @completed="getList" />
-    <ImportDialog
-      ref="importDialogRef"
-      v-model="importDialogVisible"
-      title="导入工序"
-      :action="importAction"
-      :headers="importHeaders"
-      :auto-upload="false"
-      :on-success="handleImportSuccess"
-      :on-error="handleImportError"
-      @confirm="handleImportConfirm"
-      @download-template="handleDownloadTemplate"
-      @close="handleImportClose"
-    />
+    <ImportDialog ref="importDialogRef"
+                  v-model="importDialogVisible"
+                  title="导入工序"
+                  :action="importAction"
+                  :headers="importHeaders"
+                  :auto-upload="false"
+                  :on-success="handleImportSuccess"
+                  :on-error="handleImportError"
+                  @confirm="handleImportConfirm"
+                  @download-template="handleDownloadTemplate"
+                  @close="handleImportClose" />
   </div>
 </template>
 
@@ -74,7 +74,12 @@
   import NewProcess from "@/views/productionManagement/productionProcess/New.vue";
   import EditProcess from "@/views/productionManagement/productionProcess/Edit.vue";
   import ImportDialog from "@/components/Dialog/ImportDialog.vue";
-  import { listPage, del, importData, downloadTemplate } from "@/api/productionManagement/productionProcess.js";
+  import {
+    listPage,
+    del,
+    importData,
+    downloadTemplate,
+  } from "@/api/productionManagement/productionProcess.js";
   import { getToken } from "@/utils/auth";
 
   const data = reactive({
@@ -93,7 +98,7 @@
       label: "工序名称",
       prop: "name",
     },
-   
+
     {
       label: "工资定额",
       prop: "salaryQuota",
@@ -102,7 +107,7 @@
       label: "备注",
       prop: "remark",
     },
-     {
+    {
       label: "更新时间",
       prop: "updateTime",
     },
@@ -137,9 +142,10 @@
     total: 0,
   });
   const { proxy } = getCurrentInstance();
-  
+
   // 导入相关配置
-  const importAction = import.meta.env.VITE_APP_BASE_API + "/productProcess/importData";
+  const importAction =
+    import.meta.env.VITE_APP_BASE_API + "/productProcess/importData";
   const importHeaders = { Authorization: "Bearer " + getToken() };
 
   // 查询列表
@@ -235,7 +241,7 @@
   };
 
   // 导入成功
-  const handleImportSuccess = (response) => {
+  const handleImportSuccess = response => {
     if (response.code === 200) {
       proxy.$modal.msgSuccess("导入成功");
       importDialogVisible.value = false;
@@ -249,7 +255,7 @@
   };
 
   // 导入失败
-  const handleImportError = (error) => {
+  const handleImportError = error => {
     proxy.$modal.msgError("导入失败：" + (error.message || "未知错误"));
   };
 

@@ -239,13 +239,16 @@
 
   // 添加表行类名方法
   const tableRowClassName = ({ row }) => {
-    switch (row.deliveryDaysDiff) {
-      case 15:
-        return 'yellow'
-      case 10:
-        return 'red'
-      case 2:
-        return 'purple'
+    const diff = row.deliveryDaysDiff;
+
+    if (diff === 15) {
+      return 'yellow';
+    } else if (diff === 10) {
+      return 'pink';
+    } else if (diff === 2) {
+      return 'purple';
+    } else if (diff < 2) {
+      return 'red';
     }
   };
 
@@ -413,8 +416,12 @@
   background-color: #FAF0DE;
 }
 
-::v-deep .red {
+::v-deep .pink {
   background-color: #FAE1DE;
+}
+
+::v-deep .red {
+  background-color: #f80202;
 }
 
 ::v-deep .purple{

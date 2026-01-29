@@ -35,7 +35,10 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="规格型号：" prop="model">
-              <el-input v-model="form.model" placeholder="请输入" clearable/>
+              <el-select v-model="form.model" placeholder="请选择" clearable :disabled="operationType === 'edit'"
+                          filterable readonly @change="handleChangeModel">
+              <el-option v-for="item in modelOptions" :key="item.id" :label="item.model" :value="item.id" />
+            </el-select>
             </el-form-item>
           </el-col>
         </el-row>
@@ -118,7 +121,7 @@
 
 <script setup>
 import {ref} from "vue";
-import {productTreeList} from "@/api/basicData/product.js";
+import {modelList, productTreeList} from "@/api/basicData/product.js";
 import {
   getQualityUnqualifiedInfo,
   qualityUnqualifiedAdd,
@@ -151,7 +154,7 @@ const data = reactive({
     process: [{ required: true, message: "请输入", trigger: "blur" }],
     checkName: [{ required: false, message: "请输入", trigger: "blur" }],
     productId: [{ required: true, message: "请输入", trigger: "blur" }],
-    model: [{ required: false, message: "请输入", trigger: "blur" }],
+    model: [{ required: true, message: "请输入", trigger: "blur" }],
     unit: [{ required: false, message: "请输入", trigger: "blur" }],
     quantity: [{ required: true, message: "请输入", trigger: "blur" }],
     checkCompany: [{ required: false, message: "请输入", trigger: "blur" }],
@@ -160,6 +163,7 @@ const data = reactive({
 });
 const { form, rules } = toRefs(data);
 const productOptions = ref([]);
+const modelOptions = ref([])
 
 // 打开弹框
 const openDialog = (type, row) => {
@@ -181,6 +185,9 @@ const getProductOptions = () => {
 };
 const getModels = (value) => {
   form.value.productName = findNodeById(productOptions.value, value);
+  modelList({ id: value }).then((res) => {
+    modelOptions.value = res;
+  })
 };
 const findNodeById = (nodes, productId) => {
   for (let i = 0; i < nodes.length; i++) {

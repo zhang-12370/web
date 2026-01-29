@@ -181,7 +181,9 @@
             {{ currentKnowledge.code }}
           </el-descriptions-item>
           <el-descriptions-item label="危险源类型">
-            {{ getTypeLabel(currentKnowledge.type) }}
+            <el-tag type="info">
+              {{ getTypeLabel(currentKnowledge.type) }}
+            </el-tag>
           </el-descriptions-item>
           <el-descriptions-item label="所在位置">
             {{ currentKnowledge.location }}
