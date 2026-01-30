@@ -76,7 +76,7 @@
                 </template>
               </el-table-column>
             </el-table>
-					<pagination v-show="total > 0" :total="total" layout="total, sizes, prev, pager, next, jumper"
+					<pagination v-show="page.total > 0" :total="page.total" layout="total, sizes, prev, pager, next, jumper"
 											:page="page.current" :limit="page.size" @pagination="paginationChange" />
         </div> 
     </el-card>
