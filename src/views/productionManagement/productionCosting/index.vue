@@ -266,8 +266,8 @@ const handleDateTypeChange = (value) => {
     searchForm.value.entryDate = dayjs().format("YYYY-MM-DD");
     searchForm.value.dateRange = searchForm.value.entryDate
   } else {
-    searchForm.value.entryDateStart = dayjs().format("YYYY-MM-DD");
-    searchForm.value.entryDateEnd = dayjs().add(1, "day").format("YYYY-MM-DD");
+    searchForm.value.entryDateStart = dayjs().startOf("month").format("YYYY-MM-DD");
+    searchForm.value.entryDateEnd = dayjs().endOf("month").format("YYYY-MM-DD");
     searchForm.value.dateRange = [searchForm.value.entryDateStart, searchForm.value.entryDateEnd]
   }
 
