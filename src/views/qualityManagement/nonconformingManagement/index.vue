@@ -177,16 +177,8 @@ const tableColumn = ref([
     label: "操作",
     align: "center",
     fixed: "right",
-    width: 120,
+    width: 100,
     operation: [
-      {
-        name: "编辑",
-        type: "text",
-        clickFun: (row) => {
-          openForm("edit", row);
-        },
-        disabled: (row) => row.inspectState === 1,
-      },
       {
         name: "处理",
         type: "text",
