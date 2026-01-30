@@ -271,7 +271,7 @@
                     :delete-method="handleAttachmentDelete"
                     :rules-regulations-management-id="currentFileRuleId"
                     :name-column-label="'附件名称'"
-                    @upload="handleAttachmentUpload" />
+                    @upload="handleAttachmentUpload"/>
   </div>
 </template>
 
@@ -310,7 +310,7 @@
   const currentFileRuleId = ref(null);
   const filePage = reactive({
     current: 1,
-    size: 10,
+    size: 1000,
     total: 0,
   });
   // 规章制度相关
