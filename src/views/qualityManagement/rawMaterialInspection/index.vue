@@ -64,7 +64,7 @@
 
 <script setup>
 import {Search} from "@element-plus/icons-vue";
-import {onMounted, ref} from "vue";
+import {onMounted, ref, reactive, toRefs, getCurrentInstance, nextTick} from "vue";
 import InspectionFormDia from "@/views/qualityManagement/rawMaterialInspection/components/inspectionFormDia.vue";
 import FormDia from "@/views/qualityManagement/rawMaterialInspection/components/formDia.vue";
 import {ElMessageBox} from "element-plus";
@@ -77,6 +77,7 @@ import {
 import FilesDia from "@/views/qualityManagement/rawMaterialInspection/components/filesDia.vue";
 import dayjs from "dayjs";
 import {userListNoPage} from "@/api/system/user.js";
+import useUserStore from "@/store/modules/user";
 
 const data = reactive({
   searchForm: {
@@ -166,7 +167,13 @@ const tableColumn = ref([
           openForm("edit", row);
         },
 				disabled: (row) => {
-					return row.inspectState == 1;
+					// 已提交则禁用
+					if (row.inspectState == 1) return true;
+					// 如果检验员有值，只有当前登录用户能编辑
+					if (row.checkName) {
+						return row.checkName !== userStore.nickName;
+					}
+					return false;
 				}
       },
       {
@@ -183,7 +190,13 @@ const tableColumn = ref([
           submit(row.id);
         },
 				disabled: (row) => {
-					return row.inspectState == 1;
+					// 已提交则禁用
+					if (row.inspectState == 1) return true;
+					// 如果检验员有值，只有当前登录用户能提交
+					if (row.checkName) {
+						return row.checkName !== userStore.nickName;
+					}
+					return false;
 				}
       },
       {
@@ -228,6 +241,7 @@ const formDia = ref()
 const filesDia = ref()
 const inspectionFormDia = ref()
 const {proxy} = getCurrentInstance()
+const userStore = useUserStore()
 const changeDaterange = (value) => {
   searchForm.value.entryDateStart = undefined;
   searchForm.value.entryDateEnd = undefined;
