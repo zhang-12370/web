@@ -233,7 +233,7 @@
     {
       label: "工单类型",
       prop: "workOrderType",
-      width: "140",
+      width: "80",
     },
     {
       label: "工单编号",
