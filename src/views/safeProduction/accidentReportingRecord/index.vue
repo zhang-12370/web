@@ -52,7 +52,8 @@
       <el-form ref="formRef"
                :model="form"
                :rules="rules"
-               label-width="140px">
+               label-position="top"
+               label-width="150px">
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="事故编号"

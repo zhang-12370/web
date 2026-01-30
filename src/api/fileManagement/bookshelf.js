@@ -102,14 +102,15 @@ export function updateShelf(data) {
 
 /**
  * 删除货架
- * @description 根据货架ID删除指定的货架记录
- * @param {string|number} id 货架ID
+ * @description 根据货架ID删除指定的货架记录，后端要求传入 ID 数组（支持批量）
+ * @param {Array<string|number>} data 货架ID数组
  * @returns {Promise} 返回删除结果
  */
-export function deleteShelf(id) {
+export function deleteShelf(data) {
   return request({
-    url: `/warehouse/goodsShelves/delete/${id}`,
+    url: `/warehouse/goodsShelves/delete/`,
     method: "delete",
+    data,
   });
 }
 
