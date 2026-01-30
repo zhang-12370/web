@@ -231,6 +231,11 @@
 
   const tableColumn = ref([
     {
+      label: "工单类型",
+      prop: "workOrderType",
+      width: "80",
+    },
+    {
       label: "工单编号",
       prop: "workOrderNo",
       width: "140",

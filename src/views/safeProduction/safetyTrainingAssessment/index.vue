@@ -56,7 +56,8 @@
       <el-form ref="formRef"
                :model="form"
                :rules="rules"
-               label-width="120px">
+               label-position="top"
+               label-width="150px">
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="培训日期"
@@ -85,6 +86,7 @@
                           prop="openingTime">
               <el-time-picker v-model="form.openingTime"
                               placeholder="请选择"
+                              style="width: 100%"
                               value-format="HH:mm:ss"
                               format="HH:mm:ss"
                               clearable />
@@ -95,6 +97,7 @@
                           prop="endTime">
               <el-time-picker v-model="form.endTime"
                               placeholder="请选择"
+                              style="width: 100%"
                               value-format="HH:mm:ss"
                               format="HH:mm:ss"
                               clearable />
@@ -190,8 +193,9 @@
                width="900px"
                :close-on-click-modal="false">
       <div class="knowledge-detail">
+        <div class="classtitle">课程详情</div>
         <el-descriptions size="mini"
-                         style="margin-left: 60px;"
+                         border
                          :column="3">
           <el-descriptions-item label="课程编号:">{{ currentKnowledge.courseCode }}</el-descriptions-item>
           <el-descriptions-item label="培训内容:">{{ currentKnowledge.trainingContent }}</el-descriptions-item>
@@ -238,11 +242,14 @@
                        @click="downLoadFile(endform)">附件列表</el-button>
           </el-descriptions-item>
         </el-descriptions>
-        <el-divider style="margin: 20px 0;" />
+        <!-- <el-divider style="margin: 20px 0;" /> -->
+        <div class="classtitle"
+             style="margin-top: 40px;margin-bottom: 30px;">课程评价</div>
         <el-form ref="formRef"
                  :model="form"
                  :rules="rules"
-                 label-width="130px">
+                 label-position="top"
+                 label-width="150px">
           <el-row :gutter="20">
             <el-col :span="12">
               <el-form-item label="评价人:"
@@ -317,10 +324,13 @@
             </el-col>
           </el-row> -->
         </el-form>
+        <div class="classtitle"
+             style="margin-top: 40px;">考核列表</div>
         <el-table style="margin-top: 20px;"
                   :data="endform.safeTrainingDetailsDtoList"
                   border
                   fit
+                  stripe
                   highlight-current-row>
           <el-table-column prop="nickName"
                            label="姓名" />
@@ -1234,5 +1244,13 @@
 
   :deep(.danger-row td) {
     color: #e95a66 !important;
+  }
+  .classtitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #303133;
+    border-left: 4px solid #409eff;
+    padding-left: 12px;
+    margin-bottom: 12px;
   }
 </style>
