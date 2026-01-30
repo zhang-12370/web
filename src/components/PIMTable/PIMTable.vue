@@ -233,7 +233,7 @@ const { proxy } = getCurrentInstance();
 const uploadHeader = proxy.uploadHeader;
 const javaApi = proxy.javaApi;
 
-const emit = defineEmits(["pagination", "expand-change", "selection-change"]);
+const emit = defineEmits(["pagination", "expand-change", "selection-change", "row-click"]);
 
 // Filters
 const typeFn = (val, row) => {
@@ -425,6 +425,10 @@ const onExceed = () => {
 
 const paginationSearch = ({ page, limit }) => {
   emit("pagination", { page: page, limit: limit });
+};
+
+const rowClick = (row) => {
+  emit("row-click", row);
 };
 
 const expandChange = (row, expandedRows) => {
