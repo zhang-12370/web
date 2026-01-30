@@ -115,7 +115,7 @@
                     <el-input v-model="row.unit"
                               placeholder="请输入单位"
                               clearable
-                               :disabled="!dataValue.isEdit || dataValue.dataList.some(item => (item as any).tempId === row.tempId)" />
+                              :disabled="!dataValue.isEdit || dataValue.dataList.some(item => (item as any).tempId === row.tempId)" />
                   </el-form-item>
                 </template>
               </el-table-column>
@@ -264,15 +264,20 @@
     const productData = row[0];
 
     //  最外层组件中，与当前产品相同的产品只能有一个
-    const isTopLevel = dataValue.dataList.some(item => (item as any).tempId === dataValue.currentRowName);
+    const isTopLevel = dataValue.dataList.some(
+      item => (item as any).tempId === dataValue.currentRowName
+    );
     if (isTopLevel) {
-      if (productData.productName === tableData[0].productName &&
-        productData.model === tableData[0].model) {
+      if (
+        productData.productName === tableData[0].productName &&
+        productData.model === tableData[0].model
+      ) {
         //  查找是否已经有其他顶层行已经是这个产品
-        const hasOther = dataValue.dataList.some(item =>
-          (item as any).tempId !== dataValue.currentRowName &&
-          (item as any).productName === tableData[0].productName &&
-          (item as any).model === tableData[0].model
+        const hasOther = dataValue.dataList.some(
+          item =>
+            (item as any).tempId !== dataValue.currentRowName &&
+            (item as any).productName === tableData[0].productName &&
+            (item as any).model === tableData[0].model
         );
         if (hasOther) {
           ElMessage.warning("最外层和当前产品一样的一级只能有一个");
@@ -390,7 +395,7 @@
     }
   };
 
-  const removeItem = (tempId:string) => {
+  const removeItem = (tempId: string) => {
     // 先尝试从顶层删除
     const topIndex = dataValue.dataList.findIndex(item => item.tempId === tempId);
     if (topIndex !== -1) {

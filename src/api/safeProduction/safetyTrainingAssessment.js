@@ -68,3 +68,45 @@ export function safeTrainingFileDel(ids) {
         data: ids
     })
 }
+// 签到
+export function safeTrainingSign(query) {
+    return request({
+        url: '/safeTraining/sign',
+        method: 'post',
+        data: query
+    })
+}
+// 查询详情
+export function safeTrainingGet(query) {
+    return request({
+        url: '/safeTraining/getSafeTraining',
+        method: 'get',
+        params: query
+    })
+}
+
+// 提交
+export function safeTrainingSave(query) {
+    return request({
+        url: '/safeTraining/saveSafeTraining',
+        method: 'post',
+        data: query
+    })
+}
+
+export function safeTrainingDetailListPage(query) {
+  return request({
+    url: "/safeTrainingDetails/page",
+    method: "get",
+    params: query,
+  });
+}
+// 导出
+export function safeTrainingDetailExport(query) {
+    return request({
+        url: '/safeTrainingDetails/export',
+        method: 'post',
+        data: query,
+        responseType: 'blob'
+    })
+}
