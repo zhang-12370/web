@@ -68,7 +68,7 @@ const { proxy } = getCurrentInstance();
 const tableColumn = ref([
 	{
 		label: "生产日期",
-		prop: "scheduleDate",
+		prop: "schedulingDate",
     minWidth: 100,
 	},
 	{
