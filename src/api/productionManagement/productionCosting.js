@@ -22,3 +22,10 @@ export function salesLedgerProductionAccountingList(query) {
 
 // 右边表格的接口
 //
+export function salesLedgerProductionAccountingListProductionDetails(query) {
+  return request({
+    url: "/salesLedger/productionAccounting/listProductionDetails",
+    method: "get",
+    params: query,
+  });
+}
