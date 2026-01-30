@@ -3,8 +3,8 @@
     <PanelHeader title="采购品分布" />
     <div class="main-panel panel-item-customers">
       <CarouselCards :items="cardItems" :visible-count="3" />
-      <div class="pie-chart-wrapper">
-        <div class="pie-background"></div>
+      <div class="pie-chart-wrapper" ref="pieWrapperRef">
+        <div class="pie-background" ref="pieBackgroundRef"></div>
         <Echarts
           ref="chart"
           :chartStyle="chartStyle"
@@ -22,11 +22,15 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
 import Echarts from '@/components/Echarts/echarts.vue'
 import PanelHeader from './PanelHeader.vue'
 import CarouselCards from './CarouselCards.vue'
 import { rawMaterialPurchaseAmountRatio } from '@/api/viewIndex.js'
+import { useChartBackground } from '@/hooks/useChartBackground.js'
+
+const pieWrapperRef = ref(null)
+const pieBackgroundRef = ref(null)
 
 /**
  * @introduction 把数组中key值相同的那一项提取出来，组成一个对象
@@ -164,6 +168,18 @@ const pieOptions = {
   textStyle: { color: '#B8C8E0' },
 }
 
+// 使用封装的背景位置调整方法
+// 图表中心是 ['25%', '50%']，背景需要对齐到这个位置
+const { init: initBackground, cleanup: cleanupBackground } = useChartBackground({
+  wrapperRef: pieWrapperRef,
+  backgroundRef: pieBackgroundRef,
+  left: '25%',       // 图表中心 X 是 25%
+  top: '50%',        // 图表中心 Y 是 50%
+  offsetX: '-51.5%', // X 轴偏移
+  offsetY: '-50%',   // Y 轴偏移
+  watchData: dataList // 监听数据变化，自动调整位置
+})
+
 const fetchData = () => {
   rawMaterialPurchaseAmountRatio()
     .then((res) => {
@@ -191,6 +207,11 @@ const fetchData = () => {
 
 onMounted(() => {
   fetchData()
+  initBackground()
+})
+
+onBeforeUnmount(() => {
+  cleanupBackground()
 })
 </script>
 
@@ -218,9 +239,6 @@ onMounted(() => {
 
 .pie-background {
   position: absolute;
-  left: 25%;
-  top: 50%;
-  transform: translate(-51.5%, -50%);
   width: 310px;
   height: 310px;
   background-image: url('@/assets/BI/玫瑰图边框.png');
@@ -229,5 +247,9 @@ onMounted(() => {
   background-repeat: no-repeat;
   z-index: 1;
   pointer-events: none;
+  /* 位置由 JS 动态设置，默认居中 */
+  left: 25%;
+  top: 50%;
+  transform: translate(-51.5%, -50%);
 }
 </style>
