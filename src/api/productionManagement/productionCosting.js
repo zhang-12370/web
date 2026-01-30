@@ -9,3 +9,23 @@ export function productionAccountingListPage(query) {
     params: query,
   });
 }
+
+// 左边表格的接口
+// salesLedger/productionAccounting/page
+export function salesLedgerProductionAccountingList(query) {
+  return request({
+    url: "/salesLedger/productionAccounting/page",
+    method: "get",
+    params: query,
+  });
+}
+
+// 右边表格的接口
+//
+export function salesLedgerProductionAccountingListProductionDetails(query) {
+  return request({
+    url: "/salesLedger/productionAccounting/listProductionDetails",
+    method: "get",
+    params: query,
+  });
+}

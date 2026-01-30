@@ -64,6 +64,8 @@
           size: pagination.pageSize,
           total: pagination.total,
         }"
+        :isShowSummary="true"
+        :summaryMethod="summarizeMainTable"
         @selection-change="handleSelectionChange"
         @pagination="changePage"
       >
@@ -190,6 +192,11 @@ const {
     },
   }
 );
+
+// 表格合计：借款金额
+const summarizeMainTable = (param) => {
+  return proxy.summarizeTable(param, ["borrowAmount"]);
+};
 
 // 多选后做什么
 const handleSelectionChange = (selectionList) => {
