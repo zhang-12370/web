@@ -256,12 +256,12 @@ onMounted(() => {
 <style scoped lang="scss">
 .content-layout {
   display: flex;
+  flex-direction: column;
   gap: 16px;
 }
 
 .left-panel {
   flex: 0 0 50%;
-  max-width: 50%;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -269,7 +269,6 @@ onMounted(() => {
 
 .right-panel {
   flex: 0 0 50%;
-  max-width: 49%;
   display: flex;
   flex-direction: column;
   gap: 10px;
