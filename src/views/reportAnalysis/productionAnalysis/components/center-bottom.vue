@@ -255,7 +255,7 @@ onBeforeUnmount(() => {
 }
 
 .progress-table-container {
-  height: 280px;
+  height: 320px;
   overflow-y: auto;
   overflow-x: hidden;
   margin-top: 10px;
