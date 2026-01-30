@@ -82,6 +82,12 @@ const tableColumn = ref([
     minWidth:150,
     align:"center"
 	},
+  {
+    label: "计量器具名称",
+    prop: "name",
+    width: '160px',
+    align: "center",
+  },
 	{
 		label: "安装位置",
 		prop: "instationLocation",

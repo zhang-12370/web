@@ -15,11 +15,20 @@
 				ref="formRef"
 			>
 				<el-row :gutter="30">
-					<el-col :span="24">
+					<el-col :span="12">
 						<el-form-item label="出厂编号：" prop="code">
 							<el-input
 								v-model="form.code"
 								placeholder="请输入"
+								clearable
+							/>
+						</el-form-item>
+					</el-col>
+					<el-col :span="12">
+						<el-form-item label="计量器具名称：" prop="name">
+							<el-input
+								v-model="form.name"
+								placeholder="请输入计量器具名称"
 								clearable
 							/>
 						</el-form-item>
@@ -174,6 +183,7 @@ const userStore = useUserStore();
 const data = reactive({
 	form: {
 		code: "",
+    name: "",
     instationLocation: "",
     mostDate:"",
 		model: "",
@@ -187,6 +197,7 @@ const data = reactive({
 	},
 	rules: {
 		code: [{required: true, message: "请输入", trigger: "blur"}],
+    name: [{ required: true, message: "请输入", trigger: "blur" }],
 		model: [{required: true, message: "请输入", trigger: "blur"}],
 		validDate: [{required: true, message: "请输入", trigger: "blur"}],
 		nextDate: [{required: true, message: "请选择", trigger: "change"}],
