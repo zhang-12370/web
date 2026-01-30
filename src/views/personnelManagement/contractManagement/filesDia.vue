@@ -28,6 +28,7 @@
           :tableData="tableData"
           :tableLoading="tableLoading"
           :isSelection="true"
+          :page="page"
           @selection-change="handleSelectionChange"
           height="500"
           @pagination="paginationSearch"
@@ -118,7 +119,7 @@ const paginationSearch = (obj) => {
 const getList = () => {
   fileListPage({accountId: currentId.value,accountType:accountType.value, ...page}).then(res => {
     tableData.value = res.data.records;
-		total.value = res.data.total;
+    page.total = res.data.total;
   })
 }
 // 表格选择数据
