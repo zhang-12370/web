@@ -84,8 +84,8 @@
       <el-table-column label="单位" prop="unit" width="100" />
       <el-table-column label="操作" align="center" fixed="right" width="150">
         <template #default="scope">
-          <el-button type="primary" link size="small" @click="handleEdit(scope.row)">编辑</el-button>
-          <el-button type="danger" link size="small" @click="handleDelete(scope.row)">删除</el-button>
+          <el-button type="primary" link size="small" @click="handleEdit(scope.row)" :disabled="scope.row.isComplete">编辑</el-button>
+          <el-button type="danger" link size="small" @click="handleDelete(scope.row)" :disabled="scope.row.isComplete">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -136,8 +136,8 @@
           
           <!-- 操作按钮 -->
           <div class="card-footer">
-            <el-button type="primary" link size="small" @click="handleEdit(item)">编辑</el-button>
-            <el-button type="danger" link size="small" @click="handleDelete(item)">删除</el-button>
+            <el-button type="primary" link size="small" @click="handleEdit(item)" :disabled="item.isComplete">编辑</el-button>
+            <el-button type="danger" link size="small" @click="handleDelete(item)" :disabled="item.isComplete">删除</el-button>
           </div>
         </div>
       </div>
