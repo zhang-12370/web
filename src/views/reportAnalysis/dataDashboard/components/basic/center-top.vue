@@ -442,6 +442,7 @@ onBeforeUnmount(() => {
   background-position: center;
   background-repeat: no-repeat;
   padding: 20px;
+  padding-top: 10px;
   height: 186px;
 }
 

@@ -131,6 +131,15 @@ export const rawMaterialPurchaseAmountRatio = () => {
   });
 };
 
+// 费用构成分析（type: 1 或 2）
+export const expenseCompositionAnalysis = (params) => {
+  return request({
+    url: "/home/expenseCompositionAnalysis",
+    method: "get",
+    params,
+  });
+};
+
 // 销售/采购/储存产品数
 export const salesPurchaseStorageProductCount = () => {
   return request({
