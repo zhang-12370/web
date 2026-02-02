@@ -22,6 +22,14 @@ export const qualityStatistics = () => {
     method: "get",
   });
 };
+// 生产核算分析
+export const productionAccountingAnalysis = (query) => {
+  return request({
+    url: "/home/productionAccountingAnalysis",
+    method: "get",
+    params: query,
+  });
+};
 // 应收应付统计
 export const statisticsReceivablePayable = (query) => {
   return request({
