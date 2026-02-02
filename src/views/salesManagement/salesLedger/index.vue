@@ -221,7 +221,8 @@
 				</el-row>
 				<el-table :data="productData" border @selection-change="productSelected" show-summary
 									:summary-method="summarizeMainTable">
-					<el-table-column align="center" type="selection" width="55" v-if="operationType !== 'view'" />
+					<el-table-column align="center" type="selection" width="55" v-if="operationType !== 'view'"
+						:selectable="(row) => !isProductShipped(row)" />
 					<el-table-column align="center" label="序号" type="index" width="60" />
 					<el-table-column label="产品大类" prop="productCategory" />
 					<el-table-column label="规格型号" prop="specificationModel" />
@@ -233,7 +234,9 @@
 					<el-table-column label="不含税总价(元)" prop="taxExclusiveTotalPrice" :formatter="formattedNumber" />
 					<el-table-column fixed="right" label="操作" min-width="60" align="center" v-if="operationType !== 'view'">
 						<template #default="scope">
-							<el-button link type="primary" size="small" @click="openProductForm('edit', scope.row,scope.$index)">编辑</el-button>
+							<el-button link type="primary" size="small" 
+								:disabled="isProductShipped(scope.row)"
+								@click="openProductForm('edit', scope.row,scope.$index)">编辑</el-button>
 						</template>
 					</el-table-column>
 				</el-table>
@@ -1222,6 +1225,12 @@ const closeDia = () => {
 const productIndex = ref(0);
 // 打开产品弹框
 const openProductForm = async (type, row, index) => {
+	// 编辑时检查产品是否已发货或审核通过
+	if (type === "edit" && isProductShipped(row)) {
+		proxy.$modal.msgWarning("已发货或审核通过的产品不能编辑");
+		return;
+	}
+	
 	productOperationType.value = type;
 	productForm.value = {};
 	proxy.resetForm("productFormRef");
@@ -1288,6 +1297,14 @@ const deleteProduct = () => {
 		proxy.$modal.msgWarning("请选择数据");
 		return;
 	}
+	
+	// 检查是否有已发货或审核通过的产品
+	const shippedProducts = productSelectedRows.value.filter(row => isProductShipped(row));
+	if (shippedProducts.length > 0) {
+		proxy.$modal.msgWarning("已发货或审核通过的产品不能删除");
+		return;
+	}
+	
 	if (operationType.value === "add") {
 		productSelectedRows.value.forEach((selectedRow) => {
 			const index = productData.value.findIndex(
@@ -1362,6 +1379,14 @@ const handleOut = () => {
 			proxy.$modal.msg("已取消");
 		});
 };
+/** 判断单个产品是否已发货（根据shippingStatus判断，已发货或审核通过不可编辑和删除） */
+const isProductShipped = (product) => {
+	if (!product) return false;
+	const status = String(product.shippingStatus || "").trim();
+	// 如果发货状态是"已发货"或"审核通过"，则不可编辑和删除
+	return status === "已发货" || status === "审核通过";
+};
+
 /** 判断销售订单下是否存在已发货/发货完成的产品（不可删除） */
 const hasShippedProducts = (products) => {
 	if (!products || !products.length) return false;
