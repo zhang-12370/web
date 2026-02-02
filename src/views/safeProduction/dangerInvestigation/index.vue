@@ -125,6 +125,7 @@
             <el-button link
                        type="primary"
                        size="small"
+                       :disabled="!isPeople(scope.row.rectifyUserId)"
                        @click="openForm('edit2', scope.row)">整改</el-button>
             <el-button link
                        type="primary"
@@ -891,6 +892,9 @@
       .catch(() => {
         proxy.$modal.msg("已取消");
       });
+  };
+  const isPeople = row => {
+    return row.rectifyUserId === Number(currentUserId.value);
   };
 
   /**
