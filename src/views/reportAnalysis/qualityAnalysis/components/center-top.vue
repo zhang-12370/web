@@ -2,11 +2,7 @@
   <div>
     <!-- 顶部统计卡片 -->
     <div class="stats-cards">
-      <div
-        v-for="item in statItems"
-        :key="item.name"
-        class="stat-card"
-      >
+      <div v-for="item in statItems" :key="item.name" class="stat-card">
         <img src="@/assets/BI/icon@2x.png" alt="图标" class="card-icon" />
         <div class="card-content">
           <span class="card-label">{{ item.name }}</span>
@@ -25,7 +21,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { salesPurchaseStorageProductCount } from '@/api/viewIndex.js'
+import { qualityInspectionCount } from '@/api/viewIndex.js'
 
 const statItems = ref([])
 
@@ -37,18 +33,32 @@ const formatPercent = (val) => {
 const compareClass = (val) => (val >= 0 ? 'compare-up' : 'compare-down')
 
 const fetchData = () => {
-  salesPurchaseStorageProductCount()
+  qualityInspectionCount()
     .then((res) => {
-      if (res.code === 200 && Array.isArray(res.data)) {
-        statItems.value = res.data.map((item) => ({
-          name: item.name,
-          value: item.value,
-          rate: item.rate,
-        }))
+      if (res.code === 200 && res.data) {
+        const data = res.data
+
+        statItems.value = [
+          {
+            name: '总检验数',
+            value: data.totalCount ?? 0,
+            rate: data.totalCountGrowthRate ?? 0,
+          },
+          {
+            name: '今日待完成数',
+            value: data.todayPendingCount ?? 0,
+            rate: data.todayPendingCountGrowthRate ?? 0,
+          },
+          {
+            name: '今日已完成数',
+            value: data.todayCompletedCount ?? 0,
+            rate: data.todayCompletedCountGrowthRate ?? 0,
+          },
+        ]
       }
     })
     .catch((err) => {
-      console.error('获取销售/采购/储存产品数失败:', err)
+      console.error('获取质量检验统计失败:', err)
     })
 }
 
@@ -97,7 +107,7 @@ onMounted(() => {
 
 .card-label {
   font-weight: 400;
-  font-size: 19px;
+  font-size: 16px;
   color: rgba(208, 231, 255, 0.7);
 }
 
@@ -109,7 +119,7 @@ onMounted(() => {
   color: #d0e7ff;
 }
 
-.card-compare > span:first-child {
+.card-compare>span:first-child {
   font-size: 13px;
   opacity: 0.8;
 }
@@ -121,7 +131,8 @@ onMounted(() => {
 .compare-icon {
   font-size: 14px;
   position: relative;
-  top: -1px; /* 轻微上移，让箭头与文字垂直居中对齐 */
+  top: -1px;
+  /* 轻微上移，让箭头与文字垂直居中对齐 */
 }
 
 .compare-up .compare-value,
@@ -133,5 +144,4 @@ onMounted(() => {
 .compare-down .compare-icon {
   color: #ff5252;
 }
-
 </style>
