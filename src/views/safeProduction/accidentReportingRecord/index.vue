@@ -524,7 +524,7 @@
   const pagination = obj => {
     page.value.current = obj.page;
     page.value.size = obj.limit;
-    handleQuery();
+    getList();
   };
   const currentUserId = ref("");
   const currentUserName = ref("");

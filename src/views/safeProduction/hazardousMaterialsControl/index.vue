@@ -611,7 +611,7 @@
   const pagination1 = obj => {
     page.value.current = obj.page;
     page.value.size = obj.limit;
-    handleQuery();
+    getList();
   };
 
   // 选择变化处理
