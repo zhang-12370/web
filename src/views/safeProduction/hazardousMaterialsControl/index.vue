@@ -264,7 +264,8 @@
                   @selection-change="handleSafeHazardSelectionChange"
                   style="width: 100%">
           <el-table-column type="selection"
-                           width="55" />
+                           width="55"
+                           :selectable="isSelectable" />
           <el-table-column prop="code"
                            label="危险源编码"
                            width="180"
@@ -602,6 +603,11 @@
       .finally(() => {
         safeHazardLoading.value = false;
       });
+  };
+
+  const isSelectable = row => {
+    // 只有库存数量大于0的行才能被选择
+    return Number(row.stockQty) > 0;
   };
 
   const handleSafeHazardSelectionChange = selection => {
