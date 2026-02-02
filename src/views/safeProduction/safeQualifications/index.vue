@@ -207,8 +207,11 @@
                     v-model="fileListDialogVisible"
                     :show-upload-button="true"
                     :show-delete-button="true"
+                    :is-show-pagination="true"
+                    :page="filePagination"
                     :upload-method="handleUpload"
                     :delete-method="handleFileDelete"
+                    @pagination="paginationSearch"
                     title="附件列表" />
   </div>
 </template>
@@ -514,12 +517,22 @@
   const fileListRef = ref(null);
   const fileListDialogVisible = ref(false);
   const currentFileRow = ref(null);
+  const filePagination = ref({
+    current: 1,
+    size: 10,
+    total: 0,
+  });
   const downLoadFile = row => {
     currentFileRow.value = row;
-    fileListPage({ safeCertificationId: row.id }).then(res => {
+    fileListPage({
+      safeCertificationId: row.id,
+      current: filePagination.value.current,
+      size: filePagination.value.size,
+    }).then(res => {
       if (fileListRef.value) {
         fileListRef.value.open(res.data.records);
       }
+      filePagination.value.total = res.data.total || 0;
     });
   };
   const currentFactoryName = ref("");
@@ -603,6 +616,8 @@
               // 重新加载文件列表
               const listRes = await fileListPage({
                 safeCertificationId: currentFileRow.value.id,
+                current: filePagination.value.current,
+                size: filePagination.value.size,
               });
               if (listRes.code === 200 && fileListRef.value) {
                 const fileList = (listRes.data?.records || []).map(item => ({
@@ -612,6 +627,7 @@
                   ...item,
                 }));
                 fileListRef.value.setList(fileList);
+                filePagination.value.total = listRes.data?.total || 0;
               }
               // 返回新文件信息
               resolve({
@@ -639,6 +655,26 @@
       input.click();
     });
   };
+  const paginationSearch = async (page, size) => {
+    filePagination.value.current = page;
+    filePagination.value.size = size;
+    const listRes = await fileListPage({
+      safeCertificationId: currentFileRow.value.id,
+      current: filePagination.value.current,
+      size: filePagination.value.size,
+    });
+    if (listRes.code === 200) {
+      const fileList = (listRes.data?.records || []).map(item => ({
+        name: item.name,
+        url: item.url,
+        id: item.id,
+        ...item,
+      }));
+
+      fileListRef.value.setList(fileList);
+      filePagination.value.total = listRes.data?.total || 0;
+    }
+  };
   // 删除附件
   const handleFileDelete = async row => {
     try {
@@ -649,6 +685,8 @@
         if (currentFileRow.value && fileListRef.value) {
           const listRes = await fileListPage({
             safeCertificationId: currentFileRow.value.id,
+            current: filePagination.value.current,
+            size: filePagination.value.size,
           });
           if (listRes.code === 200) {
             const fileList = (listRes.data?.records || []).map(item => ({
@@ -658,6 +696,7 @@
               ...item,
             }));
             fileListRef.value.setList(fileList);
+            filePagination.value.total = listRes.data?.total || 0;
           }
         }
         return true; // 返回 true 表示删除成功，组件会更新列表
