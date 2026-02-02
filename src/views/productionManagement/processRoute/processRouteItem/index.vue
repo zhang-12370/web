@@ -342,7 +342,6 @@ const handleAdd = () => {
 
 // 编辑
 const handleEdit = (row) => {
-  console.log(1111, row.isQuality);
   operationType.value = 'edit';
   form.value = {
     id: row.id,
