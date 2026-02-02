@@ -547,6 +547,11 @@
     }
   };
   const handleApplyQtyChange = () => {
+    if (Number(form.value.applyQty) < 0) {
+      ElMessage.error("领用数量不能小于0");
+      form.value.applyQty = 0;
+      return;
+    }
     if (form.value.applyQty > valueItem.value.stockQty) {
       ElMessage.error("领用数量不能大于库存数量");
       form.value.applyQty = "";
@@ -587,7 +592,7 @@
   const fetchSafeHazardList = () => {
     safeHazardLoading.value = true;
     return safeHazardListPage({
-      page: safeHazardPage.value.current,
+      current: safeHazardPage.value.current,
       size: safeHazardPage.value.size,
     })
       .then(res => {
@@ -775,7 +780,7 @@
           .catch(err => {
             ElMessage.error(err.msg);
           });
-      } else {
+      } else if (dialogType.value === "edit") {
         await formRef1.value.validate();
         safeHazardRecordUpdate({ ...form.value })
           .then(res => {
@@ -788,6 +793,9 @@
           .catch(err => {
             ElMessage.error(err.msg);
           });
+      } else if (dialogType.value === "view") {
+        // 查看模式下不提交表单
+        dialogVisible.value = false;
       }
     } catch (error) {
       console.error("表单验证失败:", error);
