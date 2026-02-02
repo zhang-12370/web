@@ -43,10 +43,10 @@ export function getMonthlyCompletionDetails(year) {
 }
 
 // 获取热点检测指标统计
-export function getTopParameters(inspectType) {
+export function getTopParameters(modelType) {
   return request({
     url: '/qualityReport/getTopParameters',
     method: 'get',
-    params: { inspectType }
+    params: { modelType }
   })
 }
