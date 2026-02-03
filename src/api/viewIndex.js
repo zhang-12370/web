@@ -1,6 +1,15 @@
 // 首页接口
 import request from "@/utils/request";
 
+//  工单执行效率分析
+export const workOrderEfficiencyAnalysis = (query) => {
+  return request({
+    url: "/home/workOrderEfficiencyAnalysis",
+    method: "get",
+    params: query,
+  });
+};
+
 //  原材料检测
 export const rawMaterialDetection = (query) => {
   return request({
