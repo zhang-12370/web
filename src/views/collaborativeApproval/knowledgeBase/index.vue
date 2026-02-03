@@ -425,8 +425,15 @@ const getList = () => {
   listKnowledgeBase({...page.value, ...searchForm.value})
   .then(res => {
     tableLoading.value = false;
-    tableData.value = res.data.records
     page.value.total = res.data.total;
+    // 如果当前页数超过总页数，重置到第1页并重新查询
+    const maxPage = Math.ceil(res.data.total / page.value.size) || 1;
+    if (page.value.current > maxPage && maxPage > 0) {
+      page.value.current = 1;
+      // 重新查询第1页数据
+      return getList();
+    }
+    tableData.value = res.data.records;
   }).catch(err => {
     tableLoading.value = false;
   })
@@ -434,9 +441,14 @@ const getList = () => {
 
 // 分页处理
 const pagination = (obj) => {
+  const oldSize = page.value.size;
   page.value.current = obj.page;
   page.value.size = obj.limit;
-  handleQuery();
+  // 如果 size 改变了，重置到第1页，避免当前页超出范围
+  if (oldSize !== obj.limit) {
+    page.value.current = 1;
+  }
+  getList();
 };
 
 // 选择变化处理
