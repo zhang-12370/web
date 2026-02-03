@@ -454,8 +454,8 @@
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="备注·："
-                          prop="remark">
-              <el-input v-model="form.remark"
+                          prop="remarks">
+              <el-input v-model="form.remarks"
                         placeholder="请输入"
                         clearable
                         type="textarea"
@@ -466,7 +466,7 @@
         <el-row :gutter="30">
           <el-col :span="24">
             <el-form-item label="附件材料："
-                          prop="remark">
+                          prop="purchaseLedgerFiles">
               <el-upload v-model:file-list="fileList"
                          :action="upload.url"
                          multiple
