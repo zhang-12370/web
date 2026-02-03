@@ -1004,8 +1004,9 @@ const expandChange = (row, expandedRows) => {
 
 // 添加表行类名方法
 const tableRowClassName = ({ row }) => {
-  const diff = row.deliveryDaysDiff;
+  if (row.isFh) return '';
 
+  const diff = row.deliveryDaysDiff;
   if (diff === 15) {
     return 'yellow';
   } else if (diff === 10) {

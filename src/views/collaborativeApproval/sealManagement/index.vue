@@ -36,48 +36,15 @@
               </el-col>
             </el-row>
 
-            <el-table :data="sealApplications" border v-loading="tableLoading" style="width: 100%">
-              <el-table-column prop="applicationNum" label="申请编号" width="120" />
-              <el-table-column prop="title" label="申请标题" min-width="200" />
-              <el-table-column prop="createUserName" label="申请人" width="120" />
-              <el-table-column prop="department" label="所属部门" width="150" />
-              <el-table-column prop="sealType" label="用印类型" width="120">
-                <template #default="scope">
-                  {{ getSealTypeText(scope.row.sealType) }}
-                </template>
-              </el-table-column>
-              <el-table-column prop="createTime" label="申请时间" width="180" />
-              <el-table-column prop="status" label="状态" width="100">
-                <template #default="scope">
-                  <el-tag :type="getStatusType(scope.row.status)">
-                    {{ getStatusText(scope.row.status) }}
-                  </el-tag>
-                </template>
-              </el-table-column>
-              <el-table-column label="操作" width="200" fixed="right">
-                <template #default="scope">
-                  <el-button link @click="viewSealDetail(scope.row)">查看</el-button>
-                  <el-button 
-                    v-if="scope.row.status === 'pending'"
-										link
-                    type="primary" 
-                    @click="approveSeal(scope.row)"
-                  >
-                    审批
-                  </el-button>
-                  <el-button 
-                    v-if="scope.row.status === 'pending'"
-										link
-                    type="danger" 
-                    @click="rejectSeal(scope.row)"
-                  >
-                    拒绝
-                  </el-button>
-                </template>
-              </el-table-column>
-            </el-table>
-					<pagination v-show="page.total > 0" :total="page.total" layout="total, sizes, prev, pager, next, jumper"
-											:page="page.current" :limit="page.size" @pagination="paginationChange" />
+            <PIMTable
+              rowKey="id"
+              :column="sealTableColumn"
+              :tableData="sealApplications"
+              :tableLoading="tableLoading"
+              :page="page"
+              :isShowPagination="true"
+              @pagination="paginationChange"
+            />
         </div> 
     </el-card>
 
@@ -294,6 +261,7 @@ import useUserStore from '@/store/modules/user'
 import { userLoginFacotryList } from "@/api/system/user.js"
 import {staffOnJobListPage} from "@/api/personnelManagement/staffOnJob.js"
 import FormDialog from '@/components/Dialog/FormDialog.vue'
+import PIMTable from '@/components/PIMTable/PIMTable.vue'
 
 // 响应式数据
 const currentUser = ref(null)
@@ -335,7 +303,7 @@ const sealSearchForm = reactive({
 // 分页参数
 const page = reactive({
   current: 1,
-  size: 100,
+  size: 10,
   total: 0
 })
 // 规章制度相关
@@ -418,10 +386,56 @@ const getSealTypeText = (sealType) => {
     official: '公章',
     contract: '合同专用章',
     finance: '财务专用章',
+    legal: '法人章',
     tegal: '技术专用章'
   }
   return sealTypeMap[sealType] || '未知'
 }
+
+// 用印申请表格列配置（需在 getStatusText/getSealTypeText 等之后定义）
+const sealTableColumn = ref([
+  { label: '申请编号', prop: 'applicationNum',},
+  { label: '申请标题', prop: 'title', showOverflowTooltip: true },
+  { label: '申请人', prop: 'createUserName', },
+  { label: '所属部门', prop: 'department', width: 150 },
+  {
+    label: '用印类型',
+    prop: 'sealType',
+    dataType: 'tag',
+    formatData: (v) => getSealTypeText(v),
+    formatType: () => 'info'
+  },
+  { label: '申请时间', prop: 'createTime', width: 180 },
+  {
+    label: '状态',
+    prop: 'status',
+    width: 100,
+    dataType: 'tag',
+    formatData: (v) => getStatusText(v),
+    formatType: (v) => getStatusType(v)
+  },
+  {
+    dataType: 'action',
+    label: '操作',
+    width: 200,
+    fixed: 'right',
+    align: 'center',
+    operation: [
+      { name: '查看', clickFun: (row) => viewSealDetail(row) },
+      {
+        name: '审批',
+        clickFun: (row) => approveSeal(row),
+        showHide: (row) => row.status === 'pending'
+      },
+      {
+        name: '拒绝',
+        clickFun: (row) => rejectSeal(row),
+        showHide: (row) => row.status === 'pending'
+      }
+    ]
+  }
+])
+
 // 制度分类
 const getCategoryText = (category) => {
   const categoryMap = {
