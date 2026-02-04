@@ -1005,6 +1005,7 @@ const expandChange = (row, expandedRows) => {
 
 // 添加表行类名方法
 const tableRowClassName = ({ row }) => {
+  if (!row.deliveryDate) return '';
   if (row.isFh) return '';
 
   const diff = row.deliveryDaysDiff;
