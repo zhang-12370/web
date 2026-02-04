@@ -112,9 +112,7 @@ import {
 	delStockOut,
 } from "@/api/inventoryManagement/stockOut.js";
 import {
-  findAllQualifiedStockRecordTypeOptions,
-  findAllStockRecordTypeOptions,
-  findAllUnqualifiedStockRecordTypeOptions
+  findAllQualifiedStockOutRecordTypeOptions, findAllUnQualifiedStockOutRecordTypeOptions,
 } from "@/api/basicData/enum.js";
 
 const userStore = useUserStore();
@@ -186,13 +184,13 @@ const getRecordType = (recordType) => {
 // 获取来源类型选项
 const fetchStockRecordTypeOptions = () => {
   if (props.type === '0') {
-    findAllQualifiedStockRecordTypeOptions()
+    findAllQualifiedStockOutRecordTypeOptions()
         .then(res => {
           stockRecordTypeOptions.value = res.data;
         })
     return
   }
-  findAllUnqualifiedStockRecordTypeOptions()
+  findAllUnQualifiedStockOutRecordTypeOptions()
       .then(res => {
         stockRecordTypeOptions.value = res.data;
       })
