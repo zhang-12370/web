@@ -1,12 +1,21 @@
 // 首页接口
 import request from "@/utils/request";
 
-//  工单执行效率分析
-export const workOrderEfficiencyAnalysis = (query) => {
+//  工序数据生产统计明细
+export const processDataProductionStatistics = (params) => {
   return request({
-    url: "/home/workOrderEfficiencyAnalysis",
+    url: "/home/processDataProductionStatistics",
     method: "get",
-    params: query,
+    params,
+  });
+};
+
+//  质量统计
+export const qualityInspectionStatistics = (params) => {
+  return request({
+    url: "/home/qualityInspectionStatistics",
+    method: "get",
+    params,
   });
 };
 
@@ -101,22 +110,14 @@ export const qualityStatistics = (params) => {
 };
 
 // 工单执行效率分析（dateType: 1周 2月 3季度）
-// export const workOrderEfficiencyAnalysis = (params) => {
-//   return request({
-//     url: "/home/workOrderEfficiencyAnalysis",
-//     method: "get",
-//     params,
-//   });
-// };
+export const workOrderEfficiencyAnalysis = (params) => {
+  return request({
+    url: "/home/workOrderEfficiencyAnalysis",
+    method: "get",
+    params,
+  });
+};
 
-// // 生产核算分析（dateType: 1周 2月 3季度）
-// export const productionAccountingAnalysis = (params) => {
-//   return request({
-//     url: "/home/productionAccountingAnalysis",
-//     method: "get",
-//     params,
-//   });
-// };
 // 生产核算分析
 export const productionAccountingAnalysis = (query) => {
   return request({
