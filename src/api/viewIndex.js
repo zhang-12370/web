@@ -110,14 +110,22 @@ export const qualityStatistics = (params) => {
 };
 
 // 工单执行效率分析（dateType: 1周 2月 3季度）
-export const workOrderEfficiencyAnalysis = (params) => {
+// export const workOrderEfficiencyAnalysis = (params) => {
+//   return request({
+//     url: "/home/workOrderEfficiencyAnalysis",
+//     method: "get",
+//     params,
+//   });
+// };
+
+// 生产核算分析（dateType: 1周 2月 3季度）
+export const productionAccountingAnalysis = (params) => {
   return request({
-    url: "/home/workOrderEfficiencyAnalysis",
+    url: "/home/productionAccountingAnalysis",
     method: "get",
     params,
   });
 };
-
 // 生产核算分析
 export const productionAccountingAnalysis = (query) => {
   return request({
