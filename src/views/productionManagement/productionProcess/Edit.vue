@@ -28,6 +28,9 @@
         <el-form-item label="工资定额" prop="salaryQuota">
           <el-input v-model="formState.salaryQuota" type="number" :step="0.001" />
         </el-form-item>
+        <el-form-item label="是否质检" prop="isQuality">
+          <el-switch v-model="formState.isQuality" :active-value="true" inactive-value="false"/>
+        </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input v-model="formState.remark" type="textarea" />
         </el-form-item>
@@ -67,6 +70,7 @@ const formState = ref({
   no: props.record.no,
   remark: props.record.remark,
   salaryQuota: props.record.salaryQuota,
+  isQuality: props.record.isQuality,
 });
 
 const isShow = computed({
@@ -87,6 +91,7 @@ watch(() => props.record, (newRecord) => {
       no: newRecord.no || '',
       remark: newRecord.remark || '',
       salaryQuota: newRecord.salaryQuota || '',
+      isQuality: props.record.isQuality,
     };
   }
 }, { immediate: true, deep: true });
@@ -100,6 +105,7 @@ watch(() => props.visible, (visible) => {
       no: props.record.no || '',
       remark: props.record.remark || '',
       salaryQuota: props.record.salaryQuota || '',
+      isQuality: props.record.isQuality,
     };
   }
 });

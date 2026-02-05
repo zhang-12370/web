@@ -1,6 +1,82 @@
 // 首页接口
 import request from "@/utils/request";
 
+//  工单执行效率分析
+export const workOrderEfficiencyAnalysis = (query) => {
+  return request({
+    url: "/home/workOrderEfficiencyAnalysis",
+    method: "get",
+    params: query,
+  });
+};
+
+//  原材料检测
+export const rawMaterialDetection = (query) => {
+  return request({
+    url: "/home/rawMaterialDetection",
+    method: "get",
+    params: query,
+  });
+};
+
+//  过程检测
+export const processDetection = (query) => {
+  return request({
+    url: "/home/processDetection",
+    method: "get",
+    params: query,
+  });
+};
+
+//  成品出厂检测
+export const factoryDetection = (query) => {
+  return request({
+    url: "/home/factoryDetection",
+    method: "get",
+    params: query,
+  });
+};
+
+//  检验数量
+export const qualityInspectionCount = () => {
+  return request({
+    url: "/home/qualityInspectionCount",
+    method: "get",
+  });
+};
+
+//  不合格预警
+export const nonComplianceWarning = () => {
+  return request({
+    url: "/home/nonComplianceWarning",
+    method: "get",
+  });
+};
+
+//  完成检验数
+export const completedInspectionCount = () => {
+  return request({
+    url: "/home/completedInspectionCount",
+    method: "get",
+  });
+};
+
+//  不合格产品排名
+export const unqualifiedProductRanking = () => {
+  return request({
+    url: "/home/unqualifiedProductRanking",
+    method: "get",
+  });
+};
+
+//  不合格检品处理分析
+export const unqualifiedProductProcessingAnalysis = () => {
+  return request({
+    url: "/home/unqualifiedProductProcessingAnalysis",
+    method: "get",
+  });
+};
+
 // 销售-采购-库存数据
 export const getBusiness = () => {
   return request({
@@ -39,6 +115,14 @@ export const productionAccountingAnalysis = (params) => {
     url: "/home/productionAccountingAnalysis",
     method: "get",
     params,
+  });
+};
+// 生产核算分析
+export const productionAccountingAnalysis = (query) => {
+  return request({
+    url: "/home/productionAccountingAnalysis",
+    method: "get",
+    params: query,
   });
 };
 // 应收应付统计

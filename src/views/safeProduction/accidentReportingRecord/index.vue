@@ -203,9 +203,9 @@
       </el-form>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
           <el-button type="primary"
                      @click="submitForm">确定</el-button>
+          <el-button @click="dialogVisible = false">取消</el-button>
         </span>
       </template>
     </el-dialog>
@@ -513,7 +513,7 @@
       .then(res => {
         tableLoading.value = false;
         tableData.value = res.data.records;
-        page.total = res.data.total;
+        page.value.total = res.data.total;
       })
       .catch(err => {
         tableLoading.value = false;
@@ -524,7 +524,7 @@
   const pagination = obj => {
     page.value.current = obj.page;
     page.value.size = obj.limit;
-    handleQuery();
+    getList();
   };
   const currentUserId = ref("");
   const currentUserName = ref("");

@@ -302,17 +302,17 @@ const getParameterColor = (index) => {
 };
 
 const getYearlyStatValue = (type, field) => {
-  const stat = yearlyPassRateData.value.find(item => item.inspectType === type);
+  const stat = yearlyPassRateData.value.find(item => item.modelType === type);
   return stat ? stat[field] : 0;
 };
 
 const getInspectStatValue = (type, field) => {
-  const stat = inspectStatisticsData.value.find(item => item.inspectType === type);
+  const stat = inspectStatisticsData.value.find(item => item.modelType === type);
   return stat ? stat[field] : 0;
 };
 
 const getPassRateStatValue = (type, field) => {
-  const stat = passRateStatisticsData.value.find(item => item.inspectType === type);
+  const stat = passRateStatisticsData.value.find(item => item.modelType === type);
   if (stat) {
     if (field === 'completionRate' || field === 'passRate') {
       return stat[field] ? Number(stat[field]).toFixed(0) + '%' : '0%';
@@ -387,7 +387,7 @@ const fetchMonthlyCompletionDetailsData = async () => {
 
 const fetchTopParametersData = async () => {
   try {
-    const typeMap = { raw: 0, semi: 1, final: 2 };
+    const typeMap = { raw: 1, semi: 2, final: 3 };
     const res = await getTopParameters(typeMap[activeTab.value]);
     if (res.code === 200) {
       topParametersData.value = res.data;

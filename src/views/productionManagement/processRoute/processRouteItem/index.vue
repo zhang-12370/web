@@ -82,10 +82,15 @@
       <el-table-column label="产品名称" prop="productName" min-width="160" />
       <el-table-column label="规格名称" prop="model" min-width="140" />
       <el-table-column label="单位" prop="unit" width="100" />
+      <el-table-column label="是否质检" prop="isQuality" width="100">
+        <template #default="scope">
+          {{scope.row.isQuality ? "是" : "否"}}
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" fixed="right" width="150">
         <template #default="scope">
-          <el-button type="primary" link size="small" @click="handleEdit(scope.row)">编辑</el-button>
-          <el-button type="danger" link size="small" @click="handleDelete(scope.row)">删除</el-button>
+          <el-button type="primary" link size="small" @click="handleEdit(scope.row)" :disabled="scope.row.isComplete">编辑</el-button>
+          <el-button type="danger" link size="small" @click="handleDelete(scope.row)" :disabled="scope.row.isComplete">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -130,14 +135,15 @@
                 {{ item.model }}
                 <!-- <span v-if="item.unit" class="product-unit">{{ item.unit }}</span> -->
               </div>
+              <el-tag type="primary" class="product-tag" v-if="item.isQuality">质检</el-tag>
             </div>
             <div v-else class="product-info empty">暂无产品信息</div>
           </div>
           
           <!-- 操作按钮 -->
           <div class="card-footer">
-            <el-button type="primary" link size="small" @click="handleEdit(item)">编辑</el-button>
-            <el-button type="danger" link size="small" @click="handleDelete(item)">删除</el-button>
+            <el-button type="primary" link size="small" @click="handleEdit(item)" :disabled="item.isComplete">编辑</el-button>
+            <el-button type="danger" link size="small" @click="handleDelete(item)" :disabled="item.isComplete">删除</el-button>
           </div>
         </div>
       </div>
@@ -188,6 +194,10 @@
               clearable 
               :disabled="true" 
           />
+        </el-form-item>
+
+        <el-form-item label="是否质检" prop="isQuality">
+          <el-switch v-model="form.isQuality" :active-value="true" inactive-value="false"/>
         </el-form-item>
       </el-form>
 
@@ -262,6 +272,7 @@ const form = ref({
   productName: "",
   model: "",
   unit: "",
+  isQuality: false,
 });
 
 const rules = {
@@ -340,6 +351,7 @@ const handleEdit = (row) => {
     productName: row.productName || "",
     model: row.model || "",
     unit: row.unit || "",
+    isQuality: row.isQuality,
   };
   dialogVisible.value = true;
 };
@@ -402,12 +414,14 @@ const handleSubmit = () => {
               productRouteId: routeId.value,
               processId: form.value.processId,
               productModelId: form.value.productModelId,
+              isQuality: form.value.isQuality,
               dragSort,
             })
           : addOrUpdateProcessRouteItem({
               routeId: routeId.value,
               processId: form.value.processId,
               productModelId: form.value.productModelId,
+              isQuality: form.value.isQuality,
               dragSort,
             });
 
@@ -432,12 +446,14 @@ const handleSubmit = () => {
               id: form.value.id,
               processId: form.value.processId,
               productModelId: form.value.productModelId,
+              isQuality: form.value.isQuality,
             })
           : addOrUpdateProcessRouteItem({
               routeId: routeId.value,
               processId: form.value.processId,
               productModelId: form.value.productModelId,
               id: form.value.id,
+              isQuality: form.value.isQuality,
             });
 
         updatePromise
@@ -731,6 +747,10 @@ onUnmounted(() => {
 .product-unit {
   margin-left: 4px;
   color: #409eff;
+}
+
+.product-tag {
+  margin: 10px 0;
 }
 
 .card-footer {

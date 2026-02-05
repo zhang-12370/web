@@ -118,11 +118,11 @@
 			<div class="main-panel">
 				<div style="display: flex;justify-content: space-between;">
 					<div class="section-title">应收应付统计</div>
-					<el-radio-group v-model="radio1" size="large" @change="statisticsReceivable">
-						<el-radio-button label="按周" :value="1" />
-						<el-radio-button label="按月" :value="2" />
-						<el-radio-button label="按季度" :value="3" />
-					</el-radio-group>
+<!--					<el-radio-group v-model="radio1" size="large" @change="statisticsReceivable">-->
+<!--						<el-radio-button label="按周" :value="1" />-->
+<!--						<el-radio-button label="按月" :value="2" />-->
+<!--						<el-radio-button label="按季度" :value="3" />-->
+<!--					</el-radio-group>-->
 				</div>
 				<Echarts ref="chart"
 								 :color="barColors2"

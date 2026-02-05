@@ -201,64 +201,91 @@ const modelOptions = ref([]);
 const openDialog = async (type, row) => {
   operationType.value = type;
   dialogFormVisible.value = true;
-  getOptions().then((res) => {
-    supplierList.value = res.data;
-  });
-	let userLists = await userListNoPage();
-	userList.value = userLists.data;
-	form.value = {}
+  // 先清空表单验证状态，避免闪烁
+  await nextTick();
+  proxy.$refs.formRef?.clearValidate();
+  
+  // 并行加载基础数据
+  const [userListsRes] = await Promise.all([
+    userListNoPage(),
+    getProductOptions(),
+    getOptions().then((res) => {
+      supplierList.value = res.data;
+    })
+  ]);
+  userList.value = userListsRes.data;
+  
+  form.value = {}
   testStandardOptions.value = [];
   tableData.value = [];
-  getProductOptions();
+  
   if (operationType.value === 'edit') {
     // 先保存 testStandardId，避免被清空
     const savedTestStandardId = row.testStandardId;
     // 先设置表单数据，但暂时清空 testStandardId，等选项加载完成后再设置
     form.value = {...row, testStandardId: ''}
-		currentProductId.value = row.productId || 0
-		// 编辑模式下，先加载指标选项，然后加载参数列表
-		if (currentProductId.value) {
-			// 先加载指标选项
-			let params = {
-				productId: currentProductId.value,
-				inspectType: 2
-			}
-			qualityInspectDetailByProductId(params).then(res => {
-				testStandardOptions.value = res.data || [];
-				// 使用 nextTick 和 setTimeout 确保选项已经渲染到 DOM
-				nextTick(() => {
-					setTimeout(() => {
-						// 如果编辑数据中有 testStandardId，则设置并加载对应的参数
-						if (savedTestStandardId) {
-							// 确保类型匹配（item.id 可能是数字或字符串）
-							const matchedOption = testStandardOptions.value.find(item => 
-								item.id == savedTestStandardId || String(item.id) === String(savedTestStandardId)
-							);
-							if (matchedOption) {
-								// 确保使用匹配项的 id（保持类型一致）
-								form.value.testStandardId = matchedOption.id;
-								// 编辑场景保留已有检验值，直接拉取原参数数据
-								getQualityInspectParamList(row.id);
-							} else {
-								// 如果找不到匹配项，尝试直接使用原值
-								console.warn('未找到匹配的指标选项，testStandardId:', savedTestStandardId, '可用选项:', testStandardOptions.value);
-								form.value.testStandardId = savedTestStandardId;
-								getQualityInspectParamList(row.id);
-							}
-						} else {
-							// 否则使用旧的逻辑
-							getQualityInspectParamList(row.id);
-						}
-					}, 100);
-				});
-			});
-		} else {
-			getQualityInspectParamList(row.id);
-		}
+    currentProductId.value = row.productId || 0
+    // 清空验证状态，避免数据加载过程中的校验闪烁
+    nextTick(() => {
+      proxy.$refs.formRef?.clearValidate();
+    });
+    
+    // 编辑模式下，并行加载规格型号和指标选项
+    if (currentProductId.value) {
+      // 设置产品名称
+      form.value.productName = findNodeById(productOptions.value, currentProductId.value);
+      
+      // 并行加载规格型号和指标选项
+      const params = {
+        productId: currentProductId.value,
+        inspectType: 2
+      };
+      
+      Promise.all([
+        modelList({ id: currentProductId.value }),
+        qualityInspectDetailByProductId(params)
+      ]).then(([modelRes, testStandardRes]) => {
+        // 设置规格型号选项
+        modelOptions.value = modelRes || [];
+        // 如果表单中已有 productModelId，设置对应的 model 和 unit
+        if (form.value.productModelId && modelOptions.value.length > 0) {
+          const selectedModel = modelOptions.value.find(item => item.id == form.value.productModelId);
+          if (selectedModel) {
+            form.value.model = selectedModel.model || '';
+            form.value.unit = selectedModel.unit || '';
+          }
+        }
+        
+        // 设置指标选项
+        testStandardOptions.value = testStandardRes.data || [];
+        
+        // 设置 testStandardId 并加载参数列表
+        nextTick(() => {
+          if (savedTestStandardId) {
+            // 确保类型匹配（item.id 可能是数字或字符串）
+            const matchedOption = testStandardOptions.value.find(item => 
+              item.id == savedTestStandardId || String(item.id) === String(savedTestStandardId)
+            );
+            if (matchedOption) {
+              // 确保使用匹配项的 id（保持类型一致）
+              form.value.testStandardId = matchedOption.id;
+            } else {
+              // 如果找不到匹配项，尝试直接使用原值
+              console.warn('未找到匹配的指标选项，testStandardId:', savedTestStandardId, '可用选项:', testStandardOptions.value);
+              form.value.testStandardId = savedTestStandardId;
+            }
+          }
+          // 编辑场景保留已有检验值，直接拉取原参数数据
+          getQualityInspectParamList(row.id);
+        });
+      });
+    } else {
+      getQualityInspectParamList(row.id);
+    }
   }
 }
 const getProductOptions = () => {
-  productTreeList().then((res) => {
+  return productTreeList().then((res) => {
     productOptions.value = convertIdToValue(res);
   });
 };

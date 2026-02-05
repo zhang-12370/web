@@ -98,6 +98,11 @@ const tableColumn = ref([
     width: 120
   },
   {
+    label: "采购订单号",
+    prop: "purchaseContractNo",
+    width: 120
+  },
+  {
     label: "供应商",
     prop: "supplier",
     width: 230

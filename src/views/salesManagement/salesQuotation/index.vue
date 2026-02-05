@@ -231,43 +231,52 @@
             <el-table :data="form.products" border style="width: 100%" class="product-table" v-if="form.products.length > 0">
             <el-table-column prop="product" label="产品名称" width="200">
               <template #default="scope">
-								<el-tree-select
-									v-model="scope.row.productId"
-									placeholder="请选择"
-									clearable
-									check-strictly
-									@change="getModels($event, scope.row)"
-									:data="productOptions"
-									:render-after-expand="false"
-									style="width: 100%"
-								/>
+                <el-form-item :prop="`products.${scope.$index}.productId`" class="product-table-form-item">
+                  <el-tree-select
+                    v-model="scope.row.productId"
+                    placeholder="请选择"
+                    clearable
+                    check-strictly
+                    @change="getModels($event, scope.row)"
+                    :data="productOptions"
+                    :render-after-expand="false"
+                    style="width: 100%"
+                  />
+                </el-form-item>
               </template>
             </el-table-column>
-            <el-table-column prop="specification" label="规格型号" width="150">
+            <el-table-column prop="specification" label="规格型号" width="200">
               <template #default="scope">
-								<el-select
-									v-model="scope.row.specificationId"
-									placeholder="请选择"
-									clearable
-									@change="getProductModel($event, scope.row)"
-								>
-									<el-option
-										v-for="item in scope.row.modelOptions || []"
-										:key="item.id"
-										:label="item.model"
-										:value="item.id"
-									/>
-								</el-select>
+                <el-form-item :prop="`products.${scope.$index}.specificationId`" class="product-table-form-item">
+                  <el-select
+                    v-model="scope.row.specificationId"
+                    placeholder="请选择"
+                    clearable
+                    @change="getProductModel($event, scope.row)"
+                    style="width: 100%"
+                  >
+                    <el-option
+                      v-for="item in scope.row.modelOptions || []"
+                      :key="item.id"
+                      :label="item.model"
+                      :value="item.id"
+                    />
+                  </el-select>
+                </el-form-item>
               </template>
             </el-table-column>
             <el-table-column prop="unit" label="单位">
               <template #default="scope">
-                <el-input v-model="scope.row.unit" placeholder="单位" />
+                <el-form-item :prop="`products.${scope.$index}.unit`" class="product-table-form-item">
+                  <el-input v-model="scope.row.unit" placeholder="单位" clearable/>
+                </el-form-item>
               </template>
             </el-table-column>
             <el-table-column prop="unitPrice" label="单价">
               <template #default="scope">
-                <el-input-number v-model="scope.row.unitPrice" :min="0" :precision="2" style="width: 100%" />
+                <el-form-item :prop="`products.${scope.$index}.unitPrice`" class="product-table-form-item">
+                  <el-input-number v-model="scope.row.unitPrice" :min="0" :precision="2" style="width: 100%" />
+                </el-form-item>
               </template>
             </el-table-column>
             <el-table-column label="操作" width="80" align="center">
@@ -393,13 +402,30 @@ const form = reactive({
   totalAmount: 0
 })
 
-const rules = {
+const baseRules = {
   customer: [{ required: true, message: '请选择客户', trigger: 'change' }],
   salesperson: [{ required: true, message: '请选择业务员', trigger: 'change' }],
   quotationDate: [{ required: true, message: '请选择报价日期', trigger: 'change' }],
   validDate: [{ required: true, message: '请选择有效期', trigger: 'change' }],
   paymentMethod: [{ required: true, message: '请输入付款方式', trigger: 'blur' }]
 }
+
+const productRowRules = {
+  productId: [{ required: true, message: '请选择产品名称', trigger: 'change' }],
+  specificationId: [{ required: true, message: '请选择规格型号', trigger: 'change' }],
+  unit: [{ required: true, message: '请填写单位', trigger: 'blur' }],
+  unitPrice: [{ required: true, message: '请填写单价', trigger: 'change' }]
+}
+const rules = computed(() => {
+  const r = { ...baseRules }
+  ;(form.products || []).forEach((_, i) => {
+    r[`products.${i}.productId`] = productRowRules.productId
+    r[`products.${i}.specificationId`] = productRowRules.specificationId
+    r[`products.${i}.unit`] = productRowRules.unit
+    r[`products.${i}.unitPrice`] = productRowRules.unitPrice
+  })
+  return r
+})
 const userList = ref([]);
 const customerOption = ref([]);
 
@@ -774,7 +800,7 @@ const handleSubmit = () => {
         ElMessage.warning('请至少添加一个产品')
         return
       }
-      
+
       // 审批人必填校验
       const hasEmptyApprover = approverNodes.value.some(node => !node.userId)
       if (hasEmptyApprover) {
@@ -954,6 +980,17 @@ onMounted(()=>{
 
 .form-content {
   padding: 8px 0;
+}
+
+.product-table-form-item {
+  margin-bottom: 0;
+  :deep(.el-form-item__content) {
+    margin-left: 0 !important;
+  }
+  :deep(.el-form-item__label) {
+    width: auto;
+    min-width: auto;
+  }
 }
 
 .approver-nodes-container {

@@ -7,17 +7,35 @@ export function findAllStockRecordTypeOptions() {
     })
 }
 
-
-export function findAllQualifiedStockRecordTypeOptions() {
+// 合格入库来源类型
+export function findAllQualifiedStockInRecordTypeOptions() {
     return request({
-        url: '/basic/enum/StockQualifiedRecordTypeEnum',
+        url: '/basic/enum/StockInQualifiedRecordTypeEnum',
         method: 'get'
     })
 }
 
-export function findAllUnqualifiedStockRecordTypeOptions() {
+// 不合格入库来源类型
+export function findAllUnQualifiedStockInRecordTypeOptions() {
     return request({
-        url: '/basic/enum/StockUnQualifiedRecordTypeEnum',
+        url: '/basic/enum/StockInUnQualifiedRecordTypeEnum',
         method: 'get'
     })
 }
+
+// 合格出库来源类型
+export function findAllQualifiedStockOutRecordTypeOptions() {
+    return request({
+        url: '/basic/enum/StockOutQualifiedRecordTypeEnum',
+        method: 'get'
+    })
+}
+
+// 不合格出库来源类型
+export function findAllUnQualifiedStockOutRecordTypeOptions() {
+    return request({
+        url: '/basic/enum/StockOutUnQualifiedRecordTypeEnum',
+        method: 'get'
+    })
+}
+

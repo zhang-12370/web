@@ -98,10 +98,16 @@
       label: "工序名称",
       prop: "name",
     },
-
     {
       label: "工资定额",
       prop: "salaryQuota",
+    },
+    {
+      label: "是否质检",
+      prop: "isQuality",
+      formatData: (params) => {
+        return params ? "是" : "否";
+      },
     },
     {
       label: "备注",

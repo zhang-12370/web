@@ -103,6 +103,7 @@ const fetchData = () => {
     })
 }
 
+
 onMounted(() => {
   fetchData()
 })

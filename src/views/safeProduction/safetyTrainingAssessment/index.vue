@@ -181,9 +181,9 @@
       </el-form>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
           <el-button type="primary"
                      @click="submitForm">确定</el-button>
+          <el-button @click="dialogVisible = false">取消</el-button>
         </span>
       </template>
     </el-dialog>
@@ -363,8 +363,11 @@
                     v-model="fileListDialogVisible"
                     :show-upload-button="true"
                     :show-delete-button="true"
+                    :is-show-pagination="true"
+                    :page="filePagination"
                     :upload-method="handleUpload"
                     :delete-method="handleFileDelete"
+                    @pagination="paginationSearch"
                     title="附件列表" />
   </div>
 </template>
@@ -626,7 +629,7 @@
         {
           name: "结果明细",
           type: "text",
-          // disabled: row => row.state !== 2,
+          disabled: row => row.state == 0,
           clickFun: row => {
             viewResultDetail(row);
           },
@@ -790,9 +793,14 @@
   const currentFileRow = ref(null);
   const downLoadFile = row => {
     currentFileRow.value = row;
-    safeTrainingFileListPage({ safeTrainingId: row.id }).then(res => {
+    safeTrainingFileListPage({
+      safeTrainingId: row.id,
+      current: filePagination.value.current,
+      size: filePagination.value.size,
+    }).then(res => {
       if (fileListRef.value) {
         fileListRef.value.open(res.data.records);
+        filePagination.value.total = res.data?.total || 0;
       }
     });
   };
@@ -844,6 +852,8 @@
               // 重新加载文件列表
               const listRes = await safeTrainingFileListPage({
                 safeTrainingId: currentFileRow.value.id,
+                current: filePagination.value.current,
+                size: filePagination.value.size,
               });
               if (listRes.code === 200 && fileListRef.value) {
                 const fileList = (listRes.data?.records || []).map(item => ({
@@ -853,6 +863,7 @@
                   ...item,
                 }));
                 fileListRef.value.setList(fileList);
+                filePagination.value.total = listRes.data?.total || 0;
               }
               // 返回新文件信息
               resolve({
@@ -880,6 +891,31 @@
       input.click();
     });
   };
+  const filePagination = ref({
+    current: 1,
+    size: 10,
+    total: 0,
+  });
+  const paginationSearch = async (page, size) => {
+    filePagination.value.current = page;
+    filePagination.value.size = size;
+    const listRes = await safeTrainingFileListPage({
+      safeTrainingId: currentFileRow.value.id,
+      current: filePagination.value.current,
+      size: filePagination.value.size,
+    });
+    if (listRes.code === 200) {
+      const fileList = (listRes.data?.records || []).map(item => ({
+        name: item.name,
+        url: item.url,
+        id: item.id,
+        ...item,
+      }));
+
+      fileListRef.value.setList(fileList);
+      filePagination.value.total = listRes.data?.total || 0;
+    }
+  };
   // 删除附件
   const handleFileDelete = async row => {
     try {
@@ -890,6 +926,8 @@
         if (currentFileRow.value && fileListRef.value) {
           const listRes = await safeTrainingFileListPage({
             safeTrainingId: currentFileRow.value.id,
+            current: filePagination.value.current,
+            size: filePagination.value.size,
           });
           if (listRes.code === 200) {
             const fileList = (listRes.data?.records || []).map(item => ({
@@ -899,6 +937,7 @@
               ...item,
             }));
             fileListRef.value.setList(fileList);
+            filePagination.value.total = listRes.data?.total || 0;
           }
         }
         return true; // 返回 true 表示删除成功，组件会更新列表
@@ -971,7 +1010,7 @@
   const pagination = obj => {
     page.value.current = obj.page;
     page.value.size = obj.limit;
-    handleQuery();
+    getList();
   };
 
   // 选择变化处理
