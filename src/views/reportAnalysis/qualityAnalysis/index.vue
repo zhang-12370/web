@@ -13,7 +13,7 @@
 
     <!-- 顶部标题栏 -->
     <div class="dashboard-header">
-      <div class="factory-name">进销质量类分析</div>
+      <div class="factory-name">质量数据分析</div>
     </div>
 
     <!-- 主要内容区域 -->

@@ -91,11 +91,30 @@ export const analysisCustomerContractAmounts = () => {
     method: "get",
   });
 };
-// 质检分析
-export const qualityStatistics = () => {
+// 质检分析（可传 dateType: 1周 2月 3季度）
+export const qualityStatistics = (params) => {
   return request({
     url: "/home/qualityStatistics",
     method: "get",
+    params,
+  });
+};
+
+// 工单执行效率分析（dateType: 1周 2月 3季度）
+export const workOrderEfficiencyAnalysis = (params) => {
+  return request({
+    url: "/home/workOrderEfficiencyAnalysis",
+    method: "get",
+    params,
+  });
+};
+
+// 生产核算分析（dateType: 1周 2月 3季度）
+export const productionAccountingAnalysis = (params) => {
+  return request({
+    url: "/home/productionAccountingAnalysis",
+    method: "get",
+    params,
   });
 };
 // 生产核算分析
@@ -135,6 +154,14 @@ export const getAmountHalfYear = () => {
 export const getProgressStatistics = () => {
   return request({
     url: "/home/progressStatistics",
+    method: "get",
+  });
+};
+
+// 订单数量统计（生产订单数、已完成订单数、待生产订单数）
+export const orderCount = () => {
+  return request({
+    url: "/home/orderCount",
     method: "get",
   });
 };
@@ -207,6 +234,15 @@ export const productSalesAnalysis = () => {
   });
 };
 
+// 工序产出分析（dateType: 1周 2月 3季度）
+export const processOutputAnalysis = (params) => {
+  return request({
+    url: "/home/processOutputAnalysis",
+    method: "get",
+    params,
+  });
+};
+
 // 原材料采购金额占比
 export const rawMaterialPurchaseAmountRatio = () => {
   return request({
@@ -236,6 +272,15 @@ export const salesPurchaseStorageProductCount = () => {
 export const productInOutAnalysis = (params) => {
   return request({
     url: "/home/productInOutAnalysis",
+    method: "get",
+    params,
+  });
+};
+
+// 投入产出分析
+export const inputOutputAnalysis = (params) => {
+  return request({
+    url: "/home/inputOutputAnalysis",
     method: "get",
     params,
   });
