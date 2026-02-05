@@ -1648,7 +1648,7 @@
           delProduct(ids).then(res => {
             proxy.$modal.msgSuccess("删除成功");
             closeProductDia();
-            getSalesLedgerWithProducts({ id: currentId.value, type: 2 }).then(
+            getPurchaseById({ id: currentId.value, type: 2 }).then(
               res => {
                 productData.value = res.productData;
               }
