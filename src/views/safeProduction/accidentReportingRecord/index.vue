@@ -235,7 +235,7 @@
           <el-descriptions-item label="事故类型">
             <el-tag type="info">{{ accidentTypeLabel(currentKnowledge.accidentType) }}</el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="人员伤亡情况">
+          <el-descriptions-item label="人员损失情况">
             {{ currentKnowledge.personLoss }}
           </el-descriptions-item>
           <el-descriptions-item label="直接财产损失（元）">
