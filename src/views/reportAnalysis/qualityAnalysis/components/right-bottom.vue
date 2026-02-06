@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
   border: 1px solid #1a58b0;
   padding: 18px;
   width: 100%;
-  height: 420px;
+  height: 449px;
 }
 
 .pie-chart-wrapper {
