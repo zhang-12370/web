@@ -84,7 +84,7 @@
       </el-table>
 
       <!-- 添加或修改菜单对话框 -->
-      <el-dialog :title="title" v-model="open" width="680px" append-to-body>
+      <el-dialog :title="title" v-model="open" width="880px" append-to-body>
          <el-form ref="menuRef" :model="form" :rules="rules" label-width="130px">
             <el-row>
                <el-col :span="24">
@@ -330,7 +330,7 @@ const data = reactive({
     menuName: [{ required: true, message: "菜单名称不能为空", trigger: "blur" }],
     orderNum: [{ required: true, message: "菜单顺序不能为空", trigger: "blur" }],
     path: [{ required: true, message: "路由地址不能为空", trigger: "blur" }],
-    appComponent: [{ required: true, message: "APP组件路径不能为空", trigger: "blur" }]
+    appComponent: [{ required: false, message: "APP组件路径不能为空", trigger: "blur" }]
   },
 })
 
