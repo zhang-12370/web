@@ -36,6 +36,22 @@ export function bindingRoute(data) {
   });
 }
 
+// 生产订单-新增
+export function addProductOrder(data) {
+  return request({
+    url: "/productOrder/addProductOrder",
+    method: "post",
+    data: data,
+  });
+}
+
+export function delProductOrder(ids) {
+  return request({
+    url: `/productOrder/${ids}`,
+    method: "delete",
+  });
+}
+
 // 生产订单-查询产品结构列表
 export function listProcessBom(query) {
   return request({

@@ -25,7 +25,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { salesPurchaseStorageProductCount } from '@/api/viewIndex.js'
+import { orderCount } from '@/api/viewIndex.js'
 
 const statItems = ref([])
 
@@ -37,7 +37,7 @@ const formatPercent = (val) => {
 const compareClass = (val) => (val >= 0 ? 'compare-up' : 'compare-down')
 
 const fetchData = () => {
-  salesPurchaseStorageProductCount()
+  orderCount()
     .then((res) => {
       if (res.code === 200 && Array.isArray(res.data)) {
         statItems.value = res.data.map((item) => ({
@@ -48,7 +48,7 @@ const fetchData = () => {
       }
     })
     .catch((err) => {
-      console.error('获取销售/采购/储存产品数失败:', err)
+      console.error('获取订单数量统计失败:', err)
     })
 }
 
@@ -97,7 +97,7 @@ onMounted(() => {
 
 .card-label {
   font-weight: 400;
-  font-size: 19px;
+  font-size: 16px;
   color: rgba(208, 231, 255, 0.7);
 }
 

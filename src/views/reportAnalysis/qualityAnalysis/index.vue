@@ -13,7 +13,7 @@
 
     <!-- 顶部标题栏 -->
     <div class="dashboard-header">
-      <div class="factory-name">进销质量类分析</div>
+      <div class="factory-name">质量数据分析</div>
     </div>
 
     <!-- 主要内容区域 -->
@@ -43,7 +43,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import autofit from 'autofit.js'
-import LeftBottom from './components/left-bottom.vue'
 import CenterCenter from './components/center-center.vue'
 import RightTop from './components/right-top.vue'
 import RightBottom from './components/right-bottom.vue'

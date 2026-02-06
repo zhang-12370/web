@@ -42,6 +42,40 @@ export function afterSalesServiceDispose(query) {
   })
 }
 
+// 售后处理-附件列表
+export function afterSalesServiceFileListPage(query) {
+  return request({
+    url: '/afterSalesService/file/listPage',
+    method: 'get',
+    params: query,
+  })
+}
+// 售后处理-附件新增
+export function afterSalesServiceFileAdd(data) {
+  return request({
+    url: '/afterSalesService/file/add',
+    method: 'post',
+    data,
+  })
+}
+// 售后处理-附件删除
+export function afterSalesServiceFileDel(ids) {
+  return request({
+    url: '/afterSalesService/file/del',
+    method: 'delete',
+    data: ids,
+  })
+}
+
+// 售后处理-维修记录列表
+export function afterSalesServiceRepairListPage(query) {
+  return request({
+    url: '/afterSalesService/repair/listPage',
+    method: 'get',
+    params: query,
+  })
+}
+
 // 临期售后管理-分页查询
 export function expiryAfterSalesListPage(query) {
   return request({

@@ -1,21 +1,23 @@
 <template>
   <div>
     <div class="chart-header">
-      <PanelHeader title="完成检验数" />
+      <div class="chart-header-title">
+        <PanelHeader title="完成检验数" />
+      </div>
       <div class="warn-range" @click="handleRangeClick">近7天</div>
     </div>
     <div class="main-panel panel-item-customers">
       <Echarts
-          ref="chart"
-          :chartStyle="chartStyle"
-          :grid="grid"
-          :legend="barLegend"
-          :series="chartSeries"
-          :tooltip="tooltip"
-          :xAxis="xAxis1"
-          :yAxis="yAxis1"
-          :options="{ backgroundColor: 'transparent', textStyle: { color: '#B8C8E0' } }"
-          style="height: 260px"
+        ref="chart"
+        :chartStyle="chartStyle"
+        :grid="grid"
+        :legend="barLegend"
+        :series="chartSeries"
+        :tooltip="tooltip"
+        :xAxis="xAxis1"
+        :yAxis="yAxis1"
+        :options="{ backgroundColor: 'transparent', textStyle: { color: '#B8C8E0' } }"
+        style="height: 260px"
       />
     </div>
   </div>
@@ -29,28 +31,23 @@ import Echarts from '@/components/Echarts/echarts.vue'
 
 const chartStyle = {
   width: '100%',
-  height: '135%',
+  height: '140%',
 }
 
-const grid = { left: '8%', right: '8%', bottom: '8%', top: '15%', containLabel: true }
+const grid = { left: '3%', right: '4%', bottom: '3%', top: '10%', containLabel: true }
 
 const barLegend = {
   show: true,
-  top: '5%',
-  left: 'center',
-  textStyle: { color: '#B8C8E0', fontSize: 14 },
-  itemGap: 30,
+  textStyle: { color: '#B8C8E0' },
   data: ['合格', '不合格', '合格率'],
 }
 
-// 柱状图：合格（黄色）、不合格（紫色）；折线图：合格率（蓝色）
 const chartSeries = ref([
   {
     name: '合格',
     type: 'bar',
     barWidth: 20,
-    barGap: '20%',
-    yAxisIndex: 0,
+    barGap: '40%',
     emphasis: { focus: 'series' },
     itemStyle: {
       color: {
@@ -60,8 +57,8 @@ const chartSeries = ref([
         x2: 0,
         y2: 1,
         colorStops: [
-          { offset: 0, color: 'rgba(255, 215, 0, 1)' }, // 金黄色顶部
-          { offset: 1, color: 'rgba(255, 215, 0, 0.5)' }, // 半透明底部
+          { offset: 1, color: 'rgba(0, 164, 237, 0)' },
+          { offset: 0, color: 'rgba(78, 228, 255, 1)' },
         ],
       },
     },
@@ -70,9 +67,8 @@ const chartSeries = ref([
   {
     name: '不合格',
     type: 'bar',
-    barGap: '20%',
+    barGap: '40%',
     barWidth: 20,
-    yAxisIndex: 0,
     emphasis: { focus: 'series' },
     itemStyle: {
       color: {
@@ -82,8 +78,8 @@ const chartSeries = ref([
         x2: 0,
         y2: 1,
         colorStops: [
-          { offset: 0, color: 'rgba(144, 97, 248, 1)' }, // 紫色顶部
-          { offset: 1, color: 'rgba(144, 97, 248, 0.6)' }, // 半透明底部
+          { offset: 1, color: 'rgba(83, 126, 245, 0.19)' },
+          { offset: 0, color: 'rgba(144, 97, 248, 1)' },
         ],
       },
     },
@@ -93,87 +89,43 @@ const chartSeries = ref([
     name: '合格率',
     type: 'line',
     yAxisIndex: 1,
-    smooth: true,
+    showSymbol: true,
     symbol: 'circle',
     symbolSize: 8,
-    lineStyle: {
-      color: 'rgba(78, 228, 255, 1)', // 青色
-      width: 2,
-    },
-    itemStyle: {
-      color: 'rgba(78, 228, 255, 1)',
-      borderWidth: 2,
-      borderColor: '#fff',
-    },
-    emphasis: {
-      focus: 'series',
-      itemStyle: {
-        shadowBlur: 10,
-        shadowColor: 'rgba(78, 228, 255, 0.8)',
-      },
-    },
+    lineStyle: { color: 'rgba(90, 216, 166, 1)', width: 2 },
+    itemStyle: { color: 'rgba(90, 216, 166, 1)' },
     data: [],
+    emphasis: { focus: 'series' },
   },
 ])
 
 const tooltip = {
   trigger: 'axis',
   axisPointer: { type: 'cross' },
-  backgroundColor: 'rgba(0, 0, 0, 0.8)',
-  borderColor: 'rgba(78, 228, 255, 0.5)',
-  borderWidth: 1,
-  textStyle: { color: '#B8C8E0' },
   formatter(params) {
     let result = params[0].axisValueLabel + '<br/>'
     params.forEach((item) => {
-      let unit = ''
-      if (item.seriesName === '合格率') {
-        unit = '%'
-      } else {
-        unit = '件'
-      }
-      result += `<div style="margin: 4px 0;">${item.marker} ${item.seriesName}: ${item.value}${unit}</div>`
+      const unit = item.seriesName === '合格率' ? '%' : '件'
+      result += `<div>${item.marker} ${item.seriesName}: ${item.value}${unit}</div>`
     })
     return result
   },
 }
 
 const xAxis1 = ref([
-  {
-    type: 'category',
-    axisTick: { show: false },
-    axisLabel: { color: '#B8C8E0', fontSize: 12 },
-    axisLine: { lineStyle: { color: 'rgba(184, 200, 224, 0.3)' } },
-    data: [],
-  },
+  { type: 'category', axisTick: { show: false }, axisLabel: { color: '#B8C8E0' }, data: [] },
 ])
 
 const yAxis1 = [
+  { type: 'value', name: '件', axisLabel: { color: '#B8C8E0' }, nameTextStyle: { color: '#B8C8E0' } },
   {
     type: 'value',
-    name: '单位: 件',
-    nameLocation: 'start',
-    nameTextStyle: { color: '#B8C8E0', fontSize: 12, padding: [0, 0, 0, 10] },
-    axisLabel: { color: '#B8C8E0', fontSize: 12 },
-    axisLine: { show: false },
-    splitLine: {
-      show: true,
-      lineStyle: { color: 'rgba(184, 200, 224, 0.2)', type: 'dashed' },
-    },
-  },
-  {
-    type: 'value',
-    name: '单位: %',
-    nameLocation: 'end',
-    nameTextStyle: { color: '#B8C8E0', fontSize: 12, padding: [0, 0, 0, 10] },
+    name: '合格率(%)',
     min: 0,
     max: 100,
-    axisLabel: { color: '#B8C8E0', fontSize: 12, formatter: '{value}' },
-    axisLine: { show: false },
-    splitLine: {
-      show: true,
-      lineStyle: { color: 'rgba(184, 200, 224, 0.2)', type: 'dashed' },
-    },
+    axisLabel: { color: '#B8C8E0', formatter: '{value}%' },
+    nameTextStyle: { color: '#B8C8E0' },
+    splitLine: { lineStyle: { color: 'rgba(184, 200, 224, 0.2)' } },
   },
 ]
 
@@ -212,6 +164,13 @@ onMounted(() => {
   position: relative;
   display: flex;
   align-items: center;
+  width: 100%;
+}
+
+.chart-header-title {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
 }
 
 .warn-range {
@@ -247,8 +206,6 @@ onMounted(() => {
   border: 1px solid #1a58b0;
   padding: 18px;
   width: 100%;
-  height: 449px;
-  position: relative;
-  background: radial-gradient(circle at 50% 50%, rgba(78, 228, 255, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+  height: 436px;
 }
 </style>

@@ -335,7 +335,7 @@ const formattedNumber = (row, column, cellValue) => {
 const getStatusTagType = (statusName = '') => {
   const normalized = statusName.trim();
   if (!normalized) return 'info';
-  return normalized === '未完成回款' ? 'danger' : 'success';
+  return normalized === '未完成付款' ? 'danger' : 'success';
 };
 // 查询列表
 /** 搜索按钮操作 */

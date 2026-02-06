@@ -117,6 +117,8 @@ onMounted(() => {
   gap: 6px;
   font-size: 15px;
   color: #d0e7ff;
+  white-space: nowrap;
+  flex-wrap: nowrap;
 }
 
 .card-compare>span:first-child {

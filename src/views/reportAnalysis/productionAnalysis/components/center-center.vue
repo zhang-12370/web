@@ -30,7 +30,7 @@
 import { ref, onMounted } from 'vue'
 import * as echarts from 'echarts'
 import Echarts from '@/components/Echarts/echarts.vue'
-import { productInOutAnalysis } from '@/api/viewIndex.js'
+import { inputOutputAnalysis } from '@/api/viewIndex.js'
 
 const chartStyle = { width: '100%', height: '100%' }
 const grid = {
@@ -132,13 +132,13 @@ const tooltip = {
 }
 
 const fetchData = () => {
-  productInOutAnalysis({ type: 1 })
+  inputOutputAnalysis()
     .then((res) => {
       if (res.code === 200 && Array.isArray(res.data)) {
         const list = res.data
         xAxis1.value[0].data = list.map((d) => d.date)
-        lineSeries.value[0].data = list.map((d) => Number(d.outCount) || 0)
-        lineSeries.value[1].data = list.map((d) => Number(d.inCount) || 0)
+        lineSeries.value[0].data = list.map((d) => Number(d.outputSum) || 0)
+        lineSeries.value[1].data = list.map((d) => Number(d.inputSum) || 0)
       }
     })
     .catch((err) => {

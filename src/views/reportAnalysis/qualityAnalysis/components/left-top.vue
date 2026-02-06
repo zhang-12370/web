@@ -220,7 +220,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .main-panel {
   display: flex;
   flex-direction: column;
@@ -304,7 +304,7 @@ onMounted(() => {
   border: 1px solid #1a58b0;
   padding: 14px 18px;
   width: 100%;
-  height: 960px;
+  height: 958px;
   box-sizing: border-box;
 }
 
