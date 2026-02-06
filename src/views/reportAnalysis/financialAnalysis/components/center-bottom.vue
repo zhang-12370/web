@@ -101,7 +101,7 @@ onMounted(() => {
   border: 1px solid #1a58b0;
   padding: 18px;
   width: 100%;
-  height: 428px;
+  height: 432px;
 }
 </style>
 
