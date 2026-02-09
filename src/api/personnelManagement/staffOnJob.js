@@ -17,6 +17,15 @@ export function staffOnJobInfo(id, query) {
     })
 }
 
+// 查询员工入职信息
+export function getStaffOnJobInfoByUserName(query) {
+    return request({
+        url: '/staff/staffOnJob/byUserName',
+        method: 'get',
+        params: query,
+    })
+}
+
 // 新增员工
 export function createStaffOnJob(params) {
     return request({
