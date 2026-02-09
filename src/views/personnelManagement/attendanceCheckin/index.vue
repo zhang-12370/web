@@ -300,6 +300,7 @@ const handleExport = () => {
 const handleCheckInOut = () => {
   createPersonalAttendanceRecord({}).then((res) => {
     fetchData()
+    fetchTodayData()
     ElMessage.success("打卡成功！");
   })
 };
