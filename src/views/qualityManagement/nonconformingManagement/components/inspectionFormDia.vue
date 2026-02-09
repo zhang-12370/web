@@ -82,7 +82,7 @@
           <el-col :span="12">
             <el-form-item label="处理结果：" prop="dealResult">
               <el-select v-model="form.dealResult" placeholder="请选择" clearable>
-                <el-option :label="item.label" :value="item.value" v-for="item in rejection_handling" :key="item.value" />
+                <el-option :label="item.label" :value="item.value" v-for="item in filteredRejectionHandling" :key="item.value" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -148,6 +148,7 @@ const data = reactive({
     dealResult: '',
     dealName: '',
     dealTime: '',
+    method: undefined
   },
   rules: {
     checkTime: [{ required: false, message: "请输入", trigger: "blur" },],
@@ -167,6 +168,15 @@ const data = reactive({
 });
 const { form, rules } = toRefs(data);
 const productOptions = ref([]);
+
+const filteredRejectionHandling = computed(() => {
+  const data = rejection_handling.value;
+  if (form.value.method) {
+    return data.filter(item => item && item.label && item.label !== '返工' && item.label !== '返修')
+  }
+  return data
+})
+
 
 // 打开弹框
 const openDialog = (type, row) => {
