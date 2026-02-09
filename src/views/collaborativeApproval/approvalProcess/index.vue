@@ -162,7 +162,6 @@ const tableColumnCopy = computed(() => {
     {
       label: isQuotationType ? "报价单号" : isPurchaseType ? "采购合同号" : "审批事由",
       prop: "approveReason",
-      width: 200
     },
     {
       label: "申请人",
@@ -202,50 +201,61 @@ const tableColumnCopy = computed(() => {
   });
   
   // 操作列
+  const actionOperations = [
+    {
+      name: "编辑",
+      type: "text",
+      clickFun: (row) => {
+        openForm("edit", row);
+      },
+      disabled: (row) =>
+        currentApproveType.value === 5 ||
+        currentApproveType.value === 6 ||
+        currentApproveType.value === 7 ||
+        row.approveStatus == 2 ||
+        row.approveStatus == 1 ||
+        row.approveStatus == 4
+    },
+    {
+      name: "审核",
+      type: "text",
+      clickFun: (row) => {
+        openApprovalDia("approval", row);
+      },
+      disabled: (row) =>
+        row.approveUserCurrentId == null ||
+        row.approveStatus == 2 ||
+        row.approveStatus == 3 ||
+        row.approveStatus == 4 ||
+        row.approveUserCurrentId !== userStore.id
+    },
+    {
+      name: "详情",
+      type: "text",
+      clickFun: (row) => {
+        openApprovalDia("view", row);
+      },
+    },
+  ];
+
+  // 报价审批（类型 6）不展示“附件”操作
+  if (!isQuotationType) {
+    actionOperations.push({
+      name: "附件",
+      type: "text",
+      clickFun: (row) => {
+        downLoadFile(row);
+      },
+    });
+  }
+
   baseColumns.push({
     dataType: "action",
     label: "操作",
     align: "center",
     fixed: "right",
     width: 230,
-    operation: [
-      {
-        name: "编辑",
-        type: "text",
-        clickFun: (row) => {
-          openForm("edit", row);
-        },
-        disabled: (row) =>
-          currentApproveType.value === 5 ||
-          currentApproveType.value === 6 ||
-          currentApproveType.value === 7 ||
-          row.approveStatus == 2 ||
-          row.approveStatus == 1 ||
-          row.approveStatus == 4
-      },
-      {
-        name: "审核",
-        type: "text",
-        clickFun: (row) => {
-          openApprovalDia("approval", row);
-        },
-        disabled: (row) => row.approveUserCurrentId == null || row.approveStatus == 2 || row.approveStatus == 3 || row.approveStatus == 4 || row.approveUserCurrentId !== userStore.id
-      },
-      {
-        name: "详情",
-        type: "text",
-        clickFun: (row) => {
-          openApprovalDia('view', row);
-        },
-      },
-      {
-        name: "附件",
-        type: "text",
-        clickFun: (row) => {
-          downLoadFile(row);
-        },
-      },
-    ],
+    operation: actionOperations,
   });
   
   return baseColumns;
