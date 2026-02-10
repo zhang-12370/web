@@ -10,7 +10,9 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="工序：" prop="process">
-              <el-input v-model="form.process" placeholder="请输入工序" clearable :disabled="processQuantityDisabled" />
+              <el-select v-model="form.process" placeholder="请选择工序" clearable :disabled="processQuantityDisabled" style="width: 100%">
+                <el-option v-for="item in processList" :key="item.name" :label="item.name" :value="item.name"/>
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -137,8 +139,11 @@ import {qualityInspectAdd, qualityInspectUpdate} from "@/api/qualityManagement/r
 import {qualityInspectDetailByProductId, getQualityTestStandardParamByTestStandardId} from "@/api/qualityManagement/metricMaintenance.js";
 import {userListNoPage} from "@/api/system/user.js";
 import {qualityInspectParamInfo} from "@/api/qualityManagement/qualityInspectParam.js";
+import { list } from "@/api/productionManagement/productionProcess";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
+
+
 
 const dialogFormVisible = ref(false);
 const operationType = ref('')
@@ -159,7 +164,7 @@ const data = reactive({
   },
   rules: {
     checkTime: [{ required: true, message: "请输入", trigger: "blur" },],
-    process: [{ required: true, message: "请输入工序", trigger: "blur" }],
+    process: [{ required: true, message: "请选择工序", trigger: "change" }],
     checkName: [{ required: false, message: "请输入", trigger: "blur" }],
     productId: [{ required: true, message: "请输入", trigger: "blur" }],
     productModelId: [{ required: true, message: "请选择", trigger: "change" }],
@@ -177,6 +182,7 @@ const processQuantityDisabled = computed(() => {
   const v = form.value || {};
   return !!(v.productMainId != null || v.purchaseLedgerId != null);
 });
+const processList = ref([]); // 工序下拉列表（工序名称 name）
 const supplierList = ref([]);
 const productOptions = ref([]);
 const tableColumn = ref([
@@ -215,6 +221,14 @@ const openDialog = async (type, row) => {
 	getOptions().then((res) => {
 		supplierList.value = res.data;
 	});
+	// 加载工序下拉列表
+	try {
+		const res = await list();
+		processList.value = res.data || [];
+	} catch (e) {
+		console.error("加载工序列表失败", e);
+		processList.value = [];
+	}
 	let userLists = await userListNoPage();
 	userList.value = userLists.data;
 	// 先重置表单数据（保持字段完整，避免弹窗首次渲染时触发必填红框“闪一下”）
