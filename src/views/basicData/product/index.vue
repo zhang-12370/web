@@ -73,7 +73,7 @@
         <el-button type="primary" @click="openModelDia('add')">
           新增规格型号
         </el-button>
-        <ImportExcel @uploadSuccess="getModelList" />
+        <ImportExcel :product-id="currentId" @uploadSuccess="getModelList" />
         <el-button
           type="danger"
           @click="handleDelete"

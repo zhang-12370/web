@@ -56,3 +56,12 @@ export function modelListPage(query) {
         params: query
     })
 }
+
+//  下载产品导入模板
+export function downloadProductModelImportTemplate() {
+    return request({
+        url: '/basic/product/export',
+        method: 'get',
+        responseType: 'blob'
+    })
+}
