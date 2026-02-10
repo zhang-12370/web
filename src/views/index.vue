@@ -132,17 +132,17 @@
 
             <div class="process-card">
               <div class="process-card__label">累计总投入</div>
-              <div class="process-card__value">{{ formatAmount(processAside.totalInput) }}<span class="unit">元</span>
+              <div class="process-card__value">{{ formatAmount(processAside.totalInput) }}
               </div>
             </div>
             <div class="process-card">
               <div class="process-card__label">累计总报废</div>
-              <div class="process-card__value">{{ formatAmount(processAside.totalScrap) }}<span class="unit">元</span>
+              <div class="process-card__value">{{ formatAmount(processAside.totalScrap) }}
               </div>
             </div>
             <div class="process-card">
               <div class="process-card__label">累计总产出</div>
-              <div class="process-card__value">{{ formatAmount(processAside.totalOutput) }}<span class="unit">元</span>
+              <div class="process-card__value">{{ formatAmount(processAside.totalOutput) }}
               </div>
             </div>
           </div>
