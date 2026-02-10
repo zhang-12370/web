@@ -49,9 +49,14 @@ const handleRemove = (file) => {
   emits("remove", file);
 };
 
+const clearFiles = () => {
+  fileList.value = [];
+};
+
 defineExpose({
   fileList,
   uploadApi,
+  clearFiles,
 });
 </script>
 
