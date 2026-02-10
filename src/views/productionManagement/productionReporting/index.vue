@@ -163,6 +163,11 @@
       width: 120,
     },
     {
+      label: "工序",
+      prop: "process",
+      width: 120,
+    },
+    {
       label: "工单编号",
       prop: "workOrderNo",
       width: 120,
