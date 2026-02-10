@@ -42,9 +42,9 @@
           {{ todayRecord?.workHours ?? '-' }}
         </el-descriptions-item>
         <el-descriptions-item label="异常标记">
-          <span v-if="todayRecord?.status === 'normal'">-</span>
+          <span v-if="!todayRecord.id || todayRecord?.status === 0">-</span>
           <el-tag v-else type="danger" size="small">
-            {{ todayRecord?.statusText }}
+            {{ todayRecord?.status === 1 ? '迟到' : '早退' }}
           </el-tag>
         </el-descriptions-item>
       </el-descriptions>
