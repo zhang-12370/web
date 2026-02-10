@@ -14,6 +14,7 @@
                   v-model="form.supplier"
                   placeholder="请选择"
                   clearable
+                  :disabled="supplierQuantityDisabled"
               >
                 <el-option
                     v-for="item in supplierList"
@@ -77,7 +78,7 @@
           <el-col :span="12">
             <el-form-item label="数量：" prop="quantity">
               <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="form.quantity" placeholder="请输入"
-                               clearable :precision="2"/>
+                               clearable :precision="2" :disabled="supplierQuantityDisabled"/>
             </el-form-item>
           </el-col>
         </el-row>
@@ -144,7 +145,7 @@
 </template>
 
 <script setup>
-import {ref, reactive, toRefs, getCurrentInstance, nextTick} from "vue";
+import {ref, reactive, toRefs, computed, getCurrentInstance, nextTick} from "vue";
 import {getOptions} from "@/api/procurementManagement/procurementLedger.js";
 import {modelList, productTreeList} from "@/api/basicData/product.js";
 import {qualityInspectAdd, qualityInspectUpdate} from "@/api/qualityManagement/rawMaterialInspection.js";
@@ -219,6 +220,12 @@ const currentProductId = ref(0);
 const testStandardOptions = ref([]); // 指标选择下拉框数据
 const modelOptions = ref([]);
 const userList = ref([]); // 检验员下拉列表
+
+// 编辑时：productMainId 或 purchaseLedgerId 任一有值则供应商、数量置灰
+const supplierQuantityDisabled = computed(() => {
+  const v = form.value || {};
+  return !!(v.productMainId != null || v.purchaseLedgerId != null);
+});
 
 // 打开弹框
 const openDialog = async (type, row) => {
