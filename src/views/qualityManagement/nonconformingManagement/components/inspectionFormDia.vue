@@ -90,7 +90,9 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="处理人：" prop="dealName">
-              <el-input v-model="form.dealName" placeholder="请输入" clearable/>
+              <el-select v-model="form.dealName" placeholder="请选择" clearable style="width: 100%">
+                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.nickName"/>
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -119,12 +121,13 @@
 </template>
 
 <script setup>
-import {ref} from "vue";
+import {ref, reactive, toRefs, computed} from "vue";
 import {productTreeList} from "@/api/basicData/product.js";
 import {
   getQualityUnqualifiedInfo,
   qualityUnqualifiedDeal
 } from "@/api/qualityManagement/nonconformingManagement.js";
+import {userListNoPage} from "@/api/system/user.js";
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close'])
 
@@ -162,12 +165,13 @@ const data = reactive({
     checkResult: [{ required: false, message: "请输入", trigger: "blur" }],
     defectivePhenomena: [{ required: true, message: "请输入", trigger: "blur" }],
     dealResult: [{ required: true, message: "请输入", trigger: "blur" }],
-    dealName: [{ required: true, message: "请输入", trigger: "blur" }],
+    dealName: [{ required: true, message: "请选择处理人", trigger: "change" }],
     dealTime: [{ required: true, message: "请输入", trigger: "change" }],
   },
 });
 const { form, rules } = toRefs(data);
 const productOptions = ref([]);
+const userList = ref([]); // 处理人下拉列表
 
 const filteredRejectionHandling = computed(() => {
   const data = rejection_handling.value;
@@ -179,14 +183,23 @@ const filteredRejectionHandling = computed(() => {
 
 
 // 打开弹框
-const openDialog = (type, row) => {
+const openDialog = async (type, row) => {
   operationType.value = type;
+  // 处理人下拉列表
+  try {
+    const userRes = await userListNoPage();
+    userList.value = userRes.data || [];
+  } catch (e) {
+    console.error("加载用户列表失败", e);
+    userList.value = [];
+  }
   dialogFormVisible.value = true;
-  form.value = {}
+  form.value = {};
   getProductOptions();
   if (operationType.value === 'edit') {
     getQualityUnqualifiedInfo(row.id).then(res => {
       const { inspectState, ...rest } = (res.data || {})
+      // 有数据就显示默认值，没有就不显示
       form.value = { ...rest }
     })
   }

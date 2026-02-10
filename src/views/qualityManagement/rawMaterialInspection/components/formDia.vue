@@ -99,8 +99,9 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="检验员：" prop="checkName">
-              <el-input v-model="form.checkName" placeholder="请输入" clearable/>
-
+              <el-select v-model="form.checkName" placeholder="请选择" clearable style="width: 100%">
+                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.nickName"/>
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -149,6 +150,7 @@ import {modelList, productTreeList} from "@/api/basicData/product.js";
 import {qualityInspectAdd, qualityInspectUpdate} from "@/api/qualityManagement/rawMaterialInspection.js";
 import {qualityInspectParamDel, qualityInspectParamInfo} from "@/api/qualityManagement/qualityInspectParam.js";
 import {qualityInspectDetailByProductId, getQualityTestStandardParamByTestStandardId} from "@/api/qualityManagement/metricMaintenance.js";
+import {userListNoPage} from "@/api/system/user.js";
 
 const {proxy} = getCurrentInstance()
 const emit = defineEmits(['close'])
@@ -216,6 +218,7 @@ const productOptions = ref([]);
 const currentProductId = ref(0);
 const testStandardOptions = ref([]); // 指标选择下拉框数据
 const modelOptions = ref([]);
+const userList = ref([]); // 检验员下拉列表
 
 // 打开弹框
 const openDialog = async (type, row) => {
@@ -223,6 +226,14 @@ const openDialog = async (type, row) => {
   getOptions().then((res) => {
     supplierList.value = res.data;
   });
+
+  try {
+    const userRes = await userListNoPage();
+    userList.value = userRes.data || [];
+  } catch (e) {
+    console.error("加载检验员列表失败", e);
+    userList.value = [];
+  }
   // 先重置表单数据（保持字段完整，避免弹窗首次渲染时触发必填红框“闪一下”）
 	form.value = {
     checkTime: "",

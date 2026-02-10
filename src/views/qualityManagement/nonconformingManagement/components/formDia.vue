@@ -57,7 +57,9 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="检验员：" prop="checkName">
-              <el-input v-model="form.checkName" placeholder="请输入" clearable/>
+              <el-select v-model="form.checkName" placeholder="请选择" clearable style="width: 100%">
+                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.nickName"/>
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -91,7 +93,9 @@
         <el-row :gutter="30">
           <el-col :span="12">
             <el-form-item label="处理人：" prop="dealName">
-              <el-input v-model="form.dealName" placeholder="请输入" clearable/>
+              <el-select v-model="form.dealName" placeholder="请选择" clearable style="width: 100%">
+                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName" :value="item.nickName"/>
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -120,14 +124,17 @@
 </template>
 
 <script setup>
-import {ref} from "vue";
+import {ref, reactive, toRefs} from "vue";
 import {modelList, productTreeList} from "@/api/basicData/product.js";
 import {
   getQualityUnqualifiedInfo,
   qualityUnqualifiedAdd,
   qualityUnqualifiedUpdate
 } from "@/api/qualityManagement/nonconformingManagement.js";
+import {userListNoPage} from "@/api/system/user.js";
+import useUserStore from "@/store/modules/user";
 const { proxy } = getCurrentInstance()
+const userStore = useUserStore()
 const emit = defineEmits(['close'])
 
 const dialogFormVisible = ref(false);
@@ -148,28 +155,56 @@ const data = reactive({
     inspectType: '',
     defectivePhenomena: '',
     dealResult: '',
+    dealName: '',
+    dealTime: '',
   },
   rules: {
     checkTime: [{ required: false, message: "请输入", trigger: "blur" },],
     process: [{ required: true, message: "请输入", trigger: "blur" }],
-    checkName: [{ required: false, message: "请输入", trigger: "blur" }],
+    checkName: [{ required: true, message: "请选择检验员", trigger: "change" }],
     productId: [{ required: true, message: "请输入", trigger: "blur" }],
     model: [{ required: true, message: "请输入", trigger: "blur" }],
     unit: [{ required: false, message: "请输入", trigger: "blur" }],
     quantity: [{ required: true, message: "请输入", trigger: "blur" }],
     checkCompany: [{ required: false, message: "请输入", trigger: "blur" }],
     checkResult: [{ required: false, message: "请输入", trigger: "blur" }],
+    dealName: [{ required: true, message: "请选择处理人", trigger: "change" }],
   },
 });
 const { form, rules } = toRefs(data);
 const productOptions = ref([]);
-const modelOptions = ref([])
+const modelOptions = ref([]);
+const userList = ref([]); // 检验员/处理人下拉列表
 
 // 打开弹框
-const openDialog = (type, row) => {
+const openDialog = async (type, row) => {
   operationType.value = type;
+  try {
+    const userRes = await userListNoPage();
+    userList.value = userRes.data || [];
+  } catch (e) {
+    console.error("加载用户列表失败", e);
+    userList.value = [];
+  }
   dialogFormVisible.value = true;
-  form.value = {}
+  if (operationType.value === 'add') {
+    form.value = {
+      checkName: userStore.nickName || '',
+      dealName: '',
+      dealTime: '',
+      dealResult: '',
+      defectivePhenomena: '',
+      inspectType: '',
+      checkTime: '',
+      productId: '',
+      model: '',
+      unit: '',
+      quantity: '',
+      productName: '',
+    };
+  } else {
+    form.value = {};
+  }
   getProductOptions();
   if (operationType.value === 'edit') {
     getQualityUnqualifiedInfo(row.id).then(res => {
