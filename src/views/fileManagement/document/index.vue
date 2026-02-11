@@ -107,7 +107,6 @@
             current: pagination.currentPage,
             size: pagination.pageSize,
             total: pagination.total,
-            layout: 'total, sizes, prev, pager, next, jumper'
           }"
           @selection-change="handleSelectionChange"
           @pagination="handlePagination"
@@ -1137,9 +1136,9 @@ const loadDocumentList = async () => {
     
     // 构建查询参数
     const query = {
-      page: pagination.currentPage,
+      current: pagination.currentPage,
       size: pagination.pageSize,
-      documentClassificationId:currentId.value
+      documentClassificationId: currentId.value
     };
     
     const res = await getDocumentList(query);
@@ -1166,9 +1165,10 @@ const loadDocumentList = async () => {
 };
 
 // 处理分页变化
-const handlePagination = (current, size) => {
-  pagination.currentPage = current;
-  pagination.pageSize = size;
+const handlePagination = (payload) => {
+  // PIMTable emit: { page, limit }
+  pagination.currentPage = payload?.page || 1;
+  pagination.pageSize = payload?.limit || pagination.pageSize;
   loadDocumentList();
 };
 
