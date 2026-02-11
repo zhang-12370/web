@@ -453,15 +453,6 @@ function removeApproverNode(index) {
 // 计算属性
 const filteredList = computed(() => {
   let list = quotationList.value
-  if (searchForm.quotationNo) {
-    list = list.filter(item => item.quotationNo.includes(searchForm.quotationNo))
-  }
-  if (searchForm.customer) {
-    list = list.filter(item => item.customer === searchForm.customer)
-  }
-  if (searchForm.status) {
-    list = list.filter(item => item.status === searchForm.status)
-  }
   return list
 })
 
@@ -480,6 +471,9 @@ const resetSearch = () => {
   searchForm.quotationNo = ''
   searchForm.customer = ''
   searchForm.status = ''
+  // 重置到第一页并重新查询
+  pagination.currentPage = 1
+  handleSearch()
 }
 
 const handleAdd = async () => {
@@ -848,10 +842,14 @@ const handleSubmit = () => {
 const handleCurrentChange = (val) => {
   pagination.currentPage = val.page
   pagination.pageSize = val.limit
+  // 分页变化时重新查询列表
+  handleSearch()
 }
 const handleSearch = ()=>{
   const params = {
-    ...pagination,
+    // 后端分页参数：current / size
+    current: pagination.currentPage,
+    size: pagination.pageSize,
     ...searchForm
   }
   getQuotationList(params).then(res=>{
