@@ -70,7 +70,7 @@ const handleDialogClose = () => {
 const handleFileSuccess = (response) => {
   const { code, msg } = response;
   if (code == 200) {
-    ElMessage({ message: "导入成功", type: "success" });
+    ElMessage({ message: msg || "导入成功", type: "success" });
     upload.open = false;
     emits("uploadSuccess");
   } else {
