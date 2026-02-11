@@ -250,7 +250,7 @@ const summarizeMainTable = (param) => {
   const keySet = new Set();
   let taxInclusiveSum = 0;
   (param.data || []).forEach((row) => {
-    const key = `${row.purchaseContractNumber ?? ""}\n${row.salesContractNo ?? ""}`;
+    const key = `${row.purchaseContractNumber ?? ""}\n${row.salesContractNo ?? ""}\n${row.productCategory ?? ""}\n${row.specificationModel ?? ""}`;
     if (keySet.has(key)) return;
     keySet.add(key);
     const val = Number(row.taxInclusiveTotalPrice);
