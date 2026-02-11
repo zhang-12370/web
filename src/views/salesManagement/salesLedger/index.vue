@@ -121,7 +121,7 @@
         <el-table-column label="备注" prop="remarks" width="200" show-overflow-tooltip />
         <el-table-column fixed="right" label="操作" min-width="100" align="center">
           <template #default="scope">
-            <el-button link type="primary" size="small" @click="openForm('edit', scope.row)">编辑</el-button>
+            <el-button link type="primary" size="small" @click="openForm('edit', scope.row)" :disabled="!scope.row.isEdit">编辑</el-button>
 <!--            <el-button link type="primary" size="small" @click="openForm('view', scope.row)">详情</el-button>-->
             <el-button link type="primary" size="small" @click="downLoadFile(scope.row)">附件</el-button>
 <!--            <el-button link type="primary" size="small" @click="openDeliveryForm(scope.row)">发货</el-button>-->
