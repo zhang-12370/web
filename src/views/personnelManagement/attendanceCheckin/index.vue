@@ -5,7 +5,8 @@
              class="mb16">
       <div class="attendance-header">
         <div>
-          <div class="title">打卡签到</div>
+          <div class="title">打卡签到
+          </div>
           <div class="sub-title">支持一键打卡，自动记录上下班时间</div>
         </div>
         <div class="attendance-actions">
