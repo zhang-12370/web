@@ -245,7 +245,7 @@
       contractTerm: [{ required: true, message: "请输入", trigger: "blur" }],
       contractStartTime: [{ required: true, message: "请输入", trigger: "blur" }],
       contractEndTime: [{ required: true, message: "请输入", trigger: "blur" }],
-      sysDeptId: [{ required: true, message: "请输入", trigger: "blur" }],
+      sysDeptId: [{ required: true, message: "请选择", trigger: "change" }],
     },
     postOptions: [], // 岗位选项
     deptOptions: [], // 部门选项
@@ -308,15 +308,11 @@
 
   // 提交产品表单
   const submitForm = () => {
-    if (!form.value.sysDeptId) {
-      proxy.$modal.msgWarning("请选择部门");
-      return;
-    }
     if (!form.value.sysPostId) {
-      form.value.sysPostId = 0;
+      form.value.sysPostId = undefined;
     }
     if (!form.value.sysDeptId) {
-      form.value.sysDeptId = 0;
+      form.value.sysDeptId = undefined;
     }
     proxy.$refs.formRef.validate(valid => {
       if (valid) {
