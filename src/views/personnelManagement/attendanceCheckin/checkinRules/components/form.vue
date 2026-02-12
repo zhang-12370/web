@@ -18,7 +18,7 @@
                         placeholder="请选择部门"
                         check-strictly
                         style="width: 100%"
-                        :disabled="operationType === 'view'" />
+                        :disabled="['edit', 'view'].includes(operationType)" />
       </el-form-item>
       <!-- 地点信息 -->
       <!-- <el-form-item label="地点名称"
