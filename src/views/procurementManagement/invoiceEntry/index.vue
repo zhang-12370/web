@@ -39,7 +39,7 @@
         <div></div>
         <div>
           <el-button @click="handleExport" style="margin-right: 10px">导出</el-button>
-          <el-button type="primary" @click="handleAdd('add')">
+          <el-button type="primary" @click="handleAdd('add')" :disabled="isInvoiceDisabled">
             来票登记
           </el-button>
 <!--          <el-button type="danger" plain @click="handleDelete">删除</el-button>-->
@@ -84,7 +84,7 @@
 <script setup>
 import { usePaginationApi } from "@/hooks/usePaginationApi";
 import {delRegistration, gePurchaseListPage} from "@/api/procurementManagement/invoiceEntry.js";
-import { nextTick, onMounted, getCurrentInstance, ref } from "vue";
+import { nextTick, onMounted, getCurrentInstance, ref, computed } from "vue";
 import ExpandTable from "./components/ExpandTable.vue";
 import Modal from "./components/Modal.vue";
 import {ElMessageBox} from "element-plus";
@@ -185,6 +185,18 @@ const handleSelectionChange = (selection) => {
     (item) => item.purchaseContractNumber !== undefined
   );
 };
+
+// 计算是否可以来票登记：如果所有选中行的待来票金额都为0，则禁用按钮
+const isInvoiceDisabled = computed(() => {
+  if (selectedRows.value.length === 0) {
+    return true;
+  }
+  // 如果所有选中行的待来票金额都为0或小于等于0，则禁用
+  return selectedRows.value.every(row => {
+    const amount = parseFloat(row.unReceiptPaymentAmount || 0);
+    return amount <= 0;
+  });
+});
 
 const handleAdd = (type) => {
 	if (selectedRows.value.length < 1) {
