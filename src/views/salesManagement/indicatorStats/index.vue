@@ -98,11 +98,11 @@
               <label class="filter-label">日期范围</label>
               <el-date-picker 
                 v-model="indicatorFilter.dateRange" 
-                type="daterange" 
+                type="monthrange"
                 range-separator="至"
                 start-placeholder="开始日期" 
                 end-placeholder="结束日期" 
-                value-format="YYYY-MM-DD" 
+                value-format="YYYY-MM"
                 style="width: 100%" 
               />
             </div>
