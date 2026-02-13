@@ -26,7 +26,7 @@
           placeholder="请选择"
           clearable
         >
-          <el-option :label="item.label" :value="item.value" v-for="(item,index) in income_types" :key="index" />
+          <el-option :label="item.label" :value="item.value" v-for="(item,index) in income_types.filter(item => item.value != 3)" :key="index" />
         </el-select>
       </el-form-item>
       <el-form-item label="客户名称" prop="customerName">

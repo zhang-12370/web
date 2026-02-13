@@ -40,6 +40,7 @@
       <el-table
         :data="tableData"
         border
+        ref="tableRef"
         v-loading="tableLoading"
         @selection-change="handleSelectionChange"
         :row-key="(row) => row.id"
@@ -313,6 +314,7 @@ const page = reactive({
 });
 const total = ref(0);
 const expandedRowKeys = ref([]);
+const tableRef = ref(null);
 
 // 用户信息表单弹框数据
 const dialogFormVisible = ref(false);
@@ -491,6 +493,7 @@ const closeDia = () => {
   dialogFormVisible.value = false;
   // 避免二次打开弹窗时仍携带上一次的选择导致“多出一行/脏数据”
   selectedRows.value = [];
+  tableRef.value?.clearSelection();
 };
 
 // 删除回款记录

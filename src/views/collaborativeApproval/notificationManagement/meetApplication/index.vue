@@ -222,7 +222,17 @@ const timeOptions = ref([])
 // 初始化时间选项
 const initTimeOptions = () => {
   const options = []
+  const now = new Date()
+  const currentHour = now.getHours()
+  const currentMinute = now.getMinutes()
   for (let hour = 8; hour <= 18; hour++) {
+    // 开始时间必须晚于当前时间
+    if (hour < currentHour) {
+      continue
+    }
+    if (hour === currentHour && currentMinute > 30) {
+      continue
+    }
     // 每个小时添加两个选项：整点和半点
     options.push({
       value: `${hour.toString().padStart(2, '0')}:00`,
