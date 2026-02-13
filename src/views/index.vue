@@ -552,7 +552,7 @@ const getAmountHalfYearNum = async () => {
     {
       name: '开票',
       type: 'line',
-      data: receiptAmount,
+      data: invoiceAmount,
       stack: 'Total',
       areaStyle: {
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
@@ -581,7 +581,7 @@ const getAmountHalfYearNum = async () => {
     {
       name: '回款',
       type: 'line',
-      data: invoiceAmount,
+      data: receiptAmount,
       stack: 'Total',
       lineStyle: {
         width: 0
