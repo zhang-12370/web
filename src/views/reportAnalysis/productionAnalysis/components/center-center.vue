@@ -50,8 +50,8 @@ const lineLegend = {
   itemHeight: 12,
   textStyle: { color: '#B8C8E0', fontSize: 14 },
   data: [
-    { name: '出库', itemStyle: { color: 'rgba(11, 137, 254, 1)' } },
-    { name: '入库', itemStyle: { color: 'rgba(11, 249, 254, 1)' } },
+    { name: '产出', itemStyle: { color: 'rgba(11, 137, 254, 1)' } },
+    { name: '投入', itemStyle: { color: 'rgba(11, 249, 254, 1)' } },
   ],
 }
 
@@ -80,7 +80,7 @@ const yAxis1 = [
 
 const lineSeries = ref([
   {
-    name: '出库',
+    name: '产出',
     type: 'line',
     smooth: false,
     showSymbol: true,
@@ -98,7 +98,7 @@ const lineSeries = ref([
     emphasis: { focus: 'series' },
   },
   {
-    name: '入库',
+    name: '投入',
     type: 'line',
     smooth: false,
     showSymbol: true,
