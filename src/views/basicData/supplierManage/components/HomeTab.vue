@@ -170,10 +170,7 @@
           <el-col :span="12">
             <el-form-item label="供应商类型：" prop="supplierType">
               <el-select v-model="form.supplierType" placeholder="请选择" clearable>
-                <el-option label="甲" value="甲" />
-                <el-option label="乙" value="乙" />
-                <el-option label="丙" value="丙" />
-                <el-option label="丁" value="丁" />
+                <el-option :label="item.label" :value="item.value" v-for="(item,index) in supplier_type" :key="index" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -258,7 +255,7 @@ import { getToken } from "@/utils/auth.js";
 import FilesDia from "../filesDia.vue";
 const { proxy } = getCurrentInstance();
 const userStore = useUserStore();
-
+const { supplier_type } = proxy.useDict("supplier_type");
 const tableColumn = ref([
   {
     label: "供应商名称",

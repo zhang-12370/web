@@ -405,6 +405,11 @@ const columns = ref([
 		dataType: "slot",
 		slot: "statusRef",
 	},
+  {
+    label: "备注",
+    align: "center",
+    prop: "remark",
+  },
 	{
 		fixed: "right",
 		label: "操作",

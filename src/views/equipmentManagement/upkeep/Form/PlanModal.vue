@@ -67,6 +67,20 @@
           clearable
         />
       </el-form-item>
+      <el-form-item label="备注">
+        <el-input
+            v-model="form.remark"
+            type="textarea"
+            :rows="3"
+            placeholder="请输入备注"
+            :rules="[
+              {
+                max: 100,
+                message: '最多100个字符',
+              }
+            ]"
+        />
+      </el-form-item>
     </el-form>
   </FormDialog>
 </template>
@@ -108,6 +122,7 @@ const { form, resetForm } = useFormData({
   maintenancePlanTime: undefined, // 计划保养日期
   createUser: undefined, // 录入人
   status: 0, //保修状态
+  remark: ''
 });
 
 const setDeviceModel = (deviceId) => {
@@ -128,6 +143,7 @@ const setForm = (data) => {
   form.maintenancePlanTime = dayjs(data.maintenancePlanTime).format(
     "YYYY-MM-DD HH:mm:ss"
   );
+  form.remark = data.remark;
 };
 
 // 用户列表
