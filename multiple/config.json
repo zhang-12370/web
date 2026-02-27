@@ -3,19 +3,19 @@
     "env": {
       "VITE_APP_TITLE": "芯导云（管理信息系统）"
     },
-    "screen": "screen/JZYJView.png",
-    "logo": "logo/HYSNLogo.png",
-    "favicon": "favicon/HYSNico.ico"
+    "screen": "screen/PCDZView.png",
+    "logo": "logo/PCDZLogo.png",
+    "favicon": "favicon/PCDZico.ico"
   },
-  "TEST": {
+  "PCDZ": {
     "env": {
-      "VITE_APP_TITLE": "中小企业数字化转型二级套餐包",
+      "VITE_APP_TITLE": "鹏创电子信息管理",
       "VITE_BASE_API": "http://1.15.17.182:9003",
       "VITE_JAVA_API": "http://1.15.17.182:9002"
     },
-    "screen": "screen/HYSNView.png",
-    "logo": "logo/ZGLTLogo.png",
-    "favicon": "favicon/favicon.ico"
+    "screen": "screen/PCDZView.png",
+    "logo": "logo/PCDZLogo.png",
+    "favicon": "favicon/PCDZico.ico"
   },
   "screen": "/src/assets/images/login-background.png",
   "logo": "/src/assets/logo/logo.png",

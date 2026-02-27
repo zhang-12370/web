@@ -168,6 +168,16 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
+            <el-form-item label="供应商类型：" prop="supplierType">
+              <el-select v-model="form.supplierType" placeholder="请选择" clearable>
+                <el-option label="甲" value="甲" />
+                <el-option label="乙" value="乙" />
+                <el-option label="丙" value="丙" />
+                <el-option label="丁" value="丁" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
             <el-form-item label="是否白名单：" prop="isWhite">
               <el-select v-model="form.isWhite" placeholder="请选择" clearable>
                 <el-option label="是" :value="0" />
@@ -254,6 +264,11 @@ const tableColumn = ref([
     label: "供应商名称",
     prop: "supplierName",
     width: 250,
+  },
+  {
+    label: "供应商类型",
+    prop: "supplierType",
+    width: 120,
   },
   {
     label: "纳税人识别号",
@@ -352,6 +367,7 @@ const data = reactive({
     contactUserPhone: "",
     maintainUserId: "",
     maintainTime: "",
+    supplierType: "",
     isWhite: "",
   },
   rules: {
@@ -367,6 +383,7 @@ const data = reactive({
     contactUserPhone: [{ required: false, message: "请输入", trigger: "blur" }],
     maintainUserId: [{ required: false, message: "请选择", trigger: "change" }],
     maintainTime: [{ required: false, message: "请选择", trigger: "change" }],
+    supplierType: [{ required: true, message: "请选择供应商类型", trigger: "change" }],
   },
 });
 const { searchForm, form, rules } = toRefs(data);
