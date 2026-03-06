@@ -370,12 +370,12 @@ const data = reactive({
   rules: {
     supplierName: [{ required: true, message: "请输入", trigger: "blur" }],
     taxpayerIdentificationNum: [
-      { required: true, message: "请输入", trigger: "blur" },
+      { required: false, message: "请输入", trigger: "blur" },
     ],
     companyAddress: [{ required: true, message: "请输入", trigger: "blur" }],
     companyPhone: [{ required: true, message: "请输入", trigger: "blur" }],
-    bankAccountName: [{ required: true, message: "请输入", trigger: "blur" }],
-    bankAccountNum: [{ required: true, message: "请输入", trigger: "blur" }],
+    bankAccountName: [{ required: false, message: "请输入", trigger: "blur" }],
+    bankAccountNum: [{ required: false, message: "请输入", trigger: "blur" }],
     contactUserName: [{ required: false, message: "请输入", trigger: "blur" }],
     contactUserPhone: [{ required: false, message: "请输入", trigger: "blur" }],
     maintainUserId: [{ required: false, message: "请选择", trigger: "change" }],
