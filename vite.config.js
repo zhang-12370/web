@@ -30,7 +30,7 @@ export default defineConfig(({ mode, command }) => {
       dedupe: ['vue', 'axios'], // 去重重复依赖
     },
     // 全局开启构建缓存（核心）
-    cacheDir: './node_modules/.vite',
+    cacheDir: '/var/jenkins_home/workspace/客户-鹏创电子前端/node_modules/.vite',
     // 依赖预构建优化
     optimizeDeps: {
       include: ['vue', 'axios', 'element-plus', 'echarts'], // 根据项目依赖调整
