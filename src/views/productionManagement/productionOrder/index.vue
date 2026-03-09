@@ -3,22 +3,22 @@
     <div class="search_form">
       <el-form :model="searchForm"
                :inline="true">
-        <el-form-item label="客户名称:">
+        <!-- <el-form-item label="客户名称:">
           <el-input v-model="searchForm.customerName"
                     placeholder="请输入"
                     clearable
                     prefix-icon="Search"
                     style="width: 160px;"
                     @change="handleQuery" />
-        </el-form-item>
-        <el-form-item label="合同号:">
+        </el-form-item> -->
+        <!-- <el-form-item label="合同号:">
           <el-input v-model="searchForm.salesContractNo"
                     placeholder="请输入"
                     clearable
                     prefix-icon="Search"
                     style="width: 160px;"
                     @change="handleQuery" />
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item label="产品名称:">
           <el-input v-model="searchForm.productCategory"
                     placeholder="请输入"
@@ -124,16 +124,16 @@
       prop: "npsNo",
       width: '120px',
     },
-    {
-      label: "销售合同号",
-      prop: "salesContractNo",
-      width: '150px',
-    },
-    {
-      label: "客户名称",
-      prop: "customerName",
-      width: '200px',
-    },
+    // {
+    //   label: "销售合同号",
+    //   prop: "salesContractNo",
+    //   width: '150px',
+    // },
+    // {
+    //   label: "客户名称",
+    //   prop: "customerName",
+    //   width: '200px',
+    // },
     {
       label: "产品名称",
       prop: "productCategory",
