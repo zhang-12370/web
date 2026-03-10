@@ -9,6 +9,7 @@
       <el-tab-pane label="采购审批" name="5"></el-tab-pane>
       <el-tab-pane label="报价审批" name="6"></el-tab-pane>
       <el-tab-pane label="发货审批" name="7"></el-tab-pane>
+      <el-tab-pane label="入库审批" name="9"></el-tab-pane>
     </el-tabs>
     
     <div class="search_form">
@@ -38,14 +39,14 @@
         <el-button
           type="primary"
           @click="openForm('add')"
-          v-if="currentApproveType !== 5 && currentApproveType !== 6 && currentApproveType !== 7"
+          v-if="currentApproveType !== 5 && currentApproveType !== 6 && currentApproveType !== 7 && currentApproveType !== 9"
         >新增</el-button>
         <el-button @click="handleOut">导出</el-button>
         <el-button
           type="danger"
           plain
           @click="handleDelete"
-          v-if="currentApproveType !== 5 && currentApproveType !== 6 && currentApproveType !== 7"
+          v-if="currentApproveType !== 5 && currentApproveType !== 6 && currentApproveType !== 7 && currentApproveType !== 9"
         >删除</el-button>
       </div>
     </div>
@@ -212,6 +213,7 @@ const tableColumnCopy = computed(() => {
         currentApproveType.value === 5 ||
         currentApproveType.value === 6 ||
         currentApproveType.value === 7 ||
+        currentApproveType.value === 9 ||
         row.approveStatus == 2 ||
         row.approveStatus == 1 ||
         row.approveStatus == 4
@@ -310,6 +312,7 @@ const handleOut = () => {
     5: "/approveProcess/exportFive",
     6: "/approveProcess/exportSix",
     7: "/approveProcess/exportSeven",
+    9: "/approveProcess/exportNine",
   }
   const url = urlMap[type] || urlMap[0]
   const nameMap = {
@@ -321,6 +324,7 @@ const handleOut = () => {
     5: "采购申请审批表",
     6: "报价审批表",
     7: "发货审批表",
+    9: "入库审批表",
   }
   const fileName = nameMap[type] || nameMap[0]
   proxy.download(url, {}, `${fileName}.xlsx`)

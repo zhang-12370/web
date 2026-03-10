@@ -9,12 +9,29 @@ export const getStockInRecordListPage = (params) => {
     });
 };
 
+// 根据 ID 查询单条入库记录详情
+export const getStockInRecordById = (id) => {
+    return request({
+        url: "/stockInRecord/getById",
+        method: "get",
+        params: { id },
+    });
+};
 
 export const updateStockInRecord = (id, data) => {
     return request({
         url: "/stockInRecord/" + id,
         method: "put",
         data: data,
+    });
+};
+
+// 重新提起审批（更新入库记录）
+export const updateStockInRecordForReApprove = (data) => {
+    return request({
+        url: "/stocklnRecord/updateStocklnRecord",
+        method: "post",
+        data,
     });
 };
 
