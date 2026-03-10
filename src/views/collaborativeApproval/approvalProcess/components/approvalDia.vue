@@ -60,7 +60,7 @@
           <el-col :span="12">
             <el-form-item label="入库数量：">
               <el-tag type="warning">
-                {{ form.stockInNum ?? '-' }}
+                {{ currentStockIn.stockInNum ?? '-' }}
               </el-tag>
             </el-form-item>
           </el-col>
@@ -87,7 +87,7 @@
         <el-col :span="24">
           <el-form-item label="生产订单号：">
             <el-tag type="info">
-              {{ currentStockIn.productionOrderNo || '-' }}
+              {{ currentStockIn.npsNo || '-' }}
             </el-tag>
           </el-form-item>
         </el-col>
