@@ -28,6 +28,9 @@
         <el-form-item label="工资定额" prop="salaryQuota">
           <el-input v-model="formState.salaryQuota" type="number" :step="0.001" />
         </el-form-item>
+        <el-form-item label="合格率" prop="qualifiedRate">
+          <el-input v-model="formState.qualifiedRate" type="number" :step="0.01" />
+        </el-form-item>
         <el-form-item label="是否质检" prop="isQuality">
           <el-switch v-model="formState.isQuality" :active-value="true" inactive-value="false"/>
         </el-form-item>
@@ -63,6 +66,7 @@ const formState = ref({
   name: '',
   remark: '',
   salaryQuota:  '',
+  qualifiedRate: '',
   isQuality: false,
 });
 
