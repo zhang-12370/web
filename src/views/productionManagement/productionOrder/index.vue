@@ -1,3 +1,4 @@
+<!-- 生产订单 -->
 <template>
   <div class="app-container">
     <div class="search_form">
@@ -114,11 +115,31 @@
   const NewProductOrder = defineAsyncComponent(() => import("@/views/productionManagement/productionOrder/New.vue"));
 
   const { proxy } = getCurrentInstance();
+  const { priority_type } = proxy.useDict("priority_type");
 
   const router = useRouter();
   const isShowNewModal = ref(false);
 
   const tableColumn = ref([
+    {
+      label: "优先级",
+      prop: "priority",
+      width: '100px',
+      dataType: "tag",
+      formatData: val => proxy.selectDictLabel(priority_type.value, val),
+      formatType: val => {
+        const v = Number(val);
+        if (v === 0) return "danger";   // 红色
+        if (v === 1) return "warning";  // 黄色
+        if (v === 2) return "success";  // 绿色
+        return "";
+      },
+    },
+    {
+      label: "生产批号",
+      prop: "lotNo",
+      width: '120px',
+    },
     {
       label: "生产订单号",
       prop: "npsNo",
