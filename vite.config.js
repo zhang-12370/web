@@ -8,11 +8,11 @@ export default defineConfig(({ mode, command }) => {
   const { VITE_APP_ENV } = env;
   const baseUrl =
     env.VITE_APP_ENV === "development"
-      ? "http://192.168.1.35:9009"
+      ? "http://1.15.17.182:9009"
       : env.VITE_BASE_API;
   const javaUrl =
     env.VITE_APP_ENV === "development"
-      ? "http://192.168.1.35:9009"
+      ? "http://1.15.17.182:9008"
       : env.VITE_JAVA_API;
 
   return {
