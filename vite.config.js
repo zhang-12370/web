@@ -2,7 +2,6 @@ import { defineConfig, loadEnv } from "vite";
 import path from "path";
 import createVitePlugins from "./vite/plugins";
 
-// https://vitejs.dev/config/
 export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd());
   const { VITE_APP_ENV } = env;
@@ -19,55 +18,65 @@ export default defineConfig(({ mode, command }) => {
     define: {
       __BASE_API__: JSON.stringify(javaUrl),
     },
-    base: VITE_APP_ENV === "production" ? "/" : "/",
+    base: "/",
     plugins: createVitePlugins(env, command === "build"),
+
     resolve: {
       alias: {
         "~": path.resolve(__dirname, "./"),
         "@": path.resolve(__dirname, "./src"),
       },
       extensions: [".mjs", ".js", ".ts", ".jsx", ".tsx", ".json", ".vue"],
-      dedupe: ["vue", "axios"], // 去重重复依赖
+      dedupe: ["vue", "axios"],
     },
-    // 全局开启构建缓存（核心）
-    cacheDir:
-      "/var/jenkins_home/workspace/客户-鹏创电子前端/node_modules/.vite",
-    // 依赖预构建优化
+
+    // 缓存路径改为相对路径，Jenkins 绝对路径极容易报错
+    cacheDir: "node_modules/.vite",
+
     optimizeDeps: {
-      include: ["vue", "axios", "element-plus", "echarts"], // 根据项目依赖调整
+      include: ["vue", "axios", "element-plus", "echarts"],
       esbuildOptions: {
         target: "es2020",
       },
     },
-    // 打包配置（核心优化区）
+
     build: {
-      sourcemap: false, // 彻底关闭生产环境sourcemap
+      sourcemap: false,
       outDir: "dist",
       assetsDir: "assets",
       chunkSizeWarningLimit: 2000,
-      minify: "esbuild", // 使用 esbuild 压缩（无需额外依赖）
-      reportCompressedSize: false, // 关闭产物体积报告，减少耗时
-      commonjsOptions: {
-        include: [/node_modules/, /\.commonjs$/],
-      },
+      minify: "esbuild",
+      reportCompressedSize: false,
+
       rollupOptions: {
         output: {
           chunkFileNames: "static/js/[name]-[hash].js",
           entryFileNames: "static/js/[name]-[hash].js",
           assetFileNames: "static/[ext]/[name]-[hash].[ext]",
-          // 分包策略（拆分大依赖）
-          manualChunks: {
-            vendor: ["vue", "vue-router", "pinia", "axios"],
-            ui: ["element-plus"], // 根据实际UI库调整
-            charts: ["echarts"], // 有图表库则保留，无则删除
+          manualChunks(id) {
+            // 更稳定的自动分包，避免你之前写死分包导致循环依赖
+            if (
+              id.includes("node_modules/vue") ||
+              id.includes("node_modules/vue-router") ||
+              id.includes("node_modules/pinia") ||
+              id.includes("node_modules/axios")
+            ) {
+              return "vendor";
+            }
+            if (id.includes("node_modules/element-plus")) {
+              return "ui";
+            }
+            if (id.includes("node_modules/echarts")) {
+              return "charts";
+            }
           },
         },
-        cache: true,
       },
     },
+
     server: {
       port: 8001,
-      host: true,
+      host: "0.0.0.0",
       open: true,
       proxy: {
         "/dev-api": {
@@ -75,12 +84,13 @@ export default defineConfig(({ mode, command }) => {
           changeOrigin: true,
           rewrite: (p) => p.replace(/^\/dev-api/, ""),
         },
-        "^/v3/api-docs/(.*)": {
+        "/v3/api-docs": {
           target: baseUrl,
           changeOrigin: true,
         },
       },
     },
+
     css: {
       postcss: {
         plugins: [
@@ -88,25 +98,14 @@ export default defineConfig(({ mode, command }) => {
             postcssPlugin: "internal:charset-removal",
             AtRule: {
               charset: (atRule) => {
-                if (atRule.name === "charset") {
-                  atRule.remove();
-                }
+                if (atRule.name === "charset") atRule.remove();
               },
             },
           },
         ],
       },
-      // CSS 预编译缓存
-      preprocessorOptions: {
-        scss: {
-          cacheDirectory: path.resolve(
-            __dirname,
-            "./node_modules/.vite/scss-cache"
-          ),
-        },
-      },
     },
-    // esbuild 全局配置
+
     esbuild: {
       logOverride: { "this-is-undefined-in-esm": "silent" },
       target: "es2020",
