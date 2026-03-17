@@ -106,6 +106,21 @@ export const constantRoutes = [
       },
     ],
   },
+
+  // 生产订单-生产详情（工序进度）
+  {
+    path: "/productionManagement/productionOrder/detail",
+    component: Layout,
+    hidden: true,
+    children: [
+      {
+        path: "",
+        component: () => import("@/views/productionManagement/productionOrder/Detail/index.vue"),
+        name: "ProductionOrderDetail",
+        meta: { title: "生产详情", activeMenu: "/productionManagement/productionOrder" },
+      },
+    ],
+  },
 ];
 
 // 动态路由，基于用户权限动态去加载
