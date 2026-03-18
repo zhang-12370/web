@@ -625,7 +625,7 @@ const handleUpdate = () => {
 
 const showReportDialog = row => {
   currentReportRowData.value = row;
-  if (row.processName === '印铜') {
+  if (row.processName === '印铜' || row.processName === '印银') {
     copperPrintingFormVisible.value = true
     return
   }

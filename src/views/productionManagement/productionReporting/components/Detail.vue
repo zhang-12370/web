@@ -1,0 +1,52 @@
+<script setup lang="ts">
+import {computed} from "vue";
+
+defineOptions({
+  name: "ReportingDetail"
+});
+
+const props = defineProps({
+  isShow: {
+    type: Boolean,
+    required: true
+  },
+  row: {
+    type: Object,
+    default: () => ({}),
+  }
+});
+
+
+const visible = computed({
+  get: () => props.isShow,
+  set: (value: boolean) => emits("update:isShow", value),
+});
+
+</script>
+
+<template>
+  <el-dialog v-model="visible"
+             :title="'详情'"
+             width="90%">
+    <el-descriptions title="报工详情">
+      <el-descriptions-item label="报工单号">{{ row.productNo || '-' }}</el-descriptions-item>
+      <el-descriptions-item label="报工人员">{{ row.nickName || '-' }}</el-descriptions-item>
+      <el-descriptions-item label="工序">{{ row.process || '-' }}</el-descriptions-item>
+      <el-descriptions-item label="工单编号">{{ row.workOrderNo || '-' }}</el-descriptions-item>
+      <el-descriptions-item label="产品名称">{{ row.salesContractNo || '-' }}</el-descriptions-item>
+      <el-descriptions-item label="产品规格型号">{{ row.productName || '-' }}</el-descriptions-item>
+      <el-descriptions-item label="产出数量">{{ row.productModelName || '-' }}</el-descriptions-item>
+      <el-descriptions-item label="报废数量">{{ row.quantity || '-' }}</el-descriptions-item>
+      <el-descriptions-item label="单位">{{ row.scrapQty || '-' }}</el-descriptions-item>
+      <el-descriptions-item label="创建时间">{{ row.createTime || '-' }}</el-descriptions-item>
+    </el-descriptions>
+    <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="visible = false">关闭</el-button>
+        </span>
+    </template>
+  </el-dialog>
+</template>
+
+<style scoped>
+</style>
