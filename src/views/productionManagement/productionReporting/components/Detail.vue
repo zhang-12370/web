@@ -16,6 +16,7 @@ const props = defineProps({
   }
 });
 
+const emits = defineEmits(["update:isShow"]);
 
 const visible = computed({
   get: () => props.isShow,
