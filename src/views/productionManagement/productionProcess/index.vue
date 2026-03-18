@@ -179,7 +179,7 @@
       width: 280,
       operation: [
         {
-          name: "查看",
+          name: "绑定生产记录",
           type: "text",
           clickFun: row => {
             showProcessParamModal(row);

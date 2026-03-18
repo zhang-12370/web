@@ -49,6 +49,11 @@
               </el-select>
             </el-form-item>
           </el-col>
+          <el-col :span="12">
+            <el-form-item label="数量：" prop="quantity">
+              <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="form.quantity" placeholder="请输入" clearable :precision="2" :disabled="quantityDisabled"/>
+            </el-form-item>
+          </el-col>
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
@@ -57,8 +62,10 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="数量：" prop="quantity">
-              <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="form.quantity" placeholder="请输入" clearable :precision="2" :disabled="quantityDisabled"/>
+            <el-form-item label="不良原因：" prop="defectiveReason">
+              <el-select v-model="form.defectiveReason" placeholder="请选择" clearable style="width: 100%">
+                <el-option :label="item.label" :value="item.value" v-for="(item,index) in defective_reason" :key="index" />
+              </el-select>
             </el-form-item>
           </el-col>
         </el-row>
@@ -145,6 +152,7 @@ const data = reactive({
     productModelId: "",
     model: "",
     testStandardId: "",
+    defectiveReason: undefined,
     unit: "",
     quantity: "",
     checkCompany: "",
@@ -171,6 +179,7 @@ const quantityDisabled = computed(() => {
 });
 const supplierList = ref([]);
 const productOptions = ref([]);
+const { defective_reason } = proxy.useDict("defective_reason");
 const tableColumn = ref([
 	{
 		label: "指标",

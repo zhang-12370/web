@@ -364,7 +364,7 @@ const tableColumn = ref([
         clickFun: row => {
           showReportDialog(row);
         },
-        disabled: row => row.planQuantity <= 0,
+        disabled: row => !row.isCanReport || row.planQuantity <= 0,
       },
     ],
   },

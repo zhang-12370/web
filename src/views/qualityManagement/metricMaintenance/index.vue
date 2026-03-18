@@ -304,7 +304,7 @@ const standardColumns = ref([
       const map = {
         0: '原材料检验',
         1: '过程检验',
-        2: '出厂检验'
+        2: '成品检验'
       }
       return map[val] || val
     }

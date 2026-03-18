@@ -48,3 +48,12 @@ export function getQualityUnqualifiedInfo(query) {
     data: query,
   });
 }
+
+// 取消隔离
+export function liftTheQuarantineQualityUnqualified(query) {
+  return request({
+    url: "/quality/qualityUnqualified/liftTheQuarantine",
+    method: "post",
+    data: query,
+  });
+}
