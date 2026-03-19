@@ -405,7 +405,7 @@ const executePrint = () => {
       <div class="print-page">
         <div class="delivery-note">
           <div class="header">
-            <div class="company-name">鼎诚瑞实业有限责任公司</div>
+            <div class="company-name">湖南鹏创电子有限公司</div>
             <div class="document-title">零售发货单</div>
           </div>
           
