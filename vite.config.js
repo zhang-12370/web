@@ -7,16 +7,16 @@ export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd());
   const { VITE_APP_ENV } = env;
   const baseUrl =
-      env.VITE_APP_ENV === "development"
-          ? "http://1.15.17.182:9009"
-          : env.VITE_BASE_API;
+    env.VITE_APP_ENV === "development"
+      ? "http://1.15.17.182:9009"
+      : env.VITE_BASE_API;
   const javaUrl =
-      env.VITE_APP_ENV === "development"
-          ? "http://1.15.17.182:9009"
-          : env.VITE_JAVA_API;
+    env.VITE_APP_ENV === "development"
+      ? "http://1.15.17.182:9008"
+      : env.VITE_JAVA_API;
   return {
-    define:{
-      __BASE_API__: JSON.stringify(javaUrl)
+    define: {
+      __BASE_API__: JSON.stringify(javaUrl),
     },
     // 部署生产环境和开发环境下的URL。
     // 默认情况下，vite 会假设你的应用是被部署在一个域名的根路径上
@@ -51,7 +51,7 @@ export default defineConfig(({ mode, command }) => {
     },
     // vite 相关配置
     server: {
-      port: 80,
+      port: 8001,
       host: true,
       open: true,
       proxy: {
