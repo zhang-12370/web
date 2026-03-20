@@ -234,6 +234,12 @@
         :isEdit="true"
         :row="currentReportRowData"
         @refreshData="getList"/>
+    <GranulationForm
+        v-if="granulationFormVisible"
+        v-model:isShow="granulationFormVisible"
+        :isEdit="true"
+        :row="currentReportRowData"
+        @refreshData="getList"/>
   </div>
 </template>
 
@@ -261,6 +267,7 @@ const {priority_type} = proxy.useDict("priority_type");
 const CopperPrintingForm = defineAsyncComponent(() => import("./components/CopperPrintingForm.vue"));
 const VoltageSortingForm = defineAsyncComponent(() => import("./components/VoltageSortingForm.vue"));
 const ProductionRecordForm = defineAsyncComponent(() => import("./components/ProductionRecordForm.vue"));
+const GranulationForm = defineAsyncComponent(() => import("./components/GranulationForm.vue"));
 const tableColumn = ref([
   {
     label: "优先级",
@@ -388,6 +395,7 @@ const qrRowData = ref(null);
 const editDialogVisible = ref(false);
 const copperPrintingFormVisible = ref(false);
 const voltageSortingFormVisible = ref(false);
+const granulationFormVisible = ref(false);
 const transferCardVisible = ref(false);
 const transferCardData = ref([]);
 const transferCardQrUrl = ref("");
@@ -663,6 +671,10 @@ const showReportDialog = async row => {
   }
   if (row.processName === '电压分选') {
     voltageSortingFormVisible.value = true
+    return;
+  }
+  if (row.processName === '造粒') {
+    granulationFormVisible.value = true
     return;
   }
   processParamList.value = await getProcessParamList(row)
