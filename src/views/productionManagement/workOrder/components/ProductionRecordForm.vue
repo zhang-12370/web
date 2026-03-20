@@ -12,6 +12,10 @@ const props = defineProps({
     default() {
       return [];
     }
+  },
+  labelWidth: {
+    type: Number,
+    default: 120
   }
 });
 
@@ -79,7 +83,7 @@ defineExpose({
 </script>
 
 <template>
-  <el-form ref="formRef" :model="formData" :rules="rules" label-width="120px">
+  <el-form ref="formRef" :model="formData" :rules="rules" :label-width="`${labelWidth}px`">
     <el-form-item
         v-for="(item, index) in formData.list"
         :key="item.id"
