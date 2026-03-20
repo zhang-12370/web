@@ -8,6 +8,14 @@ export function productWorkOrderPage(query) {
   });
 }
 
+// 根据生产订单 id 查询工序工单列表
+export function getByProductOrderId(productOrderId) {
+  return request({
+    url: `/productWorkOrder/getByProductOrderId/${productOrderId}`,
+    method: "get",
+  });
+}
+
 export function updateProductWorkOrder(data) {
   return request({
     url: "/productWorkOrder/updateProductWorkOrder",

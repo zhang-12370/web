@@ -9,3 +9,11 @@ export function productionProductMainListPage(query) {
         params: query,
     });
 }
+
+// 根据工序工单 id 查询报工信息
+export function getByProductWorkOrderId(productWorkOrderId) {
+    return request({
+        url: `/productionProductMain/getByProductWorkOrderId/${productWorkOrderId}`,
+        method: "get",
+    });
+}
