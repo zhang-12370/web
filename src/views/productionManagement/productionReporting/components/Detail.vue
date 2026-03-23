@@ -46,6 +46,7 @@ onMounted(() => {
 </script>
 
 <template>
+  {{ row }}
   <el-dialog v-model="visible"
              :title="'详情'"
              width="90%">
