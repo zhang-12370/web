@@ -12,6 +12,17 @@
                     clearable
                     prefix-icon="Search"/>
         </div>
+
+        <div class="search-item">
+          <span class="search_title">生产订单号：</span>
+          <el-input v-model="searchForm.productOrderNpsNo"
+                    style="width: 240px"
+                    placeholder="请输入"
+                    @change="handleQuery"
+                    clearable
+                    prefix-icon="Search"/>
+        </div>
+
         <div class="search-item">
           <el-button type="primary"
                      @click="handleQuery">搜索
@@ -531,6 +542,7 @@ const page = reactive({
 const data = reactive({
   searchForm: {
     workOrderNo: "",
+    productOrderNpsNo: "",
   },
 });
 const {searchForm} = toRefs(data);
