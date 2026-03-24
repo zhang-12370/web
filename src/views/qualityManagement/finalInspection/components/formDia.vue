@@ -2,7 +2,7 @@
   <div>
     <el-dialog
         v-model="dialogFormVisible"
-        :title="operationType === 'add' ? '新增出厂检验' : '编辑出厂检验'"
+        :title="operationType === 'add' ? '新增成品检验' : '编辑成品检验'"
         width="70%"
         @close="closeDia"
     >
@@ -71,10 +71,11 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="检测单位：" prop="checkCompany">
-              <el-input v-model="form.checkCompany" placeholder="请输入" clearable/>
+            <el-form-item label="不良数量：" prop="defectiveQuantity">
+              <el-input v-model="form.defectiveQuantity" placeholder="请输入" clearable disabled/>
             </el-form-item>
           </el-col>
+
           <el-col :span="12">
             <el-form-item label="检测结果：" prop="checkResult">
               <el-select v-model="form.checkResult">
@@ -86,11 +87,8 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="检验员：" prop="checkName">
-							<el-select v-model="form.checkName" placeholder="请选择" clearable>
-								<el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
-													 :value="item.nickName"/>
-							</el-select>
+            <el-form-item label="检测单位：" prop="checkCompany">
+              <el-input v-model="form.checkCompany" placeholder="请输入" clearable/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -104,6 +102,16 @@
                   clearable
                   style="width: 100%"
               />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="30">
+          <el-col :span="12">
+            <el-form-item label="检验员：" prop="checkName">
+							<el-select v-model="form.checkName" placeholder="请选择" clearable>
+								<el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
+													 :value="item.nickName"/>
+							</el-select>
             </el-form-item>
           </el-col>
         </el-row>
