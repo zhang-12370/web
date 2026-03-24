@@ -25,6 +25,7 @@
                 :tableData="tableData"
                 :page="page"
                 :tableLoading="tableLoading"
+                :rowClassName="rowClassName"
                 @pagination="pagination">
         <template #completionStatus="{ row }">
           <el-progress :percentage="toProgressPercentage(row?.completionStatus)"
@@ -289,7 +290,7 @@ const tableColumn = ref([
   //   width: "80",
   // },
   {
-    label: "工单编号",
+    label: "工单编号1",
     prop: "workOrderNo",
     width: "140",
   },
@@ -458,6 +459,13 @@ const reportFormRules = {
   scrapQty: [
     {validator: validateScrapQty, trigger: 'blur'}
   ]
+};
+
+const rowClassName = ({row}) => {
+  if (Number(row.completionStatus) > 0 && Number(row.actualQualifiedRate) < Number(row.processQualifiedRate)) {
+    return 'danger-row';
+  }
+  return '';
 };
 
 // 处理本次生产数量输入，限制必须大于等于1
@@ -875,7 +883,11 @@ onMounted(() => {
 }
 </style>
 
-<style lang="scss">
+<style lang="scss" scoped>
+:deep(.danger-row td) {
+  color: #e95a66 !important;
+}
+
 @media print {
   @page {
     size: landscape;
