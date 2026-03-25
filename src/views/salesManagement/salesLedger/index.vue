@@ -547,7 +547,7 @@
 									<tbody>
 									<tr v-for="(product, index) in item.products" :key="product.id">
 										<td>{{ index + 1 }}</td>
-										<td>{{ product.productNo || '' }}</td>
+										<td>{{ product.materialCode || '' }}</td>
 										<td>{{`${product.productCategory || ''}/${product.specificationModel || ''}` }}</td>
 										<td>{{ product.unit || '' }}</td>
 										<td>{{ product.quantity || '0' }}</td>
