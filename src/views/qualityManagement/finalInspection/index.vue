@@ -122,6 +122,11 @@ const tableColumn = ref([
     width: 100
   },
   {
+    label: "合格数量",
+    prop: "qualifiedQuantity",
+    width: 100
+  },
+  {
     label: "不良数量",
     prop: "defectiveQuantity",
     width: 100
@@ -339,7 +344,7 @@ const handleOut = () => {
     type: "warning",
   })
       .then(() => {
-        proxy.download("/quality/qualityInspect/export", {inspectType: 2}, "出厂检验.xlsx");
+        proxy.download("/quality/qualityInspect/export", {inspectType: 2}, "成品检验.xlsx");
       })
       .catch(() => {
         proxy.$modal.msg("已取消");

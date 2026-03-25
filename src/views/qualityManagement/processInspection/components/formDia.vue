@@ -278,7 +278,6 @@ watch(() => form.value.quantity, (newVal, oldVal) => {
     form.value.defectiveQuantity = totalQty;
   }
 
-  console.log(totalQty);
   // 计算合格数量
   form.value.qualifiedQuantity = Number((totalQty - defectiveQty).toFixed(2));
 });
