@@ -301,7 +301,7 @@ const tableColumn = ref([
   //   width: "80",
   // },
   {
-    label: "工单编号1",
+    label: "工单编号",
     prop: "workOrderNo",
     width: "140",
   },
