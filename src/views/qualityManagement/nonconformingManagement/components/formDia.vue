@@ -11,9 +11,8 @@
           <el-col :span="12">
             <el-form-item label="类别：" prop="inspectType">
               <el-select v-model="form.inspectType">
-                <el-option label="原材料检验" :value="0" />
                 <el-option label="过程检验" :value="1" />
-                <el-option label="出厂检验" :value="2" />
+                <el-option label="成品检验" :value="2" />
               </el-select>
             </el-form-item>
           </el-col>

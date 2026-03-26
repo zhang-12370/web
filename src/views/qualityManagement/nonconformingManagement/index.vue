@@ -5,9 +5,8 @@
         <div>
           <span class="search_title">类型：</span>
           <el-select v-model="searchForm.inspectType" clearable style="width: 200px" @change="handleQuery">
-            <el-option label="原材料检验" :value="0" />
             <el-option label="过程检验" :value="1" />
-            <el-option label="出厂检验" :value="2" />
+            <el-option label="成品检验" :value="2" />
           </el-select>
         </div>
         <div style="margin-left: 10px">
@@ -113,12 +112,10 @@ const tableColumn = ref([
     dataType: "tag",
     width: 120,
     formatData: (params) => {
-      if (params == 0) {
-        return "原材料检验";
-      } else if (params == 1) {
+      if (params == 1) {
         return "过程检验";
       } else {
-        return '出厂检验';
+        return '成品检验';
       }
     },
     formatType: (params) => {

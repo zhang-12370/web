@@ -63,9 +63,9 @@
             @change="handleQuery"
             @clear="handleQuery"
           >
-            <el-option label="原材料检验" value="0" />
             <el-option label="过程检验" value="1" />
-            <el-option label="出厂检验" value="2" />
+            <el-option label="成品检验" value="2" />
+            <el-option label="巡检" value="3" />
           </el-select>
         </template>
         <template #stateHeader>
@@ -302,9 +302,9 @@ const standardColumns = ref([
     dataType: 'tag',
     formatData: (val) => {
       const map = {
-        0: '原材料检验',
         1: '过程检验',
-        2: '成品检验'
+        2: '成品检验',
+        3: '巡检'
       }
       return map[val] || val
     }
