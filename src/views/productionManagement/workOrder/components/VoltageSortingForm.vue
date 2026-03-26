@@ -73,7 +73,7 @@ const getUserList = () => {
 // 用户选择变化时更新 userName
 const handleUserChange = (value) => {
   if (value) {
-    formData.userName = userOptions.value.find(user => user.userId === value).userName;
+    formData.otherData.userName = userOptions.value.find(user => user.userId === value).userName;
   }
 };
 const handleReport = () => {
@@ -110,6 +110,7 @@ const initData = () => {
   if (!props.isEdit) {
     formData.otherData = JSON.parse(props.row.otherData || '{}');
     formData.quantity = props.row.quantity;
+    formData.scrapQty = props.row.scrapQty;
   } else {
     const row = props.row;
     formData.planQuantity = row.planQuantity
@@ -184,7 +185,7 @@ onMounted(() => {
                          :label="user.userName"
                          :value="user.userId"/>
             </el-select>
-            <span v-else class="view-value">{{ displayValue(formData.userName || formData.userId) }}</span>
+            <span v-else class="view-value">{{ displayValue(formData.otherData.userName || formData.otherData.userId) }}</span>
           </td>
         </tr>
         <tr>
