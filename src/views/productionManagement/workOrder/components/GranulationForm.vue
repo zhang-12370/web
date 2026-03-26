@@ -152,7 +152,7 @@ const handleUserChange = (userId: any, reportType: string) => {
         formData.otherData.burningMaterial.userName = selectedUser.userName;
         break;
       case 'burningMaterialConfirmId':
-        formData.otherData.stirredMillIncludesMixing.confirmName = selectedUser.userName;
+        formData.otherData.burningMaterial.confirmName = selectedUser.userName;
         break;
       case 'stirredMillUserId':
         formData.otherData.stirredMill.userName = selectedUser.userName;
@@ -858,7 +858,7 @@ onMounted(() => {
                        placeholder="请选择确认人"
                        clearable
                        filterable
-                       @change="handleUserChange($event, 'stirredMillConfirmId')">
+                       @change="handleUserChange($event, 'granulationBConfirmId')">
               <el-option v-for="user in userOptions"
                          :key="user.userId"
                          :label="user.userName"
