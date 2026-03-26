@@ -182,47 +182,57 @@
     </el-dialog>
     <el-dialog v-model="reportDialogVisible"
                title="报工"
-               width="500px">
+               width="800px">
       <el-form ref="reportFormRef"
                :model="reportForm"
                :rules="reportFormRules"
                label-width="120px">
-        <el-form-item label="待生产数量">
-          <el-input v-model="reportForm.planQuantity"
-                    readonly
-                    style="width: 300px"/>
-        </el-form-item>
-        <el-form-item label="本次生产数量" prop="quantity">
-          <el-input v-model.number="reportForm.quantity"
-                    type="number"
-                    min="1"
-                    step="1"
-                    style="width: 300px"
-                    placeholder="请输入本次生产数量"
-                    @input="handleQuantityInput"/>
-        </el-form-item>
-        <el-form-item label="报废数量" prop="scrapQty">
-          <el-input v-model.number="reportForm.scrapQty"
-                    type="number"
-                    min="0"
-                    step="1"
-                    style="width: 300px"
-                    placeholder="请输入报废数量"
-                    @input="handleScrapQtyInput"/>
-        </el-form-item>
-        <el-form-item label="班组信息">
-          <el-select v-model="reportForm.userId"
-                     style="width: 300px"
-                     placeholder="请选择班组信息"
-                     clearable
-                     filterable
-                     @change="handleUserChange">
-            <el-option v-for="user in userOptions"
-                       :key="user.userId"
-                       :label="user.userName"
-                       :value="user.userId"/>
-          </el-select>
-        </el-form-item>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="待生产数量">
+              <el-input v-model="reportForm.planQuantity"
+                        readonly
+                        style="width: 100%"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="本次生产数量" prop="quantity">
+              <el-input v-model.number="reportForm.quantity"
+                        type="number"
+                        min="1"
+                        step="1"
+                        style="width: 100%"
+                        placeholder="请输入本次生产数量"
+                        @input="handleQuantityInput"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="报废数量" prop="scrapQty">
+              <el-input v-model.number="reportForm.scrapQty"
+                        type="number"
+                        min="0"
+                        step="1"
+                        style="width: 100%"
+                        placeholder="请输入报废数量"
+                        @input="handleScrapQtyInput"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="班组信息">
+              <el-select v-model="reportForm.userId"
+                         style="width: 100%"
+                         placeholder="请选择班组信息"
+                         clearable
+                         filterable
+                         @change="handleUserChange">
+                <el-option v-for="user in userOptions"
+                           :key="user.userId"
+                           :label="user.userName"
+                           :value="user.userId"/>
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
         <ProductionRecordForm ref="productionRecordFormRef" :list="processParamList"/>
       </el-form>
       <template #footer>
