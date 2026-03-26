@@ -227,9 +227,8 @@
           </el-radio-group>
         </div>
         <div class="quality-cards">
-          <div class="quality-card one">原材料已检测数 <span>{{ qualityStatisticsObject.supplierNum }}件</span></div>
           <div class="quality-card two">过程检验数量 <span>{{ qualityStatisticsObject.processNum }}件</span></div>
-          <div class="quality-card three">出厂已检数量 <span>{{ qualityStatisticsObject.factoryNum }}件</span></div>
+          <div class="quality-card three">成品已检数量 <span>{{ qualityStatisticsObject.factoryNum }}件</span></div>
         </div>
         <Echarts ref="chart" :chartStyle="chartStyle" :grid="grid" :legend="barLegend" :series="barSeries1"
           :tooltip="tooltip" :xAxis="xAxis1" :yAxis="yAxis1" style="height: 260px"></Echarts>
@@ -300,15 +299,6 @@ const barSeries = ref([
 
 const barSeries1 = ref([
   {
-    name: '原材料不合格数',
-    type: 'bar',
-    barGap: 0,
-    emphasis: {
-      focus: 'series'
-    },
-    data: []
-  },
-  {
     name: '过程不合格数',
     type: 'bar',
     emphasis: {
@@ -317,7 +307,7 @@ const barSeries1 = ref([
     data: []
   },
   {
-    name: '出厂不合格数',
+    name: '成品不合格数',
     type: 'bar',
     emphasis: {
       focus: 'series'
@@ -341,7 +331,7 @@ const grid = {
 }
 const barLegend = {
   show: true,
-  data: ['原材料不合格数', '过程不合格数', '出厂不合格数']
+  data: [ '过程不合格数', '成品不合格数']
 }
 const barLegend1 = {
   show: true,
@@ -522,14 +512,11 @@ const qualityStatisticsInfo = () => {
     xAxis1.value[0].data = []
     barSeries1.value[0].data = []
     barSeries1.value[1].data = []
-    barSeries1.value[2].data = []
     res.data.item.forEach(item => {
       xAxis1.value[0].data.push(item.date)
-      barSeries1.value[0].data.push(item.supplierNum)
-      barSeries1.value[1].data.push(item.processNum)
-      barSeries1.value[2].data.push(item.factoryNum)
+      barSeries1.value[0].data.push(item.processNum)
+      barSeries1.value[1].data.push(item.factoryNum)
     })
-    qualityStatisticsObject.value.supplierNum = res.data.supplierNum
     qualityStatisticsObject.value.processNum = res.data.processNum
     qualityStatisticsObject.value.factoryNum = res.data.factoryNum
   })
