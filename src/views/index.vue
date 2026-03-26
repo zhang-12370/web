@@ -276,7 +276,6 @@ const businessInfo = ref({
   todayInventoryNum: 0,
 })
 const qualityStatisticsObject = ref({
-  supplierNum: 0,
   processNum: 0,
   factoryNum: 0,
 })
