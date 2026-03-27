@@ -57,3 +57,11 @@ export function liftTheQuarantineQualityUnqualified(query) {
     data: query,
   });
 }
+
+export function findQualityUnqualifiedWithProductionOrder() {
+  return request({
+    url: "/quality/qualityUnqualified/withProductionOrder",
+    method: "get"
+  });
+}
+

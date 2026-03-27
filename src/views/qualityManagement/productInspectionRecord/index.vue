@@ -127,12 +127,16 @@ const tableColumn = ref([
   },
   {
     label: "创建人",
-    prop: "createUser",
+    prop: "createUserName",
   },
   {
     label: "创建时间",
     prop: "createTime",
     width: 160
+  },
+  {
+    label: "备注",
+    prop: "remark",
   },
   {
     dataType: "action",
