@@ -430,15 +430,15 @@
                            prop="taxExclusiveTotalPrice"
                            :formatter="formattedNumber"
                            width="150" />
-          <el-table-column label="是否质检"
-                           prop="isChecked"
-                           width="150">
-            <template #default="scope">
-              <el-tag :type="scope.row.isChecked ? 'success' : 'info'">
-                {{ scope.row.isChecked ? '是' : '否' }}
-              </el-tag>
-            </template>
-          </el-table-column>
+<!--          <el-table-column label="是否质检"-->
+<!--                           prop="isChecked"-->
+<!--                           width="150">-->
+<!--            <template #default="scope">-->
+<!--              <el-tag :type="scope.row.isChecked ? 'success' : 'info'">-->
+<!--                {{ scope.row.isChecked ? '是' : '否' }}-->
+<!--              </el-tag>-->
+<!--            </template>-->
+<!--          </el-table-column>-->
           <el-table-column fixed="right"
                            label="操作"
                            min-width="60"
@@ -673,19 +673,19 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
-            <el-form-item label="是否质检："
-                          prop="isChecked">
-              <el-radio-group v-model="productForm.isChecked">
-                <el-radio label="是"
-                          :value="true" />
-                <el-radio label="否"
-                          :value="false" />
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-        </el-row>
+<!--        <el-row :gutter="30">-->
+<!--          <el-col :span="12">-->
+<!--            <el-form-item label="是否质检："-->
+<!--                          prop="isChecked">-->
+<!--              <el-radio-group v-model="productForm.isChecked">-->
+<!--                <el-radio label="是"-->
+<!--                          :value="true" />-->
+<!--                <el-radio label="否"-->
+<!--                          :value="false" />-->
+<!--              </el-radio-group>-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
+<!--        </el-row>-->
       </el-form>
     </FormDialog>
     <FileListDialog 
