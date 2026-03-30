@@ -238,7 +238,7 @@ const normalizeStatus = (statusText, completionStatus, inputQty, outputQty) => {
 const normalizeProcess = (item) => {
   // 字段以接口约定为准（你给的截图字段映射）
   // 工序：completionStatus/statusText/processNo/defectiveRate/planQuantity/completeQuantity/completeQty/scrapQty
-  const inputQty = Number(item?.planQuantity ?? item?.inputQty ?? 0);
+  const inputQty = Number(item?.inputQty ?? 0);
   const outputQty = Number(item?.totalQty ?? item?.outputQty ?? 0);
   const qualifiedQty = Number(item?.completeQty ?? item?.qualifiedQty ?? item?.goodQty ?? 0);
   const badQty = Number(item?.defectiveQuantity ?? item?.badQty ?? item?.defectQty ?? 0);
