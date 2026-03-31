@@ -57,13 +57,24 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
-            <el-form-item label="单位：" prop="unit">
-              <el-input v-model="form.unit" placeholder="请输入" disabled/>
+            <el-form-item label="料号：" prop="materialCode">
+              <el-input v-model="form.materialCode" placeholder="请输入" disabled/>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="不良数量：" prop="defectiveQuantity">
               <el-input v-model="form.defectiveQuantity" placeholder="请输入" clearable/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="单位：" prop="unit">
+              <el-input v-model="form.unit" placeholder="请输入" disabled/>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="合格数量：" prop="qualifiedQuantity">
+              <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="form.qualifiedQuantity" placeholder="请输入" clearable :precision="2" disabled/>
             </el-form-item>
           </el-col>
         </el-row>
@@ -77,13 +88,6 @@
           </el-col>
 
           <el-col :span="12">
-            <el-form-item label="合格数量：" prop="qualifiedQuantity">
-              <el-input-number :step="0.01" :min="0" style="width: 100%" v-model="form.qualifiedQuantity" placeholder="请输入" clearable :precision="2" disabled/>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="30">
-          <el-col :span="12">
             <el-form-item label="检测单位：" prop="checkCompany">
               <el-input v-model="form.checkCompany" placeholder="请输入" clearable/>
             </el-form-item>
@@ -96,14 +100,13 @@
               </el-select>
             </el-form-item>
           </el-col>
-        </el-row>
-        <el-row :gutter="30">
+
           <el-col :span="12">
             <el-form-item label="检验员：" prop="checkName">
-							<el-select v-model="form.checkName" placeholder="请选择" clearable>
-								<el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
-													 :value="item.nickName"/>
-							</el-select>
+              <el-select v-model="form.checkName" placeholder="请选择" clearable>
+                <el-option v-for="item in userList" :key="item.nickName" :label="item.nickName"
+                           :value="item.nickName"/>
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -167,6 +170,7 @@ const data = reactive({
     testStandardId: "",
     defectiveReason: undefined,
     unit: "",
+    materialCode: "",
     qualifiedQuantity: "",
     quantity: "",
     checkCompany: "",
@@ -304,6 +308,7 @@ const openDialog = async (type, row) => {
           if (selectedModel) {
             form.value.model = selectedModel.model || '';
             form.value.unit = selectedModel.unit || '';
+            form.value.materialCode = selectedModel.materialCode || '';
           }
         }
         
@@ -343,6 +348,7 @@ const getProductOptions = () => {
 const getModels = (value) => {
   form.value.productModelId = undefined;
   form.value.unit = undefined;
+  form.value.materialCode = undefined;
   modelOptions.value = [];
   currentProductId.value = value
   form.value.productName = findNodeById(productOptions.value, value);
@@ -357,6 +363,7 @@ const getModels = (value) => {
 const handleChangeModel = (value) => {
   form.value.model = modelOptions.value.find(item => item.id == value)?.model || '';
   form.value.unit = modelOptions.value.find(item => item.id == value)?.unit || '';
+  form.value.materialCode = modelOptions.value.find(item => item.id == value)?.materialCode || '';
 }
 
 const findNodeById = (nodes, productId) => {

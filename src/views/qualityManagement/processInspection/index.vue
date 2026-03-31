@@ -118,6 +118,10 @@ const tableColumn = ref([
     prop: "model",
   },
   {
+    label: "料号",
+    prop: "materialCode",
+  },
+  {
     label: "单位",
     prop: "unit",
   },
