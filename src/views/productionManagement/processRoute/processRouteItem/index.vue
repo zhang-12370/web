@@ -31,6 +31,14 @@
         </div>
         <div class="info-item">
           <div class="info-label-wrapper">
+            <span class="info-label">料号</span>
+          </div>
+          <div class="info-value-wrapper">
+            <span class="info-value">{{ routeInfo.materialCode || '-' }}</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-label-wrapper">
             <span class="info-label">BOM编号</span>
           </div>
           <div class="info-value-wrapper">
@@ -81,6 +89,7 @@
       </el-table-column>
       <el-table-column label="产品名称" prop="productName" min-width="160" />
       <el-table-column label="规格名称" prop="model" min-width="140" />
+      <el-table-column label="料号" prop="materialCode" min-width="140" />
       <el-table-column label="单位" prop="unit" width="100" />
       <el-table-column label="是否质检" prop="isQuality" width="100">
         <template #default="scope">
@@ -246,6 +255,7 @@ const routeInfo = ref({
   processRouteCode: '',
   productName: '',
   model: '',
+  materialCode: '',
   bomNo: '',
   description: ''
 });
@@ -328,6 +338,7 @@ const getRouteInfo = () => {
     processRouteCode: route.query.processRouteCode || '',
     productName: route.query.productName || '',
     model: route.query.model || '',
+    materialCode: route.query.materialCode || '',
     bomNo: route.query.bomNo || '',
     description: route.query.description || ''
   };

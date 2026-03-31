@@ -102,6 +102,11 @@ const tableColumn = ref([
 		prop: "productModelName",
     minWidth: 100,
 	},
+  {
+    label: "料号",
+    prop: "materialCode",
+    minWidth: 100,
+  },
 	{
 		label: "单位",
 		prop: "unit",

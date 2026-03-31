@@ -110,6 +110,10 @@
               <span class="info-label">产品规格</span>
               <span class="info-value">{{ transferCardRowData.model }}</span>
             </div>
+            <div class="info-item">
+              <span class="info-label">料号</span>
+              <span class="info-value">{{ transferCardRowData.materialCode }}</span>
+            </div>
             <!-- <div class="info-item">
               <span class="info-label">工单状态</span>
               <span class="info-value">{{ 
@@ -328,6 +332,10 @@ const tableColumn = ref([
   {
     label: "规格",
     prop: "model",
+  },
+  {
+    label: "料号",
+    prop: "materialCode",
   },
   {
     label: "单位",

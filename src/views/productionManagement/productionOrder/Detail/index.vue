@@ -11,6 +11,7 @@
           <span class="mr12">生产批号：{{ header.lotNo || "-" }}</span>
           <span class="mr12">产品名称：{{ header.productCategory || "-" }}</span>
           <span class="mr12">规格：{{ header.specificationModel || "-" }}</span>
+          <span class="mr12">料号：{{ header.materialCode || "-" }}</span>
         </div>
       </div>
     </el-card>
@@ -204,6 +205,7 @@ const header = computed(() => ({
   lotNo: route.query.lotNo,
   productCategory: route.query.productCategory,
   specificationModel: route.query.specificationModel,
+  materialCode: route.query.materialCode,
 }));
 
 // 工序数据（接口替换）

@@ -56,6 +56,7 @@ onMounted(() => {
       <el-descriptions-item label="工单编号">{{ row.workOrderNo || '-' }}</el-descriptions-item>
       <el-descriptions-item label="产品名称">{{ row.productName || '-' }}</el-descriptions-item>
       <el-descriptions-item label="产品规格型号">{{ row.productModelName || '-' }}</el-descriptions-item>
+      <el-descriptions-item label="料号">{{ row.materialCode || '-' }}</el-descriptions-item>
       <el-descriptions-item label="产出数量">{{ row.quantity  || '-' }}</el-descriptions-item>
       <el-descriptions-item label="报废数量">{{ row.scrapQty || '-' }}</el-descriptions-item>
       <el-descriptions-item label="单位">{{ row.unit || '-' }}</el-descriptions-item>

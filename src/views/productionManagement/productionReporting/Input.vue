@@ -67,6 +67,10 @@ const tableColumn = [
     prop: 'model',
   },
   {
+    label: '投入料号',
+    prop: 'materialCode',
+  },
+  {
     label: '投入数量',
     prop: 'quantity',
   },

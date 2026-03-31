@@ -168,6 +168,11 @@
       width: '120px',
     },
     {
+      label: "料号",
+      prop: "materialCode",
+      width: '120px',
+    },
+    {
       label: "工艺路线编号",
       prop: "processRouteCode",
       width: '200px',
@@ -399,6 +404,7 @@
           processRouteCode: data.processRouteCode || "",
           productName: data.productName || "",
           model: data.model || "",
+          materialCode: data.materialCode || "",
           bomNo: data.bomNo || "",
           description: data.description || "",
           orderId,
@@ -419,6 +425,7 @@
         bomNo: row.bomNo || "",
         productName: row.productCategory || "",
         productModelName: row.specificationModel || "",
+        materialCode: row.materialCode || "",
         orderId: row.id,
         type: "order",
       },
@@ -435,6 +442,7 @@
         lotNo: row.lotNo || "",
         productCategory: row.productCategory || "",
         specificationModel: row.specificationModel || "",
+        materialCode: row.materialCode || "",
       },
     });
   };

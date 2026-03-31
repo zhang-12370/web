@@ -31,6 +31,13 @@
         </el-form-item>
 
         <el-form-item
+            label="料号"
+            prop="materialCode"
+        >
+          <el-input v-model="formState.materialCode"  disabled />
+        </el-form-item>
+
+        <el-form-item
             label="单位"
             prop="unit"
         >
@@ -128,6 +135,7 @@ const formState = ref({
   routeId: undefined,
   productName: "",
   productModelName: "",
+  materialCode: "",
   unit: "",
   priority: undefined,
   quantity: 0,
@@ -161,6 +169,7 @@ const closeModal = () => {
     productName: "",
     productModelName: "",
     unit: "",
+    materialCode: "",
     priority: priority_type.value && priority_type.value.length > 0 ? priority_type.value[2].value : undefined,
     quantity: '',
     lotNo: "",
@@ -177,6 +186,7 @@ const handleProductSelect = async (products) => {
     formState.value.productModelName = product.model;
     formState.value.productModelId = product.id;
     formState.value.unit = product.unit;
+    formState.value.materialCode = product.materialCode || "";
     showProductSelectDialog.value = false;
     fetchRouteOptions( product.id);
     // 触发表单验证更新

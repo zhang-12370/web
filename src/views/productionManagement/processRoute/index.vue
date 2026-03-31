@@ -80,6 +80,10 @@ const tableColumn = ref([
     prop: "model",
   },
   {
+    label: "料号",
+    prop: "materialCode",
+  },
+  {
     label: "BOM编号",
     prop: "bomNo",
   },
@@ -174,6 +178,7 @@ const showItemModal = (row) => {
       processRouteCode: row.processRouteCode || '',
       productName: row.productName || '',
       model: row.model || '',
+      materialCode: row.materialCode || '',
       bomNo: row.bomNo || '',
       description: row.description || '',
       type: 'route',

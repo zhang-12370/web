@@ -83,6 +83,11 @@ const tableColumn = ref([
     minWidth: 140
   },
   {
+    label: "料号",
+    prop: "materialCode",
+    minWidth: 100
+  },
+  {
     label: "版本号",
     prop: "version",
     width: 100
@@ -422,6 +427,7 @@ const showDetail = (row) => {
       id: row.id,
       bomNo: row.bomNo || '',
       productName: row.productName || '',
+      materialCode: row.materialCode || '',
       productModelName: row.productModelName || ''
     }
   });

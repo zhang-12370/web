@@ -23,6 +23,7 @@
       <el-table-column prop="productName" label="产品大类" min-width="160" />
       <el-table-column prop="model" label="型号名称" min-width="200" />
       <el-table-column prop="unit" label="单位" min-width="160" />
+      <el-table-column prop="materialCode" label="料号" min-width="100" />
     </el-table>
 
     <div class="mt-3 flex justify-end">

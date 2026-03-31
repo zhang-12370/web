@@ -231,6 +231,11 @@ const tableColumn = ref([
     width: 120,
   },
   {
+    label: "料号",
+    prop: "materialCode",
+    width: 120,
+  },
+  {
     label: "产出数量",
     prop: "quantity",
     width: 120,
