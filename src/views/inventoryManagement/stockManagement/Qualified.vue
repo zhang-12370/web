@@ -25,6 +25,7 @@
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column label="产品大类" prop="productName" show-overflow-tooltip />
         <el-table-column label="规格型号" prop="model" show-overflow-tooltip />
+        <el-table-column label="料号" prop="materialCode" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" show-overflow-tooltip />
         <el-table-column label="库存数量" prop="qualitity" show-overflow-tooltip />
         <el-table-column label="冻结数量" prop="lockedQuantity" show-overflow-tooltip />

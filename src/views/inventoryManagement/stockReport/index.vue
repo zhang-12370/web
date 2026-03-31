@@ -186,6 +186,11 @@
              show-overflow-tooltip
            />
            <el-table-column
+             label="料号"
+             prop="materialCode"
+             show-overflow-tooltip
+           />
+           <el-table-column
              label="单位"
              prop="unit"
              show-overflow-tooltip

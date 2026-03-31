@@ -111,6 +111,10 @@ const tableColumns = ref([
     prop: 'specificationModel',
   },
   {
+    label: '料号',
+    prop: 'materialCode',
+  },
+  {
     label: '采购数量',
     prop: 'purchaseNum',
     width: 120,
