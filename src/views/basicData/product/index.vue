@@ -140,10 +140,10 @@
       >
         <el-row>
           <el-col :span="24">
-            <el-form-item label="物料编号：" prop="materialCode">
+            <el-form-item label="料号：" prop="materialCode">
               <el-input
                   v-model="modelForm.materialCode"
-                  placeholder="请输入物料编号"
+                  placeholder="请输入料号"
                   clearable
                   @keydown.enter.prevent
               />
@@ -214,7 +214,7 @@ const list = ref([]);
 const expandedKeys = ref([]);
 const tableColumn = ref([
   {
-    label: "物料编号",
+    label: "料号",
     prop: "materialCode",
   },
   {

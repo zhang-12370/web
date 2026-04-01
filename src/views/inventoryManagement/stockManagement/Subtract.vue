@@ -31,6 +31,13 @@
         </el-form-item>
 
         <el-form-item
+            label="料号"
+            prop="materialCode"
+        >
+          <el-input v-model="formState.materialCode"  disabled />
+        </el-form-item>
+
+        <el-form-item
             label="单位"
             prop="unit"
         >
@@ -111,6 +118,7 @@ const formState = ref({
   productModelId: undefined,
   productName: "",
   model: "",
+  materialCode: "",
   unit: "",
   qualitity: 0,
   remark: '',
@@ -151,6 +159,7 @@ const handleProductSelect = async (products) => {
     formState.value.productModelName = product.model;
     formState.value.productModelId = product.id;
     formState.value.unit = product.unit;
+    formState.value.materialCode = product.materialCode;
     showProductSelectDialog.value = false;
     // 触发表单验证更新
     proxy.$refs["formRef"]?.validateField('productModelId');

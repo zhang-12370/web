@@ -41,6 +41,12 @@
         </el-row>
         <el-row :gutter="30">
           <el-col :span="12">
+            <el-form-item label="料号：" prop="materialCode">
+              <el-input v-model="form.materialCode" placeholder="请输入" clearable disabled/>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
             <el-form-item label="单位：" prop="unit">
               <el-input v-model="form.unit" placeholder="请输入" clearable disabled/>
             </el-form-item>
@@ -149,6 +155,7 @@ const data = reactive({
     productId: "",
     model: "",
     unit: "",
+    materialCode: "",
     quantity: "",
     checkCompany: "",
     checkResult: "",
