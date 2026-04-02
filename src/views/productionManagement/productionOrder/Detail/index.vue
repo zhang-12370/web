@@ -8,7 +8,7 @@
         <div class="title">基础信息</div>
         <div class="sub">
           <span class="mr12">生产订单号：{{ header.npsNo || "-" }}</span>
-          <span class="mr12">生产批号：{{ header.lotNo || "-" }}</span>
+          <span class="mr12">生产批号：{{ header.batchNo || "-" }}</span>
           <span class="mr12">产品名称：{{ header.productCategory || "-" }}</span>
           <span class="mr12">规格：{{ header.specificationModel || "-" }}</span>
           <span class="mr12">料号：{{ header.materialCode || "-" }}</span>
@@ -202,7 +202,7 @@ const route = useRoute();
 const header = computed(() => ({
   orderId: route.query.orderId,
   npsNo: route.query.npsNo,
-  lotNo: route.query.lotNo,
+  batchNo: route.query.batchNo,
   productCategory: route.query.productCategory,
   specificationModel: route.query.specificationModel,
   materialCode: route.query.materialCode,

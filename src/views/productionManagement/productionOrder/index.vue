@@ -139,7 +139,7 @@
     },
     {
       label: "生产批号",
-      prop: "lotNo",
+      prop: "batchNo",
       width: '120px',
     },
     {
@@ -439,7 +439,7 @@
       query: {
         orderId: row.id,
         npsNo: row.npsNo || "",
-        lotNo: row.lotNo || "",
+        batchNo: row.batchNo || "",
         productCategory: row.productCategory || "",
         specificationModel: row.specificationModel || "",
         materialCode: row.materialCode || "",

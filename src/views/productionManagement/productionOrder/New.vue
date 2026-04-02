@@ -57,9 +57,9 @@
         </el-form-item>
         <el-form-item
             label="生产批号"
-            prop="lotNo"
+            prop="batchNo"
         >
-          <el-input v-model="formState.lotNo" placeholder="请输入生产批号" />
+          <el-input v-model="formState.batchNo" placeholder="选填，可输入批号；留空将自动生成" />
         </el-form-item>
 
         <el-form-item
@@ -139,7 +139,7 @@ const formState = ref({
   unit: "",
   priority: undefined,
   quantity: 0,
-  lotNo: "",
+  batchNo: "",
 });
 
 const isShow = computed({
@@ -172,7 +172,7 @@ const closeModal = () => {
     materialCode: "",
     priority: priority_type.value && priority_type.value.length > 0 ? priority_type.value[2].value : undefined,
     quantity: '',
-    lotNo: "",
+    batchNo: "",
   };
   isShow.value = false;
 };

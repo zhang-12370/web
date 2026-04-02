@@ -2,8 +2,13 @@
   <div class="app-container">
     <div class="search_form">
       <div>
-        <span class="search_title ml10">产品大类：</span>
+        <span class="search_title ml10">产品名称：</span>
         <el-input v-model="searchForm.productName"
+                  style="width: 240px"
+                  placeholder="请输入"
+                  clearable/>
+        <span class="search_title ml10">规格型号：</span>
+        <el-input v-model="searchForm.model"
                   style="width: 240px"
                   placeholder="请输入"
                   clearable/>
@@ -22,6 +27,7 @@
         <el-table-column align="center" label="序号" type="index" width="60" />
         <el-table-column label="产品大类" prop="productName" show-overflow-tooltip />
         <el-table-column label="规格型号" prop="model" show-overflow-tooltip />
+        <el-table-column label="批号" prop="batchNo" show-overflow-tooltip />
         <el-table-column label="料号" prop="materialCode" show-overflow-tooltip />
         <el-table-column label="单位" prop="unit" show-overflow-tooltip />
         <el-table-column label="库存数量" prop="qualitity" show-overflow-tooltip />
@@ -61,7 +67,7 @@
 
 <script setup>
 import pagination from '@/components/PIMTable/Pagination.vue'
-import { ref, reactive, toRefs, onMounted, getCurrentInstance } from 'vue'
+import { ref, reactive, toRefs, onMounted, getCurrentInstance, defineAsyncComponent } from 'vue'
 import { ElMessageBox } from "element-plus";
 import { getStockUninventoryListPage } from "@/api/inventoryManagement/stockUninventory.js";
 const NewStockInventory = defineAsyncComponent(() => import("@/views/inventoryManagement/stockManagement/New.vue"));
@@ -89,6 +95,7 @@ const operationType = ref('frozen')
 const data = reactive({
   searchForm: {
     productName: '',
+    model: '',
   }
 })
 const { searchForm } = toRefs(data)
