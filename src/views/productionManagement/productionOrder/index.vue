@@ -211,6 +211,11 @@
       width: 120,
     },
     {
+      label: "备注",
+      prop: "remark",
+      width: 120,
+    },
+    {
       dataType: "action",
       label: "操作",
       align: "center",
