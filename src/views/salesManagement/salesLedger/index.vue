@@ -1528,8 +1528,12 @@ const executePrint = () => {
 	// 创建一个新的打印窗口
 	const printWindow = window.open('', '_blank', 'width=800,height=600');
 
-	// 获取打印预览内容
-	const previewContent = document.querySelector('.print-preview-content').innerHTML;
+	// 获取打印预览内容，只提取实际的打印页面
+	const printPages = document.querySelectorAll('.print-page');
+	let previewContent = '';
+	printPages.forEach(page => {
+		previewContent += page.outerHTML;
+	});
 
 	// 构建打印内容
 	let printContent = `
