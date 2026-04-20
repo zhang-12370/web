@@ -503,7 +503,7 @@
 								</div>
 							</div>
 
-							<span style="font-size: 20px; margin-top: 5px;">货物详细信息：</span>
+							<span style="font-size: 15px; margin-top: 5px;">货物详细信息：</span>
 							<div class="table-section">
 								<table class="product-table">
 									<thead>
@@ -528,14 +528,14 @@
 											<td>{{ item.salesContractNo || '' }}</td>
 										</tr>
 										<!-- 添加空白行以确保至少5行 -->
-										<tr v-for="n in Math.max(0, 5 - (item.products ? item.products.length : 0))" :key="'empty-' + n" style="height: 25px;">
-											<td style="height: 35px;"></td>
-											<td style="height: 35px;"></td>
-											<td style="height: 35px;"></td>
-											<td style="height: 35px;"></td>
-											<td style="height: 35px;"></td>
-											<td style="height: 35px;"></td>
-											<td style="height: 35px;"></td>
+										<tr v-for="n in Math.max(0, 5 - (item.products ? item.products.length : 0))" :key="'empty-' + n">
+											<td>&nbsp;</td>
+											<td>&nbsp;</td>
+											<td>&nbsp;</td>
+											<td>&nbsp;</td>
+											<td>&nbsp;</td>
+											<td>&nbsp;</td>
+											<td>&nbsp;</td>
 										</tr>
 									</tbody>
 									<tfoot>
@@ -555,7 +555,7 @@
                   <div style="height: 35px; text-align: center; display: flex; align-items: center; justify-content: center;">仓库</div>
 								</div>
 							</div>
-              <div style="margin: 10px 0; font-size: 20px;">
+              <div style="margin: 10px 0; font-size: 15px;">
                 <span>备注： 贵公司在收货后请即刻核实数量及品质，若有异议，请在3日内提出，否则视为收妥。</span>
               </div>
               <div class="footer">
@@ -1561,7 +1561,7 @@ const executePrint = () => {
         .delivery-note {
           width: 100%;
           height: 100%;
-          font-size: 18px;
+          font-size: 16px;
           line-height: 1.5;
           display: flex;
           flex-direction: column;
@@ -1569,15 +1569,13 @@ const executePrint = () => {
         }
         .header {
           text-align: center;
-          margin-bottom: 8px;
         }
         .company-name {
-          font-size: 32px;
+          font-size: 25px;
           font-weight: bold;
-          margin-bottom: 4px;
         }
         .document-title {
-          font-size: 28px;
+          font-size: 20px;
           font-weight: bold;
           letter-spacing: 10px;
         }
@@ -1587,17 +1585,17 @@ const executePrint = () => {
           align-items: center;
         }
         .info-row {
-          line-height: 26px;
+          line-height: 20px;
         }
         .label {
           font-weight: bold;
           min-width: 60px;
-          font-size: 20px;
+          font-size: 15px;
         }
         .value {
           margin-right: 20px;
           min-width: 80px;
-          font-size: 20px;
+          font-size: 15px;
         }
         .table-section {
           margin-bottom: 4px;
@@ -1613,11 +1611,11 @@ const executePrint = () => {
           border: 1px solid #000;
           padding: 6px;
           text-align: center;
-          font-size: 20px;
+          font-size: 15px;
           line-height: 1.4;
         }
         .product-table th {
-          font-size: 20px;
+          font-size: 17px;
           font-weight: bold;
         }
         .total-value {
@@ -1638,17 +1636,17 @@ const executePrint = () => {
             width: 50%;
           }
           .info-row {
-            line-height: 26px;
+            line-height: 20px;
           }
           .label {
             font-weight: bold;
             min-width: 60px;
-            font-size: 20px;
+            font-size: 15px;
           }
           .value {
             margin-right: 20px;
             min-width: 80px;
-            font-size: 20px;
+            font-size: 15px;
           }
         }
         @media print {
@@ -1662,7 +1660,7 @@ const executePrint = () => {
             padding-right: 10mm;
             page-break-inside: avoid;
             page-break-after: always;
-            font-size: 20px;
+            font-size: 15px;
           }
           .print-page:last-child {
             page-break-after: avoid;
