@@ -503,7 +503,7 @@
 								</div>
 							</div>
 
-							<span style="font-size: 16px; margin-top: 5px;">货物详细信息：</span>
+							<span style="font-size: 20px; margin-top: 5px;">货物详细信息：</span>
 							<div class="table-section">
 								<table class="product-table">
 									<thead>
@@ -555,7 +555,7 @@
                   <div style="height: 35px; text-align: center; display: flex; align-items: center; justify-content: center;">仓库</div>
 								</div>
 							</div>
-              <div style="margin: 10px 0;">
+              <div style="margin: 10px 0; font-size: 20px;">
                 <span>备注： 贵公司在收货后请即刻核实数量及品质，若有异议，请在3日内提出，否则视为收妥。</span>
               </div>
               <div class="footer">
@@ -1561,8 +1561,8 @@ const executePrint = () => {
         .delivery-note {
           width: 100%;
           height: 100%;
-          font-size: 16px;
-          line-height: 1.2;
+          font-size: 18px;
+          line-height: 1.5;
           display: flex;
           flex-direction: column;
           color: #000;
@@ -1572,12 +1572,12 @@ const executePrint = () => {
           margin-bottom: 8px;
         }
         .company-name {
-          font-size: 28px;
+          font-size: 32px;
           font-weight: bold;
           margin-bottom: 4px;
         }
         .document-title {
-          font-size: 25px;
+          font-size: 28px;
           font-weight: bold;
           letter-spacing: 10px;
         }
@@ -1587,17 +1587,17 @@ const executePrint = () => {
           align-items: center;
         }
         .info-row {
-          line-height: 20px;
+          line-height: 26px;
         }
         .label {
           font-weight: bold;
           min-width: 60px;
-          font-size: 16px;
+          font-size: 20px;
         }
         .value {
           margin-right: 20px;
           min-width: 80px;
-          font-size: 16px;
+          font-size: 20px;
         }
         .table-section {
           margin-bottom: 4px;
@@ -1613,11 +1613,11 @@ const executePrint = () => {
           border: 1px solid #000;
           padding: 6px;
           text-align: center;
-          font-size: 16px;
+          font-size: 20px;
           line-height: 1.4;
         }
         .product-table th {
-          font-size: 18px;
+          font-size: 20px;
           font-weight: bold;
         }
         .total-value {
@@ -1638,17 +1638,17 @@ const executePrint = () => {
             width: 50%;
           }
           .info-row {
-            line-height: 20px;
+            line-height: 26px;
           }
           .label {
             font-weight: bold;
             min-width: 60px;
-            font-size: 16px;
+            font-size: 20px;
           }
           .value {
             margin-right: 20px;
             min-width: 80px;
-            font-size: 16px;
+            font-size: 20px;
           }
         }
         @media print {
@@ -1659,10 +1659,10 @@ const executePrint = () => {
           .print-page {
             box-shadow: none;
             margin: 0;
-            padding-right: 30mm;
+            padding-right: 10mm;
             page-break-inside: avoid;
             page-break-after: always;
-            font-size: 16px;
+            font-size: 20px;
           }
           .print-page:last-child {
             page-break-after: avoid;
