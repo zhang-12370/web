@@ -446,7 +446,7 @@
 						暂无打印数据
 					</div>
 					<div v-else
-						style="text-align: center; padding: 10px; color: #666; font-size: 16px; background: #e8f4fd; margin-bottom: 10px;">
+						style="text-align: center; padding: 10px; color: #666; font-size: 18px; background: #e8f4fd; margin-bottom: 10px;">
 						共 {{ printData.length }} 条数据待打印
 					</div>
 					<div v-for="(item, index) in printData" :key="index" class="print-page">
@@ -503,7 +503,7 @@
 								</div>
 							</div>
 
-							<span style="font-size: 15px; margin-top: 5px;">货物详细信息：</span>
+							<span style="font-size: 18px; margin-top: 5px;">货物详细信息：</span>
 							<div class="table-section">
 								<table class="product-table">
 									<thead>
@@ -548,14 +548,14 @@
 								</table>
 
 								<div style="width: 80px; display: flex; flex-direction: column;">
-                  <div style="height: 35px; border-bottom: 1px dashed #000; text-align: center; display: flex; align-items: center; justify-content: center;">共四联</div>
-                  <div style="height: 35px; border-bottom: 1px dashed #000; text-align: center; display: flex; align-items: center; justify-content: center;">存根</div>
-                  <div style="height: 35px; border-bottom: 1px dashed #000; text-align: center; display: flex; align-items: center; justify-content: center;">客户</div>
-                  <div style="height: 35px; border-bottom: 1px dashed #000; text-align: center; display: flex; align-items: center; justify-content: center;">记账</div>
-                  <div style="height: 35px; text-align: center; display: flex; align-items: center; justify-content: center;">仓库</div>
+                  <div style="height: 33px; border-bottom: 1px dashed #000; text-align: center; display: flex; align-items: center; justify-content: center;">共四联</div>
+                  <div style="height: 28px; border-bottom: 1px dashed #000; text-align: center; display: flex; align-items: center; justify-content: center;">存根</div>
+                  <div style="height: 29px; border-bottom: 1px dashed #000; text-align: center; display: flex; align-items: center; justify-content: center;">客户</div>
+                  <div style="height: 29px; border-bottom: 1px dashed #000; text-align: center; display: flex; align-items: center; justify-content: center;">记账</div>
+                  <div style="height: 28px; text-align: center; display: flex; align-items: center; justify-content: center;">仓库</div>
 								</div>
 							</div>
-              <div style="margin: 10px 0; font-size: 15px;">
+              <div style="margin: 10px 0; font-size: 16px;">
                 <span>备注： 贵公司在收货后请即刻核实数量及品质，若有异议，请在3日内提出，否则视为收妥。</span>
               </div>
               <div class="footer">
@@ -1561,8 +1561,8 @@ const executePrint = () => {
         .delivery-note {
           width: 100%;
           height: 100%;
-          font-size: 16px;
-          line-height: 1.5;
+          font-size: 18px;
+          line-height: 1;
           display: flex;
           flex-direction: column;
           color: #000;
@@ -1571,11 +1571,11 @@ const executePrint = () => {
           text-align: center;
         }
         .company-name {
-          font-size: 25px;
+          font-size: 30px;
           font-weight: bold;
         }
         .document-title {
-          font-size: 20px;
+          font-size: 25px;
           font-weight: bold;
           letter-spacing: 10px;
         }
@@ -1590,12 +1590,12 @@ const executePrint = () => {
         .label {
           font-weight: bold;
           min-width: 60px;
-          font-size: 15px;
+          font-size: 18px;
         }
         .value {
           margin-right: 20px;
           min-width: 80px;
-          font-size: 15px;
+          font-size: 18px;
         }
         .table-section {
           margin-bottom: 4px;
@@ -1609,13 +1609,13 @@ const executePrint = () => {
         }
         .product-table th, .product-table td {
           border: 1px solid #000;
-          padding: 6px;
+          padding: 3px;
           text-align: center;
-          font-size: 15px;
-          line-height: 1.4;
+          font-size: 18px;
+          line-height: 1.2;
         }
         .product-table th {
-          font-size: 17px;
+          font-size: 19px;
           font-weight: bold;
         }
         .total-value {
@@ -1625,7 +1625,7 @@ const executePrint = () => {
           margin: 10px 0;
         }
         .sign-section {
-          margin-top: 15px;
+          margin-top: 10px;
         }
         .footer {
            display: flex;
@@ -1641,12 +1641,12 @@ const executePrint = () => {
           .label {
             font-weight: bold;
             min-width: 60px;
-            font-size: 15px;
+            font-size: 18px;
           }
           .value {
             margin-right: 20px;
             min-width: 80px;
-            font-size: 15px;
+            font-size: 18px;
           }
         }
         @media print {
@@ -1660,7 +1660,7 @@ const executePrint = () => {
             padding-right: 10mm;
             page-break-inside: avoid;
             page-break-after: always;
-            font-size: 15px;
+            font-size: 18px;
           }
           .print-page:last-child {
             page-break-after: avoid;
@@ -2229,7 +2229,7 @@ onMounted(() => {
 		th,
 		td {
 			border: 1px solid #000;
-			padding: 6px;
+			padding: 3px;
 			text-align: center;
 			font-size: 16px;
 			line-height: 1.4;
