@@ -87,7 +87,7 @@
                                      :step="1"
                                      controls-position="right"
                                      style="width: 100%"
-                                     :disabled="!dataValue.isEdit || dataValue.dataList.some(item => (item as any).tempId === row.tempId)" />
+                                     :disabled="!dataValue.isEdit" />
                   </el-form-item>
                 </template>
               </el-table-column>
