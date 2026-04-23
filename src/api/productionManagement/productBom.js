@@ -28,6 +28,15 @@ export function update(data) {
   });
 }
 
+// 复制
+export function copyBom(data) {
+  return request({
+    url: "/productBom/copy",
+    method: "post",
+    data: data,
+  });
+}
+
 // 批量删除
 export function batchDelete(ids) {
   return request({
