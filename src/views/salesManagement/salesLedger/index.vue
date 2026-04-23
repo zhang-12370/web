@@ -1486,6 +1486,7 @@ const handleExport = () => {
       .then(() => {
         console.log(selectedRows.value.map((item) => item.id))
         proxy.download("/sales/ledger/exportShippingNote", {ids: selectedRows.value.map((item) => item.id).join(",")}, "送货单.zip");
+        selectedRows.value = [];
       })
       .catch(() => {
         proxy.$modal.msg("已取消");
