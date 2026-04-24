@@ -17,6 +17,15 @@ export const createStockInventory = (params) => {
     });
 };
 
+// 分页查询联合库存记录列表（包含商品信息）
+export const getStockInventoryListPageCombined = (params) => {
+    return request({
+        url: "/stockInventory/pageListCombinedStockInventory",
+        method: "get",
+        params,
+    });
+};
+
 // 减少库存记录
 export const subtractStockInventory = (params) => {
     return request({

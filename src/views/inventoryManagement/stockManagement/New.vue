@@ -44,6 +44,23 @@
           <el-input v-model="formState.unit"  disabled />
         </el-form-item>
 
+        <el-form-item
+            label="库存类型"
+            prop="type"
+            :rules="[
+                {
+                required: true,
+                message: '请选择库存类型',
+                trigger: 'change',
+              }
+            ]"
+        >
+          <el-select v-model="formState.type" placeholder="请选择库存类型">
+            <el-option label="合格库存" value="qualified" />
+            <el-option label="不合格库存" value="unqualified" />
+          </el-select>
+        </el-form-item>
+
         <el-form-item label="批号" prop="batchNo">
           <el-input
             v-model="formState.batchNo"
@@ -98,13 +115,7 @@ const props = defineProps({
   visible: {
     type: Boolean,
     required: true,
-  },
-
-  type: {
-    type: String,
-    required: true,
-    default: 'qualified',
-  },
+  }
 });
 
 const emit = defineEmits(['update:visible', 'completed']);
@@ -118,6 +129,7 @@ const formState = ref({
   materialCode: "",
   unit: "",
   batchNo: "",
+  type: undefined,
   qualitity: 0,
   warnNum: 0,
   remark: '',
@@ -146,6 +158,7 @@ const closeModal = () => {
     materialCode: "",
     unit: "",
     batchNo: "",
+    type: undefined,
     qualitity: 0,
     warnNum: 0,
     remark: "",
