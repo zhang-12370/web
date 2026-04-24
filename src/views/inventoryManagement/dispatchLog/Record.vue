@@ -138,6 +138,12 @@ const props = defineProps({
     type: String,
     required: true,
     default: '0'
+  },
+
+  productId: {
+    type: Number,
+    required: true,
+    default: 0
   }
 })
 
@@ -168,7 +174,7 @@ const paginationChange = (obj) => {
 };
 const getList = () => {
 	tableLoading.value = true;
-	getStockOutPage({ ...searchForm.value, ...page, type: props.type })
+	getStockOutPage({ ...searchForm.value, ...page, topParentProductId: props.productId })
 		.then((res) => {
 			tableLoading.value = false;
 			tableData.value = res.data.records;
@@ -193,11 +199,10 @@ const fetchStockRecordTypeOptions = () => {
         .then(res => {
           stockRecordTypeOptions.value = res.data;
         })
-    return
   }
   findAllUnQualifiedStockOutRecordTypeOptions()
       .then(res => {
-        stockRecordTypeOptions.value = res.data;
+        stockRecordTypeOptions.value.push(...res.data);
       })
 }
 
@@ -217,7 +222,7 @@ const handleOut = () => {
 		type: "warning",
 	})
 		.then(() => {
-			proxy.download("/stockOutRecord/exportStockOutRecord", {type: props.type}, props.type === '0' ? "合格出库台账.xlsx" : "不合格出库台账.xlsx");
+			proxy.download("/stockOutRecord/exportStockOutRecord", {topParentProductId: props.productId}, "出库台账.xlsx");
 		})
 		.catch(() => {
 			proxy.$modal.msg("已取消");
