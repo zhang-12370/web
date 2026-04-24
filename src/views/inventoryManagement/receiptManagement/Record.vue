@@ -226,16 +226,13 @@ const getList = () => {
 
 // 获取来源类型选项
 const fetchStockRecordTypeOptions = () => {
-  if (props.type === '0') {
-    findAllQualifiedStockInRecordTypeOptions()
-        .then(res => {
-          stockRecordTypeOptions.value = res.data;
-        })
-    return
-  }
-  findAllUnQualifiedStockInRecordTypeOptions()
+  findAllQualifiedStockInRecordTypeOptions()
       .then(res => {
         stockRecordTypeOptions.value = res.data;
+      })
+  findAllUnQualifiedStockInRecordTypeOptions()
+      .then(res => {
+        stockRecordTypeOptions.value.push(...res.data)
       })
 }
 
