@@ -309,7 +309,7 @@ const openDialog = (type, row) => {
   form.value.approveTime = getCurrentDate();
   
   // 获取当前用户信息并设置部门ID
-  form.value.approveDeptId = userStore.currentDeptId
+  form.value.approveDeptId = ""
   
   // 加载部门选项，并在加载完成后设置部门名称
   getProductOptions();
