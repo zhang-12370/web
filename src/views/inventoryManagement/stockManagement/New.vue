@@ -77,7 +77,7 @@
         </el-form-item>
 
         <el-form-item
-            v-if="type === 'qualified'"
+            v-if="formState.type === 'qualified'"
             label="库存预警数量"
             prop="warnNum"
         >
@@ -197,8 +197,7 @@ const handleSubmit = () => {
       const payload = { ...formState.value };
       const bn = (payload.batchNo || "").trim();
       payload.batchNo = bn;
-
-      if (props.type === 'qualified') {
+      if (payload.type === 'qualified') {
         createStockInventory(payload).then(res => {
           // 关闭模态框
           isShow.value = false;
